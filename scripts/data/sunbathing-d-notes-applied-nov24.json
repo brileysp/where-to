@@ -1,0 +1,1174 @@
+[
+ {
+  "id": "p0040",
+  "name": "Charleston & Savannah",
+  "note": "hurricane season added (owner note); Aug -0.3, Sep -0.7; September split out of the peak group",
+  "before": {
+   "scores": [
+    1.1,
+    2.1,
+    4.5,
+    7.5,
+    8.2,
+    7.8,
+    7.6,
+    7.2,
+    8,
+    7.7,
+    4,
+    1.6
+   ],
+   "overview": "The barrier islands of the Lowcountry have wide, flat sands for stretching out under the sun. Visitors head to spots like Folly Beach, Isle of Palms, and Tybee Island for long afternoons by the Atlantic. Spring and fall bring the most comfortable heat and clear skies.",
+   "blurbs": [
+    {
+     "months": [
+      12,
+      1,
+      2
+     ],
+     "level": "poor",
+     "text": "Highs sit in the low 60s, keeping the sands mostly empty."
+    },
+    {
+     "months": [
+      3
+     ],
+     "level": "fair",
+     "text": "Highs reach the 70s, bringing the first warm afternoons to the barrier islands."
+    },
+    {
+     "months": [
+      4,
+      5
+     ],
+     "level": "peak",
+     "text": "Clear skies and highs in the upper 70s and 80s make for ideal afternoons on the sand."
+    },
+    {
+     "months": [
+      6,
+      7,
+      8
+     ],
+     "level": "good",
+     "text": "Highs push into the 90s with frequent afternoon thunderstorms and high humidity."
+    },
+    {
+     "months": [
+      9,
+      10
+     ],
+     "level": "peak",
+     "text": "The intense summer heat breaks, leaving highs in the 80s and upper 70s with plenty of sunshine."
+    },
+    {
+     "months": [
+      11
+     ],
+     "level": "fair",
+     "text": "Highs drop into the upper 60s, giving cooler, quieter afternoons on the coast."
+    }
+   ],
+   "best": [
+    4,
+    5,
+    9,
+    10
+   ]
+  },
+  "after": {
+   "scores": [
+    1.1,
+    2.1,
+    4.5,
+    7.5,
+    8.2,
+    7.8,
+    7.6,
+    6.9,
+    7.3,
+    7.7,
+    4,
+    1.6
+   ],
+   "overview": "The barrier islands of the Lowcountry have wide, flat sands for stretching out under the sun. Visitors head to spots like Folly Beach, Isle of Palms, and Tybee Island for long afternoons by the Atlantic. Spring and fall bring the most comfortable heat, and hurricane season runs from June through November.",
+   "blurbs": [
+    {
+     "months": [
+      12,
+      1,
+      2
+     ],
+     "level": "poor",
+     "text": "Highs sit in the low 60s, keeping the sands mostly empty."
+    },
+    {
+     "months": [
+      3
+     ],
+     "level": "fair",
+     "text": "Highs reach the 70s, bringing the first warm afternoons to the barrier islands."
+    },
+    {
+     "months": [
+      4,
+      5
+     ],
+     "level": "peak",
+     "text": "Clear skies and highs in the upper 70s and 80s make for ideal afternoons on the sand."
+    },
+    {
+     "months": [
+      6,
+      7,
+      8
+     ],
+     "level": "good",
+     "text": "Highs push into the 90s with frequent afternoon thunderstorms and high humidity. Hurricane season is underway, so a passing storm can cut a beach day short."
+    },
+    {
+     "months": [
+      9
+     ],
+     "level": "good",
+     "text": "Highs reach the mid-80s and the water is still warm, but this is the peak of hurricane season, when a storm can close the beaches."
+    },
+    {
+     "months": [
+      10
+     ],
+     "level": "peak",
+     "text": "The intense summer heat breaks, leaving highs in the upper 70s with plenty of sunshine, though hurricane season continues."
+    },
+    {
+     "months": [
+      11
+     ],
+     "level": "fair",
+     "text": "Highs drop into the upper 60s, giving cooler, quieter afternoons on the coast."
+    }
+   ],
+   "best": [
+    4,
+    5,
+    10
+   ]
+  }
+ },
+ {
+  "id": "p0041",
+  "name": "Chiang Mai & Northern Thailand",
+  "note": "pools rating 2 to 5 (owner note); scores scaled x1.85, haze dips kept; Feb-Apr group split; wet-season group split; four scores nudged 0.1 to avoid clumped .0/.5 digits",
+  "before": {
+   "scores": [
+    2.7,
+    1.9,
+    1.2,
+    1.2,
+    1.7,
+    1.3,
+    1.1,
+    0.9,
+    1.1,
+    1.6,
+    2.2,
+    2.4
+   ],
+   "overview": "Chiang Mai and Northern Thailand are far inland, so lying out means spending time by a hotel or resort pool. The best weather is in the cool, dry months of November to January. Smoke from crop burning and forest fires often makes the air unhealthy from February to April.",
+   "blurbs": [
+    {
+     "months": [
+      11,
+      12,
+      1
+     ],
+     "level": "peak",
+     "text": "Clear, sunny skies and afternoon highs in the mid-80s make for comfortable afternoons by the pool."
+    },
+    {
+     "months": [
+      2,
+      3,
+      4
+     ],
+     "level": "fair",
+     "text": "Crop burning and forest fires fill the valleys with smoke, so skies are hazy and the air is often unhealthy. Highs reach the 90s, and a hotel pool is the most comfortable place to be."
+    },
+    {
+     "months": [
+      5
+     ],
+     "level": "fair",
+     "text": "Rain showers become more frequent and start to clear the air, though highs stay in the mid-90s and the days are humid."
+    },
+    {
+     "months": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "level": "poor",
+     "text": "Frequent rain and heavy cloud cover limit the hours of direct sun, though the heat remains steady."
+    },
+    {
+     "months": [
+      10
+     ],
+     "level": "fair",
+     "text": "Showers begin to taper off and sunshine increases, bringing more reliable afternoons for lounging."
+    }
+   ],
+   "best": [
+    1,
+    12
+   ]
+  },
+  "after": {
+   "scores": [
+    5.1,
+    3.4,
+    2.2,
+    2.2,
+    3.1,
+    2.4,
+    2.1,
+    1.7,
+    2.0,
+    2.9,
+    4.1,
+    4.4
+   ],
+   "overview": "Chiang Mai and Northern Thailand are far inland, so lying out means spending time by one of the region's many hotel and resort pools. The best weather is in the cool, dry months of November to January. Smoke from crop burning and forest fires often makes the air unhealthy from February to April.",
+   "blurbs": [
+    {
+     "months": [
+      11,
+      12,
+      1
+     ],
+     "level": "peak",
+     "text": "Clear, sunny skies and afternoon highs in the mid-80s make for comfortable afternoons by the pool."
+    },
+    {
+     "months": [
+      2
+     ],
+     "level": "fair",
+     "text": "Smoke from crop burning begins to haze the valleys, though most days are still dry and sunny with highs in the low 90s, and a hotel pool is the most comfortable place to be."
+    },
+    {
+     "months": [
+      3,
+      4
+     ],
+     "level": "poor",
+     "text": "Crop burning and forest fires fill the valleys with smoke, so skies are hazy and the air is often unhealthy. Highs reach the mid to upper 90s, and a hotel pool is the most comfortable place to be."
+    },
+    {
+     "months": [
+      5
+     ],
+     "level": "fair",
+     "text": "Rain showers become more frequent and start to clear the air, though highs stay in the mid-90s and the days are humid."
+    },
+    {
+     "months": [
+      6
+     ],
+     "level": "poor",
+     "text": "Frequent rain and heavy cloud cover limit the hours of direct sun, though the heat remains steady."
+    },
+    {
+     "months": [
+      7,
+      8,
+      9
+     ],
+     "level": "poor",
+     "text": "Frequent rain and heavy cloud cover limit the hours of direct sun, though the heat remains steady."
+    },
+    {
+     "months": [
+      10
+     ],
+     "level": "fair",
+     "text": "Showers begin to taper off and sunshine increases, bringing more reliable afternoons for lounging."
+    }
+   ],
+   "best": [
+    1
+   ]
+  }
+ },
+ {
+  "id": "p0045",
+  "name": "Churchill",
+  "note": "peak lowered 2.2 to 1.0 (owner question: Churchill above Chilean Lake District)",
+  "before": {
+   "scores": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0.5,
+    2.2,
+    1.6,
+    0,
+    0,
+    0,
+    0
+   ],
+   "overview": "Churchill is far too cold for traditional beach days, but the brief summer gives a few moments to sit outside under the sun. The rocky shores of Hudson Bay provide a rugged backdrop for catching some rays during the warmest afternoons.",
+   "blurbs": [
+    {
+     "months": [
+      9,
+      10,
+      11,
+      12,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "level": "closed",
+     "text": "Bitterly cold temperatures, freezing winds and snow make sitting outside impossible."
+    },
+    {
+     "months": [
+      6
+     ],
+     "level": "poor",
+     "text": "Highs reach the mid-50s, giving the first brief windows to sit outside in the sun, though the air remains quite chilly."
+    },
+    {
+     "months": [
+      7
+     ],
+     "level": "peak",
+     "text": "The warmest weather of the year brings highs in the mid-60s and long hours of daylight, allowing for short spells of sitting out by the bay on calm afternoons."
+    },
+    {
+     "months": [
+      8
+     ],
+     "level": "good",
+     "text": "Highs slip back into the low 60s. The sun still shines frequently, but the cooling air means extra layers are usually needed even on bright afternoons."
+    }
+   ],
+   "best": [
+    7
+   ]
+  },
+  "after": {
+   "scores": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.2,
+    1.0,
+    0.7,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "overview": "Churchill is far too cold for traditional beach days, but the brief summer gives a few moments to sit outside under the sun. The rocky shores of Hudson Bay provide a rugged backdrop for catching some rays during the warmest afternoons.",
+   "blurbs": [
+    {
+     "months": [
+      9,
+      10,
+      11,
+      12,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "level": "closed",
+     "text": "Bitterly cold temperatures, freezing winds and snow make sitting outside impossible."
+    },
+    {
+     "months": [
+      6
+     ],
+     "level": "poor",
+     "text": "Highs reach the mid-50s, giving the first brief windows to sit outside in the sun, though the air remains quite chilly."
+    },
+    {
+     "months": [
+      7
+     ],
+     "level": "peak",
+     "text": "The warmest weather of the year brings highs in the mid-60s and long hours of daylight, allowing for short spells of sitting out by the bay on calm afternoons."
+    },
+    {
+     "months": [
+      8
+     ],
+     "level": "fair",
+     "text": "Highs slip back into the low 60s. The sun still shines frequently, but the cooling air means extra layers are usually needed even on bright afternoons."
+    }
+   ],
+   "best": [
+    7
+   ]
+  }
+ },
+ {
+  "id": "p0048",
+  "name": "Copenhagen",
+  "note": "peak raised 4.1 to 5.2; June split from July-August",
+  "before": {
+   "scores": [
+    0,
+    0,
+    0,
+    0.3,
+    1.2,
+    3.1,
+    4.1,
+    3.8,
+    2,
+    0.7,
+    0,
+    0
+   ],
+   "overview": "Locals in Copenhagen make the most of the short summer by heading to the sand at Amager Strandpark or the wooden decks of the city's harbor baths, such as Islands Brygge. The season is brief, with July and August offering the best chance for warm, sunny afternoons by the water.",
+   "blurbs": [
+    {
+     "months": [
+      11,
+      12,
+      1,
+      2,
+      3
+     ],
+     "level": "closed",
+     "text": "Cold and dark; afternoon highs stay in the 30s and 40s."
+    },
+    {
+     "months": [
+      4,
+      5
+     ],
+     "level": "poor",
+     "text": "Highs reach the 50s and low 60s as the days lengthen, but the air remains too chilly to lie out by the water."
+    },
+    {
+     "months": [
+      6,
+      7,
+      8
+     ],
+     "level": "peak",
+     "text": "The warmest time of year brings highs in the upper 60s and low 70s. Locals flock to the harbor baths and Amager Strandpark on sunny afternoons."
+    },
+    {
+     "months": [
+      9
+     ],
+     "level": "fair",
+     "text": "Highs drop back into the mid-60s, and the waterfronts quickly empty out as autumn sets in."
+    },
+    {
+     "months": [
+      10
+     ],
+     "level": "poor",
+     "text": "Highs only reach the mid-50s, bringing an end to any lingering warm days."
+    }
+   ],
+   "best": [
+    7,
+    8
+   ]
+  },
+  "after": {
+   "scores": [
+    0.0,
+    0.0,
+    0.0,
+    0.4,
+    1.5,
+    3.9,
+    5.2,
+    4.8,
+    2.5,
+    0.9,
+    0.0,
+    0.0
+   ],
+   "overview": "Locals in Copenhagen make the most of the short summer by heading to the sand at Amager Strandpark or the wooden decks of the city's harbor baths, such as Islands Brygge. The season is brief, with July and August offering the best chance for warm, sunny afternoons by the water.",
+   "blurbs": [
+    {
+     "months": [
+      11,
+      12,
+      1,
+      2,
+      3
+     ],
+     "level": "closed",
+     "text": "Cold and dark; afternoon highs stay in the 30s and 40s."
+    },
+    {
+     "months": [
+      4
+     ],
+     "level": "poor",
+     "text": "Highs reach the 50s and low 60s as the days lengthen, but the air remains too chilly to lie out by the water."
+    },
+    {
+     "months": [
+      5
+     ],
+     "level": "poor",
+     "text": "Highs reach the 50s and low 60s as the days lengthen, but the air remains too chilly to lie out by the water."
+    },
+    {
+     "months": [
+      6
+     ],
+     "level": "good",
+     "text": "Highs reach the upper 60s with very long days, and locals begin to fill the harbor baths and Amager Strandpark on sunny afternoons."
+    },
+    {
+     "months": [
+      7,
+      8
+     ],
+     "level": "peak",
+     "text": "The warmest time of year brings highs in the low 70s. Locals flock to the harbor baths and Amager Strandpark on sunny afternoons."
+    },
+    {
+     "months": [
+      9
+     ],
+     "level": "poor",
+     "text": "Highs drop back into the mid-60s, and the waterfronts quickly empty out as autumn sets in."
+    },
+    {
+     "months": [
+      10
+     ],
+     "level": "poor",
+     "text": "Highs only reach the mid-50s, bringing an end to any lingering warm days."
+    }
+   ],
+   "best": [
+    7,
+    8
+   ]
+  }
+ },
+ {
+  "id": "p0051",
+  "name": "Cotswolds",
+  "note": "removed the confusing inland clause (owner question)",
+  "before": {
+   "scores": [
+    0,
+    0,
+    0,
+    0.6,
+    1.2,
+    1.8,
+    2.2,
+    2.1,
+    1.5,
+    0.5,
+    0,
+    0
+   ],
+   "overview": "A few luxury country house hotels in the Cotswolds have outdoor pools and loungers for warm summer days. The region's inland location means lying out is limited to the warmest weather, when afternoon highs reach the low 70s. Visitors can find a quiet spot on a manicured lawn or by a heated pool during the brief English summer.",
+   "blurbs": [
+    {
+     "months": [
+      11,
+      12,
+      1,
+      2,
+      3
+     ],
+     "level": "closed",
+     "text": "Cold, damp weather keeps visitors indoors. Afternoon highs stay in the 40s and low 50s, and outdoor hotel pools are generally closed or unused."
+    },
+    {
+     "months": [
+      4,
+      5
+     ],
+     "level": "fair",
+     "text": "Spring brings longer days and more sunshine, but the air remains cool. Highs reach the upper 50s to mid-60s, making it possible to sit out on a sheltered hotel terrace on a bright afternoon, though it is rarely warm enough to lie by a pool."
+    },
+    {
+     "months": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "level": "peak",
+     "text": "The warmest weather gives the best chance to lie out by a country house pool or on a manicured lawn. Afternoon highs reach the upper 60s to mid-70s, and long daylight hours provide plenty of time to relax outdoors, though passing rain showers are common."
+    },
+    {
+     "months": [
+      10
+     ],
+     "level": "poor",
+     "text": "Temperatures drop quickly as autumn sets in, with highs returning to the upper 50s. Lying out is mostly limited to brief, sunny spells on a sheltered terrace before the chill sets in."
+    }
+   ],
+   "best": [
+    7
+   ]
+  },
+  "after": {
+   "scores": [
+    0,
+    0,
+    0,
+    0.6,
+    1.2,
+    1.8,
+    2.2,
+    2.1,
+    1.5,
+    0.5,
+    0,
+    0
+   ],
+   "overview": "A few luxury country house hotels in the Cotswolds have outdoor pools and loungers for warm summer days. Lying out is limited to the warmest days, when afternoon highs reach the low 70s. Visitors can find a quiet spot on a manicured lawn or by a heated pool during the brief English summer.",
+   "blurbs": [
+    {
+     "months": [
+      11,
+      12,
+      1,
+      2,
+      3
+     ],
+     "level": "closed",
+     "text": "Cold, damp weather keeps visitors indoors. Afternoon highs stay in the 40s and low 50s, and outdoor hotel pools are generally closed or unused."
+    },
+    {
+     "months": [
+      4,
+      5
+     ],
+     "level": "fair",
+     "text": "Spring brings longer days and more sunshine, but the air remains cool. Highs reach the upper 50s to mid-60s, making it possible to sit out on a sheltered hotel terrace on a bright afternoon, though it is rarely warm enough to lie by a pool."
+    },
+    {
+     "months": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "level": "peak",
+     "text": "The warmest weather gives the best chance to lie out by a country house pool or on a manicured lawn. Afternoon highs reach the upper 60s to mid-70s, and long daylight hours provide plenty of time to relax outdoors, though passing rain showers are common."
+    },
+    {
+     "months": [
+      10
+     ],
+     "level": "poor",
+     "text": "Temperatures drop quickly as autumn sets in, with highs returning to the upper 50s. Lying out is mostly limited to brief, sunny spells on a sheltered terrace before the chill sets in."
+    }
+   ],
+   "best": [
+    7
+   ]
+  }
+ },
+ {
+  "id": "p0054",
+  "name": "Dalmatian Coast",
+  "note": "\"concrete platforms\" explained (owner note)",
+  "before": {
+   "scores": [
+    0,
+    0,
+    0.4,
+    2.6,
+    6.3,
+    8.5,
+    9.1,
+    9.1,
+    7.6,
+    4,
+    1,
+    0
+   ],
+   "overview": "The Dalmatian Coast is known for its pebbled shores and clear waters, backed by pine forests and limestone cliffs. Visitors lay out on rocky coves, concrete platforms, and resort pool decks along the Adriatic. The warmest, sunniest days arrive in midsummer, when the coast is at its busiest.",
+   "blurbs": [
+    {
+     "months": [
+      1,
+      2
+     ],
+     "level": "closed",
+     "text": "Highs in the low 50s make it too cold to lie out. The coast is quiet, and many seasonal resorts and beach clubs are closed."
+    },
+    {
+     "months": [
+      3
+     ],
+     "level": "poor",
+     "text": "Highs reach the upper 50s. While the sun shines more often, it remains too chilly to spend time on the shore."
+    },
+    {
+     "months": [
+      4
+     ],
+     "level": "poor",
+     "text": "Afternoon highs climb into the mid-60s. A few warm days might allow for a brief afternoon on a sheltered cove, but it is generally still too cool."
+    },
+    {
+     "months": [
+      5
+     ],
+     "level": "fair",
+     "text": "Highs in the mid-70s bring the first real days for lying out. Resort pools open, and visitors begin to gather on the pebbled beaches."
+    },
+    {
+     "months": [
+      6
+     ],
+     "level": "good",
+     "text": "Warm, sunny days with highs in the low 80s make for excellent conditions on the coast. The shores and pool decks are busy but not yet at their peak."
+    },
+    {
+     "months": [
+      7,
+      8
+     ],
+     "level": "peak",
+     "text": "The coast is hot and sunny, with highs in the upper 80s and very little rain. Visitors fill the rocky coves, concrete platforms, and resort pools along the Adriatic."
+    },
+    {
+     "months": [
+      9
+     ],
+     "level": "good",
+     "text": "Highs in the upper 70s keep the shores warm and inviting. The intense heat of midsummer fades, but the days remain sunny enough for the beach or pool."
+    },
+    {
+     "months": [
+      10
+     ],
+     "level": "fair",
+     "text": "Highs drop into the upper 60s. Early in the month, a few warm afternoons still allow for time on the shore, but the season is winding down."
+    },
+    {
+     "months": [
+      11
+     ],
+     "level": "poor",
+     "text": "Highs in the 60s and frequent rain make it too cool and wet to lie out. Seasonal resorts and beach clubs close for the winter."
+    },
+    {
+     "months": [
+      12
+     ],
+     "level": "closed",
+     "text": "Highs in the low 50s and frequent rain keep the coast quiet and too cold for the shore."
+    }
+   ],
+   "best": [
+    7,
+    8
+   ]
+  },
+  "after": {
+   "scores": [
+    0,
+    0,
+    0.4,
+    2.6,
+    6.3,
+    8.5,
+    9.1,
+    9.1,
+    7.6,
+    4,
+    1,
+    0
+   ],
+   "overview": "The Dalmatian Coast is known for its pebbled shores and clear waters, backed by pine forests and limestone cliffs. Visitors lay out on rocky coves, concrete sun decks built into the shoreline with ladders into the sea, and resort pool decks along the Adriatic. The warmest, sunniest days arrive in midsummer, when the coast is at its busiest.",
+   "blurbs": [
+    {
+     "months": [
+      1,
+      2
+     ],
+     "level": "closed",
+     "text": "Highs in the low 50s make it too cold to lie out. The coast is quiet, and many seasonal resorts and beach clubs are closed."
+    },
+    {
+     "months": [
+      3
+     ],
+     "level": "poor",
+     "text": "Highs reach the upper 50s. While the sun shines more often, it remains too chilly to spend time on the shore."
+    },
+    {
+     "months": [
+      4
+     ],
+     "level": "poor",
+     "text": "Afternoon highs climb into the mid-60s. A few warm days might allow for a brief afternoon on a sheltered cove, but it is generally still too cool."
+    },
+    {
+     "months": [
+      5
+     ],
+     "level": "fair",
+     "text": "Highs in the mid-70s bring the first real days for lying out. Resort pools open, and visitors begin to gather on the pebbled beaches."
+    },
+    {
+     "months": [
+      6
+     ],
+     "level": "good",
+     "text": "Warm, sunny days with highs in the low 80s make for excellent conditions on the coast. The shores and pool decks are busy but not yet at their peak."
+    },
+    {
+     "months": [
+      7,
+      8
+     ],
+     "level": "peak",
+     "text": "The coast is hot and sunny, with highs in the upper 80s and very little rain. Visitors fill the rocky coves, shoreline sun decks, and resort pools along the Adriatic."
+    },
+    {
+     "months": [
+      9
+     ],
+     "level": "good",
+     "text": "Highs in the upper 70s keep the shores warm and inviting. The intense heat of midsummer fades, but the days remain sunny enough for the beach or pool."
+    },
+    {
+     "months": [
+      10
+     ],
+     "level": "fair",
+     "text": "Highs drop into the upper 60s. Early in the month, a few warm afternoons still allow for time on the shore, but the season is winding down."
+    },
+    {
+     "months": [
+      11
+     ],
+     "level": "poor",
+     "text": "Highs in the 60s and frequent rain make it too cool and wet to lie out. Seasonal resorts and beach clubs close for the winter."
+    },
+    {
+     "months": [
+      12
+     ],
+     "level": "closed",
+     "text": "Highs in the low 50s and frequent rain keep the coast quiet and too cold for the shore."
+    }
+   ],
+   "best": [
+    7,
+    8
+   ]
+  }
+ },
+ {
+  "id": "p0055",
+  "name": "Death Valley National Park",
+  "note": "\"a few\" changed to \"a couple of\"; the two spring-fed pools are the Inn and the Ranch at Furnace Creek (owner note)",
+  "before": {
+   "scores": [
+    2.1,
+    2.8,
+    3.8,
+    4,
+    2.9,
+    2.7,
+    2.2,
+    2.3,
+    2.7,
+    3.9,
+    3.7,
+    2
+   ],
+   "overview": "Death Valley National Park has a few oasis-like resort pools where visitors can relax in the desert sun. The best conditions are in the spring and fall, when the intense heat subsides enough to enjoy the outdoors comfortably.",
+   "blurbs": [
+    {
+     "months": [
+      12,
+      1
+     ],
+     "level": "poor",
+     "text": "Highs in the 60s make for cooler days by the pool, though the skies remain mostly clear and sunny."
+    },
+    {
+     "months": [
+      2
+     ],
+     "level": "good",
+     "text": "Temperatures reach the 70s, giving pleasant and mild conditions for relaxing outside."
+    },
+    {
+     "months": [
+      3,
+      4
+     ],
+     "level": "peak",
+     "text": "Highs in the 80s and low 90s provide ideal, warm weather for enjoying the resort pools under bright desert skies."
+    },
+    {
+     "months": [
+      5
+     ],
+     "level": "good",
+     "text": "The heat builds quickly, with highs crossing 100 degrees, making the water a necessary escape."
+    },
+    {
+     "months": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "level": "fair",
+     "text": "Extreme summer heat dominates, with highs well over 100 and often reaching 115 degrees or more, limiting outdoor time to the water."
+    },
+    {
+     "months": [
+      10,
+      11
+     ],
+     "level": "peak",
+     "text": "Highs in the 70s to low 90s are comfortable for relaxing by the water."
+    }
+   ],
+   "best": [
+    3,
+    4,
+    10,
+    11
+   ]
+  },
+  "after": {
+   "scores": [
+    2.1,
+    2.8,
+    3.8,
+    4,
+    2.9,
+    2.7,
+    2.2,
+    2.3,
+    2.7,
+    3.9,
+    3.7,
+    2
+   ],
+   "overview": "Death Valley National Park has a couple of spring-fed resort pools, true oases where visitors can relax in the desert sun. The best conditions are in the spring and fall, when the intense heat subsides enough to enjoy the outdoors comfortably.",
+   "blurbs": [
+    {
+     "months": [
+      12,
+      1
+     ],
+     "level": "poor",
+     "text": "Highs in the 60s make for cooler days by the pool, though the skies remain mostly clear and sunny."
+    },
+    {
+     "months": [
+      2
+     ],
+     "level": "good",
+     "text": "Temperatures reach the 70s, giving pleasant and mild conditions for relaxing outside."
+    },
+    {
+     "months": [
+      3,
+      4
+     ],
+     "level": "peak",
+     "text": "Highs in the 80s and low 90s provide ideal, warm weather for enjoying the resort pools under bright desert skies."
+    },
+    {
+     "months": [
+      5
+     ],
+     "level": "good",
+     "text": "The heat builds quickly, with highs crossing 100 degrees, making the water a necessary escape."
+    },
+    {
+     "months": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "level": "fair",
+     "text": "Extreme summer heat dominates, with highs well over 100 and often reaching 115 degrees or more, limiting outdoor time to the water."
+    },
+    {
+     "months": [
+      10,
+      11
+     ],
+     "level": "peak",
+     "text": "Highs in the 70s to low 90s are comfortable for relaxing by the water."
+    }
+   ],
+   "best": [
+    3,
+    4,
+    10,
+    11
+   ]
+  }
+ },
+ {
+  "id": "p0056",
+  "name": "Denali & the Interior",
+  "note": "lodge pools replaced by hot tubs; peak 3.0 to 2.0 (owner question)",
+  "before": {
+   "scores": [
+    0,
+    0,
+    0,
+    0,
+    1.2,
+    2.8,
+    3,
+    2.1,
+    0.5,
+    0,
+    0,
+    0
+   ],
+   "overview": "Alaska's Interior has brief, intense summers that give a small window to sit out by the water. Visitors can catch some warmth on the shores of local lakes or at a few lodge pools. The best weather arrives in midsummer, when long daylight hours make up for the modest temperatures.",
+   "blurbs": [
+    {
+     "months": [
+      10,
+      11,
+      12,
+      1,
+      2,
+      3,
+      4
+     ],
+     "level": "closed",
+     "text": "Freezing temperatures and snow cover the region."
+    },
+    {
+     "months": [
+      5
+     ],
+     "level": "poor",
+     "text": "Highs reach the low 60s, bringing the first mild afternoons to sit outside."
+    },
+    {
+     "months": [
+      6,
+      7
+     ],
+     "level": "peak",
+     "text": "The warmest weather of the year brings highs in the low 70s and long hours of daylight for relaxing by a lake or lodge pool."
+    },
+    {
+     "months": [
+      8
+     ],
+     "level": "good",
+     "text": "Temperatures slip back into the mid-60s, and frequent rain showers interrupt time outside."
+    },
+    {
+     "months": [
+      9
+     ],
+     "level": "poor",
+     "text": "Highs drop into the 50s, ending the brief window for warm afternoons."
+    }
+   ],
+   "best": [
+    6,
+    7
+   ]
+  },
+  "after": {
+   "scores": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.8,
+    1.9,
+    2.0,
+    1.4,
+    0.3,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "overview": "Alaska's Interior has brief, intense summers that give a small window to sit out by the water. Visitors can catch some warmth on the shores of local lakes or soak in hot tubs at a few lodges. The best weather arrives in midsummer, when long daylight hours make up for the modest temperatures.",
+   "blurbs": [
+    {
+     "months": [
+      10,
+      11,
+      12,
+      1,
+      2,
+      3,
+      4
+     ],
+     "level": "closed",
+     "text": "Freezing temperatures and snow cover the region."
+    },
+    {
+     "months": [
+      5
+     ],
+     "level": "poor",
+     "text": "Highs reach the low 60s, bringing the first mild afternoons to sit outside."
+    },
+    {
+     "months": [
+      6,
+      7
+     ],
+     "level": "peak",
+     "text": "The warmest weather of the year brings highs in the low 70s and long hours of daylight for relaxing by a lake or in a lodge hot tub."
+    },
+    {
+     "months": [
+      8
+     ],
+     "level": "fair",
+     "text": "Temperatures slip back into the mid-60s, and frequent rain showers interrupt time outside."
+    },
+    {
+     "months": [
+      9
+     ],
+     "level": "poor",
+     "text": "Highs drop into the 50s, ending the brief window for warm afternoons."
+    }
+   ],
+   "best": [
+    6,
+    7
+   ]
+  }
+ }
+]

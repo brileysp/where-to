@@ -1,5 +1,36 @@
 import { describe, expect, it } from 'vitest';
-import { scanText, TEXT_RULES, scanStructure, monthsNamed, isContiguous, scanSky, flatAllYear } from '@/lib/authoring/rules';
+import { scanText, TEXT_RULES, scanStructure, monthsNamed, isContiguous, scanSky, flatAllYear, zeroAllYear, offerAllowed } from '@/lib/authoring/rules';
+
+describe('sunbathing texts are about daytime (24 Nov 2026, Lofoten)', () => {
+  it("flags the owner's example and the other insect sentences that named evenings or dawn and dusk", () => {
+    for (const t of ['Midges and mosquitoes can be a nuisance on warm, calm evenings.', 'Mosquitoes are still active at dawn and dusk, so repellent is needed.', 'Midges can bother visitors on still, damp evenings near the water.'])
+      expect(scanText('Fine overview.', [t], { casual: true, sun: true }), t).toContain('daytimeOnly');
+  });
+  it('accepts a daytime insect sentence, and applies to sunbathing only', () => {
+    expect(scanText('Fine overview.', ['Mosquitoes can be a nuisance on warm, still days.'], { casual: true, sun: true })).not.toContain('daytimeOnly');
+    expect(scanText('Sunrise over the lake.', ['Best at dawn.'], { casual: true })).not.toContain('daytimeOnly');
+  });
+});
+
+describe('sunbathing texts do not name a "best" beach (25 Nov 2026, Madagascar)', () => {
+  it("flags the owner's Madagascar sentence and the others like it", () => {
+    for (const t of ['The best spots are found on the beaches of Nosy Be and \u00cele Sainte-Marie, where warm sand meets the Indian Ocean.', 'The best spots are the beaches on the southern side of Hong Kong Island.', "Maui's resorts have some of the best resort pool days in the Pacific."])
+      expect(scanText(t, [], { casual: true, sun: true }), t).toContain('bestPlace');
+  });
+  it('accepts best-known and weather superlatives, and applies to sunbathing only', () => {
+    expect(scanText('The best-known beaches are Nosy Be and \u00cele Sainte-Marie.', [], { casual: true, sun: true })).not.toContain('bestPlace');
+    expect(scanText('Fine overview.', ['Warm, sunny days make this the best weather of the year.'], { casual: true, sun: true })).not.toContain('bestPlace');
+    expect(scanText('The best spots are the cliffs.', [], { casual: true })).not.toContain('bestPlace');
+  });
+});
+
+describe('a place that scores 0.0 in every month is not applicable (25 Nov 2026, Svalbard)', () => {
+  it("flags Svalbard's twelve zeros and the Antarctic Peninsula's, and not a place with one warm month", () => {
+    expect(zeroAllYear(new Array(12).fill(0))).toBe(true);
+    expect(zeroAllYear([0, 0, 0, 0, 0, 0, 0.2, 0, 0, 0, 0, 0])).toBe(false); // Greenland peaks at 0.2
+    expect(zeroAllYear([0, 0, 0, 0, 0, 0.5, 0.9, 0.6, 0, 0, 0, 0])).toBe(false); // Churchill
+  });
+});
 
 describe('authoring text rules', () => {
   it('flags filler, "offers" and promotional words', () => {
@@ -190,3 +221,12 @@ describe('place is the subject, and sentences make sense (Scenic Landscapes, 18 
   });
 });
 
+describe('the word "offer" (W39)', () => {
+  it('offer is allowed in sunbathing and scenic texts and still flagged for other interests', () => {
+    expect(offerAllowed('sunbathing')).toBe(true);
+    expect(offerAllowed('scenicLandscapes')).toBe(true);
+    expect(offerAllowed('fineDining')).toBe(false);
+    expect(scanText('The island offers quiet shores.', [], { offerOk: true })).not.toContain('offers');
+    expect(scanText('The island offers quiet shores.', [], { offerOk: false })).toContain('offers');
+  });
+});

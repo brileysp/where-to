@@ -4,9 +4,11 @@
 // Usage: PLACE_ROWS_SNAPSHOT=1 npx tsx scripts/build-rank-page.ts --interest=<key> [--moves=scripts/data/<file>.json] [--results=<gemini results file>] [--groups=<file {id: group label}>] [--nocols] [--title="..."] [--out=file.html]
 //   --nocols   (21 Nov 2026) leave out the rating evidence columns (a gut-check page)
 //   --groups   (21 Nov 2026) group places by this label instead of the place type (Scenic Landscapes groups by kind of landscape)
+//   --withkind (25 Nov 2026) show the kind of place after each name, for a cross-kind rank (cities beside islands beside parks)
 //   --results  (21 Nov 2026) read the "as saved" scores from a staged Gemini results file instead of the app, for an interest that is not live yet (Scenic Landscapes)
 import { readFileSync, writeFileSync, mkdirSync } from 'fs'; import { join, resolve } from 'path';
 for (const line of readFileSync(join(__dirname, '..', '.env.local'), 'utf8').split('\n')) { const t = line.trim(); if (!t || t.startsWith('#')) continue; const i = t.indexOf('='); if (i === -1) continue; let v = t.slice(i + 1).trim(); if (/^["'].*["']$/.test(v)) v = v.slice(1, -1); if (process.env[t.slice(0, i).trim()] === undefined) process.env[t.slice(0, i).trim()] = v; }
+const KIND_ONE: Record<string, string> = { city: 'city', region: 'region', country: 'country', island: 'island', coastal_area: 'coast', state_province: 'state', national_park: 'park', wilderness: 'wilderness', wilderness_area: 'wilderness' };
 const arg = (n: string) => process.argv.find((a) => a.startsWith(`--${n}=`))?.slice(n.length + 3);
 const TYPE_LABEL: Record<string, string> = { city: 'Cities', region: 'Regions', country: 'Countries', island: 'Islands', coastal_area: 'Coastal areas', state_province: 'States and provinces', national_park: 'Parks', wilderness: 'Wilderness', wilderness_area: 'Wilderness' };
 (async () => {
@@ -21,7 +23,7 @@ const TYPE_LABEL: Record<string, string> = { city: 'Cities', region: 'Regions', 
   const staged = arg('results') ? new Map((JSON.parse(readFileSync(resolve(join(__dirname, '..'), arg('results')!), 'utf8')) as any[]).filter((x) => x.k === k && x.gemini?.applicable).map((x) => [x.id as string, x.gemini.monthly_scores as number[]])) : null;
   for (const r of rows) {
     if (staged ? !staged.has(r.id) : !(r.sliderOverview as any)?.[k]) continue; const fin = (staged ? staged.get(r.id)! : ((scorePlace(r) as any).monthly[k] as number[])).map((v) => Math.round(v * 10) / 10); const f = facts.get(r.id) ?? {};
-    data.push({ id: r.id, name: r.name, type: groupsBy?.[r.id] ?? TYPE_LABEL[r.placeType ?? ''] ?? 'Other places', peak: Math.max(...fin), low: Math.min(...fin), f: Object.fromEntries(cols.map((c) => [c.key, typeof f[c.key] === 'number' ? f[c.key] : null])), mv: moves[r.id] ? { to: moves[r.id].to, why: moves[r.id].why ?? 'No reason recorded.' } : null });
+    data.push({ id: r.id, name: process.argv.includes('--withkind') ? `${r.name} (${KIND_ONE[r.placeType ?? ''] ?? 'other'})` : r.name, type: groupsBy?.[r.id] ?? TYPE_LABEL[r.placeType ?? ''] ?? 'Other places', peak: Math.max(...fin), low: Math.min(...fin), f: Object.fromEntries(cols.map((c) => [c.key, typeof f[c.key] === 'number' ? f[c.key] : null])), mv: moves[r.id] ? { to: moves[r.id].to, why: moves[r.id].why ?? 'No reason recorded.' } : null });
   }
   for (const id of Object.keys(moves)) if (!data.some((d) => d.id === id)) console.log(`WARNING: move for ${id} matches no place with text`);
   const title = arg('title') ?? `${k} rank check`; const nm = Object.keys(moves).length; const tpl = readFileSync(join(__dirname, 'data', 'rank-page-template.html'), 'utf8');

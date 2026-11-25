@@ -1,0 +1,523 @@
+[
+ {
+  "name": "Puerto Rico",
+  "before": {
+   "scores": [
+    8.8,
+    8.9,
+    9,
+    9.1,
+    8.9,
+    8.5,
+    8.3,
+    7.9,
+    7.3,
+    7.7,
+    8.1,
+    8.6
+   ],
+   "overview": "Puerto Rico has expansive sandy shores under a strong tropical sun, from the busy loungers of Isla Verde to quiet, undeveloped stretches of sand on the smaller island of Culebra. Luxury resort pools are another way to lie out. The best conditions arrive in the drier winter and spring months.",
+   "blurbs": [
+    {
+     "months": [
+      12,
+      1,
+      2,
+      3,
+      4
+     ],
+     "level": "peak",
+     "text": "Highs in the mid-80s provide ideal heat for lying out on the sands of Isla Verde or by a San Juan hotel pool. Rain is relatively infrequent, leaving long stretches of clear, bright skies."
+    },
+    {
+     "months": [
+      5,
+      6
+     ],
+     "level": "peak",
+     "text": "Afternoon temperatures push into the upper 80s, keeping the resort pools and coastal loungers busy. Rain showers become slightly more common but usually pass quickly."
+    },
+    {
+     "months": [
+      7,
+      8
+     ],
+     "level": "good",
+     "text": "Heat peaks near 90 degrees, making shaded cabanas and cool poolside decks essential during the long afternoons. Humidity is high, and the chance of tropical storms rises."
+    },
+    {
+     "months": [
+      9,
+      10
+     ],
+     "level": "good",
+     "text": "Frequent rain showers and the peak of hurricane season often interrupt time on the sand. Mornings still offer pockets of strong sunshine before the afternoon clouds build."
+    },
+    {
+     "months": [
+      11
+     ],
+     "level": "good",
+     "text": "The heavy late-summer rains begin to taper off, bringing more reliable sunshine back to the coastal resorts and quiet island shores."
+    }
+   ],
+   "best": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  "after": {
+   "scores": [
+    8.8,
+    8.9,
+    9.0,
+    9.1,
+    8.4,
+    7.5,
+    7.3,
+    7.1,
+    6.9,
+    7.7,
+    8.1,
+    8.6
+   ],
+   "overview": "Puerto Rico has expansive sandy shores under a strong tropical sun, from the busy loungers of Isla Verde to quiet, undeveloped stretches of sand on the smaller island of Culebra. Luxury resort pools are another way to lie out. The best conditions arrive in the drier winter and spring months. Sargassum seaweed can pile up on the southern and eastern beaches in summer.",
+   "blurbs": [
+    {
+     "months": [
+      12,
+      1,
+      2,
+      3,
+      4
+     ],
+     "level": "peak",
+     "text": "Highs in the mid-80s provide ideal heat for lying out on the sands of Isla Verde or by a San Juan hotel pool. Rain is relatively infrequent, leaving long stretches of clear, bright skies."
+    },
+    {
+     "months": [
+      5,
+      6
+     ],
+     "level": "good",
+     "text": "Afternoon temperatures push into the upper 80s, keeping the resort pools and coastal loungers busy. Rain showers are slightly more common but usually pass quickly, and sargassum seaweed can wash onto the southern and eastern beaches."
+    },
+    {
+     "months": [
+      7,
+      8
+     ],
+     "level": "good",
+     "text": "Heat peaks near 90 degrees, making shaded cabanas and cool poolside decks essential during the long afternoons. Humidity is high, the chance of tropical storms rises, and sargassum seaweed is usually at its heaviest on the southern and eastern beaches, though the resort pools are unaffected."
+    },
+    {
+     "months": [
+      9,
+      10
+     ],
+     "level": "good",
+     "text": "Frequent rain showers and the peak of hurricane season often interrupt time on the sand. Mornings still offer pockets of strong sunshine before the afternoon clouds build."
+    },
+    {
+     "months": [
+      11
+     ],
+     "level": "good",
+     "text": "The heavy late-summer rains begin to taper off, bringing more reliable sunshine back to the coastal resorts and quiet island shores."
+    }
+   ],
+   "best": [
+    1,
+    2,
+    3,
+    4,
+    12
+   ]
+  }
+ },
+ {
+  "name": "Barbados",
+  "before": {
+   "scores": [
+    9.1,
+    9.3,
+    9.4,
+    9.2,
+    9,
+    8.4,
+    8.1,
+    7.8,
+    8,
+    8.2,
+    8.4,
+    8.9
+   ],
+   "overview": "Barbados has sandy shores on its western and southern coasts, where the water is calmest for relaxing on the sand and beach clubs provide loungers and service. Resort pools are also a strong option for lying out by the water. The best weather falls in the early months of the year, before the rainier season begins.",
+   "blurbs": [
+    {
+     "months": [
+      12,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "level": "peak",
+     "text": "Warm, sunny days with highs in the mid-80s make for ideal conditions by the pool or on the sand. Rain is less frequent, and the skies stay mostly clear."
+    },
+    {
+     "months": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "level": "good",
+     "text": "Highs push into the upper 80s, and the humidity rises. Rain showers and cloud cover are more frequent, though plenty of sunshine still breaks through for time on a lounger."
+    }
+   ],
+   "best": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  "after": {
+   "scores": [
+    9.1,
+    9.3,
+    9.4,
+    9.2,
+    8.6,
+    7.7,
+    7.5,
+    7.3,
+    7.7,
+    8.2,
+    8.4,
+    8.9
+   ],
+   "overview": "Barbados has sandy shores on its western and southern coasts, where the water is calmest for relaxing on the sand and beach clubs provide loungers and service. Resort pools are also a strong option for lying out by the water. The best weather falls in the early months of the year, before the rainier season begins. Sargassum seaweed can wash onto the beaches in summer.",
+   "blurbs": [
+    {
+     "months": [
+      12,
+      1,
+      2,
+      3,
+      4
+     ],
+     "level": "peak",
+     "text": "Warm, sunny days with highs in the mid-80s make for ideal conditions by the pool or on the sand. Rain is less frequent, and the skies stay mostly clear."
+    },
+    {
+     "months": [
+      5
+     ],
+     "level": "good",
+     "text": "Highs in the mid-80s and mostly clear skies make for pleasant days by the pool or on the sand, though showers become a little more frequent."
+    },
+    {
+     "months": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "level": "good",
+     "text": "Highs push into the upper 80s, and the humidity rises. Rain showers and cloud cover are more frequent, though plenty of sunshine still breaks through for time on a lounger. Sargassum seaweed can wash onto the beaches, though the resort pools are unaffected."
+    },
+    {
+     "months": [
+      10,
+      11
+     ],
+     "level": "good",
+     "text": "Highs stay in the upper 80s with humidity, and showers and cloud are still frequent, though plenty of sunshine breaks through for time on a lounger."
+    }
+   ],
+   "best": [
+    1,
+    2,
+    3,
+    4,
+    12
+   ]
+  }
+ },
+ {
+  "name": "Dominican Republic",
+  "before": {
+   "scores": [
+    9.8,
+    9.8,
+    9.8,
+    9.7,
+    9.4,
+    9.1,
+    8.8,
+    8.6,
+    8.9,
+    9.0,
+    9.3,
+    9.6
+   ],
+   "overview": "The Dominican Republic is known for its long stretches of sand, with high-end beach clubs and shores on both the Caribbean Sea and the Atlantic Ocean. Expansive resort pools are the other main draw. The weather is reliably warm, with the most comfortable conditions in the early months of the year.",
+   "blurbs": [
+    {
+     "months": [
+      1,
+      2,
+      3
+     ],
+     "level": "peak",
+     "text": "Afternoon highs sit comfortably in the low to mid-80s, providing ideal conditions for lounging by the resort pools or on the sand. The days are bright and sunny, with a gentle breeze off the water."
+    },
+    {
+     "months": [
+      4,
+      5,
+      6
+     ],
+     "level": "peak",
+     "text": "Temperatures climb into the upper 80s, making the shade of a cabana or a dip in the pool more appealing. The sun remains strong, though brief tropical showers become slightly more common."
+    },
+    {
+     "months": [
+      7,
+      8,
+      9,
+      10
+     ],
+     "level": "good",
+     "text": "Highs hover around 90 degrees, and the humidity is noticeable. Rain showers are more frequent and hurricane season brings a real chance of tropical storms, but the mornings are often clear and bright for time on the loungers."
+    },
+    {
+     "months": [
+      11,
+      12
+     ],
+     "level": "peak",
+     "text": "Highs settle back into the mid-80s, and the skies are clearer, offering long, warm days perfect for relaxing by the water."
+    }
+   ],
+   "best": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    11,
+    12
+   ]
+  },
+  "after": {
+   "scores": [
+    9.8,
+    9.8,
+    9.8,
+    9.7,
+    8.8,
+    8.0,
+    7.7,
+    7.7,
+    8.5,
+    9.0,
+    9.3,
+    9.6
+   ],
+   "overview": "The Dominican Republic is known for its long stretches of sand, with high-end beach clubs and shores on both the Caribbean Sea and the Atlantic Ocean. Expansive resort pools are the other main draw. The weather is reliably warm, with the most comfortable conditions in the early months of the year. Sargassum seaweed can pile up on the east coast beaches in summer.",
+   "blurbs": [
+    {
+     "months": [
+      1,
+      2,
+      3
+     ],
+     "level": "peak",
+     "text": "Afternoon highs sit comfortably in the low to mid-80s, providing ideal conditions for lounging by the resort pools or on the sand. The days are bright and sunny, with a gentle breeze off the water."
+    },
+    {
+     "months": [
+      4,
+      5
+     ],
+     "level": "peak",
+     "text": "Temperatures climb into the upper 80s, making the shade of a cabana or a dip in the pool more appealing. The sun remains strong, though brief tropical showers become slightly more common."
+    },
+    {
+     "months": [
+      6
+     ],
+     "level": "good",
+     "text": "Highs reach the upper 80s with a strong sun and brief showers, and sargassum seaweed starts to wash onto the east coast beaches, though the resort pools are unaffected."
+    },
+    {
+     "months": [
+      7,
+      8,
+      9
+     ],
+     "level": "good",
+     "text": "Highs hover around 90 degrees, and the humidity is noticeable. Rain showers are more frequent, hurricane season brings a real chance of tropical storms, and sargassum seaweed is usually at its heaviest on the east coast beaches, though mornings are often clear and bright and the resort pools are unaffected."
+    },
+    {
+     "months": [
+      10
+     ],
+     "level": "good",
+     "text": "Highs hover around 90 degrees with noticeable humidity, and showers are frequent. Hurricane season brings a real chance of tropical storms, though mornings are often clear and bright for time on the loungers."
+    },
+    {
+     "months": [
+      11,
+      12
+     ],
+     "level": "peak",
+     "text": "Highs settle back into the mid-80s, and the skies are clearer, offering long, warm days perfect for relaxing by the water."
+    }
+   ],
+   "best": [
+    1,
+    2,
+    3,
+    4,
+    11,
+    12
+   ]
+  }
+ },
+ {
+  "name": "Belize",
+  "before": {
+   "scores": [
+    8.2,
+    8.4,
+    8.6,
+    8.8,
+    8.7,
+    7.7,
+    7.2,
+    7.4,
+    7,
+    7.3,
+    7.8,
+    8
+   ],
+   "overview": "Belize has warm, sunny days along the Caribbean coast and on its offshore cayes. Visitors can lie out on quiet sandy shores or relax by resort pools. The country is known for its relaxed, low-key coastal towns, with the best conditions during the drier spring months.",
+   "blurbs": [
+    {
+     "months": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "level": "peak",
+     "text": "The driest and sunniest weather brings afternoon highs in the 80s. The offshore cayes and coastal towns offer plenty of sunshine for relaxing on the sand or by a resort pool, with calm shores and clear skies."
+    },
+    {
+     "months": [
+      6,
+      7,
+      8,
+      9,
+      10
+     ],
+     "level": "good",
+     "text": "The wet season brings frequent rain showers and more cloud cover, though temperatures remain warm, with highs near 90 degrees. Sunny breaks still allow for time on the sand or by the pool between showers. Hurricane season is underway, so storms are possible."
+    },
+    {
+     "months": [
+      11,
+      12
+     ],
+     "level": "good",
+     "text": "Rain showers are fewer, and the days remain warm with highs in the mid-80s. Sunshine hours are slightly lower than in the driest weather, but the coastal areas and cayes still provide good conditions for relaxing by the water."
+    }
+   ],
+   "best": [
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  "after": {
+   "scores": [
+    8.2,
+    8.4,
+    8.6,
+    8.4,
+    8.0,
+    6.8,
+    6.3,
+    6.7,
+    6.4,
+    6.9,
+    7.8,
+    8.0
+   ],
+   "overview": "Belize has warm, sunny days along the Caribbean coast and on its offshore cayes. Visitors can lie out on quiet sandy shores or relax by resort pools. The country is known for its relaxed, low-key coastal towns, with the best conditions during the drier spring months. Sargassum seaweed can pile up on the east-facing beaches from spring through early fall.",
+   "blurbs": [
+    {
+     "months": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "level": "peak",
+     "text": "The driest and sunniest weather brings afternoon highs in the 80s. The offshore cayes and coastal towns offer plenty of sunshine for relaxing on the sand or by a resort pool, with calm shores and clear skies."
+    },
+    {
+     "months": [
+      5
+     ],
+     "level": "peak",
+     "text": "Highs stay in the 80s and the weather is still dry and sunny, though sargassum seaweed begins to pile up on the east-facing beaches of the cayes and coast."
+    },
+    {
+     "months": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "level": "good",
+     "text": "The wet season brings frequent rain showers and more cloud cover, with highs near 90 degrees, and sargassum seaweed is usually at its heaviest on the east-facing beaches of the cayes and coast. Sunny breaks and the resort pools still allow time by the water between showers. Hurricane season is underway, so storms are possible."
+    },
+    {
+     "months": [
+      10
+     ],
+     "level": "good",
+     "text": "Rain showers and cloud are still frequent, with highs near 90 degrees, and some seaweed remains on the beaches. Sunny breaks still allow time on the sand or by the pool, and hurricane season continues."
+    },
+    {
+     "months": [
+      11,
+      12
+     ],
+     "level": "peak",
+     "text": "Rain showers are fewer, and the days remain warm with highs in the mid-80s. Sunshine hours are slightly lower than in the driest weather, but the coastal areas and cayes still provide good conditions for relaxing by the water."
+    }
+   ],
+   "best": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    12
+   ]
+  }
+ }
+]

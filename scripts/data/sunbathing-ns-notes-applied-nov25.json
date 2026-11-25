@@ -1,0 +1,885 @@
+[
+ {
+  "name": "Napa & Sonoma",
+  "note": "resort pools and the cold coast added to the overview",
+  "before": {
+   "scores": [
+    0.6,
+    1.2,
+    2.1,
+    3.4,
+    4.8,
+    6.6,
+    6.9,
+    6.9,
+    6.8,
+    5.4,
+    2.8,
+    0.3
+   ],
+   "overview": "The Russian River and Lake Sonoma have quiet shores for lying out in the sun during the warmer months. Visitors can relax on the riverbanks or find a spot by the lake to enjoy the clear skies.",
+   "blurbs": [
+    {
+     "months": [
+      12,
+      1,
+      2
+     ],
+     "level": "poor",
+     "text": "Cold and often rainy, with highs in the 50s and low 60s keeping visitors away from the water."
+    },
+    {
+     "months": [
+      3
+     ],
+     "level": "poor",
+     "text": "Highs reach the mid-60s and rain is still common, with only the occasional sunny afternoon along the riverbanks."
+    },
+    {
+     "months": [
+      4
+     ],
+     "level": "poor",
+     "text": "Highs reach the upper 60s as the rains ease, bringing more sunshine to the riverbanks."
+    },
+    {
+     "months": [
+      5
+     ],
+     "level": "fair",
+     "text": "Warm and sunny, with highs in the low 70s making the shores inviting."
+    },
+    {
+     "months": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "level": "peak",
+     "text": "The best weather for lying out, with clear skies and highs near 80 degrees."
+    },
+    {
+     "months": [
+      10
+     ],
+     "level": "good",
+     "text": "Highs drop back to the mid-70s, but the skies remain mostly clear."
+    },
+    {
+     "months": [
+      11
+     ],
+     "level": "poor",
+     "text": "Cooler weather returns, with highs in the mid-60s and more frequent rain."
+    }
+   ],
+   "best": [
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "after": {
+   "scores": [
+    0.6,
+    1.2,
+    2.1,
+    3.4,
+    4.8,
+    6.6,
+    6.9,
+    6.9,
+    6.8,
+    5.4,
+    2.8,
+    0.3
+   ],
+   "overview": "Napa and Sonoma have plenty of resort pools among the vineyards, and the banks of the Russian River and the shores of Lake Sonoma give quiet spots to lie out in the warmer months. The Sonoma coast has beaches too, but they are usually cold, so the inland valleys and the river are the better places to lie out in the sun.",
+   "blurbs": [
+    {
+     "months": [
+      12,
+      1,
+      2
+     ],
+     "level": "poor",
+     "text": "Cold and often rainy, with highs in the 50s and low 60s keeping visitors away from the water."
+    },
+    {
+     "months": [
+      3
+     ],
+     "level": "poor",
+     "text": "Highs reach the mid-60s and rain is still common, with only the occasional sunny afternoon along the riverbanks."
+    },
+    {
+     "months": [
+      4
+     ],
+     "level": "poor",
+     "text": "Highs reach the upper 60s as the rains ease, bringing more sunshine to the riverbanks."
+    },
+    {
+     "months": [
+      5
+     ],
+     "level": "fair",
+     "text": "Warm and sunny, with highs in the low 70s making the shores inviting."
+    },
+    {
+     "months": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "level": "peak",
+     "text": "The best weather for lying out, with clear skies and highs near 80 degrees."
+    },
+    {
+     "months": [
+      10
+     ],
+     "level": "good",
+     "text": "Highs drop back to the mid-70s, but the skies remain mostly clear."
+    },
+    {
+     "months": [
+      11
+     ],
+     "level": "poor",
+     "text": "Cooler weather returns, with highs in the mid-60s and more frequent rain."
+    }
+   ],
+   "best": [
+    6,
+    7,
+    8,
+    9
+   ]
+  }
+ },
+ {
+  "name": "Nepal",
+  "note": "smoke source: forest fires and crop burning (ICIMOD), not forest fires alone",
+  "before": {
+   "scores": [
+    1.3,
+    1.8,
+    1.9,
+    1.9,
+    1.7,
+    1.6,
+    1.1,
+    1.1,
+    1.3,
+    2.1,
+    1.9,
+    1.6
+   ],
+   "overview": "Visitors to Nepal can find sunny afternoons at hotel and resort pools in the Kathmandu Valley and Pokhara, or along the shores of Phewa Lake. The clearest skies come in autumn, after the monsoon, while spring is warmer but hazy with forest-fire smoke.",
+   "blurbs": [
+    {
+     "months": [
+      3,
+      4
+     ],
+     "level": "good",
+     "text": "Warm days with highs in the upper 70s and low 80s suit a hotel pool or the edges of Phewa Lake in Pokhara, though forest-fire smoke often hazes the valleys and hides the mountain views."
+    },
+    {
+     "months": [
+      5
+     ],
+     "level": "good",
+     "text": "Temperatures climb into the mid-80s and smoke lingers in the air, but clouds and rain showers become much more frequent as the monsoon approaches, limiting clear afternoons by the pool."
+    },
+    {
+     "months": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "level": "good",
+     "text": "The monsoon brings heavy, frequent rain and overcast skies almost every day. While temperatures remain in the 80s, the wet conditions leave few opportunities to sit outside."
+    },
+    {
+     "months": [
+      10,
+      11
+     ],
+     "level": "peak",
+     "text": "Bright, sunny skies follow the monsoon, with comfortable highs in the 70s and low 80s. It is a pleasant time to sit by a resort pool after a trek."
+    },
+    {
+     "months": [
+      12,
+      1,
+      2
+     ],
+     "level": "good",
+     "text": "Clear skies continue, but temperatures drop. Afternoon highs sit in the upper 60s and low 70s, which can feel a bit cool for sitting by the water."
+    }
+   ],
+   "best": [
+    10
+   ]
+  },
+  "after": {
+   "scores": [
+    1.3,
+    1.8,
+    1.9,
+    1.9,
+    1.7,
+    1.6,
+    1.1,
+    1.1,
+    1.3,
+    2.1,
+    1.9,
+    1.6
+   ],
+   "overview": "Visitors to Nepal can find sunny afternoons at hotel and resort pools in the Kathmandu Valley and Pokhara, or along the shores of Phewa Lake. The clearest skies come in autumn, after the monsoon, while spring is warmer but often hazy with smoke from forest fires and crop burning.",
+   "blurbs": [
+    {
+     "months": [
+      3,
+      4
+     ],
+     "level": "good",
+     "text": "Warm days with highs in the upper 70s and low 80s suit a hotel pool or the edges of Phewa Lake in Pokhara, though smoke from forest fires and crop burning often hazes the valleys and hides the mountain views."
+    },
+    {
+     "months": [
+      5
+     ],
+     "level": "good",
+     "text": "Temperatures climb into the mid-80s and smoke lingers in the air, but clouds and rain showers become much more frequent as the monsoon approaches, limiting clear afternoons by the pool."
+    },
+    {
+     "months": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "level": "good",
+     "text": "The monsoon brings heavy, frequent rain and overcast skies almost every day. While temperatures remain in the 80s, the wet conditions leave few opportunities to sit outside."
+    },
+    {
+     "months": [
+      10,
+      11
+     ],
+     "level": "peak",
+     "text": "Bright, sunny skies follow the monsoon, with comfortable highs in the 70s and low 80s. It is a pleasant time to sit by a resort pool after a trek."
+    },
+    {
+     "months": [
+      12,
+      1,
+      2
+     ],
+     "level": "good",
+     "text": "Clear skies continue, but temperatures drop. Afternoon highs sit in the upper 60s and low 70s, which can feel a bit cool for sitting by the water."
+    }
+   ],
+   "best": [
+    10
+   ]
+  }
+ },
+ {
+  "name": "New York City",
+  "note": "overview grouped by type: parks, beaches, rooftop pools; parks added",
+  "before": {
+   "scores": [
+    0,
+    0,
+    0,
+    1.2,
+    3.7,
+    5.2,
+    5.6,
+    5.4,
+    4.8,
+    1.7,
+    0.4,
+    0
+   ],
+   "overview": "New York City has a surprising number of places to catch some rays during its hot, humid summers, from wide sandy stretches to urban rooftops. Visitors can head to the shores of the Rockaways and Coney Island, or relax on the loungers at seasonal hotel pools.",
+   "blurbs": [
+    {
+     "months": [
+      12,
+      1,
+      2,
+      3
+     ],
+     "level": "closed",
+     "text": "Highs stay in the 40s and low 50s, keeping the city's beaches and outdoor pools empty."
+    },
+    {
+     "months": [
+      4
+     ],
+     "level": "poor",
+     "text": "Highs reach the low 60s, but ocean breezes make the sandy shores too chilly to lie out."
+    },
+    {
+     "months": [
+      5
+     ],
+     "level": "fair",
+     "text": "Afternoon temperatures climb into the low 70s, bringing the first crowds to the sand at Coney Island on clear days."
+    },
+    {
+     "months": [
+      6,
+      7,
+      8
+     ],
+     "level": "peak",
+     "text": "Hot, humid days in the 80s make this the prime time to stretch out on the sand in the Rockaways or secure a day pass for a rooftop pool."
+    },
+    {
+     "months": [
+      9
+     ],
+     "level": "good",
+     "text": "Highs in the mid-70s keep the sand comfortable, though rooftop pools begin to wind down their seasons."
+    },
+    {
+     "months": [
+      10
+     ],
+     "level": "poor",
+     "text": "Temperatures drop into the mid-60s, leaving the beaches mostly to walkers."
+    },
+    {
+     "months": [
+      11
+     ],
+     "level": "poor",
+     "text": "Highs only reach the mid-50s, ending any lingering warmth on the coast."
+    }
+   ],
+   "best": [
+    6,
+    7,
+    8
+   ]
+  },
+  "after": {
+   "scores": [
+    0,
+    0,
+    0,
+    1.2,
+    3.7,
+    5.2,
+    5.6,
+    5.4,
+    4.8,
+    1.7,
+    0.4,
+    0
+   ],
+   "overview": "New York City's parks and lawns, from the Great Lawn in Central Park to smaller city parks, fill with sunbathers on hot, humid summer days. The beaches of the Rockaways and Coney Island are a subway ride away. Rooftop and seasonal hotel pools sell day passes for loungers above the city.",
+   "blurbs": [
+    {
+     "months": [
+      12,
+      1,
+      2,
+      3
+     ],
+     "level": "closed",
+     "text": "Highs stay in the 40s and low 50s, keeping the city's beaches and outdoor pools empty."
+    },
+    {
+     "months": [
+      4
+     ],
+     "level": "poor",
+     "text": "Highs reach the low 60s, but ocean breezes make the sandy shores too chilly to lie out."
+    },
+    {
+     "months": [
+      5
+     ],
+     "level": "fair",
+     "text": "Afternoon temperatures climb into the low 70s, bringing the first crowds to the sand at Coney Island on clear days."
+    },
+    {
+     "months": [
+      6,
+      7,
+      8
+     ],
+     "level": "peak",
+     "text": "Hot, humid days in the 80s make this the prime time to stretch out on the lawns of Central Park, on the sand in the Rockaways or at a rooftop pool with a day pass."
+    },
+    {
+     "months": [
+      9
+     ],
+     "level": "good",
+     "text": "Highs in the mid-70s keep the sand comfortable, though rooftop pools begin to wind down their seasons."
+    },
+    {
+     "months": [
+      10
+     ],
+     "level": "poor",
+     "text": "Temperatures drop into the mid-60s, leaving the beaches mostly to walkers."
+    },
+    {
+     "months": [
+      11
+     ],
+     "level": "poor",
+     "text": "Highs only reach the mid-50s, ending any lingering warmth on the coast."
+    }
+   ],
+   "best": [
+    6,
+    7,
+    8
+   ]
+  }
+ },
+ {
+  "name": "Nicaragua",
+  "note": "overview grouped by type: Pacific coast, Corn Islands, volcanic lakes",
+  "before": {
+   "scores": [
+    8,
+    8.1,
+    8.2,
+    8.1,
+    6.8,
+    5.9,
+    6.1,
+    5.8,
+    5.6,
+    5.5,
+    6.5,
+    7.4
+   ],
+   "overview": "Nicaragua features quiet Pacific beaches, Caribbean islands, and volcanic lakeshores for lying out in the heat. The Pacific coast has long, undeveloped stretches of sand, while the Corn Islands provide calm shores. The dry season brings the most reliable heat and clear skies for lounging by the water.",
+   "blurbs": [
+    {
+     "months": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "level": "peak",
+     "text": "The dry season brings long, clear days with highs in the low to mid-90s, ideal for lounging on the Pacific sands or by a resort pool."
+    },
+    {
+     "months": [
+      5
+     ],
+     "level": "good",
+     "text": "Afternoon highs stay in the low 90s, but rain showers become frequent, breaking up the long stretches of clear skies."
+    },
+    {
+     "months": [
+      6,
+      7,
+      8,
+      9,
+      10
+     ],
+     "level": "fair",
+     "text": "Heavy rains and thick cloud cover define the wet season, leaving fewer clear windows to lie out on the sand, though temperatures remain around 90 degrees."
+    },
+    {
+     "months": [
+      11
+     ],
+     "level": "good",
+     "text": "The heavy rains begin to ease, bringing more breaks of sunshine and highs near 90 degrees for time by the water."
+    },
+    {
+     "months": [
+      12
+     ],
+     "level": "good",
+     "text": "Clear skies return to the coast, with highs in the upper 80s and only occasional showers interrupting the heat."
+    }
+   ],
+   "best": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  "after": {
+   "scores": [
+    8,
+    8.1,
+    8.2,
+    8.1,
+    6.8,
+    5.9,
+    6.1,
+    5.8,
+    5.6,
+    5.5,
+    6.5,
+    7.4
+   ],
+   "overview": "Nicaragua's Pacific coast has long, undeveloped stretches of sand, with resort pools at the beach towns. The Corn Islands in the Caribbean have calm shores, and the volcanic lakes have quiet shores of their own. The dry season brings the most reliable heat and clear skies for lounging by the water.",
+   "blurbs": [
+    {
+     "months": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "level": "peak",
+     "text": "The dry season brings long, clear days with highs in the low to mid-90s, ideal for lounging on the Pacific sands or by a resort pool."
+    },
+    {
+     "months": [
+      5
+     ],
+     "level": "good",
+     "text": "Afternoon highs stay in the low 90s, but rain showers become frequent, breaking up the long stretches of clear skies."
+    },
+    {
+     "months": [
+      6,
+      7,
+      8,
+      9,
+      10
+     ],
+     "level": "fair",
+     "text": "Heavy rains and thick cloud cover define the wet season, leaving fewer clear windows to lie out on the sand, though temperatures remain around 90 degrees."
+    },
+    {
+     "months": [
+      11
+     ],
+     "level": "good",
+     "text": "The heavy rains begin to ease, bringing more breaks of sunshine and highs near 90 degrees for time by the water."
+    },
+    {
+     "months": [
+      12
+     ],
+     "level": "good",
+     "text": "Clear skies return to the coast, with highs in the upper 80s and only occasional showers interrupting the heat."
+    }
+   ],
+   "best": [
+    1,
+    2,
+    3,
+    4
+   ]
+  }
+ },
+ {
+  "name": "North Cascades",
+  "note": "peak 3.7 -> 3.3",
+  "before": {
+   "scores": [
+    0,
+    0,
+    0,
+    0.7,
+    1.3,
+    2.4,
+    3.7,
+    3.4,
+    2.3,
+    0.8,
+    0,
+    0
+   ],
+   "overview": "North Cascades National Park is not a traditional destination for lying in the sun, but its short, warm summers give a chance to relax by the water. Visitors can find spots along the rocky shores of Diablo Lake or Ross Lake to enjoy the bright afternoons. The best conditions arrive in July and August.",
+   "blurbs": [
+    {
+     "months": [
+      11,
+      12,
+      1,
+      2,
+      3
+     ],
+     "level": "closed",
+     "text": "Cold and often snowy; highs stay in the 40s and low 50s."
+    },
+    {
+     "months": [
+      4,
+      5
+     ],
+     "level": "poor",
+     "text": "Highs reach the 50s and 60s, but frequent rain and heavy cloud cover keep the lakeshores quiet."
+    },
+    {
+     "months": [
+      6
+     ],
+     "level": "good",
+     "text": "Afternoons warm into the 70s with long hours of sunshine, though rain is still common."
+    },
+    {
+     "months": [
+      7,
+      8
+     ],
+     "level": "peak",
+     "text": "The warmest and driest weather of the year brings highs in the upper 70s, perfect for relaxing on the rocky shores of the park's glacier-fed lakes."
+    },
+    {
+     "months": [
+      9
+     ],
+     "level": "good",
+     "text": "Highs remain in the 70s, but the days shorten and rain returns as the month progresses."
+    },
+    {
+     "months": [
+      10
+     ],
+     "level": "poor",
+     "text": "Temperatures drop into the 50s with increasing clouds and rain."
+    }
+   ],
+   "best": [
+    7,
+    8
+   ]
+  },
+  "after": {
+   "scores": [
+    0.0,
+    0.0,
+    0.0,
+    0.6,
+    1.2,
+    2.1,
+    3.3,
+    3.0,
+    2.1,
+    0.7,
+    0.0,
+    0.0
+   ],
+   "overview": "North Cascades National Park is not a traditional destination for lying in the sun, but its short, warm summers give a chance to relax by the water. Visitors can find spots along the rocky shores of Diablo Lake or Ross Lake to enjoy the bright afternoons. The best conditions arrive in July and August.",
+   "blurbs": [
+    {
+     "months": [
+      11,
+      12,
+      1,
+      2,
+      3
+     ],
+     "level": "closed",
+     "text": "Cold and often snowy; highs stay in the 40s and low 50s."
+    },
+    {
+     "months": [
+      4,
+      5
+     ],
+     "level": "poor",
+     "text": "Highs reach the 50s and 60s, but frequent rain and heavy cloud cover keep the lakeshores quiet."
+    },
+    {
+     "months": [
+      6
+     ],
+     "level": "fair",
+     "text": "Afternoons warm into the 70s with long hours of sunshine, though rain is still common."
+    },
+    {
+     "months": [
+      7,
+      8
+     ],
+     "level": "peak",
+     "text": "The warmest and driest weather of the year brings highs in the upper 70s, perfect for relaxing on the rocky shores of the park's glacier-fed lakes."
+    },
+    {
+     "months": [
+      9
+     ],
+     "level": "fair",
+     "text": "Highs remain in the 70s, but the days shorten and rain returns as the month progresses."
+    },
+    {
+     "months": [
+      10
+     ],
+     "level": "poor",
+     "text": "Temperatures drop into the 50s with increasing clouds and rain."
+    }
+   ],
+   "best": [
+    7
+   ]
+  }
+ },
+ {
+  "name": "Nova Scotia",
+  "note": "peak 5.2 -> 4.4",
+  "before": {
+   "scores": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.7,
+    3.2,
+    5.2,
+    5.1,
+    3.4,
+    0.6,
+    0.0,
+    0.0
+   ],
+   "overview": "Nova Scotia features quiet, natural shores along its extensive coastline and freshwater lakes. The province is known for uncrowded sandy stretches like Martinique Beach and Melmerby Beach, where visitors lay out a towel during the short summer. July and August provide the warmest weather for relaxing by the water.",
+   "blurbs": [
+    {
+     "months": [
+      11,
+      12,
+      1,
+      2,
+      3,
+      4
+     ],
+     "level": "closed",
+     "text": "Highs remain below 50 degrees, keeping the beaches and lakeshores too cold for lounging."
+    },
+    {
+     "months": [
+      5
+     ],
+     "level": "poor",
+     "text": "Highs reach the upper 50s. The shores remain mostly empty as the air is still quite chilly."
+    },
+    {
+     "months": [
+      6
+     ],
+     "level": "fair",
+     "text": "Afternoon highs climb into the upper 60s. Warmer days begin to draw people to the sand, though a cool breeze often comes off the Atlantic. Black flies can be a nuisance inland, though breezy beaches are less affected."
+    },
+    {
+     "months": [
+      7,
+      8
+     ],
+     "level": "peak",
+     "text": "Highs in the mid-70s provide the warmest weather to lay out a towel. The long, sunny days are ideal for relaxing on the sand at places like Melmerby Beach or along the Northumberland Strait. Deer flies and mosquitoes can find visitors, though beach breezes help."
+    },
+    {
+     "months": [
+      9
+     ],
+     "level": "fair",
+     "text": "Highs drop back into the upper 60s. The early part of the month still brings pleasant afternoons on the sand before the autumn chill sets in."
+    },
+    {
+     "months": [
+      10
+     ],
+     "level": "poor",
+     "text": "Highs fall into the mid-50s. The beaches empty out as the weather turns too cool for lingering by the water."
+    }
+   ],
+   "best": [
+    7,
+    8
+   ]
+  },
+  "after": {
+   "scores": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.6,
+    2.7,
+    4.4,
+    4.3,
+    2.9,
+    0.5,
+    0.0,
+    0.0
+   ],
+   "overview": "Nova Scotia features quiet, natural shores along its extensive coastline and freshwater lakes. The province is known for uncrowded sandy stretches like Martinique Beach and Melmerby Beach, where visitors lay out a towel during the short summer. July and August provide the warmest weather for relaxing by the water.",
+   "blurbs": [
+    {
+     "months": [
+      11,
+      12,
+      1,
+      2,
+      3,
+      4
+     ],
+     "level": "closed",
+     "text": "Highs remain below 50 degrees, keeping the beaches and lakeshores too cold for lounging."
+    },
+    {
+     "months": [
+      5
+     ],
+     "level": "poor",
+     "text": "Highs reach the upper 50s. The shores remain mostly empty as the air is still quite chilly."
+    },
+    {
+     "months": [
+      6
+     ],
+     "level": "fair",
+     "text": "Afternoon highs climb into the upper 60s. Warmer days begin to draw people to the sand, though a cool breeze often comes off the Atlantic. Black flies can be a nuisance inland, though breezy beaches are less affected."
+    },
+    {
+     "months": [
+      7,
+      8
+     ],
+     "level": "peak",
+     "text": "Highs in the mid-70s provide the warmest weather to lay out a towel. The long, sunny days are ideal for relaxing on the sand at places like Melmerby Beach or along the Northumberland Strait. Deer flies and mosquitoes can find visitors, though beach breezes help."
+    },
+    {
+     "months": [
+      9
+     ],
+     "level": "fair",
+     "text": "Highs drop back into the upper 60s. The early part of the month still brings pleasant afternoons on the sand before the autumn chill sets in."
+    },
+    {
+     "months": [
+      10
+     ],
+     "level": "poor",
+     "text": "Highs fall into the mid-50s. The beaches empty out as the weather turns too cool for lingering by the water."
+    }
+   ],
+   "best": [
+    7,
+    8
+   ]
+  }
+ }
+]

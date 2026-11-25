@@ -10,8 +10,8 @@ for (const line of readFileSync(join(__dirname, '..', '.env.local'), 'utf8').spl
   const arg = (n: string) => process.argv.find((a) => a.startsWith(`--${n}=`))?.slice(n.length + 3);
   const file = arg('results'); if (!file) { console.log('Usage: --results=file.json [--interest=a,b]'); process.exit(1); }
   const only = arg('interest')?.split(',');
-  const { TEXT_RULES, scanText, scanStructure, scanSky, flatAllYear } = await import('../src/lib/authoring/rules'); const { oldRuleHits } = await import('../src/lib/authoring/old-rules');
-  const { checkBatch, describeBatchCheck } = await import('../src/lib/gemini/clump'); const { STANDARDS } = await import('../src/lib/authoring/standards');
+  const { TEXT_RULES, scanText, scanStructure, scanSky, flatAllYear, zeroAllYear, offerAllowed } = await import('../src/lib/authoring/rules'); const { oldRuleHits } = await import('../src/lib/authoring/old-rules');
+  const { checkBatch, describeBatchCheck, checkPeaks, describePeakCheck } = await import('../src/lib/gemini/clump'); const { STANDARDS } = await import('../src/lib/authoring/standards');
   const { getPrimaryPlaceRows } = await import('../src/lib/db/queries/primary-place-rows');
   const rows = (await getPrimaryPlaceRows()) as any[]; const byId = new Map(rows.map((r) => [r.id, r]));
   const results = (JSON.parse(readFileSync(file, 'utf8')) as any[]).filter((r) => r.gemini?.applicable && (!only || only.includes(r.k)));
@@ -21,10 +21,11 @@ for (const line of readFileSync(join(__dirname, '..', '.env.local'), 'utf8').spl
   for (const r of results) {
     const g = r.gemini; const cell = `${r.k}: ${byId.get(r.id)?.name ?? r.id}`; /* 18 Nov 2026: the owner reads the label, never the key (standard D03) */ const texts = g.blurbs.map((b: any) => b.text);
     const offerCount = ([g.overview, ...texts].join(' ').match(/\boffer(s|ing)?\b/gi) ?? []).length; // W02: an occasional "offers" is fine, so it is only listed when leaned on (3 or more)
-    for (const h of scanText(g.overview, texts, { drinks: r.k === 'wineSpirits' || r.k === 'coffeeTea', sky: r.k === 'stargazing', casual: r.k === 'sunbathing' || r.k === 'scenicLandscapes' }).filter((x) => x !== 'offers' || offerCount >= 3)) items.push({ cell, what: `text rule ${h}`, sev: kindOf.get(h) === 'fix' ? 'BLOCKS' : 'review', worst: kindOf.get(h) === 'fix' ? 3 : 1 });
+    for (const h of scanText(g.overview, texts, { drinks: r.k === 'wineSpirits' || r.k === 'coffeeTea', sky: r.k === 'stargazing', casual: r.k === 'sunbathing' || r.k === 'scenicLandscapes', sun: r.k === 'sunbathing', offerOk: offerAllowed(r.k) }).filter((x) => x !== 'offers' || offerCount >= 3)) items.push({ cell, what: `text rule ${h}`, sev: kindOf.get(h) === 'fix' ? 'BLOCKS' : 'review', worst: kindOf.get(h) === 'fix' ? 3 : 1 });
     for (const h of scanStructure(g.blurbs.map((b: any) => ({ months: b.months, text: b.text })), g.monthly_scores)) items.push({ cell, what: `structure ${h}`, sev: h === 'wideGroup' || h === 'nonNeighbors' || h === 'groupTalk' ? 'BLOCKS' : 'review', worst: h === 'wideGroup' || h === 'nonNeighbors' || h === 'groupTalk' ? 3 : 1 });
     if (r.k === 'stargazing' && typeof byId.get(r.id)?.latitude === 'number') for (const h of scanSky(g.overview, g.blurbs.map((b: any) => ({ months: b.months, text: b.text })), byId.get(r.id).latitude)) items.push({ cell, what: `sky ${h}`, sev: 'BLOCKS', worst: 3 }); // W25, W26
     if (r.k === 'scenicLandscapes' && flatAllYear(g.monthly_scores)) items.push({ cell, what: `flat all year at ${g.monthly_scores[0]}: say why neither the look nor the comfort of seeing it ever changes`, sev: 'review', worst: 1 }); // S05, 18 Nov 2026
+    if (zeroAllYear(g.monthly_scores)) items.push({ cell, what: 'scores 0.0 in every month: mark it N/A and keep the blurb as the reason', sev: 'BLOCKS', worst: 4 }); // W38, 25 Nov 2026
     for (const h of oldRuleHits(g, r.k, r.id, byId.get(r.id)?.countryCode)) items.push({ cell, what: `old rule ${h.id}`, sev: h.blocks ? 'BLOCKS' : 'review', worst: h.blocks ? 3 : 1 });
   }
   for (const k of new Set(results.map((r) => r.k))) {
@@ -32,6 +33,8 @@ for (const line of readFileSync(join(__dirname, '..', '.env.local'), 'utf8').spl
     console.log(...describeBatchCheck(k, c).map((l) => l + '\n'));
     for (const x of c.clumpedCells) items.push({ cell: `${k}: ${byId.get(x.id)?.name ?? x.id}`, what: `clumped on .0/.5 (${x.clump.round} of ${x.clump.runs} runs)`, sev: 'BLOCKS', worst: 4 });
     if (!c.batch.even) items.push({ cell: `${k} (whole batch)`, what: 'last digits uneven on the batch alone', sev: 'BLOCKS', worst: 5 });
+    const pk = checkPeaks(series); console.log(describePeakCheck(k, pk) + '\n'); // S01 for peaks, 24 Nov 2026
+    if (!pk.ok) items.push({ cell: `${k} (whole batch)`, what: `too many peaks are whole numbers (${pk.whole} of ${pk.n})`, sev: 'BLOCKS', worst: 5 });
   }
   { const { staleScopeRows, describeStale } = await import('../src/lib/places/scope-stale'); const inFile = new Set(results.map((r) => r.id)); // 18 Nov 2026 (D03): data made for an older scope of the place
     for (const x of await staleScopeRows()) if (inFile.has(x.key)) items.push({ cell: `${[...new Set(results.map((r) => r.k))].join(', ')}: ${x.label}`, what: `made for an older scope: ${describeStale(x)}`, sev: 'review', worst: 2 }); }
