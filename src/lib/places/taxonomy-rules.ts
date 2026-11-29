@@ -144,6 +144,19 @@ export const TAXONOMY_RULES: TaxonomyRule[] = [
     rule: 'Destination boundaries are drawn for US-based travelers first. Origin-based grain (Stellenbosch as its own trip for someone in Cape Town) is left for later.',
   },
   {
+    id: 'T18',
+    title: 'Drawers group sub-places; they are not places',
+    status: 'decided',
+    date: '2026-11-29',
+    rule: 'A drawer is a label that groups sub-places inside a destination, such as Tramuntana in Mallorca or Napa Valley in Napa & Sonoma. It has no key, role, coordinates or scores, and cannot be picked as a destination. Each sub-place sits in at most one drawer, the one travelers most associate it with. Use a drawer when the name only groups places that are each worth choosing; if travelers would pick the group itself as their trip, it is a place. Scores live on places only. A strength shared across a drawer (hiking in Tramuntana) is scored on each member that really delivers it.',
+    why: 'Names like Tramuntana or the Great Escarpment are real to travelers but contain several separate places worth choosing. A place row would force one score onto all of them. A drawer keeps the name and the grouping without a second hierarchy or double counting (see T11).',
+    examples: [
+      'Mallorca: Tramuntana drawer holds Sóller, Deià, Valldemossa and the other mountain places',
+      'Napa & Sonoma: Napa Valley drawer holds the valley towns',
+      'Kruger: a Kruger drawer for its regions; a Great Escarpment drawer for Blyde River Canyon and Graskop',
+    ],
+  },
+  {
     id: 'T15',
     title: 'Boundaries move with demand',
     status: 'direction',
@@ -207,5 +220,19 @@ export const TAXONOMY_RULES: TaxonomyRule[] = [
     status: 'open',
     date: '2026-11-29',
     rule: 'Optional yes/no on a destination: is its name one travelers already use (Northern Tanzania, the Dolomites) or a pairing the app made (Tokyo & Kyoto)?',
+  },
+  {
+    id: 'O7',
+    title: 'How a destination gets its interest scores',
+    status: 'open',
+    date: '2026-11-29',
+    rule: 'Travelers see only destinations, but scores live on places (T11, T18). Proposed: each interest on a destination is the highest score among its places. Not yet agreed or built.',
+  },
+  {
+    id: 'O8',
+    title: 'Minimum size for a drawer',
+    status: 'open',
+    date: '2026-11-29',
+    rule: 'Proposed: a drawer needs at least three members; with fewer it is clutter. Not yet agreed.',
   },
 ];
