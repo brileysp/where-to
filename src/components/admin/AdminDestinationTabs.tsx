@@ -12,6 +12,7 @@ const TABS: Array<{ href: string; label: string; soon?: boolean }> = [
   { href: '/admin/destinations/advisories', label: 'Advisories', soon: true },
   { href: '/admin/destinations/question-links', label: 'Question links' },
   { href: '/admin/destinations/identity', label: 'Names & scope' },
+  { href: '/admin/destinations/taxonomy', label: 'Place rules' },
   { href: '/admin/destinations/matching', label: 'Matching' },
   { href: '/admin/destinations/todo', label: 'To do' },
 ];
