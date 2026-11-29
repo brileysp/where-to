@@ -7,6 +7,12 @@ const SECTIONS: Array<{ status: TaxonomyStatus; title: string; blurb: string; co
   { status: 'open', title: 'Open questions', blurb: 'Still being decided.', color: '#a06a00', bg: '#f8eed9' },
 ];
 
+const WORKING_FILES: Array<{ label: string; href: string; note: string }> = [
+  { label: 'Sub-places sheet', href: 'https://claude.ai/artifact/Pbs3wSWwsCAHFKspjCBm15', note: 'about 3,300 sub-places across all destinations; mark In / Out / Unsure' },
+  { label: 'Sub-place picker', href: 'https://claude.ai/artifact/FFq8fT3Gr3xmyrwqzmSmvR', note: 'map concept for 8 sample destinations' },
+  { label: 'Place structure doc', href: 'https://claude.ai/artifact/AdcUdgoSW7R9Bjfm1Lke9C', note: 'five regions and three directions' },
+];
+
 export default async function PlaceTaxonomyPage() {
   await requireAdminUser();
   return (
@@ -23,6 +29,20 @@ export default async function PlaceTaxonomyPage() {
           </a>
         ))}
       </p>
+      <section id="working-files" style={{ marginTop: 20, padding: '10px 14px', background: '#f6f6f6', borderRadius: 6 }}>
+        <h2 style={{ fontSize: 15, margin: '0 0 4px' }}>Working files</h2>
+        <p style={{ color: '#666', fontSize: 13, margin: '0 0 6px' }}>
+          Scratch tools for place decisions. They live on claude.ai and need a sign-in. Final decisions belong in the database, not these files.
+        </p>
+        <ul style={{ fontSize: 14, margin: 0, paddingLeft: 18 }}>
+          {WORKING_FILES.map((f) => (
+            <li key={f.href}>
+              <a href={f.href} target="_blank" rel="noreferrer">{f.label}</a>
+              <span style={{ color: '#666', fontSize: 13 }}> — {f.note}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
       {SECTIONS.map((s) => {
         const rules = TAXONOMY_RULES.filter((r) => r.status === s.status);
         if (rules.length === 0) return null;
