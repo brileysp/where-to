@@ -1,5 +1,5 @@
 /**
- * Place taxonomy: the decisions and rules for how places are structured.
+ * Place taxonomy: the levels (destination, zone, location, attraction) and the rules for how places are structured.
  * Shown on /admin/destinations/taxonomy. Edit here; the page reads this file.
  *
  * status:
@@ -21,13 +21,105 @@ export type TaxonomyRule = {
   examples?: string[];
 };
 
+/**
+ * The levels a place can show at in the app, top to bottom.
+ * "Place" is the generic back-end word for any row; these are what a place is shown as.
+ */
+export type TaxonomyLevel = {
+  name: string;
+  replaces?: string;
+  scored: string;
+  definition: string;
+  rules: string[];
+  examples: string[];
+};
+
+export const TAXONOMY_LEVELS: TaxonomyLevel[] = [
+  {
+    name: 'Destination',
+    replaces: 'results list',
+    scored: 'Yes',
+    definition: 'The top level. The only thing travelers see in the results list after they enter where, what, time and interests.',
+    rules: [
+      'Can be a city, region, country or island (T03).',
+      'A destination is a choice of grain, not a kind of land: Yosemite is a destination, Joshua Tree is not.',
+      'One location can sit under several destinations (multi-homing).',
+    ],
+    examples: ['Vietnam', 'New York City', 'Yosemite', 'Northern Tanzania', 'Mallorca'],
+  },
+  {
+    name: 'Zone',
+    replaces: 'drawer',
+    scored: 'No',
+    definition: 'A part of a destination that groups its locations. Covers both regions (Northern Vietnam) and neighborhoods or groups of them (Lower Manhattan).',
+    rules: [
+      'The test: if most people spend more than a day there, it is a zone, not a location.',
+      'A zone is a place row with a zone flag. It is never scored itself; its locations carry the scores.',
+      'A location can sit in more than one zone.',
+      'Big parks below destination level are zones: Joshua Tree, Kruger.',
+      'A destination does not need zones. With none, its locations show directly.',
+    ],
+    examples: [
+      'Vietnam: Northern, Central and Southern Vietnam',
+      'Yosemite: Yosemite Valley, Tuolumne Meadows, Wawona',
+      'New York City: Lower Manhattan, Midtown, Brooklyn',
+      'Northern Tanzania: Serengeti, Ngorongoro, Tarangire',
+      'Kruger & Sabi Sands: North, Central and South Kruger',
+      'Palm Springs & Joshua Tree: Coachella Valley; Joshua Tree split into two or three zones (the Cottonwood area by the south entrance; the main park road from the north entrance; possibly a third for an oasis reached from its own entrance — not settled)',
+    ],
+  },
+  {
+    name: 'Location',
+    replaces: 'sub-place, card',
+    scored: 'Yes',
+    definition: 'The main unit travelers compare and pick inside a destination. It gets content and interest scores.',
+    rules: [
+      'Usually a town, neighborhood, valley, island or smaller park: somewhere you could spend about a day or base yourself.',
+      'Carries a role for each destination it is linked to: draw, base or both (T09).',
+      'Stays light: name, coordinates, blurb, two to four interest scores (T12).',
+      '"Card" is not used for this level because it is a UX design term.',
+    ],
+    examples: [
+      'Vietnam: Hanoi, Sapa, Ha Giang Loop, Hoi An, Hue',
+      'New York City: West Village, SoHo, Williamsburg, DUMBO, Central Park',
+      'Palm Springs & Joshua Tree: Palm Springs, Pioneertown, Twentynine Palms',
+      'Mallorca: Palma, Deià, Sóller, Cap de Formentor',
+    ],
+  },
+  {
+    name: 'Attraction',
+    replaces: 'sight, detail only',
+    scored: 'No',
+    definition: 'The smallest unit: a specific sight, viewpoint, trailhead, rest camp, hotel or restaurant inside a location or zone. Name is provisional.',
+    rules: [
+      'Most people spend less than a day there.',
+      'Never scored. It adds detail to the location or zone it sits in.',
+      'A place to sleep can still be an attraction (a Kruger rest camp, a lodge).',
+    ],
+    examples: [
+      'Joshua Tree: Hidden Valley, Keys View, Cholla Cactus Garden',
+      'Kruger: Skukuza, Satara and Punda Maria rest camps',
+      'Hoi An: Japanese Covered Bridge',
+      'New York City: The Met, the High Line, Brooklyn Bridge',
+    ],
+  },
+];
+
+/** Terms that are easy to mistake for levels but describe something else. */
+export const NOT_LEVELS: Array<{ term: string; meaning: string }> = [
+  { term: 'Place', meaning: 'The back-end word for any row, at any level. Travelers never see it.' },
+  { term: 'Place type', meaning: 'What a place physically is: city, park, lake, peak. It never decides the level.' },
+  { term: 'Role', meaning: 'Draw, base or both. It sits on the link between a location and a destination, so one location can be a draw for one destination and a base for another.' },
+  { term: 'Link', meaning: 'A row that ties two places together (destination contains location, zone has member). Zooming in and out means following links.' },
+];
+
 export const TAXONOMY_RULES: TaxonomyRule[] = [
   {
     id: 'T01',
     title: 'Travelers see destinations only',
     status: 'decided',
     date: '2026-11-29',
-    rule: 'The results grid shows destinations only (200 now, later 500 and 1,000). Sub-places appear only inside a destination, on its Explore tab.',
+    rule: 'The results grid shows destinations only (200 now, later 500 and 1,000). Zones, locations and attractions appear only inside a destination, on its Explore tab.',
     why: 'Keeps the matching screen simple. Everything below a destination works behind the scenes or on the destination page.',
   },
   {
@@ -93,8 +185,8 @@ export const TAXONOMY_RULES: TaxonomyRule[] = [
     title: 'Roles: draw, base, sight',
     status: 'decided',
     date: '2026-11-29',
-    rule: 'Each place in a destination has a role. A draw is a reason to go, a base is where you sleep, a sight is something you do while there. One place can be both draw and base. Explore shows draws and bases; sights are lines inside their parent\'s card.',
-    examples: ['Joshua Tree NP: draw; Twentynine Palms: base; Skull Rock: sight', 'Palm Springs: draw and base'],
+    rule: 'Each location in a destination has a role: a draw is a reason to go, a base is where you sleep, and one location can be both. The role sits on the link, not the place. What used to be the sight role is now the attraction level.',
+    examples: ['Pioneertown: draw; Twentynine Palms: base; Skull Rock: attraction', 'Palm Springs: draw and base'],
   },
   {
     id: 'T10',
@@ -121,20 +213,20 @@ export const TAXONOMY_RULES: TaxonomyRule[] = [
   },
   {
     id: 'T12',
-    title: 'Sub-places stay light',
+    title: 'Locations stay light',
     status: 'decided',
     date: '2026-11-29',
-    rule: 'A sub-place stores: name, coordinates, role, a one-line blurb, and two to four interest scores for what it is actually good for. A blank score means "not a reason to go here", not zero. Peak months are added only where they differ from the destination. No month-by-month curves or per-interest blurbs.',
+    rule: 'A location stores: name, coordinates, role, a one-line blurb, and two to four interest scores for what it is actually good for. A blank score means "not a reason to go here", not zero. Peak months are added only where they differ from the destination. No month-by-month curves or per-interest blurbs.',
     why: 'Keeps data volume near one existing interest × month grid even at 1,000 destinations.',
     examples: ['Serengeti: wildlife 10', 'Ndutu: wildlife 9, peak January–March'],
   },
   {
     id: 'T13',
-    title: 'Long routes are not sub-places',
+    title: 'Long routes are not locations',
     status: 'decided',
     date: '2026-11-29',
-    rule: 'A long route that strings many places together is not a sub-place. It can become a destination or an itinerary of its own. A short route inside one destination can still be a draw.',
-    examples: ['Wild Atlantic Way: not a sub-place of Ireland', 'GR 221 in Mallorca, Chapman\'s Peak Drive in Cape Town: draws'],
+    rule: 'A long route that strings many places together is not a location. It can become a destination or an itinerary of its own. A short route inside one destination can still be a location with the draw role.',
+    examples: ['Wild Atlantic Way: not a location in Ireland', 'GR 221 in Mallorca, Chapman\'s Peak Drive in Cape Town: draws'],
   },
   {
     id: 'T14',
@@ -145,16 +237,37 @@ export const TAXONOMY_RULES: TaxonomyRule[] = [
   },
   {
     id: 'T18',
-    title: 'Drawers group sub-places; they are not places',
+    title: 'Zones group locations (replaces drawers)',
     status: 'decided',
     date: '2026-11-29',
-    rule: 'A drawer is a label that groups sub-places inside a destination, such as Tramuntana in Mallorca or Napa Valley in Napa & Sonoma. It has no key, role, coordinates or scores, and cannot be picked as a destination. Each sub-place sits in at most one drawer, the one travelers most associate it with. Use a drawer when the name only groups places that are each worth choosing; if travelers would pick the group itself as their trip, it is a place. Scores live on places only. A strength shared across a drawer (hiking in Tramuntana) is scored on each member that really delivers it.',
-    why: 'Names like Tramuntana or the Great Escarpment are real to travelers but contain several separate places worth choosing. A place row would force one score onto all of them. A drawer keeps the name and the grouping without a second hierarchy or double counting (see T11).',
+    rule: 'A zone is a part of a destination that groups its locations. It is a place row with a zone flag, so it can be promoted or reshaped later without restructuring. A zone is never scored; its locations carry the scores. A location can sit in more than one zone. No minimum number of members has been agreed.',
+    why: 'Names like Tramuntana, Wawona or Lower Manhattan are real to travelers but hold several places worth choosing. A score on the zone would force one number onto all of them (see T11). "Zone" replaced "drawer" because it fits both regions and city neighborhoods.',
     examples: [
-      'Mallorca: Tramuntana drawer holds Sóller, Deià, Valldemossa and the other mountain places',
-      'Napa & Sonoma: Napa Valley drawer holds the valley towns',
-      'Kruger: a Kruger drawer for its regions; a Great Escarpment drawer for Blyde River Canyon and Graskop',
+      'Mallorca: Tramuntana zone holds Sóller, Deià, Valldemossa',
+      'Yosemite: Yosemite Valley, Tuolumne Meadows, Wawona',
+      'New York City: Lower Manhattan, Midtown, Brooklyn',
     ],
+  },
+  {
+    id: 'T19',
+    title: 'The one-day test: zone, location or attraction',
+    status: 'decided',
+    date: '2026-11-29',
+    rule: 'If most people spend more than a day there, it is a zone. If it is somewhere you would spend about a day or base yourself, it is a location. If most people spend less than that, it is an attraction. Size of the area does not decide on its own; time spent does.',
+    examples: [
+      'Joshua Tree NP: zone (two or three of them), not a location',
+      'Kruger: North, Central and South Kruger zones; rest camps are attractions',
+      'Pioneertown: location',
+      'Hidden Valley, Keys View, Cholla Cactus Garden: attractions',
+    ],
+  },
+  {
+    id: 'T20',
+    title: 'National parks sit at different levels',
+    status: 'decided',
+    date: '2026-11-29',
+    rule: 'Being a national park does not set the level. A park can be a destination, a zone or a location, by T19 and by whether travelers plan a whole trip around it.',
+    examples: ['Destinations: Yosemite, Yellowstone, Everglades', 'Zones: Joshua Tree, Kruger', 'Below destination: Redwood'],
   },
   {
     id: 'T15',
@@ -162,7 +275,7 @@ export const TAXONOMY_RULES: TaxonomyRule[] = [
     status: 'direction',
     date: '2026-11-29',
     rule: 'Revisit where a destination ends, or whether to split it, when travel trends, flight numbers or new routes change how people get there.',
-    examples: ['A new direct route to a sub-place\'s airport is a cue to consider splitting it out'],
+    examples: ['A new direct route to a location\'s airport is a cue to consider splitting it out'],
   },
   {
     id: 'T16',
@@ -181,14 +294,14 @@ export const TAXONOMY_RULES: TaxonomyRule[] = [
   },
   {
     id: 'O1',
-    title: 'Sub-place type list',
+    title: 'Place type list',
     status: 'open',
     date: '2026-11-29',
-    rule: 'The sub-places sheet uses about 30 working types (town, park, peak, lake, neighborhood, wine area…). They need tightening, in the same spirit as T03 and T05.',
+    rule: 'The sheet uses about 30 working place types (town, park, peak, lake, neighborhood, wine area…). They need tightening, in the same spirit as T03 and T05.',
   },
   {
     id: 'O2',
-    title: 'When a sub-place becomes its own destination',
+    title: 'When a location or zone becomes its own destination',
     status: 'open',
     date: '2026-11-29',
     rule: 'Proposed test: a place can stand alone once Americans can fly close to it without going through the parent\'s main airport. Not yet agreed.',
@@ -202,10 +315,10 @@ export const TAXONOMY_RULES: TaxonomyRule[] = [
   },
   {
     id: 'O4',
-    title: 'Seasonal sub-places',
+    title: 'Seasonal locations',
     status: 'open',
     date: '2026-11-29',
-    rule: 'Which part of a destination is best depends on the month (Ndutu for calving, Kogatende for river crossings). Parked as too deep for now.',
+    rule: 'Which zone or location is best depends on the month (Ndutu for calving, Kogatende for river crossings). Parked as too deep for now.',
   },
   {
     id: 'O5',
@@ -226,13 +339,13 @@ export const TAXONOMY_RULES: TaxonomyRule[] = [
     title: 'How a destination gets its interest scores',
     status: 'open',
     date: '2026-11-29',
-    rule: 'Travelers see only destinations, but scores live on places (T11, T18). Proposed: each interest on a destination is the highest score among its places. Not yet agreed or built.',
+    rule: 'Travelers see only destinations, but scores live on locations (T11, T18). Proposed: each interest on a destination is the highest score among its locations. Not yet agreed or built.',
   },
   {
     id: 'O8',
-    title: 'Minimum size for a drawer',
+    title: 'Minimum size for a zone',
     status: 'open',
     date: '2026-11-29',
-    rule: 'Proposed: a drawer needs at least three members; with fewer it is clutter. Not yet agreed.',
+    rule: 'The earlier three-member minimum was a working convention, not a decision. Open: whether a zone can hold one or two locations (Petra and Wadi Rum as separate zones), and whether cities get a Day trips zone.',
   },
 ];
