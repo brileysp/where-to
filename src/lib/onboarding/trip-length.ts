@@ -41,3 +41,13 @@ export function lengthFactor(days: number, hoursEachWay: number, s: MatchSetting
   const t = lengthTier(days, hoursEachWay, s);
   return t === 'ok' ? 1 : t === 'stretch' ? s.keepIfTripStretch : s.keepIfTripFar;
 }
+
+/** The longest flight each way that fits the trip (hours), or 0 for no limit (two weeks or more, or no length chosen). */
+export function flightLimitFor(len: TripLength | null | undefined, s: MatchSettings = DEFAULT_MATCH_SETTINGS): number {
+  return len === 'wk' ? s.tripLimitWeekendHours : len === '1w' ? s.tripLimitWeekHours : 0;
+}
+
+/** Our straight-line flight hours, plus a stop for the long flights that usually need one. */
+export function travelHours(straightHours: number, s: MatchSettings = DEFAULT_MATCH_SETTINGS): number {
+  return straightHours > s.tripStopOverHours ? straightHours + s.tripStopHours : straightHours;
+}

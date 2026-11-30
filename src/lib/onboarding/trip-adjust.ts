@@ -1,13 +1,14 @@
 import { DEFAULT_MATCH_SETTINGS, type MatchSettings } from '@/lib/scoring/matchSettings';
 import { estimateFlightHours, milesBetween } from './airports';
 import type { Origin } from './origin';
-import { daysFor, lengthFactor, lengthTier, type LengthTier, type TripLength } from './trip-length';
+import { daysFor, flightLimitFor, lengthFactor, lengthTier, travelHours, type LengthTier, type TripLength } from './trip-length';
 import { allRegions, regionAllows, type RegionKey } from './regions';
 import { placeTypeAllows } from './place-types';
 
 /**
  * What the trip settings do to the places, in one place so the shortlist, the full results page and the settings sheet agree:
- *   - Trip length ranks a place lower when the flights would eat the trip (`factors`, never hides a place).
+ *   - Trip length ranks a place lower when the flights would eat the trip, and much lower when the flight is over the limit for that length
+ *     (a long weekend or a week; `factors`, never hides a place). Long flights count a stop.
  *   - Continents leave out places in regions the traveler turned off (`leftOut`).
  *   - Kinds of place leave out places that have none of the kinds still on (`leftOut`, `leftOutKinds`).
  * The flight-hour limit is separate (applyFlightLimit in shortlist.ts) because it also says why a place was set aside.
@@ -36,20 +37,28 @@ export interface TripAdjust {
   leftOut: Set<string>;
   /** Just the ones left out by kind. */
   leftOutKinds: Set<string>;
+  /** Places whose flight is over the limit for the trip length (docked, still shown). */
+  overLimit: Set<string>;
 }
 
 export function tripAdjust(a: TripAdjustInput): TripAdjust {
   const s = a.settings ?? DEFAULT_MATCH_SETTINGS;
   const days = daysFor(a.length);
-  const out: TripAdjust = { factors: {}, tiers: {}, hours: {}, leftOut: new Set(), leftOutKinds: new Set() };
+  const out: TripAdjust = { factors: {}, tiers: {}, hours: {}, leftOut: new Set(), leftOutKinds: new Set(), overLimit: new Set() };
+  const limit = flightLimitFor(a.length, s);
   const filtering = !allRegions(a.continents);
   for (const [id, at] of Object.entries(a.coords)) {
     if (a.origin) {
-      const h = estimateFlightHours(milesBetween(a.origin, at));
+      const h = travelHours(estimateFlightHours(milesBetween(a.origin, at)), s);
       out.hours[id] = h;
       if (days) {
         out.tiers[id] = lengthTier(days, h, s);
-        const f = lengthFactor(days, h, s);
+        let f = lengthFactor(days, h, s);
+        if (limit && h > limit) {
+          f = Math.min(f, s.keepIfOverTripLimit);
+          out.tiers[id] = 'far';
+          out.overLimit.add(id);
+        }
         if (f < 1) out.factors[id] = f;
       }
     }

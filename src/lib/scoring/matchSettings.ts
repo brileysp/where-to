@@ -29,6 +29,14 @@ export interface MatchSettings {
   keepIfTripStretch: number;
   /** What a place keeps when the trip would be mostly travel. */
   keepIfTripFar: number;
+  /** Trip length: the longest flight each way that fits a long weekend, and a week (hours). Two weeks or more have no limit. */
+  tripLimitWeekendHours: number;
+  tripLimitWeekHours: number;
+  /** What a place keeps of its score when its flight is over the limit for the trip length. It still shows, much lower. */
+  keepIfOverTripLimit: number;
+  /** A flight longer than this (hours) usually needs a stop, so the stop's hours are added before comparing. */
+  tripStopOverHours: number;
+  tripStopHours: number;
   /** Budget, Climate, Social vibe or Physical demand: a place with none of the levels the traveler kept for one of them keeps this share of its score (once for each such group). */
   keepIfBandMissed: number;
   /**
@@ -58,6 +66,12 @@ export const DEFAULT_MATCH_SETTINGS: MatchSettings = {
   tripFarShare: 0.45,
   keepIfTripStretch: 0.85,
   keepIfTripFar: 0.6,
+  // 30 Nov 2026: owner chose a flight limit per trip length; a place past it is docked, not hidden.
+  tripLimitWeekendHours: 6,
+  tripLimitWeekHours: 14,
+  keepIfOverTripLimit: 0.35,
+  tripStopOverHours: 10,
+  tripStopHours: 2,
   // 22 Nov 2026: this was a fixed 0.5 in rank.ts (bandPenalty); it is the same number, now editable.
   keepIfBandMissed: 0.5,
   peakStepPeak: -0.25,
@@ -91,6 +105,11 @@ export const MATCH_SETTING_FIELDS: MatchSettingField[] = [
   { key: 'tripFarShare', label: 'Trip length: share that makes the trip mostly travel', help: 'Above this share of the trip in transit, the place is mostly travel.', min: 0.1, max: 0.9, step: 0.05, percent: true },
   { key: 'keepIfTripStretch', label: 'Keeps this much when the flights are a stretch', help: 'A place whose flights take more than the fine share of the trip keeps this share of its score. Trip length never hides a place.', min: 0.3, max: 1, step: 0.05, percent: true },
   { key: 'keepIfTripFar', label: 'Keeps this much when the trip would be mostly travel', help: 'A place whose flights take most of the trip keeps this share of its score.', min: 0.2, max: 1, step: 0.05, percent: true },
+  { key: 'tripLimitWeekendHours', label: 'Long weekend: longest flight each way (hours)', help: 'A place whose flight is longer than this, for a long weekend, keeps only the share below of its score. It still shows, lower down.', min: 2, max: 16, step: 0.5, percent: false },
+  { key: 'tripLimitWeekHours', label: '1 week: longest flight each way (hours)', help: 'The same for a one-week trip. Two weeks or more have no limit.', min: 4, max: 24, step: 0.5, percent: false },
+  { key: 'keepIfOverTripLimit', label: 'Keeps this much when the flight is over the trip-length limit', help: 'Low enough that a far place drops well down the list, but it is never hidden.', min: 0.05, max: 1, step: 0.05, percent: true },
+  { key: 'tripStopOverHours', label: 'Flights longer than this usually need a stop (hours)', help: 'Our flight times are a straight line. Longer flights get the stop hours below added before any trip-length check.', min: 4, max: 20, step: 0.5, percent: false },
+  { key: 'tripStopHours', label: 'Hours added for the stop', help: 'Added to each flight longer than the hours above.', min: 0, max: 8, step: 0.5, percent: false },
   { key: 'keepIfBandMissed', label: 'Misses a Budget, Climate, Vibe or Physical level you kept', help: 'Budget, Climate, Social vibe and Physical demand start with every level on. Once a level is left out, a place that offers none of the levels still on keeps this share of its score, once for each of the four groups it misses. This is the strictest number here on purpose: a place you cannot afford, or that is freezing in your month, is not a match for you. It never hides a place.', min: 0.2, max: 1, step: 0.05, percent: true },
   { key: 'peakStepPeak', label: 'Crowds & prices: "Peak times" moves a score by', help: 'Points moved per point a month is busier or quieter than typical for that place. Negative means busy, expensive months gain and quiet ones lose. A peak month of an extreme-peak place is 5 points below typical, so -0.25 is about 1.25 points. Places with no real season barely move.', min: -1, max: 0, step: 0.025, percent: false },
   { key: 'peakStepLeanPeak', label: 'Crowds & prices: "Leaning peak" moves a score by', help: 'The same, one step toward the middle. The middle step moves nothing.', min: -1, max: 0, step: 0.025, percent: false },
@@ -122,6 +141,7 @@ export function matchSettingsProblem(s: MatchSettings): string | null {
   if (s.interestFloor > Math.min(s.keepIfChipMissed, s.keepIfLimitMissed)) return 'The floor cannot be higher than what a place keeps for a missed chip or Limit, or those misses would make no difference';
   if (s.tripStretchShare >= s.tripFarShare) return 'The share of the trip that is fine must be lower than the share that makes it mostly travel';
   if (s.keepIfTripFar > s.keepIfTripStretch) return 'A mostly-travel trip cannot keep more of the score than a stretch one';
+  if (s.tripLimitWeekendHours > s.tripLimitWeekHours) return 'The long-weekend flight limit cannot be longer than the one-week limit';
   if (!(s.peakStepPeak <= s.peakStepLeanPeak && s.peakStepLeanPeak <= 0 && 0 <= s.peakStepLeanOff && s.peakStepLeanOff <= s.peakStepOff)) return 'The Crowds & prices steps must run from Peak times (most negative) through the neutral middle to Off peak (most positive)';
   return null;
 }
