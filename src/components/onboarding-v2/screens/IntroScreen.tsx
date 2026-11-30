@@ -10,14 +10,15 @@ import { DotSphere, themePalette } from '../dotSphere';
  */
 export function IntroScreen({ onContinue }: { onContinue: () => void }) {
   const cv = useRef<HTMLCanvasElement>(null);
-  // The same dot globe as the animations, almost empty: a few dots drift in from all sides while it turns (owner, 30 Nov 2026).
+  // The same dot globe as the animations, almost empty: the first handful of dots fills in from the bottom, the way the later animations fill it
+  // (owner, 30 Nov 2026; an earlier version scattered them over the whole globe).
   useEffect(() => {
     const canvas = cv.current;
     if (!canvas) return;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const sphere = new DotSphere(canvas, { spin: reduced ? 0 : 1 });
-    sphere.sprinkle(1, 3, 0.3);
-    sphere.sprinkle(1.2, 9, 3.5);
+    if (reduced) sphere.instant(2);
+    else sphere.add(2, 5, 0.3);
     sphere.start();
     const theme = setInterval(() => { sphere.palette = themePalette(); }, 1500);
     return () => { clearInterval(theme); sphere.stop(); };
