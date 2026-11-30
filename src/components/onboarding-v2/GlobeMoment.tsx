@@ -8,7 +8,16 @@ import { DotSphere, themePalette } from './dotSphere';
  * first list. It is already `from` percent full, and the rest of the dots up to `to` percent are pulled in while the DNA meter counts up. It never ends before `ready` (the places it
  * waits on have arrived); a tap ends it early once it can.
  */
-export function GlobeMoment({ from, to, label, lines, duration, ready, onDone }: { from: number; to: number; label: string; lines: [string, string]; duration: number; ready: boolean; onDone: () => void }) {
+export interface NextUp {
+  title: string;
+  detail: string;
+}
+
+/**
+ * With `next`, the moment does not move on by itself: once the count ends it pauses on a "Next up" card with a Continue button (owner, 29 Nov 2026:
+ * after the first animation it should pause and tell you what's next).
+ */
+export function GlobeMoment({ from, to, label, lines, duration, ready, onDone, next }: { from: number; to: number; label: string; lines: [string, string]; duration: number; ready: boolean; onDone: () => void; next?: NextUp }) {
   const reduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const ms = reduced ? 700 : duration;
   const cv = useRef<HTMLCanvasElement>(null);
@@ -49,11 +58,12 @@ export function GlobeMoment({ from, to, label, lines, duration, ready, onDone }:
     done.current = true;
     onDone();
   };
-  useEffect(() => { if (elapsed && ready) finish(); });
+  const paused = !!next && elapsed && ready;
+  useEffect(() => { if (elapsed && ready && !next) finish(); });
 
   const secs = `${ms / 1000}s`;
   return (
-    <div className="gm" role="status" aria-live="polite" onClick={() => { if (elapsed && ready) finish(); }}>
+    <div className={`gm${paused ? ' paused' : ''}`} role="status" aria-live="polite" onClick={() => { if (elapsed && ready && !next) finish(); }}>
       <canvas className="gm-cv" ref={cv} aria-hidden="true" />
       <div className="gm-label">{label}</div>
       <div className="gm-status">
@@ -64,7 +74,16 @@ export function GlobeMoment({ from, to, label, lines, duration, ready, onDone }:
         <b>DNA {pct}%</b>
         <div className="gm-bar" aria-hidden="true"><i style={{ width: `${pct}%` }} /></div>
       </div>
-      <div className="gm-tap" style={{ opacity: elapsed && ready ? 1 : 0 }}>Tap to continue</div>
+      {next ? (
+        <div className={`gm-next${paused ? ' on' : ''}`} aria-hidden={!paused}>
+          <small>Next up</small>
+          <b>{next.title}</b>
+          <span>{next.detail}</span>
+          <button type="button" className="ob2-btn" tabIndex={paused ? 0 : -1} onClick={finish}>Continue</button>
+        </div>
+      ) : (
+        <div className="gm-tap" style={{ opacity: elapsed && ready ? 1 : 0 }}>Tap to continue</div>
+      )}
     </div>
   );
 }

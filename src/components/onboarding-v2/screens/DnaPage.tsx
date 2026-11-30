@@ -122,7 +122,7 @@ export function DnaPage(p: DnaPageProps) {
         </div>
         {open && (
           <div className="rks">
-            <div className="ob2-rkl">What kind?</div>
+            <div className="ob2-rkl">Anything specific?</div>
             <div className="ob2-chips">
               {ch.map((c) => (
                 <button key={c.key} type="button" className={`ob2-chip sc ${picked.includes(c.key) ? 'on' : ''}`} aria-pressed={picked.includes(c.key)} onClick={() => p.onSpecific(k, c.key)}>

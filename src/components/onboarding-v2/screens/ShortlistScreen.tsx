@@ -440,7 +440,10 @@ export function ShortlistScreen(p: ShortlistProps) {
               <b>{p.trips.active.name}</b>
               <small>{tripSummary(p.trips.active, (l) => TRIP_LENGTHS.find((x) => x.key === l)!.label, (k) => REGION_LABELS[k])}{tripCount > 0 ? ` · ${tripCount} ${tripCount === 1 ? 'setting' : 'settings'}` : ''}</small>
             </span>
-            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M2 4.2 6 8l4-3.8" /></svg>
+            {/* An edit pencil in a soft round badge, not a down caret (owner, 29 Nov 2026: make it a bit more obvious). */}
+            <span className="lq-tnedit" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="M10.6 2.6a1.6 1.6 0 0 1 2.3 2.3L5.4 12.4 2.5 13.5l1.1-2.9z" /><path d="M9.5 3.7l2.3 2.3" /></svg>
+            </span>
           </button>
           <div className="lq-topbtns">
             <button type="button" className={`lq-prof${live.open ? ' open' : ''}${live.pulse ? ' pulse' : ''}${live.moreToDo ? ' ask' : ''}`} onClick={live.toggleBox} aria-expanded={live.open} aria-label={`${live.open ? 'Collapse' : 'Open'} your Travel DNA questions`}>

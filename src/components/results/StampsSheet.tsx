@@ -29,6 +29,7 @@ function StampRow({
   const [popping, setPopping] = useState(false);
 
   function handleClick() {
+    if (confirming) return;
     if (isVisited) {
       onToggleVisited();
       return;
@@ -42,14 +43,16 @@ function StampRow({
     }, CONFIRM_MS);
   }
 
+  // The whole row is the button (owner, 29 Nov 2026: in "Show all" you should be able to tap anywhere in the row to stamp).
   return (
-    <div className="stamps-row">
-      <button
-        type="button"
-        className="stamps-stamp-btn"
-        onClick={handleClick}
-        aria-label={isVisited ? `Mark ${dest.name} not visited` : `Mark ${dest.name} visited`}
-      >
+    <button
+      type="button"
+      className="stamps-row stamps-row-btn"
+      onClick={handleClick}
+      aria-pressed={isVisited}
+      aria-label={isVisited ? `Mark ${dest.name} not visited` : `Mark ${dest.name} visited`}
+    >
+      <span className="stamps-stamp-btn" aria-hidden="true">
         {isVisited ? (
           <StampBadge destinationId={dest.id} size={34} popping={popping} />
         ) : (
@@ -57,12 +60,12 @@ function StampRow({
             <CheckIcon />
           </span>
         )}
-      </button>
-      <div className="stamps-row-name-wrap">
-        <div className={`stamps-row-name${isVisited ? '' : ' stamps-row-name-ghost'}`}>{dest.name}</div>
-        <div className="stamps-row-region">{dest.region}</div>
-      </div>
-    </div>
+      </span>
+      <span className="stamps-row-name-wrap">
+        <span className={`stamps-row-name${isVisited ? '' : ' stamps-row-name-ghost'}`}>{dest.name}</span>
+        <span className="stamps-row-region">{dest.region}</span>
+      </span>
+    </button>
   );
 }
 

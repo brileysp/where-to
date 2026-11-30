@@ -99,7 +99,7 @@ The picker uses the app's four groups and its real interests (everything in `VIS
 
 ### 4.5 Top interests
 - Headline "Top interests". Sub "Which are most important for picking where you go?".
-- Only the interests picked appear, ordered by level. Tapping a row's header toggles it as a top interest, shown as "★ Top interest". A top interest's card is double height and shows "What kind?" with its specifics as chips with no emoji. All specifics start unselected.
+- Only the interests picked appear, ordered by level. Tapping a row's header toggles it as a top interest, shown as "★ Top interest". A top interest's card is double height and shows "Anything specific?" (was "What kind?" until 29 Nov 2026) with its specifics as chips with no emoji. All specifics start unselected.
 - Up to five top interests. Tapping a sixth opens a popup (section 4.14) and does nothing else.
 - Buttons: Continue; link "Back to add more".
 - When a row changes level, the list animates the move, in the same style the live results page uses.

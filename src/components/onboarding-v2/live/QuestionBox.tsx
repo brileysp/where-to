@@ -170,27 +170,21 @@ export function QuestionPanel({ ctx, item, measure }: { ctx: BoxContext; item: L
   const saved = ctx.qa[interest]?.[q.key];
   const [picks, setPicks] = useState<number[]>(measure ? [] : saved ?? []);
   const busy = useRef(false);
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
   const nm = ctx.nameOf(interest);
   const chipLabel = item.because ? ctx.chips[interest]?.find((c) => c.key === item.because)?.label ?? item.because : '';
   const label = item.because ? `Because you picked ${chipLabel}` : `${nm.icon} ${nm.label}`;
   const tail = measure ? ' · 10 of 10 · 10 more to unlock' : ` · ${f.j + 1} of ${f.total}${f.step === 'q1' ? ` · ${f.remaining} more to unlock` : item.optional ? ' · optional' : ''}`;
   const short = q.options.length >= 5 && q.options.every((o) => o.length <= 34);
 
-  function commit(next: number[], ms: number) {
-    busy.current = true;
-    timer.current = setTimeout(() => f.answer(item, next), ms);
-  }
+  // A tap only picks; nothing moves on until Continue (owner, 29 Nov 2026: stop moving people forward automatically in the quiz).
   function tap(i: number) {
     if (busy.current || measure) return;
-    if (!multi) { setPicks([i]); commit([i], 230); return; }
+    if (!multi) { setPicks([i]); return; }
     const at = picks.indexOf(i);
     const next = picks.slice();
     if (at >= 0) next.splice(at, 1);
     else { if (next.length >= q.maxPicks) next.shift(); next.push(i); }
     setPicks(next);
-    if (at < 0 && next.length === q.maxPicks) commit(next, 260);
   }
   return (
     <div className="lq-panel">
@@ -211,7 +205,7 @@ export function QuestionPanel({ ctx, item, measure }: { ctx: BoxContext; item: L
         <div>{(measure || f.j > 0) && <button type="button" className="lq-link" onClick={f.back}>‹ Back</button>}</div>
         <span className="fm">{measure ? 'Reshuffles ~3 of your top 5' : item.q.mapped ? ctx.impactText(item) : 'No effect on the list yet'}</span>
         <div className="fr">
-          <button type="button" className="lq-link strong" hidden={!(multi && picks.length >= 1)} onClick={() => { if (!busy.current && picks.length) { busy.current = true; f.answer(item, picks.slice()); } }}>Next ›</button>
+          <button type="button" className="lq-link strong lq-next" disabled={!measure && picks.length === 0} onClick={() => { if (!busy.current && picks.length) { busy.current = true; f.answer(item, picks.slice()); } }}>Continue ›</button>
           <button type="button" className="lq-link" onClick={() => { if (!busy.current && !measure) { busy.current = true; f.skip(item); } }}>Skip</button>
         </div>
       </div>

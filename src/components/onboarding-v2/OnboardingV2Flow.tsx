@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { saveUserPreferences } from '@/app/actions';
 import { allBandsSelected } from '@/lib/scoring/constants';
@@ -44,13 +44,14 @@ import { DnaBasicsScreen } from './screens/DnaBasicsScreen';
 import { VibesScreen } from './screens/VibesScreen';
 import { CardsScreen } from './screens/CardsScreen';
 import { ShortlistScreen } from './screens/ShortlistScreen';
-import { GlobeMoment } from './GlobeMoment';
+import { GlobeMoment, type NextUp } from './GlobeMoment';
 import { kindsOrAll, kindsToSave } from '@/lib/onboarding/place-types';
 import { DNA_PREFERENCES_PERCENT, DNA_START_PERCENT } from './live/useLiveFlow';
 import { DnaPage } from './screens/DnaPage';
 import { SavedScreen } from './screens/SavedScreen';
 import { KIDS_ITEM } from './KidsAges';
 import { WelcomeScreen } from './screens/WelcomeScreen';
+import { RESUME_KEY, decodeResume, encodeResume, screenToSave, shouldResume } from '@/lib/onboarding/resume';
 
 /**
  * The new onboarding flow (docs/onboarding-v2/SPEC.md). Built beside the old one, reached only through /onboarding-v2 while the switch
@@ -177,7 +178,7 @@ export function OnboardingV2Flow({ data, entry }: { data: FlowData; entry: FlowE
   // The globe moment between the preferences and the first list: on only while arriving at the list from another screen.
   const [mapping, setMapping] = useState(false);
   // The two earlier globe moments (owner, 22 Nov 2026): after the interests (the meter goes 0 to 10) and before the dates (10 to 30), each a little longer than the one before.
-  const [moment, setMoment] = useState<{ from: number; to: number; ms: number; lines: [string, string]; then: ScreenId | null } | null>(null);
+  const [moment, setMoment] = useState<{ from: number; to: number; ms: number; lines: [string, string]; then: ScreenId | null; next?: NextUp } | null>(null);
   function go(next: ScreenId | null) {
     if (!next) return;
     if (next === 'results' && PREFERENCE_SCREENS.includes(screen)) setMapping(true);
@@ -204,7 +205,8 @@ export function OnboardingV2Flow({ data, entry }: { data: FlowData; entry: FlowE
     const next = nextScreen(mode, doors, screen);
     if (mode === 'trip' && next) {
       const n = Object.keys(levels).length;
-      if (screen === 'love') { setMoment({ from: 0, to: 10, ms: 3400, lines: [`Reading your ${n} interest${n === 1 ? '' : 's'}…`, 'Building your interest signature…'], then: next }); return; }
+      // The first moment pauses and says what comes next (owner, 29 Nov 2026).
+      if (screen === 'love') { setMoment({ from: 0, to: 10, ms: 3400, lines: [`Reading your ${n} interest${n === 1 ? '' : 's'}…`, 'Building your interest signature…'], then: next, next: next === 'rank' ? { title: 'Your top interests', detail: `Star up to ${getOnboardingSettings().maxTopInterests} that matter most when you travel. Your places are ranked around them.` } : undefined }); return; }
       if (next === 'when') { setMoment({ from: 10, to: 30, ms: 4800, lines: [`Cross-referencing ${data.destinations.length} destinations…`, 'Lining them up with your interests…'], then: next }); return; }
     }
     go(next);
@@ -473,6 +475,79 @@ export function OnboardingV2Flow({ data, entry }: { data: FlowData; entry: FlowE
                       />
   );
 
+  /**
+   * Progress survives a refresh (owner, 29 Nov 2026: a pull-down on a phone refreshed the page and sent a traveler back to the start). On the first
+   * paint the tab's saved snapshot, if any, is put back (before the screen is drawn, so there is no flash of the first screen); after that every
+   * change is written to it. See src/lib/onboarding/resume.ts.
+   */
+  const [resumeChecked, setResumeChecked] = useState(false);
+  useLayoutEffect(() => {
+    try {
+      const nav = (performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined)?.type;
+      const r = shouldResume(nav, entry) ? decodeResume(window.sessionStorage.getItem(RESUME_KEY), data.cards, Date.now()) : null;
+      if (r) {
+        const c = r.choices;
+        // Putting back what this tab saved is a one-time read from outside React (the browser's storage), the case this rule allows for.
+        // eslint-disable-next-line react-hooks/set-state-in-effect
+        setMode(r.mode);
+        setDoors(r.doors);
+        setLevels(c.levels);
+        setSubs(c.subs ?? {});
+        setQa(c.qa ?? {});
+        if (r.group) setGroup(r.group);
+        setSeen(r.seen);
+        setBands(c.bands);
+        setCare(c.care ?? {});
+        setWho(c.who ?? []);
+        setHome(c.home ?? null);
+        setHomeCountry(c.homeCountry ?? null);
+        setHomeSub(c.homeSub ?? null);
+        setVibes(c.vibes ?? []);
+        setSwipes(c.answers);
+        setSharpen(r.sharpen);
+        setSkipped(r.skipped);
+        setMonth(c.month ?? null);
+        setWeek(c.week ?? 0);
+        setLength(c.length ?? null);
+        setContinents(c.continents ?? []);
+        setPlaceTypes(kindsOrAll(c.placeTypes));
+        setMaxHours(c.maxHours ?? 0);
+        setPeak(c.peak ?? DEFAULT_PEAK);
+        setAutoLevels(r.autoLevels);
+        setReturning(r.returning);
+        setKeep(r.keep);
+        setDnaFrom(r.dnaFrom);
+        setTasteCount(r.tasteCount);
+        if (r.screen === 'cards' && r.tasteCount < tasteTotal) {
+          setTasteCard(chooseNextCard(dnaStateFor({ levels: c.levels, who: c.who ?? [], bands: c.bands, vibes: c.vibes ?? [], answers: [...c.answers, ...r.sharpen] }, data.dimensions), data.cards, data.domains));
+        }
+        if (r.screen === 'dnasum') setDorder(orderedByLevel(c.levels));
+        setScreen(r.screen);
+      }
+    } catch {
+      /* storage blocked or unreadable: start as before */
+    }
+    setResumeChecked(true);
+    document.getElementById('ob2-resuming')?.remove();
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  const resumeState = resumeChecked
+    ? encodeResume(
+        { mode, doors, screen: screenToSave(screen, moment?.then), choices: choices(), group, seen, sharpen, skipped, tasteCount, autoLevels, returning, keep, dnaFrom },
+        0,
+      )
+    : '';
+  useEffect(() => {
+    if (!resumeState) return;
+    try {
+      // The time is stamped here, not in the render, so the snapshot only changes when the traveler's choices do.
+      const s = JSON.parse(resumeState);
+      s.at = Date.now();
+      window.sessionStorage.setItem(RESUME_KEY, JSON.stringify(s));
+    } catch {
+      /* storage full or blocked: nothing to keep */
+    }
+  }, [resumeState]);
+
   const fitKeys = Object.keys(levels).filter((k) => data.setups[k]);
   const fitSig = fitKeys.join('|');
   useEffect(() => {
@@ -514,6 +589,7 @@ export function OnboardingV2Flow({ data, entry }: { data: FlowData; entry: FlowE
             lines={moment.lines}
             duration={moment.ms}
             ready
+            next={moment.next}
             onDone={() => { const t = moment.then; setMoment(null); go(t); }}
           />
         ) : screen === 'door' ? (

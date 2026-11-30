@@ -5,7 +5,7 @@ import { orderedByLevel, type Levels } from '@/lib/onboarding/levels';
 import type { OnboardingChip } from '@/lib/db/queries/onboarding-chips';
 import { useFlip } from '../useFlip';
 
-/** "Top interests" (spec 4.5): tap a row to make it a top interest; a top interest opens a "What kind?" row of its specifics. */
+/** "Top interests" (spec 4.5): tap a row to make it a top interest; a top interest opens an "Anything specific?" row of its specifics. */
 export function RankScreen({
   levels,
   chips,
@@ -52,7 +52,7 @@ export function RankScreen({
                 </button>
                 {on && ch.length > 0 && (
                   <div className="rks">
-                    <div className="ob2-rkl">What kind?</div>
+                    <div className="ob2-rkl">Anything specific?</div>
                     <div className="ob2-chips">
                       {ch.map((c) => (
                         <button key={c.key} type="button" className={`ob2-chip sc ${pick.includes(c.key) ? 'on' : ''}`} aria-pressed={pick.includes(c.key)} onClick={() => onSpecific(k, c.key)}>

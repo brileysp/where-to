@@ -446,7 +446,8 @@
 .lq-tripname { display: flex; align-items: center; gap: 6px; min-width: 0; flex: 1; }
 .lq-tnbtn { display: flex; align-items: center; gap: 6px; background: none; border: 0; padding: 2px 0; min-width: 0; flex: 1; text-align: left; color: var(--text); }
 .lq-tnbtn b { font-size: 15px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
-.lq-tnbtn svg { width: 12px; height: 12px; flex: none; color: var(--text-faint); }
+.lq-tnedit { flex: none; width: 28px; height: 28px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: var(--accent-soft); color: var(--accent); margin-left: 2px; }
+.lq-tnedit svg { width: 15px; height: 15px; }
 .lq-tname-b { font-size: 15px; }
 .lq-tname-h { margin: 0; font-size: 19px; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .lq-pen { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--border); background: var(--bg-card); display: inline-flex; align-items: center; justify-content: center; flex: none; color: var(--text-dim); padding: 0; }
@@ -666,3 +667,18 @@ html:has(.ob2), body:has(.ob2) { overflow-x: clip; }
 .ob2-flyfrom h4 { margin: 0 0 2px; font-size: 14.5px; }
 
 .lq-mkdef { display: block; margin-top: 8px; font-size: 13.5px; color: var(--accent); }
+
+/* The quiz's Continue (owner, 29 Nov 2026: a tap picks, Continue moves on). Greyed until something is picked. */
+.lq-link.lq-next { font-size: 14px; padding: 4px 10px; border-radius: 999px; background: var(--accent); color: var(--ob-on-accent); }
+.lq-link.lq-next:disabled { background: none; color: var(--text-faint); padding: 4px 0; }
+
+/* The "Next up" pause after the first globe moment (owner, 29 Nov 2026). Takes no space until it shows, then fades in under the meter. */
+.gm-next { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 300px; max-width: 100%; max-height: 0; overflow: hidden; opacity: 0; transform: translateY(8px); transition: opacity 0.4s, transform 0.4s, max-height 0.4s; }
+.gm-next.on { max-height: 240px; opacity: 1; transform: none; margin-top: 6px; }
+.gm-next small { font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+.gm-next b { font-size: 18px; color: var(--text); }
+.gm-next .ob2-btn { color: var(--text); } /* same ink as the other big buttons */
+.gm-next span { font-size: 14px; color: var(--text-dim); line-height: 1.35; margin-bottom: 10px; }
+
+/* A pull-down on a phone must not refresh the page in the middle of onboarding (owner, 29 Nov 2026). */
+html:has(.ob2), body:has(.ob2) { overscroll-behavior-y: none; }
