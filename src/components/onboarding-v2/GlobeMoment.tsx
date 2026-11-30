@@ -18,7 +18,7 @@ export interface NextUp {
  * With `next`, the moment does not move on by itself: once the count ends it pauses on a "Next up" card with a Continue button (owner, 29 Nov 2026:
  * after the first animation it should pause and tell you what's next).
  */
-export function GlobeMoment({ from, to, label, lines, duration, ready, onDone, next }: { from: number; to: number; label: string; lines: [string, string]; duration: number; ready: boolean; onDone: () => void; next?: NextUp }) {
+export function GlobeMoment({ from, to, label, lines, duration, ready, onDone, next, sort }: { from: number; to: number; label: string; lines: [string, string]; duration: number; ready: boolean; onDone: () => void; next?: NextUp; sort?: { popShare: number } }) {
   const reduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const ms = reduced ? 700 : duration;
   const cv = useRef<HTMLCanvasElement>(null);
@@ -31,12 +31,14 @@ export function GlobeMoment({ from, to, label, lines, duration, ready, onDone, n
     if (!canvas) return;
     const sphere = new DotSphere(canvas, { spin: reduced ? 0 : 1 });
     sphere.instant(from);
-    if (reduced) sphere.instant(to);
+    // The last animation adds no dots: the sphere stays as full as the one before left it, and its dots are sorted (owner, 30 Nov 2026).
+    if (sort) sphere.sort(sort.popShare, Math.max(0.4, ms / 1000 - 0.2 - 0.6), 0.25);
+    else if (reduced) sphere.instant(to);
     else sphere.add(to - from, Math.max(0.4, ms / 1000 - 0.2 - 0.65 - 0.3), 0.2);
     sphere.start();
     const theme = setInterval(() => { sphere.palette = themePalette(); }, 1500);
     return () => { clearInterval(theme); sphere.stop(); };
-  }, [ms, from, to, reduced]);
+  }, [ms, from, to, reduced, sort?.popShare]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     const t = setTimeout(() => setElapsed(true), ms);

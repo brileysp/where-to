@@ -10,10 +10,18 @@ type V3 = [number, number, number];
 export interface SpherePalette {
   core: V3;
   glow: V3;
+  /** The last animation's colours: a place that still fits, and one that fits well (owner, 30 Nov 2026). */
+  fit: { core: V3; glow: V3 };
+  good: { core: V3; glow: V3 };
 }
 
-export const LIGHT_PALETTE: SpherePalette = { core: [28, 104, 150], glow: [58, 150, 205] };
-export const DARK_PALETTE: SpherePalette = { core: [212, 248, 240], glow: [95, 225, 205] };
+export const LIGHT_PALETTE: SpherePalette = { core: [28, 104, 150], glow: [58, 150, 205], fit: { core: [199, 106, 53], glow: [232, 147, 90] }, good: { core: [47, 138, 91], glow: [92, 194, 140] } };
+export const DARK_PALETTE: SpherePalette = { core: [212, 248, 240], glow: [95, 225, 205], fit: { core: [240, 160, 105], glow: [232, 147, 90] }, good: { core: [120, 210, 150], glow: [80, 190, 130] } };
+
+/** The red a dot flashes as it pops out of the sphere. */
+const POP_RED: V3 = [235, 70, 70];
+const POP_SECONDS = 0.5;
+const RECOLOR_SECONDS = 0.7;
 
 /** The palette for the page's current theme (an explicit choice on the page wins over the device setting). */
 export function themePalette(): SpherePalette {
@@ -41,6 +49,9 @@ interface Dot {
   seed: number;
   restY: number;
   orbit: number | null;
+  /** The last animation: whether the dot pops out or changes colour, and when. */
+  fate?: 'pop' | 'fit' | 'good';
+  fateAt?: number;
 }
 
 const ENTRY_SECONDS = 0.65;
@@ -109,6 +120,20 @@ export class DotSphere {
     const start = this.t + delay;
     for (let i = 0; i < n; i++) this.byRank[this.used + i].birth = this.still ? -10 : start + (i / Math.max(1, n)) * spread + Math.random() * 0.06;
     this.used += n;
+  }
+
+  /**
+   * The last animation (owner, 30 Nov 2026): no new dots arrive; the dots already on the sphere are sorted. `popShare` of them flash red and pop out,
+   * the rest change to the "fits" or "fits well" colour and stay. The changes are spread over `spread` seconds starting `delay` seconds from now.
+   */
+  sort(popShare: number, spread: number, delay = 0): void {
+    const start = this.t + delay;
+    for (let i = 0; i < this.used; i++) {
+      const d = this.byRank[i];
+      const r = Math.random();
+      d.fate = r < popShare ? 'pop' : r < popShare + (1 - popShare) / 2 ? 'fit' : 'good';
+      d.fateAt = this.still ? -10 : start + Math.random() * spread;
+    }
   }
 
   private build(): void {
@@ -197,9 +222,11 @@ export class DotSphere {
       if (t - d.birth >= ENTRY_SECONDS && d.restY < surfaceY) surfaceY = d.restY;
     }
 
-    const projected: { sx: number; sy: number; viewZ: number; colorAge: number; pop: number; seed: number }[] = [];
+    const projected: { sx: number; sy: number; viewZ: number; colorAge: number; pop: number; seed: number; d: Dot }[] = [];
     for (const d of this.dots) {
       if (d.birth > t) continue;
+      // a popped dot is gone once its pop has played
+      if (d.fate === 'pop' && d.fateAt !== undefined && t - d.fateAt > POP_SECONDS) continue;
       const age = t - d.birth;
       let pos: V3;
       let pop: number;
@@ -237,7 +264,7 @@ export class DotSphere {
       const z = -pos[0] * gsin + pos[2] * gcos;
       const viewZ = CAMERA - z;
       const scale = CAMERA / viewZ;
-      projected.push({ sx: cx + x * scale * R, sy: cy + pos[1] * scale * R, viewZ, colorAge, pop: Math.max(0, pop), seed: d.seed });
+      projected.push({ sx: cx + x * scale * R, sy: cy + pos[1] * scale * R, viewZ, colorAge, pop: Math.max(0, pop), seed: d.seed, d });
     }
     projected.sort((a, b) => b.viewZ - a.viewZ);
 
@@ -245,11 +272,31 @@ export class DotSphere {
       const depthT = Math.pow(Math.max(0, Math.min(1, (CAMERA + 1 - p.viewZ) / 2)), 1.8);
       const twinkle = 0.82 + 0.18 * Math.sin(t * 2.4 + p.seed) * Math.sin(t * 1.1 + p.seed * 0.7);
       let opacity = 0.12 + depthT * 0.75;
-      const radius = (1.0 + depthT * 3.8 * this.dotSize) * dpr * p.pop;
+      let radius = (1.0 + depthT * 3.8 * this.dotSize) * dpr * p.pop;
+      // the last animation: a pop swells, flashes red, rings and fades; a recolour blends to its new colour
+      const fate = p.d.fate, since = p.d.fateAt === undefined ? -1 : t - p.d.fateAt;
+      let fateCore: V3 | null = null, fateGlow: V3 | null = null;
+      if (fate === 'pop' && since >= 0) {
+        const k = Math.min(1, since / POP_SECONDS);
+        radius *= 1 + k * 1.3;
+        opacity = Math.min(1, opacity + 0.25) * (1 - k);
+        fateCore = POP_RED; fateGlow = POP_RED;
+        ctx.strokeStyle = `rgba(${POP_RED[0]},${POP_RED[1]},${POP_RED[2]},${((1 - k) * 0.6).toFixed(3)})`;
+        ctx.lineWidth = 1.2 * dpr;
+        ctx.beginPath();
+        ctx.arc(p.sx, p.sy, radius + k * 9 * dpr, 0, Math.PI * 2);
+        ctx.stroke();
+      } else if ((fate === 'fit' || fate === 'good') && since >= 0) {
+        const k = Math.min(1, since / RECOLOR_SECONDS);
+        const to = fate === 'good' ? pal.good : pal.fit;
+        fateCore = [pal.core[0] + (to.core[0] - pal.core[0]) * k, pal.core[1] + (to.core[1] - pal.core[1]) * k, pal.core[2] + (to.core[2] - pal.core[2]) * k];
+        fateGlow = [pal.glow[0] + (to.glow[0] - pal.glow[0]) * k, pal.glow[1] + (to.glow[1] - pal.glow[1]) * k, pal.glow[2] + (to.glow[2] - pal.glow[2]) * k];
+        if (fate === 'good') radius *= 1 + 0.15 * k;
+      }
       const glow = radius * (1.5 + depthT * 1.1);
       const haloOpacity = opacity * 0.85 * twinkle;
-      let core: V3 = pal.core;
-      let glowColor: V3 = pal.glow;
+      let core: V3 = fateCore ?? pal.core;
+      let glowColor: V3 = fateGlow ?? pal.glow;
       // a dot flashes red to blue as it lands, then takes the sphere's own colour
       if (p.colorAge < 0.16) {
         const c = this.aurora(p.colorAge / 0.16);

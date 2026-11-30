@@ -29,10 +29,13 @@ export interface LiveFlowArgs {
   describeMove: (interest: string, questionKey: string, picks: number[]) => string | null;
 }
 
-/** What the Travel DNA meter shows before any question is answered: the interests and preferences picked on the way in count as 60 of it (the three globe moments play 0 to 10, 10 to 30 and 40 to 60). */
-export const DNA_START_PERCENT = 60;
-/** The last globe moment before the list plays the meter from here to DNA_START_PERCENT; two earlier ones cover 0 to 10 (after the interests) and 10 to 30 (before the dates). */
-export const DNA_PREFERENCES_PERCENT = 40;
+/**
+ * What the Travel DNA meter shows before any question is answered: everything picked on the way in counts as 50 of it. The meter carries on from page to
+ * page (owner, 30 Nov 2026): the intro 0 to 5, after the interests 5 to 20, before the dates 20 to 35, and the last globe moment 35 to 50.
+ */
+export const DNA_START_PERCENT = 50;
+/** Where the last globe moment before the list starts; it plays the meter from here to DNA_START_PERCENT. */
+export const DNA_PREFERENCES_PERCENT = 35;
 
 /** The meter runs from DNA_START_PERCENT to 100 over the questions, chips and extras the bar counts. */
 const onMeter = (share: number): number => DNA_START_PERCENT + ((100 - DNA_START_PERCENT) * share);

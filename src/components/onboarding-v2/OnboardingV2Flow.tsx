@@ -637,8 +637,9 @@ export function OnboardingV2Flow({ data, entry }: { data: FlowData; entry: FlowE
             from={DNA_PREFERENCES_PERCENT}
             to={DNA_START_PERCENT}
             label="Mapping your Travel DNA"
-            lines={[`Cross-referencing ${data.destinations.length} destinations…`, 'Compiling your interest signature…']}
+            lines={['Applying your preferences and trip constraints to your Travel DNA…', 'Applying your preferences and trip constraints to your Travel DNA…']}
             duration={5600}
+            sort={{ popShare: 0.33 }}
             ready={!waitingForFits}
             onDone={() => { setMapping(false); window.scrollTo({ top: 0 }); }}
           />
