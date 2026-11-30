@@ -53,6 +53,9 @@ import type { CareHandlers } from './EssentialsScreen';
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const WEEKS = ['Any week', 'Week 1', 'Week 2', 'Week 3', 'Week 4'];
 
+/** The "Teach us your taste" swipe button under the list. Off for now (owner, 30 Nov 2026). */
+const SHOW_TASTE_SWIPES = false;
+
 type SheetId = 'who' | 'when' | 'care' | 'bands' | 'limits' | 'aside' | 'swipe' | null;
 
 export interface ShortlistProps {
@@ -437,12 +440,14 @@ export function ShortlistScreen(p: ShortlistProps) {
         <div className="ob2-top shortlist lq-sticky">
           <button type="button" className="lq-tnbtn" onClick={() => setTripOpen(true)} aria-haspopup="dialog" aria-label={`${p.trips.active.name}. Your trip settings${tripCount ? `, ${tripCount} set` : ''}`}>
             <span className="lq-tntx">
-              <b>{p.trips.active.name}</b>
+              {/* The pencil sits right after the trip name on line 1, sized to the name (owner, 30 Nov 2026). */}
+              <span className="lq-tnl1">
+                <b>{p.trips.active.name}</b>
+                <span className="lq-tnedit" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M10.6 2.6a1.6 1.6 0 0 1 2.3 2.3L5.4 12.4 2.5 13.5l1.1-2.9z" /><path d="M9.5 3.7l2.3 2.3" /></svg>
+                </span>
+              </span>
               <small>{tripSummary(p.trips.active, (l) => TRIP_LENGTHS.find((x) => x.key === l)!.label, (k) => REGION_LABELS[k])}{tripCount > 0 ? ` · ${tripCount} ${tripCount === 1 ? 'setting' : 'settings'}` : ''}</small>
-            </span>
-            {/* An edit pencil in a soft round badge, not a down caret (owner, 29 Nov 2026: make it a bit more obvious). */}
-            <span className="lq-tnedit" aria-hidden="true">
-              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="M10.6 2.6a1.6 1.6 0 0 1 2.3 2.3L5.4 12.4 2.5 13.5l1.1-2.9z" /><path d="M9.5 3.7l2.3 2.3" /></svg>
             </span>
           </button>
           <div className="lq-topbtns">
@@ -602,9 +607,12 @@ export function ShortlistScreen(p: ShortlistProps) {
         )}
       </div>
       <div className="ob2-foot lq-foot">
-        <button type="button" className="ob2-btn ghost" onClick={openSwipes}>
-          Teach us your taste ({settings.shortlistPlaces} swipes)
-        </button>
+        {/* "Teach us your taste" swipes are off for now (owner, 30 Nov 2026); set SHOW_TASTE_SWIPES to bring the button back. */}
+        {SHOW_TASTE_SWIPES && (
+          <button type="button" className="ob2-btn ghost" onClick={openSwipes}>
+            Teach us your taste ({settings.shortlistPlaces} swipes)
+          </button>
+        )}
         <button type="button" className="ob2-btn" onClick={p.onSave}>
           Save to my Travel DNA
         </button>

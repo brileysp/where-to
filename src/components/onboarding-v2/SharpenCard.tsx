@@ -10,7 +10,7 @@ export function SharpenCard({ question, onAnswer, onSkip }: { question: Question
       <div className="ob2-sq">
         <span className="tag">You are well calibrated</span>
         <h3>That is as sharp as it gets for now.</h3>
-        <div className="hint">Teach us your taste with a few swipes, or save this to your Travel DNA.</div>
+        <div className="hint">Save this to your Travel DNA so every trip starts from it.</div>
       </div>
     );
   }
