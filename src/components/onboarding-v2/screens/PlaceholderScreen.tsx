@@ -2,6 +2,7 @@ import type { ScreenId } from '@/lib/onboarding/path';
 
 const NAMES: Record<ScreenId, string> = {
   door: 'First screen',
+  intro: 'Your Travel DNA',
   when: 'When',
   love: 'What do you love to do?',
   rank: 'Top interests',

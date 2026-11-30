@@ -372,3 +372,8 @@ Decided: every number and list below lives in one settings file with its default
 - **The sixth-top-interest popup is gentler:** a small card in the middle, no dimming of the screen, dismissed by the button or a tap anywhere.
 - **"What else matters" is a list of rows, not a two-column grid.** Each row shows one chip: "No preference" until something is picked, then the picks. Tapping a row opens its choices right under it. Every item reads the same way, including on the Travel DNA page, where "Nothing picked yet" is now "No preference" and the "+ item" chips are gone because every item is always listed.
 - **Removed "Step-free access" and "Avoiding crowds"** (they repeat physical demand and social vibe). Social vibe and physical demand now sit with the other "What matters" items on the Travel DNA page; budget and weather stay under "Open to".
+
+
+## Changes, 30 Nov 2026 (owner)
+- **Intro page** (`intro`, `screens/IntroScreen.tsx`) between the first screen and "What do you love to do?" on the "Something I love to do" path: "Your Travel DNA", two numbered steps (interests first, kept for later trips; then this trip), "First up: Pick everything that interests you in a vacation", Continue. Not on the Travel DNA path.
+- **Interest picker:** the bottom button walks through the categories: "Next: <category>" until all four have been seen, then "Done, N picked". The "Continue to <category>" button in the page is gone; the emoji row stays; the tabs still jump to any category.

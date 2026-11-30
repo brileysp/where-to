@@ -35,6 +35,7 @@ import { TopBar } from './TopBar';
 import { Toast } from './Toast';
 import { TopLimitModal } from './TopLimitModal';
 import { DoorScreen } from './screens/DoorScreen';
+import { IntroScreen } from './screens/IntroScreen';
 import { PlaceholderScreen } from './screens/PlaceholderScreen';
 import { LoveScreen } from './screens/LoveScreen';
 import { RankScreen } from './screens/RankScreen';
@@ -73,7 +74,7 @@ export interface FlowEntry {
 }
 
 /** The screens where the traveler picks preferences: finishing the last of them is what plays the globe moment before the list. */
-const PREFERENCE_SCREENS: ScreenId[] = ['door', 'when', 'love', 'rank', 'essentials', 'vibes'];
+const PREFERENCE_SCREENS: ScreenId[] = ['door', 'intro', 'when', 'love', 'rank', 'essentials', 'vibes'];
 
 export function OnboardingV2Flow({ data, entry }: { data: FlowData; entry: FlowEntry }) {
   const router = useRouter();
@@ -594,6 +595,8 @@ export function OnboardingV2Flow({ data, entry }: { data: FlowData; entry: FlowE
           />
         ) : screen === 'door' ? (
           <DoorScreen doors={doors} onChoose={(k: DoorKey) => setDoors((d) => chooseDoor(d, k))} onContinue={onContinue} onDnaFirst={onDnaFirst} />
+        ) : screen === 'intro' ? (
+          <IntroScreen onContinue={onContinue} />
         ) : screen === 'love' ? (
           <LoveScreen
             levels={levels}

@@ -43,7 +43,7 @@ type Stored = Omit<ResumeState, 'choices' | 'sharpen'> & {
   sharpen: StoredAnswer[];
 };
 
-const SCREENS: ScreenId[] = ['door', 'when', 'love', 'rank', 'essentials', 'vibes', 'results', 'dnabasics', 'cards', 'dnasum', 'saved', 'welcome'];
+const SCREENS: ScreenId[] = ['door', 'intro', 'when', 'love', 'rank', 'essentials', 'vibes', 'results', 'dnabasics', 'cards', 'dnasum', 'saved', 'welcome'];
 const SWIPES: SwipeType[] = ['no', 'yes', 'love'];
 
 const toStored = (a: Answer[]): StoredAnswer[] => a.map((x) => ({ id: x.card.id, type: x.type }));

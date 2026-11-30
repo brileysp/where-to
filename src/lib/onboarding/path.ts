@@ -7,6 +7,7 @@ import { getOnboardingSettings } from './settings';
 
 export type ScreenId =
   | 'door'
+  | 'intro'
   | 'when'
   | 'love'
   | 'rank'
@@ -63,7 +64,8 @@ export function buildPath(mode: FlowMode, doors: Doors): ScreenId[] {
   if (mode === 'dna') return ['love', 'rank', 'dnabasics', 'cards', 'dnasum'];
   // "Getting there" is gone: where you fly from is asked on the When screen, under How long (owner, 23 Nov 2026).
   const timing: ScreenId[] = doors.window || doors.flex ? ['when'] : [];
-  if (doors.love) return ['door', 'love', 'rank', ...timing, 'essentials'];
+  // 'intro' (owner, 30 Nov 2026): a page before the interests that says what is coming (Travel DNA first, then this trip).
+  if (doors.love) return ['door', 'intro', 'love', 'rank', ...timing, 'essentials'];
   if (doors.window) return ['door', ...timing, 'essentials', 'vibes'];
   return ['door', 'essentials', 'vibes', ...timing];
 }

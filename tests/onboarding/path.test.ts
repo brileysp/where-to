@@ -39,8 +39,8 @@ describe('first screen, one question at a time (owner, 22 Nov 2026)', () => {
 
 describe('the screens a person sees', () => {
   it('interests lead: with something I love to do, interests and top interests come before any timing screen', () => {
-    expect(buildPath('trip', doors({ love: true, flex: true }))).toEqual(['door', 'love', 'rank', 'when', 'essentials']);
-    expect(buildPath('trip', doors({ love: true, window: true }))).toEqual(['door', 'love', 'rank', 'when', 'essentials']);
+    expect(buildPath('trip', doors({ love: true, flex: true }))).toEqual(['door', 'intro', 'love', 'rank', 'when', 'essentials']);
+    expect(buildPath('trip', doors({ love: true, window: true }))).toEqual(['door', 'intro', 'love', 'rank', 'when', 'essentials']);
   });
   it('the month picker comes first only for a great trip with a specific window', () => {
     expect(buildPath('trip', doors({ open: true, window: true }))).toEqual(['door', 'when', 'essentials', 'vibes']);
@@ -57,7 +57,9 @@ describe('the screens a person sees', () => {
 describe('moving through the path', () => {
   const d = doors({ love: true, window: true });
   it('Continue goes to the next screen and, from the last, to the shortlist', () => {
-    expect(nextScreen('trip', d, 'door')).toBe('love');
+    expect(nextScreen('trip', d, 'door')).toBe('intro');
+    expect(nextScreen('trip', d, 'intro')).toBe('love');
+    expect(backTarget('trip', d, 'love')).toEqual({ kind: 'screen', screen: 'intro' });
     expect(nextScreen('trip', d, 'rank')).toBe('when');
     expect(nextScreen('trip', d, 'when')).toBe('essentials');
     expect(nextScreen('trip', d, 'essentials')).toBe('results');
