@@ -653,8 +653,8 @@ html:has(.ob2), body:has(.ob2) { overflow-x: clip; }
 /* 23 Nov 2026 (owner picks): The basics as quiet summary rows. */
 .ob2-sr { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 2px 14px 4px; margin-bottom: 11px; }
 .ob2-sr .srh { display: flex; align-items: center; gap: 8px; width: 100%; background: none; border: none; padding: 12px 0; text-align: left; color: var(--text); }
-.ob2-sr .srh b { flex: 1; font-size: 14.5px; }
-.ob2-sr .srh .sv { color: var(--text-dim); font-size: 14px; max-width: 55%; text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ob2-sr .srh b { flex: 1 1 auto; min-width: 0; font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ob2-sr .srh .sv { flex: 0 1 auto; color: var(--text-dim); font-size: 14px; max-width: 45%; text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ob2-sr .srh .sv.set { color: var(--accent); font-weight: 700; }
 .ob2-sr .srh i { color: var(--text-faint); font-style: normal; flex: none; }
 .ob2-sr .srb { padding: 0 0 12px; }
