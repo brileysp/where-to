@@ -103,6 +103,23 @@ export class DotSphere {
     this.used = Math.max(this.used, target);
   }
 
+  /**
+   * `pct` percent of the dots arrive scattered over the WHOLE sphere (not filling from the bottom), spread over `spread` seconds starting `delay`
+   * seconds from now. For the intro page (owner, 30 Nov 2026): an almost empty globe with a few dots drifting in.
+   */
+  sprinkle(pct: number, spread: number, delay = 0): void {
+    const n = Math.round((pct * this.total) / 100);
+    const start = this.t + delay;
+    let k = 0;
+    // The dots array is in random rank order, so taking unborn dots from the end picks them at random across the sphere.
+    for (let i = this.dots.length - 1; i >= 0 && k < n; i--) {
+      const d = this.dots[i];
+      if (d.birth !== Infinity) continue;
+      d.birth = this.still ? -10 : start + (k / Math.max(1, n)) * spread + Math.random() * 0.06;
+      k++;
+    }
+  }
+
   /** `pct` more percent of the sphere arrives, spread over `spread` seconds starting `delay` seconds from now. */
   add(pct: number, spread: number, delay = 0): void {
     const n = Math.min(this.total - this.used, Math.round((pct * this.total) / 100));

@@ -1,35 +1,26 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { DotSphere, themePalette } from '../dotSphere';
 
 /**
  * The page before "What do you love to do?" (owner, 30 Nov 2026, from the approved mockup): says what is coming, interests first (the Travel DNA, kept for
- * later trips), then this trip, and that the first step is picking interests. Styled like the globe moments: a light field of dots, the small orange label.
+ * later trips), then this trip, and that the first step is picking interests. Styled like the globe moments: the same dot globe, almost empty, the small orange label.
  * Shown only on the "Something I love to do" path (the Travel DNA path has no trip step to announce).
  */
 export function IntroScreen({ onContinue }: { onContinue: () => void }) {
   const cv = useRef<HTMLCanvasElement>(null);
+  // The same dot globe as the animations, almost empty: a few dots drift in from all sides while it turns (owner, 30 Nov 2026).
   useEffect(() => {
-    const c = cv.current;
-    const x = c?.getContext('2d');
-    if (!c || !x) return;
-    const dpr = window.devicePixelRatio || 1;
-    const W = 300, H = 190;
-    c.width = W * dpr;
-    c.height = H * dpr;
-    x.scale(dpr, dpr);
-    const accent = getComputedStyle(c).getPropertyValue('--accent').trim() || '#c76a35';
-    // A fixed scatter (same every visit), a few dots in the accent colour like the sphere's highlights.
-    let seed = 7;
-    const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-    for (let i = 0; i < 260; i++) {
-      const a = rnd() * Math.PI * 2, r = Math.sqrt(rnd()) * 80;
-      x.globalAlpha = 0.25 + rnd() * 0.5;
-      x.fillStyle = i % 9 === 0 ? accent : '#3d6fa8';
-      x.beginPath();
-      x.arc(W / 2 + Math.cos(a) * r, H / 2 + Math.sin(a) * r * 0.95, i % 9 === 0 ? 2.2 : 1.2 + rnd(), 0, Math.PI * 2);
-      x.fill();
-    }
+    const canvas = cv.current;
+    if (!canvas) return;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const sphere = new DotSphere(canvas, { spin: reduced ? 0 : 1 });
+    sphere.sprinkle(1, 3, 0.3);
+    sphere.sprinkle(1.2, 9, 3.5);
+    sphere.start();
+    const theme = setInterval(() => { sphere.palette = themePalette(); }, 1500);
+    return () => { clearInterval(theme); sphere.stop(); };
   }, []);
   return (
     <>
