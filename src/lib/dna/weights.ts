@@ -53,7 +53,8 @@ export const SLIDER_ATTRIBUTE_MAP: Record<string, Array<[string, number]>> = {
   museumsArt: [['museums', 0.6], ['culture', 0.3], ['famousLandmarks', 0.2]],
   architecture: [['architecture', 0.6], ['culture', 0.2], ['famousLandmarks', 0.3], ['cities', 0.1]],
   cityExploration: [['cities', 0.7], ['culture', 0.3], ['authenticity', 0.2]],
-  indigenousCultures: [['culture', 0.6], ['authenticity', 0.6], ['uniqueness', 0.2]],
+  // Living Cultures & Crafts since 30 Nov 2026 (Traditional Arts & Crafts merged in): a little shopping for the craft side.
+  indigenousCultures: [['culture', 0.6], ['authenticity', 0.6], ['uniqueness', 0.2], ['shopping', 0.1]],
   religiousSites: [['culture', 0.5], ['famousLandmarks', 0.4], ['authenticity', 0.2]],
   festivals: [['festivals', 0.6], ['culture', 0.3], ['authenticity', 0.2]],
   traditionalCrafts: [['culture', 0.5], ['authenticity', 0.5], ['shopping', 0.2]],

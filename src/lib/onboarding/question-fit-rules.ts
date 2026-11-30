@@ -248,6 +248,8 @@ export const QUESTION_FIT_RULES: Record<string, QuestionFitRule> = {
   // ---- Indigenous Cultures ---- (28 Oct 2026; q1 and q2 read hand-researched lists, a blank list asks nothing; q3 reads the straight-line distance choice)
   'indigenousCultures.q1': R(has('exchangeDepth', 'watch', 'conversation', 'living'), has('exchangeDepth', 'conversation', 'living'), has('exchangeDepth', 'living')),
   'indigenousCultures.q2': R(has('stayStandard', 'hotel'), has('stayStandard', 'hotel', 'guesthouse'), has('stayStandard', 'hotel', 'guesthouse', 'rustic')),
+  // Moved from Traditional Arts & Crafts when the two merged (30 Nov 2026): "Watch, or make?", reading the craft facts now kept with this interest.
+  'indigenousCultures.q4': R(null, all(kHas('craftWorkshops', 'true'), kHas('courseLengths', 'short', 'multiDay', 'apprenticeship')), all(kHas('craftWorkshops', 'true'), kHas('courseLengths', 'multiDay', 'apprenticeship')), all(kHas('craftWorkshops', 'true'), kHas('courseLengths', 'apprenticeship'))),
   'indigenousCultures.q3': R(within('reachDistance', REACH, 'near'), within('reachDistance', REACH, 'day'), within('reachDistance', REACH, 'remote')),
   // ---- Yoga Retreats ---- (28 Oct 2026; every list column is hand-researched, a blank list is unknown and asks nothing)
   'yogaRetreats.q1': R(has('practiceLevels', 'beginner'), has('practiceLevels', 'regular'), has('practiceLevels', 'teacher')),
@@ -399,6 +401,7 @@ export const PROPOSED_MISS_MESSAGES: Record<string, string> = {
   'indigenousCultures.q1': 'Not the exchange you want',
   'indigenousCultures.q2': 'Not the stay you want',
   'indigenousCultures.q3': 'Further than you want to go',
+  'indigenousCultures.q4': 'No course that long',
   'yogaRetreats.q1': 'Not for your level',
   'yogaRetreats.q2': 'Not the structure you want',
   'yogaRetreats.q3': 'Not the style you want',

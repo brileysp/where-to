@@ -80,10 +80,12 @@ export const SLIDERS: Slider[] = [
   // least partly, on this?") Barcelona, Rome, Venice and Chicago answer it.
   { key: 'architecture', label: 'Architecture', icon: '🏛️', group: 'Culture & Discovery', formula: 'culture', audienceTier: 'iconic' },
   { key: 'cityExploration', label: 'Local Culture & City Exploration', icon: '🛵', group: 'Culture & Discovery', formula: 'culture', audienceTier: 'iconic' },
-  { key: 'indigenousCultures', label: 'Indigenous Cultures', icon: '🪶', group: 'Culture & Discovery', formula: 'culture', audienceTier: 'specialist' },
+  // 30 Nov 2026 (owner): Traditional Arts & Crafts merged into this one, renamed from Indigenous Cultures. Key kept so saved data still reads.
+  { key: 'indigenousCultures', label: 'Living Cultures & Crafts', icon: '🪶', group: 'Culture & Discovery', formula: 'culture', audienceTier: 'specialist' },
   { key: 'religiousSites', label: 'Religious & Spiritual Sites', icon: '🕌', group: 'Culture & Discovery', formula: 'culture', audienceTier: 'popular' },
   { key: 'festivals', label: 'Festivals & Live Events', icon: '🎉', group: 'Culture & Discovery', formula: 'culture', audienceTier: 'enthusiast' },
-  { key: 'traditionalCrafts', label: 'Traditional Arts & Crafts', icon: '🧵', group: 'Culture & Discovery', formula: 'culture', audienceTier: 'specialist' },
+  // Retired 30 Nov 2026: merged into indigenousCultures (Living Cultures & Crafts) by scripts/merge-living-cultures-nov30.ts. Data kept for the record.
+  { key: 'traditionalCrafts', label: 'Traditional Arts & Crafts', icon: '🧵', group: 'Culture & Discovery', formula: 'culture', audienceTier: 'specialist', hidden: true },
   { key: 'streetFood', label: 'Street Food & Markets', icon: '🥘', group: 'Culture & Discovery', formula: 'food', audienceTier: 'iconic' },
   // Popular, not enthusiast. streetFood is iconic and this was enthusiast —
   // a 2.5x gap between two halves of the same motivation. San Sebastian,
@@ -109,7 +111,8 @@ export const SLIDERS: Slider[] = [
   { key: 'allInclusive', label: 'All-inclusive Resorts', icon: '🍹', group: 'Relaxation & Leisure', formula: 'luxury', audienceTier: 'popular' },
   { key: 'spaWellness', label: 'Spa & Wellness', icon: '💆', group: 'Relaxation & Leisure', formula: 'food', audienceTier: 'enthusiast' },
   { key: 'hotSprings', label: 'Hot Springs', icon: '♨️', group: 'Relaxation & Leisure', formula: 'swim', audienceTier: 'enthusiast' },
-  { key: 'yogaRetreats', label: 'Yoga & Wellness Retreats', icon: '🧘', group: 'Relaxation & Leisure', formula: 'food', audienceTier: 'specialist' },
+  // Renamed 30 Nov 2026 (owner: "change the name of yoga to just yoga"), so "Wellness" is only in Spa & Wellness.
+  { key: 'yogaRetreats', label: 'Yoga', icon: '🧘', group: 'Relaxation & Leisure', formula: 'food', audienceTier: 'specialist' },
   { key: 'themeParks', label: 'Theme Parks & Attractions', icon: '🎢', group: 'Relaxation & Leisure', formula: 'luxury', audienceTier: 'popular' },
   { key: 'nightlife', label: 'Nightlife', icon: '🍸', group: 'Relaxation & Leisure', formula: 'food', audienceTier: 'popular' },
   { key: 'shopping', label: 'Shopping', icon: '🛍️', group: 'Relaxation & Leisure', formula: 'shopping', audienceTier: 'popular' },
@@ -239,7 +242,7 @@ export const PERSONAS: Persona[] = [
     weights: buildWeights({
       cityExploration: 9, streetFood: 8, museumsArt: 8, architecture: 8,
       historyArchaeology: 7, fineDining: 6, festivals: 5, nightlife: 5,
-      religiousSites: 4, wineSpirits: 4, shopping: 4, traditionalCrafts: 3,
+      religiousSites: 4, wineSpirits: 4, shopping: 4, indigenousCultures: 3,
       coffeeTea: 3, crowds: 3, deals: 3,
     }),
   },

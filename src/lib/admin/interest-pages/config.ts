@@ -927,6 +927,16 @@ const YOGA_RETREATS_FACTS: FactDef[] = [
   { key: 'drawSourceChecked', label: 'Source-checked', type: 'bool', group: 'draw', hint: 'Set only when the figures have been checked against their sources. The Evidence column is the working, not a check.' },
 ];
 
+/**
+ * Living Cultures & Crafts (key indigenousCultures; renamed and merged with Traditional Arts & Crafts on 30 Nov 2026). The craft columns come last, copied
+ * from Traditional Arts & Crafts; the merged interest asks only "Watch, or make?" of them (its question 4).
+ */
+const CRAFT_FACTS_MERGED: FactDef[] = TRADITIONAL_CRAFTS_FACTS.map((f) =>
+  f.key === 'courseLengths' ? { ...f, hint: (f.hint ?? '').replace('Question 1 reads it.', 'Question 4 reads it.') }
+  : f.key === 'craftSettings' || f.key === 'seriousPieces' ? { ...f, hint: (f.hint ?? '').replace(/Question \d reads it\./, 'No question reads it since the merge (30 Nov 2026).') }
+  : f,
+);
+
 const INDIGENOUS_FACTS: FactDef[] = [
   tick('indigenousLed', 'Indigenous-led tours', 'A tour business owned or governed by an Indigenous community, family or association (owner decision 28 Oct 2026), found on the operator\'s own page or a national Indigenous tourism directory (nativeamerica.travel, Indigenous Tourism Alberta and BC, Tourism NZ, Tourism Australia); operator, test and page in the Evidence column. Tours by non-Indigenous companies about Indigenous culture do not count, however good, and neither do tours that only employ Indigenous guides. Blank where none was verified. Researched by hand for 61 places in one session; many sources are travel pages, so confidence is stated for each. The Indigenous-led tours chip reads it.'),
   tick('communityHomestay', 'Homestays', 'A community-run homestay or village stay open to visitors, operator or community page in the Evidence column. Blank where none was verified. The Homestays chip reads it.'),
@@ -936,6 +946,7 @@ const INDIGENOUS_FACTS: FactDef[] = [
   { key: 'reachDistance', label: 'How far to reach', type: 'choice', group: 'practical', options: [{ value: 'near', label: 'Near a city (under 100 km)' }, { value: 'day', label: 'A day of travel (100 to 400 km)' }, { value: 'remote', label: 'Remote (over 400 km)' }], hint: 'Straight-line distance from the main community found to the nearest city of 100,000 or more (GeoNames), not travel time: islands and places with no 100,000-city nearby read as remote. Blank where no experience was verified. Question 3 reads it.' },
   { key: 'evidence', label: 'Evidence', type: 'text', group: 'draw', wide: true, maxLength: 4000, hint: 'One line per column: the operator, the test it passed, the page and a confidence. Researched by hand from directories and operator pages on 28 Oct 2026; listings change.' },
   { key: 'drawSourceChecked', label: 'Source-checked', type: 'bool', group: 'draw', hint: 'Set only when the figures have been checked against their sources. The Evidence column is the working, not a check.' },
+  ...CRAFT_FACTS_MERGED,
 ];
 
 const GEOLOGY_FACTS: FactDef[] = [

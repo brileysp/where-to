@@ -314,9 +314,10 @@ export const INTEREST_ANCHORS: Record<string, InterestAnchor> = {
     definition: 'One of the great cities to simply walk around in.',
     ten: [PLACE['tokyo-and-kyoto'], PLACE.paris, PLACE.london, PLACE.istanbul, PLACE['hong-kong'], PLACE['new-york-city'], PLACE.rome, PLACE.barcelona],
   },
+  // Living Cultures & Crafts since 30 Nov 2026: Traditional Arts & Crafts merged in, so its two 10s (Marrakech & Atlas, Oaxaca) are 10s here too.
   indigenousCultures: {
-    definition: 'Living indigenous culture, met on its own terms, is central to the visit.',
-    ten: [PLACE['cusco-and-sacred-valley'], PLACE['uluru-and-the-outback'], PLACE['papua-new-guinea']],
+    definition: 'A living culture or craft tradition, met on its own terms, is central to the visit.',
+    ten: [PLACE['cusco-and-sacred-valley'], PLACE['uluru-and-the-outback'], PLACE['papua-new-guinea'], PLACE['marrakech-and-atlas'], PLACE.oaxaca],
   },
   religiousSites: {
     definition: 'A first-rank pilgrimage or sacred landscape of global significance.',
@@ -329,6 +330,7 @@ export const INTEREST_ANCHORS: Record<string, InterestAnchor> = {
       PLACE['tokyo-and-kyoto'], PLACE['papua-new-guinea'],
     ],
   },
+  // Retired 30 Nov 2026 (merged into indigenousCultures); kept for the stored data.
   traditionalCrafts: {
     definition: 'A living craft tradition worth travelling for.',
     ten: [PLACE['marrakech-and-atlas'], PLACE.oaxaca],

@@ -43,9 +43,8 @@ export interface PickerInterest {
   index: number;
 }
 
-/** Shorter names for three long labels (SPEC 8.2). */
+/** Shorter names for long labels (SPEC 8.2). Yoga no longer needs one: its name is just "Yoga" since 30 Nov 2026. */
 const DISPLAY_LABELS: Record<string, string> = {
-  yogaRetreats: 'Yoga & Wellness',
   wildflowerBlooms: 'Blooms & Colors',
   mountaineering: 'Climbing & Mountaineering',
 };

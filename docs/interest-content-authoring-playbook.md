@@ -560,7 +560,7 @@ two from the same family back-to-back — it reads as repetitive:
   `campingBackcountry`, `geologyVolcanoes`, `roadtrip`
 - **`culture` formula (large — 12):** `historyArchaeology`, `museumsArt`, `architecture`,
   `cityExploration`, `indigenousCultures`, `religiousSites`, `festivals`,
-  `traditionalCrafts`, `stargazing`, `auroraChasing`, `familyFun` (`spectatorSports` removed 20 Oct 2026)
+  `traditionalCrafts` (retired 30 Nov 2026, merged into `indigenousCultures`, now Living Cultures & Crafts), `stargazing`, `auroraChasing`, `familyFun` (`spectatorSports` removed 20 Oct 2026)
 - **`food` formula:** `streetFood`, `fineDining`, `wineSpirits`, `coffeeTea`,
   `spaWellness`, `yogaRetreats`, `nightlife`
 - **Singletons:** `skiingSnowboarding` (`snow`), `sunbathing` (`sun`), `shopping`
