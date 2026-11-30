@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { DotSphere, themePalette } from '../dotSphere';
 
 /**
@@ -8,8 +8,13 @@ import { DotSphere, themePalette } from '../dotSphere';
  * later trips), then this trip, and that the first step is picking interests. Styled like the globe moments: the same dot globe, almost empty, the small orange label.
  * Shown only on the "Something I love to do" path (the Travel DNA path has no trip step to announce).
  */
+/** Where the Travel DNA meter ends on this page; the animation after the interest picker starts from here. */
+export const INTRO_DNA_PERCENT = 5;
+
 export function IntroScreen({ onContinue }: { onContinue: () => void }) {
   const cv = useRef<HTMLCanvasElement>(null);
+  // The Travel DNA starts here: the meter counts from 0% to 5% while the first dots fill in, and the next animation picks up at 5% (owner, 30 Nov 2026).
+  const [pct, setPct] = useState(0);
   // The same dot globe as the animations, almost empty: the first handful of dots fills in from the bottom, the way the later animations fill it
   // (owner, 30 Nov 2026; an earlier version scattered them over the whole globe).
   useEffect(() => {
@@ -17,17 +22,31 @@ export function IntroScreen({ onContinue }: { onContinue: () => void }) {
     if (!canvas) return;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const sphere = new DotSphere(canvas, { spin: reduced ? 0 : 1 });
-    if (reduced) sphere.instant(2);
-    else sphere.add(2, 5, 0.3);
+    let raf = 0;
+    if (reduced) { sphere.instant(INTRO_DNA_PERCENT); raf = requestAnimationFrame(() => setPct(INTRO_DNA_PERCENT)); }
+    else {
+      sphere.add(INTRO_DNA_PERCENT, 5, 0.3);
+      const t0 = performance.now();
+      const tick = (now: number) => {
+        const k = Math.min(1, Math.max(0, (now - t0 - 300) / 5000));
+        setPct(Math.round(INTRO_DNA_PERCENT * Math.sin((k * Math.PI) / 2)));
+        if (k < 1) raf = requestAnimationFrame(tick);
+      };
+      raf = requestAnimationFrame(tick);
+    }
     sphere.start();
     const theme = setInterval(() => { sphere.palette = themePalette(); }, 1500);
-    return () => { clearInterval(theme); sphere.stop(); };
+    return () => { clearInterval(theme); cancelAnimationFrame(raf); sphere.stop(); };
   }, []);
   return (
     <>
       <div className="ob2-scr ob2-intro">
         <canvas ref={cv} className="ob2-intro-cv" aria-hidden="true" />
         <div className="ob2-intro-label">Your Travel DNA</div>
+        <div className="gm-meter" role="status" aria-live="off">
+          <b>DNA {pct}%</b>
+          <div className="gm-bar" aria-hidden="true"><i style={{ width: `${pct}%` }} /></div>
+        </div>
         <ol className="ob2-steps">
           <li>
             <b>First, we&apos;ll get to know you</b>

@@ -35,7 +35,7 @@ import { TopBar } from './TopBar';
 import { Toast } from './Toast';
 import { TopLimitModal } from './TopLimitModal';
 import { DoorScreen } from './screens/DoorScreen';
-import { IntroScreen } from './screens/IntroScreen';
+import { INTRO_DNA_PERCENT, IntroScreen } from './screens/IntroScreen';
 import { PlaceholderScreen } from './screens/PlaceholderScreen';
 import { LoveScreen } from './screens/LoveScreen';
 import { RankScreen } from './screens/RankScreen';
@@ -207,8 +207,9 @@ export function OnboardingV2Flow({ data, entry }: { data: FlowData; entry: FlowE
     if (mode === 'trip' && next) {
       const n = Object.keys(levels).length;
       // The first moment pauses and says what comes next (owner, 29 Nov 2026; wording 30 Nov: "NEXT UP / Pick Your TOP Interests", no line under it).
-      if (screen === 'love') { setMoment({ from: 0, to: 10, ms: 3400, lines: [`Reading your ${n} interest${n === 1 ? '' : 's'}…`, 'Building your interest signature…'], then: next, next: next === 'rank' ? { title: 'Pick Your TOP Interests' } : undefined }); return; }
-      if (next === 'when') { setMoment({ from: 10, to: 30, ms: 4800, lines: ['Saving your interests to your Travel DNA profile…', 'Saving your interests to your Travel DNA profile…'], then: next }); return; } // wording: owner, 30 Nov 2026
+      // The DNA meter carries on from page to page: intro 0-5%, after the interest picker 5-20%, before "When" 20-35% (owner, 30 Nov 2026).
+      if (screen === 'love') { setMoment({ from: INTRO_DNA_PERCENT, to: 20, ms: 3400, lines: [`Reading your ${n} interest${n === 1 ? '' : 's'}…`, 'Logging your full list of interests…'], then: next, next: next === 'rank' ? { title: 'Pick Your TOP Interests' } : undefined }); return; }
+      if (next === 'when') { setMoment({ from: 20, to: 35, ms: 4800, lines: ['Saving your interests to your Travel DNA profile…', 'Saving your interests to your Travel DNA profile…'], then: next }); return; } // wording: owner, 30 Nov 2026
     }
     go(next);
   }
