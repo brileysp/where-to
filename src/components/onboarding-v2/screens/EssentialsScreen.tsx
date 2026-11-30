@@ -48,7 +48,7 @@ export function EssentialsScreen({ who, bands, continents, placeTypes, peak, las
         {dim === 'weather' && <div className="ob2-fine" style={{ margin: '0 0 6px' }}>{unitText(WEATHER_HINT)}</div>}
         <div className="ob2-otp">
           {d.bands.map((b) => (
-            <button key={b.key} type="button" className={`ob2-opill ${set.includes(b.key) ? 'on' : ''}`} aria-pressed={set.includes(b.key)} onClick={() => onBand(dim, b.key)}>
+            <button key={b.key} type="button" className={`ob2-opill soft ${set.includes(b.key) ? 'on' : ''}`} aria-pressed={set.includes(b.key)} onClick={() => onBand(dim, b.key)}>
               {b.label}
             </button>
           ))}
@@ -79,7 +79,7 @@ export function EssentialsScreen({ who, bands, continents, placeTypes, peak, las
         <SummaryRow title="Who’s going" value={who.length ? who.map((k) => COMPANIONS.find((c) => c.key === k)?.label ?? k).join(', ') : 'Anyone'} short={who.length > 1 ? `${who.length} picked` : undefined} set={who.length > 0} open={open.includes('who')} onToggle={() => toggle('who')}>
           <div className="ob2-otp">
             {COMPANIONS.map((c) => (
-              <button key={c.key} type="button" className={`ob2-opill ${who.includes(c.key) ? 'on' : ''}`} aria-pressed={who.includes(c.key)} onClick={() => onWho(c.key)}>
+              <button key={c.key} type="button" className={`ob2-opill soft ${who.includes(c.key) ? 'on' : ''}`} aria-pressed={who.includes(c.key)} onClick={() => onWho(c.key)}>
                 {c.label}
               </button>
             ))}

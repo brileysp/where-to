@@ -21,7 +21,7 @@ export function OpenToCard({ dims, bands, onToggle }: { dims: string[]; bands: B
             {k === 'weather' && <div className="oth">{unitText(WEATHER_HINT)}</div>}
             <div className="ob2-otp">
               {d.bands.map((b) => (
-                <button key={b.key} type="button" className={`ob2-opill ${bands[k]?.includes(b.key) ? 'on' : ''}`} aria-pressed={!!bands[k]?.includes(b.key)} onClick={() => onToggle(k, b.key)}>
+                <button key={b.key} type="button" className={`ob2-opill soft ${bands[k]?.includes(b.key) ? 'on' : ''}`} aria-pressed={!!bands[k]?.includes(b.key)} onClick={() => onToggle(k, b.key)}>
                   {b.label}
                 </button>
               ))}

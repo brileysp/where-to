@@ -111,7 +111,7 @@ export function HomeLocation({
         </div>
       ) : (
         <>
-          <div className="ob2-lbl">Nearest big airport (optional)</div>
+          <div className="ob2-lbl ob2-hopt">Nearest big airport <span className="ob2-opt">Optional</span></div>
           <div className="ob2-chips">
             {near.map((a) => (
               <button key={a.code} type="button" className="ob2-chip" onClick={() => onPickAirport(a.code)}>

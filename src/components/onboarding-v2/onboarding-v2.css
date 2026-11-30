@@ -540,7 +540,7 @@ html:has(.ob2), body:has(.ob2) { overflow-x: clip; }
 
 /* The emoji line above the Done button: emojis only, as many as fit. */
 
-/* Place-type pills: the same size on or off; only the colour changes. */
+/* Soft selected pills (place types; Budget, Climate and Who’s going on the Basics page to match, owner 30 Nov 2026): the same size on or off; only the colour changes. */
 .ob2-opill.soft.on { background: var(--accent-soft); border-color: var(--accent); color: var(--text); }
 
 /* Selected pills look heavier without growing: the extra weight is drawn as a thin outline on the letters, so the width of the pill never changes. */

@@ -160,7 +160,7 @@ export function DnaPage(p: DnaPageProps) {
         <>
           <div className="ob2-otp">
             {d.bands.map((b) => (
-              <button key={b.key} type="button" className={`ob2-opill ${p.bands[d.key]?.includes(b.key) ? 'on' : ''}`} aria-pressed={!!p.bands[d.key]?.includes(b.key)} onClick={() => p.onBandPill(d.key, b.key)}>
+              <button key={b.key} type="button" className={`ob2-opill soft ${p.bands[d.key]?.includes(b.key) ? 'on' : ''}`} aria-pressed={!!p.bands[d.key]?.includes(b.key)} onClick={() => p.onBandPill(d.key, b.key)}>
                 {b.label}
               </button>
             ))}
@@ -195,7 +195,7 @@ export function DnaPage(p: DnaPageProps) {
       return (
         <div className="ob2-otp">
           {COMPANIONS.map((c) => (
-            <button key={c.key} type="button" className={`ob2-opill ${p.who.includes(c.key) ? 'on' : ''}`} aria-pressed={p.who.includes(c.key)} onClick={() => p.onWho(c.key)}>
+            <button key={c.key} type="button" className={`ob2-opill soft ${p.who.includes(c.key) ? 'on' : ''}`} aria-pressed={p.who.includes(c.key)} onClick={() => p.onWho(c.key)}>
               {c.label}
             </button>
           ))}
@@ -206,7 +206,7 @@ export function DnaPage(p: DnaPageProps) {
       return (
         <div className="ob2-otp">
           {VIBES.map((v) => (
-            <button key={v.key} type="button" className={`ob2-opill ${p.vibes.includes(v.key) ? 'on' : ''}`} aria-pressed={p.vibes.includes(v.key)} onClick={() => p.onVibe(v.key)}>
+            <button key={v.key} type="button" className={`ob2-opill soft ${p.vibes.includes(v.key) ? 'on' : ''}`} aria-pressed={p.vibes.includes(v.key)} onClick={() => p.onVibe(v.key)}>
               {v.label}
             </button>
           ))}
