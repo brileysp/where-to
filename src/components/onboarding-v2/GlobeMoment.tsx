@@ -10,7 +10,8 @@ import { DotSphere, themePalette } from './dotSphere';
  */
 export interface NextUp {
   title: string;
-  detail: string;
+  /** A line under the title (optional). */
+  detail?: string;
 }
 
 /**
@@ -67,8 +68,15 @@ export function GlobeMoment({ from, to, label, lines, duration, ready, onDone, n
       <canvas className="gm-cv" ref={cv} aria-hidden="true" />
       <div className="gm-label">{label}</div>
       <div className="gm-status">
-        <span className="gm-a" style={{ animationDuration: secs }}>{lines[0]}</span>
-        <span className="gm-b" style={{ animationDuration: secs }}>{lines[1]}</span>
+        {lines[0] === lines[1] ? (
+          // One line for the whole moment: shown steadily, no fade out and back in.
+          <span className="gm-one">{lines[0]}</span>
+        ) : (
+          <>
+            <span className="gm-a" style={{ animationDuration: secs }}>{lines[0]}</span>
+            <span className="gm-b" style={{ animationDuration: secs }}>{lines[1]}</span>
+          </>
+        )}
       </div>
       <div className="gm-meter">
         <b>DNA {pct}%</b>
@@ -78,7 +86,7 @@ export function GlobeMoment({ from, to, label, lines, duration, ready, onDone, n
         <div className={`gm-next${paused ? ' on' : ''}`} aria-hidden={!paused}>
           <small>Next up</small>
           <b>{next.title}</b>
-          <span>{next.detail}</span>
+          {next.detail && <span>{next.detail}</span>}
           <button type="button" className="ob2-btn" tabIndex={paused ? 0 : -1} onClick={finish}>Continue</button>
         </div>
       ) : (

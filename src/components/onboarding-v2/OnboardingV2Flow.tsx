@@ -205,9 +205,9 @@ export function OnboardingV2Flow({ data, entry }: { data: FlowData; entry: FlowE
     const next = nextScreen(mode, doors, screen);
     if (mode === 'trip' && next) {
       const n = Object.keys(levels).length;
-      // The first moment pauses and says what comes next (owner, 29 Nov 2026).
-      if (screen === 'love') { setMoment({ from: 0, to: 10, ms: 3400, lines: [`Reading your ${n} interest${n === 1 ? '' : 's'}…`, 'Building your interest signature…'], then: next, next: next === 'rank' ? { title: 'Your top interests', detail: `Star up to ${getOnboardingSettings().maxTopInterests} that matter most when you travel. Your places are ranked around them.` } : undefined }); return; }
-      if (next === 'when') { setMoment({ from: 10, to: 30, ms: 4800, lines: [`Cross-referencing ${data.destinations.length} destinations…`, 'Lining them up with your interests…'], then: next }); return; }
+      // The first moment pauses and says what comes next (owner, 29 Nov 2026; wording 30 Nov: "NEXT UP / Pick Your TOP Interests", no line under it).
+      if (screen === 'love') { setMoment({ from: 0, to: 10, ms: 3400, lines: [`Reading your ${n} interest${n === 1 ? '' : 's'}…`, 'Building your interest signature…'], then: next, next: next === 'rank' ? { title: 'Pick Your TOP Interests' } : undefined }); return; }
+      if (next === 'when') { setMoment({ from: 10, to: 30, ms: 4800, lines: ['Saving your interests to your Travel DNA profile…', 'Saving your interests to your Travel DNA profile…'], then: next }); return; } // wording: owner, 30 Nov 2026
     }
     go(next);
   }

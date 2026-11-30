@@ -37,7 +37,8 @@ const WEATHER_HINT = 'Daily highs: Cold under 50°F · Cool 50 to 69 · Warm 70 
  */
 export function EssentialsScreen({ who, bands, continents, placeTypes, peak, last, onBand, onPeak, onWho, onContinents, onPlaceTypes, careProps, onContinue }: { who: string[]; bands: Bands; continents: RegionKey[]; placeTypes: string[]; peak: number; last: boolean; onBand: (dim: string, band: string) => void; onPeak: (step: number) => void; onWho: (k: string) => void; onContinents: (next: RegionKey[]) => void; onPlaceTypes: (next: string[]) => void; careProps: CareHandlers; onContinue: () => void }) {
   const unitText = useUnitText();
-  const [open, setOpen] = useState<string[]>(['budget', 'weather']);
+  // Where in the world and What kind of place also start open (owner, 30 Nov 2026).
+  const [open, setOpen] = useState<string[]>(['budget', 'weather', 'where', 'kind']);
   const toggle = (k: string) => setOpen((o) => (o.includes(k) ? o.filter((x) => x !== k) : [...o, k]));
   const bandRow = (dim: 'budget' | 'weather') => {
     const d = bandDims().find((x) => x.key === dim)!;

@@ -30,12 +30,13 @@ export function WhenScreen({ month, week, length, loc, windowMode, onMonth, onWe
           </div>
         </div>
         <div className="ob2-card2">
-          <h3>How long?</h3>
-          <p className="ob2-sub small">Optional. Places far from home rank lower when the flights would eat most of a short trip.</p>
+          {/* "Optional" as a pill beside the heading, easier to see than the start of the sentence (owner, 30 Nov 2026). */}
+          <h3 className="ob2-hopt">How long? <span className="ob2-opt">Optional</span></h3>
+          <p className="ob2-sub small">Places far from home rank lower when the flights would eat most of a short trip.</p>
           <LengthPicker value={length} onChange={onLength} variant="ob2" />
           <div className="ob2-flyfrom">
-            <h4>Flying from</h4>
-            <p className="ob2-sub small">So we can tell which places are a long flight for the time you have. Optional.</p>
+            <h4 className="ob2-hopt">Flying from <span className="ob2-opt">Optional</span></h4>
+            <p className="ob2-sub small">So we can tell which places are a long flight for the time you have.</p>
             <HomeLocation {...loc} />
           </div>
         </div>

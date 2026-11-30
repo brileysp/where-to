@@ -94,7 +94,7 @@
 .ob2-tray { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px; color: var(--text-dim); }
 .ob2-tray b { color: var(--text); }
 .ob2-tray span { letter-spacing: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.ob2-rows { display: flex; flex-direction: column; gap: 8px; }
+.ob2-rows { display: flex; flex-direction: column; gap: 8px; overflow-anchor: none; } /* no browser scroll anchoring: RankScreen scrolls to a starred row itself */
 .ob2-rk { display: flex; flex-direction: column; align-items: stretch; background: var(--bg-card); border: 1.5px solid var(--border); border-radius: 12px; overflow: hidden; }
 .ob2-rk.on { border-color: var(--accent); background: var(--accent-soft); }
 .ob2-rk.top { min-height: 104px; }
@@ -678,7 +678,14 @@ html:has(.ob2), body:has(.ob2) { overflow-x: clip; }
 .gm-next small { font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
 .gm-next b { font-size: 18px; color: var(--text); }
 .gm-next .ob2-btn { color: var(--text); } /* same ink as the other big buttons */
-.gm-next span { font-size: 14px; color: var(--text-dim); line-height: 1.35; margin-bottom: 10px; }
+.gm-next span { font-size: 14px; color: var(--text-dim); line-height: 1.35; }
+.gm-next .ob2-btn { margin-top: 12px; }
+.gm-status:has(.gm-one) { height: auto; width: 300px; }
+.gm-status .gm-one { position: static; display: block; opacity: 1; animation: none; line-height: 1.35; }
 
 /* A pull-down on a phone must not refresh the page in the middle of onboarding (owner, 29 Nov 2026). */
 html:has(.ob2), body:has(.ob2) { overscroll-behavior-y: none; }
+
+/* "Optional" pill beside a heading (owner, 30 Nov 2026). */
+.ob2-hopt { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.ob2-opt { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 2px 8px; line-height: 1.5; }
