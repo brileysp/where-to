@@ -6,8 +6,7 @@ import type { InterestFactors, PlaceAdjust, SelectedBands, SelectedStyles } from
 import { CARE_NOTE_KEY } from '@/lib/onboarding/care-match';
 import type { PlaceNote } from '@/lib/onboarding/live-factors';
 import { topInterestChips } from '@/lib/scoring/breakdown';
-import { matchAdjustments } from '@/lib/scoring/matchExplainer';
-import type { MatchAdjustment } from '@/lib/scoring/matchExplainer';
+import { lowerReasons } from '@/lib/scoring/matchExplainer';
 import { isSliderNA } from '@/lib/scoring/destinations';
 import type { ScoredDestination } from '@/lib/scoring/types';
 import { InterestChip, shortInterestLabel } from './InterestChip';
@@ -26,15 +25,6 @@ const REVEAL_TOP_CHIP_MS = 500;
 const REVEAL_SCORES_MS = 760;
 const REVEAL_CONTENT_MS = 810;
 type RevealStage = 0 | 1 | 2 | 3;
-
-/** Lowercases a reason's leading letter so it reads as a clause: "Pricier than you want" -> "pricier than you want". */
-function lowerFirst(s: string): string {
-  return s.length ? s.charAt(0).toLowerCase() + s.slice(1) : s;
-}
-
-function joinReasons(reasons: MatchAdjustment[]): string {
-  return reasons.map((r) => lowerFirst(r.label)).join(' and ');
-}
 
 /**
  * "For You" tab. A chip per top interest, led by "My Interests" — selected by default, matching
@@ -223,10 +213,8 @@ function DnaDetail({
   const months = Array.from({ length: 12 }, (_, i) => adjustedScoreForMonth(dest, weights, i, bands, selectedStyles, factors, adjust, searchIdx));
   const score = months[previewIdx];
   const quality = matchLabel(score);
-  const badReasons = matchAdjustments(dest, previewIdx, bands).filter((a) => a.tone === 'bad');
-
-  // Said only when something lowered the score (owner pick, 22 Nov 2026); otherwise the summary line below says it all.
-  const lowered = badReasons.length > 0 ? `Adjusted lower because it’s ${joinReasons(badReasons)}.` : null;
+  // Said only when something lowered the score (owner pick, 22 Nov 2026). Plain short reasons, here on the place page only, never on list cards (owner, 2 Dec 2026).
+  const reasons = lowerReasons(dest, previewIdx, bands, adjust?.peakGain ?? 0, adjust?.tripReasons);
 
   return (
     <div className="interest-detail">
@@ -256,7 +244,14 @@ function DnaDetail({
         <b className={`score-${quality.cls}`}>{quality.text}</b>
         <span className="dna-summary-month">{MONTH_NAMES[previewIdx]}</span>
       </div>
-      {lowered && <p className="dna-sentence">{lowered}</p>}
+      {reasons.length > 0 && (
+        <div className="dna-lower">
+          <span className="dna-lower-hd">Scored lower:</span>
+          {reasons.map((r) => (
+            <span key={r} className="dna-lower-chip">{r}</span>
+          ))}
+        </div>
+      )}
       <MatchRows dest={dest} weights={weights} selectedStyles={selectedStyles} factors={factors} notes={notes} emojiOverrides={emojiOverrides} previewIdx={previewIdx} />
     </div>
   );

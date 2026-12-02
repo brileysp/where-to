@@ -39,7 +39,7 @@ import { peakGain } from '@/lib/onboarding/peak';
 import { careMatch } from '@/lib/onboarding/care-match';
 import { TripSheet, monthShort, originOf, tripSetCount } from '../live/TripSheet';
 import { tripSummary } from '@/lib/onboarding/trips';
-import { TRIP_LENGTHS } from '@/lib/onboarding/trip-length';
+import { TRIP_LENGTHS, farForLabel } from '@/lib/onboarding/trip-length';
 import { REGION_LABELS } from '@/lib/onboarding/regions';
 import type { TripsApi } from '../live/useTrips';
 import { Sheet } from '../Sheet';
@@ -709,7 +709,7 @@ export function ShortlistScreen(p: ShortlistProps) {
           bands={p.bands}
           selectedStyles={{}}
           factors={match.factors}
-          adjust={{ peakGain: p.month == null ? 0 : seasonGain, bandKeep: data.matchSettings.keepIfBandMissed, placeFactor: placeFactors[openEntry.d.id] ?? 1, shares: p.month == null ? undefined : shares }}
+          adjust={{ peakGain: p.month == null ? 0 : seasonGain, bandKeep: data.matchSettings.keepIfBandMissed, placeFactor: placeFactors[openEntry.d.id] ?? 1, shares: p.month == null ? undefined : shares, tripReasons: p.length && adjust.factors[openEntry.d.id] != null ? [farForLabel(p.length)] : [] }}
           notes={match.notes[openEntry.d.id]}
           interestKeys={myInterestKeys}
           month={p.month == null ? new Date().getMonth() + 1 : p.month + 1}

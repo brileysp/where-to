@@ -21,6 +21,9 @@ export const TRIP_LENGTHS: TripLengthChoice[] = [
   { key: '3w', label: '3+ weeks', sub: '', days: 21 },
 ];
 
+/** The place-page reason when the flight is long for the trip (owner, 2 Dec 2026: "far for a long weekend", "far for a week"). */
+const FAR_FOR: Record<TripLength, string> = { wk: 'Far for a long weekend', '1w': 'Far for a week', '2w': 'Far for two weeks', '3w': 'Far for three weeks' };
+export const farForLabel = (len: TripLength): string => FAR_FOR[len];
 export const isTripLength = (v: unknown): v is TripLength => TRIP_LENGTHS.some((l) => l.key === v);
 export const daysFor = (len: TripLength | null | undefined): number | null => TRIP_LENGTHS.find((l) => l.key === len)?.days ?? null;
 
