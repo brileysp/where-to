@@ -65,7 +65,7 @@ export const SLIDERS: Slider[] = [
   { key: 'adventureSports', label: 'Adventure Sports', icon: '🪂', group: 'Sports & Recreation', formula: 'hiking', audienceTier: 'enthusiast' },
   { key: 'golf', label: 'Golf', icon: '⛳', group: 'Sports & Recreation', formula: 'hiking', audienceTier: 'enthusiast' },
   { key: 'fishing', label: 'Fishing', icon: '🎣', group: 'Sports & Recreation', formula: 'hiking', audienceTier: 'enthusiast' },
-  { key: 'horsebackRiding', label: 'Horseback Riding', icon: '🐴', group: 'Sports & Recreation', formula: 'hiking', audienceTier: 'specialist' },
+  { key: 'horsebackRiding', label: 'Horseback Riding', icon: '🐴', group: 'Sports & Recreation', formula: 'hiking', audienceTier: 'specialist', hidden: true }, // hidden from the picker, data kept (owner, 2 Dec 2026)
   // Hidden 21 Nov 2026 (owner): it was already on the fence, and hiding it leaves an even number in every section of the picker (10, 14, 12, 10).
   { key: 'trailRunning', label: 'Trail Running', icon: '🏃', group: 'Sports & Recreation', formula: 'hiking', audienceTier: 'specialist', hidden: true },
   // Culture & Discovery
@@ -79,7 +79,7 @@ export const SLIDERS: Slider[] = [
   // the tier's own test ("how many people decide where to travel based, at
   // least partly, on this?") Barcelona, Rome, Venice and Chicago answer it.
   { key: 'architecture', label: 'Architecture', icon: '🏛️', group: 'Culture & Discovery', formula: 'culture', audienceTier: 'iconic' },
-  { key: 'cityExploration', label: 'Local Culture & City Exploration', icon: '🛵', group: 'Culture & Discovery', formula: 'culture', audienceTier: 'iconic' },
+  { key: 'cityExploration', label: 'Local Culture & City Exploration', icon: '🛵', group: 'Culture & Discovery', formula: 'culture', audienceTier: 'iconic', hidden: true }, // hidden from the picker, data kept: "What kind of place: City" and the sharper culture tiles cover it (owner, 2 Dec 2026)
   // 30 Nov 2026 (owner): Traditional Arts & Crafts merged into this one, renamed from Indigenous Cultures. Key kept so saved data still reads.
   { key: 'indigenousCultures', label: 'Living Cultures & Crafts', icon: '🪶', group: 'Culture & Discovery', formula: 'culture', audienceTier: 'specialist' },
   { key: 'religiousSites', label: 'Religious & Spiritual Sites', icon: '🕌', group: 'Culture & Discovery', formula: 'culture', audienceTier: 'popular' },

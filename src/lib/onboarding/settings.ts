@@ -51,7 +51,7 @@ export const DEFAULT_ONBOARDING_SETTINGS: OnboardingSettings = {
   primaryInterests: {
     'Nature & Wildlife': ['scenicLandscapes', 'wildlifeViewing', 'safari', 'whaleWatching', 'campingBackcountry', 'stargazing', 'birding', 'auroraChasing'],
     'Sports & Recreation': ['hiking', 'skiingSnowboarding', 'cyclingRoad', 'surfing', 'diving', 'golf', 'fishing', 'sailing'],
-    'Culture & Discovery': ['historyArchaeology', 'architecture', 'cityExploration', 'streetFood', 'museumsArt', 'fineDining', 'festivals', 'wineSpirits'],
+    'Culture & Discovery': ['historyArchaeology', 'architecture', 'streetFood', 'museumsArt', 'fineDining', 'festivals', 'wineSpirits', 'religiousSites'], // cityExploration hidden 2 Dec 2026
     'Relaxation & Leisure': ['beachesSwimming', 'sunbathing', 'luxuryHotels', 'nightlife', 'shopping', 'spaWellness', 'hotSprings', 'yogaRetreats'],
   },
   flightHourLimits: [0, 4, 8, 12],

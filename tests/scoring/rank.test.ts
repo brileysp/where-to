@@ -811,7 +811,7 @@ describe('effectiveWeights — relative noise floor', () => {
   });
 
   it('leaves a traveller who weights many interests about equally untouched', () => {
-    const stated = { museumsArt: 8, architecture: 8, cityExploration: 7, fineDining: 6 };
+    const stated = { museumsArt: 8, architecture: 8, streetFood: 7, fineDining: 6 };
     expect(effectiveWeights(stated)).toEqual(stated);
   });
 
