@@ -730,3 +730,18 @@ html:has(.ob2), body:has(.ob2) { overscroll-behavior-y: none; }
 .ob2 .ob2-lnt.on { border-color: var(--accent); background: var(--accent-soft); }
 .ob2 .ob2-lnt.on b { color: var(--accent); }
 .ob2 .ob2-lcap { font-size: 12px; color: var(--text-faint); text-align: center; margin: 6px 0 0; min-height: 1.2em; }
+/* Step marker in the back-arrow row, replacing the progress bar (owner, 2 Dec 2026, compact Option A). */
+.ob2 .ob2-back-space { width: 28px; flex: none; }
+.ob2 .ob2-chap { flex: 1; display: flex; align-items: center; justify-content: center; gap: 0; font-size: 12px; font-weight: 600; color: var(--text-faint); white-space: nowrap; min-width: 0; }
+.ob2 .ob2-chap-part { display: inline-flex; align-items: center; }
+.ob2 .ob2-chap-sep { width: 16px; height: 1.5px; margin: 0 8px; background: var(--border); }
+.ob2 .ob2-chap-ch { display: inline-flex; align-items: center; gap: 5px; }
+.ob2 .ob2-chap-ch b { width: 17px; height: 17px; border-radius: 50%; display: inline-grid; place-items: center; font-size: 10px; border: 1.5px solid var(--border); color: var(--text-faint); }
+.ob2 .ob2-chap-ch.on { color: var(--accent); }
+.ob2 .ob2-chap-ch.on b { background: var(--accent); border-color: var(--accent); color: var(--ob-on-accent, #fff); }
+.ob2 .ob2-chap-ch.done { color: #4c8a5a; }
+.ob2 .ob2-chap-ch.done b { background: #4c8a5a; border-color: #4c8a5a; color: #fff; }
+.ob2 .ob2-chap-dots { display: inline-flex; gap: 3px; margin-left: 1px; }
+.ob2 .ob2-chap-dots i { width: 5px; height: 5px; border-radius: 50%; background: var(--border); }
+.ob2 .ob2-chap-ch.on .ob2-chap-dots i.d { background: var(--accent); }
+.ob2 .ob2-chap-ch.done .ob2-chap-dots i { background: #4c8a5a; }

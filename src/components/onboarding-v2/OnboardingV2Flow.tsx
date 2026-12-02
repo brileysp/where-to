@@ -14,7 +14,7 @@ import { startingInterests } from '@/lib/onboarding/vibe-interests';
 import { DEFAULT_PEAK } from '@/lib/onboarding/peak';
 import type { FlowData } from './FlowData';
 import './onboarding-v2.css';
-import { backTarget, buildPath, chooseDoor, emptyDoors, nextScreen, progressPercent, type DoorKey, type Doors, type FlowMode, type ScreenId } from '@/lib/onboarding/path';
+import { backTarget, buildPath, chapterMarks, chooseDoor, emptyDoors, nextScreen, type DoorKey, type Doors, type FlowMode, type ScreenId } from '@/lib/onboarding/path';
 import { getOnboardingSettings } from '@/lib/onboarding/settings';
 import { pickerGroups, setInterestEmojiOverrides } from '@/lib/onboarding/interests';
 import { orderedByLevel, setLevel, togglePick, toggleSpecific, toggleTop, type Levels } from '@/lib/onboarding/levels';
@@ -580,7 +580,7 @@ export function OnboardingV2Flow({ data, entry }: { data: FlowData; entry: FlowE
   return (
     <div className="ob2">
       <div className="ob2-phone">
-        {!moment && screen !== 'results' && screen !== 'dnasum' && screen !== 'welcome' && <TopBar onBack={hasBack ? onBack : undefined} percent={progressPercent(mode, doors, screen)} />}
+        {!moment && screen !== 'results' && screen !== 'dnasum' && screen !== 'welcome' && <TopBar onBack={hasBack ? onBack : undefined} chapters={chapterMarks(mode, doors, screen)} />}
         {mode === 'dna' && <div className="ob2-mb">Building your Travel DNA · no trip needed · about a minute</div>}
         {moment ? (
           <GlobeMoment

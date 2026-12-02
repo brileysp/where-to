@@ -104,3 +104,24 @@ describe('the shortlist teaser lock', () => {
     expect(answerMessage({ answered: 12, locked: false, mover: null })).toBe('Saved. The order held.');
   });
 });
+
+import { chapterMarks } from '@/lib/onboarding/path';
+
+describe('chapter marker (owner, 2 Dec 2026: two parts instead of a progress bar)', () => {
+  const love = { ...emptyDoors(), love: true, flex: true };
+  const brief = (m: ReturnType<typeof chapterMarks>) => m.map((c) => `${c.label}:${c.state}:${c.filled}/${c.dots}`).join(' ');
+  it('lights nothing on the first screen and the intro page', () => {
+    expect(brief(chapterMarks('trip', emptyDoors(), 'door'))).toBe('You:todo:0/2 This trip:todo:0/2');
+    expect(brief(chapterMarks('trip', love, 'intro'))).toBe('You:todo:0/2 This trip:todo:0/2');
+  });
+  it('fills a dot per screen and ticks a finished part', () => {
+    expect(brief(chapterMarks('trip', love, 'love'))).toBe('You:on:1/2 This trip:todo:0/2');
+    expect(brief(chapterMarks('trip', love, 'rank'))).toBe('You:on:2/2 This trip:todo:0/2');
+    expect(brief(chapterMarks('trip', love, 'when'))).toBe('You:done:2/2 This trip:on:1/2');
+    expect(brief(chapterMarks('trip', love, 'essentials'))).toBe('You:done:2/2 This trip:on:2/2');
+  });
+  it('shows only the part a path has', () => {
+    expect(brief(chapterMarks('trip', { ...emptyDoors(), open: true, window: true }, 'when'))).toBe('This trip:on:1/3');
+    expect(brief(chapterMarks('dna', emptyDoors(), 'rank'))).toBe('You:on:2/4');
+  });
+});

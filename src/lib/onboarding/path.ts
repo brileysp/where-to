@@ -99,3 +99,37 @@ export function progressPercent(mode: FlowMode, doors: Doors, current: ScreenId)
   if (i < 0) return 100;
   return Math.round(((i + 1) / p.length) * 100);
 }
+
+export interface ChapterMark {
+  /** "You" (your interests, the Travel DNA) or "This trip". */
+  label: string;
+  /** 'done' shows a green tick, 'on' is the part you are in, 'todo' is still ahead. */
+  state: 'done' | 'on' | 'todo';
+  /** One dot per screen in the part; `filled` of them are reached. */
+  dots: number;
+  filled: number;
+}
+
+const YOU_SCREENS: ScreenId[] = ['love', 'rank', 'dnabasics', 'cards'];
+const TRIP_SCREENS: ScreenId[] = ['when', 'essentials', 'vibes'];
+
+/**
+ * The step marker that replaces the progress bar (owner, 2 Dec 2026, compact Option A): the two parts the intro page promises, "1 You" then
+ * "2 This trip", with a dot per screen inside each. The first screen and the intro page light nothing yet. A path that has only one of the parts
+ * (a trip started from "Just show me ideas", or the Travel DNA path) shows only that part.
+ */
+export function chapterMarks(mode: FlowMode, doors: Doors, current: ScreenId): ChapterMark[] {
+  // On the first screen the answers are not in yet: show the usual two parts until they are.
+  const guess = current === 'door' ? { ...doors, love: doors.love || !doors.open, flex: doors.flex || !doors.window } : doors;
+  const path = buildPath(mode, guess);
+  const parts = [
+    { label: 'You', screens: path.filter((s) => YOU_SCREENS.includes(s)) },
+    { label: 'This trip', screens: path.filter((s) => TRIP_SCREENS.includes(s)) },
+  ].filter((p) => p.screens.length > 0);
+  const at = path.indexOf(current);
+  return parts.map((p) => {
+    const reached = p.screens.filter((s) => at >= 0 && path.indexOf(s) <= at).length;
+    const state: ChapterMark['state'] = reached === 0 ? 'todo' : reached === p.screens.length && !p.screens.includes(current) ? 'done' : 'on';
+    return { label: p.label, state, dots: p.screens.length, filled: reached };
+  });
+}
