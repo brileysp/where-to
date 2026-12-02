@@ -254,6 +254,8 @@ export const QUESTION_FIT_RULES: Record<string, QuestionFitRule> = {
   // Moved from Traditional Arts & Crafts when the two merged (30 Nov 2026): "Watch, or make?", reading the craft facts now kept with this interest.
   'indigenousCultures.q4': R(null, all(kHas('craftWorkshops', 'true'), kHas('courseLengths', 'short', 'multiDay', 'apprenticeship')), all(kHas('craftWorkshops', 'true'), kHas('courseLengths', 'multiDay', 'apprenticeship')), all(kHas('craftWorkshops', 'true'), kHas('courseLengths', 'apprenticeship'))),
   'indigenousCultures.q3': R(within('reachDistance', REACH, 'near'), within('reachDistance', REACH, 'day'), within('reachDistance', REACH, 'remote')),
+  // Moved from Traditional Arts & Crafts with the Craft markets chip (owner, 2 Dec 2026): "Will you buy to take home?", the same rule as before.
+  'indigenousCultures.q5': R(null, null, atLeast(6, 'seriousPieces')),
   // ---- Yoga Retreats ---- (28 Oct 2026; every list column is hand-researched, a blank list is unknown and asks nothing)
   'yogaRetreats.q1': R(has('practiceLevels', 'beginner'), has('practiceLevels', 'regular'), has('practiceLevels', 'teacher')),
   'yogaRetreats.q2': R(has('retreatStructure', 'full'), has('retreatStructure', 'balanced'), has('retreatStructure', 'free')),
@@ -407,6 +409,7 @@ export const PROPOSED_MISS_MESSAGES: Record<string, string> = {
   'indigenousCultures.q2': 'Not the stay you want',
   'indigenousCultures.q3': 'Further than you want to go',
   'indigenousCultures.q4': 'No course that long',
+  'indigenousCultures.q5': 'Hard to ship home',
   'yogaRetreats.q1': 'Not for your level',
   'yogaRetreats.q2': 'Not the structure you want',
   'yogaRetreats.q3': 'Not the style you want',

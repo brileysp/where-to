@@ -1,0 +1,345 @@
+{
+ "note": "Before the four Living Cultures chips (scripts/living-cultures-chips-dec02.ts).",
+ "chips": [
+  {
+   "interestKey": "indigenousCultures",
+   "chipKey": "indigenous-led-tours",
+   "label": "Indigenous-led tours",
+   "sortOrder": 2,
+   "status": "live",
+   "drivers": [
+    {
+     "column": "indigenousLed"
+    }
+   ],
+   "needsColumn": "",
+   "approvedBy": "brileysp@gmail.com (picked on the proposals page 20 Oct 2026; recorded by Claude)",
+   "approvedAt": "2026-10-20T04:00:00.000Z",
+   "updatedBy": "claude-sonnet-5@system",
+   "updatedAt": "2026-10-29T05:24:16.567Z"
+  },
+  {
+   "interestKey": "indigenousCultures",
+   "chipKey": "homestays",
+   "label": "Homestays",
+   "sortOrder": 3,
+   "status": "live",
+   "drivers": [
+    {
+     "column": "communityHomestay"
+    }
+   ],
+   "needsColumn": "",
+   "approvedBy": "brileysp@gmail.com (picked on the proposals page 20 Oct 2026; recorded by Claude)",
+   "approvedAt": "2026-10-20T04:00:00.000Z",
+   "updatedBy": "claude-sonnet-5@system",
+   "updatedAt": "2026-10-29T05:24:17.212Z"
+  },
+  {
+   "interestKey": "indigenousCultures",
+   "chipKey": "living-traditions-and-ceremonies",
+   "label": "Living traditions and ceremonies",
+   "sortOrder": 1,
+   "status": "draft",
+   "drivers": [],
+   "needsColumn": "New column: Rating",
+   "approvedBy": "brileysp@gmail.com (picked on the proposals page 20 Oct 2026; recorded by Claude)",
+   "approvedAt": "2026-10-20T04:00:00.000Z",
+   "updatedBy": "Claude (proposed set, 17 Oct 2026)",
+   "updatedAt": "2026-10-17T21:29:06.903Z"
+  }
+ ],
+ "questions": [
+  {
+   "interestKey": "indigenousCultures",
+   "questionKey": "q4",
+   "sortOrder": 4,
+   "text": "Watch, or make?",
+   "options": [
+    "Watch artisans",
+    "A short workshop (1 to 2 hours)",
+    "A multi-day course",
+    "An apprenticeship"
+   ],
+   "maxPicks": 1,
+   "kind": "lean",
+   "columns": [],
+   "note": "craftWorkshops column",
+   "missMessage": "No course that long",
+   "fitRule": {
+    "answers": [
+     null,
+     {
+      "mode": "all",
+      "checks": [
+       {
+        "type": "has",
+        "column": "craftWorkshops",
+        "options": [
+         "true"
+        ]
+       },
+       {
+        "type": "has",
+        "column": "courseLengths",
+        "options": [
+         "short",
+         "multiDay",
+         "apprenticeship"
+        ]
+       }
+      ]
+     },
+     {
+      "mode": "all",
+      "checks": [
+       {
+        "type": "has",
+        "column": "craftWorkshops",
+        "options": [
+         "true"
+        ]
+       },
+       {
+        "type": "has",
+        "column": "courseLengths",
+        "options": [
+         "multiDay",
+         "apprenticeship"
+        ]
+       }
+      ]
+     },
+     {
+      "mode": "all",
+      "checks": [
+       {
+        "type": "has",
+        "column": "craftWorkshops",
+        "options": [
+         "true"
+        ]
+       },
+       {
+        "type": "has",
+        "column": "courseLengths",
+        "options": [
+         "apprenticeship"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "approvedBy": "brileysp@gmail.com (picked on the proposals page, 20-21 Oct 2026; recorded by Claude)",
+   "approvedAt": "2026-10-21T01:21:52.700Z",
+   "updatedBy": "merge-living-cultures-nov30",
+   "updatedAt": "2026-11-30T03:03:23.062Z"
+  },
+  {
+   "interestKey": "indigenousCultures",
+   "questionKey": "q1",
+   "sortOrder": 1,
+   "text": "How deep an exchange do you want?",
+   "options": [
+    "Watch a performance",
+    "A visit and conversation",
+    "A day living alongside"
+   ],
+   "maxPicks": 1,
+   "kind": "lean",
+   "columns": [],
+   "note": "New column: depth of exchange available",
+   "missMessage": "Not the exchange you want",
+   "fitRule": {
+    "answers": [
+     {
+      "mode": "all",
+      "checks": [
+       {
+        "type": "has",
+        "column": "exchangeDepth",
+        "options": [
+         "watch",
+         "conversation",
+         "living"
+        ]
+       }
+      ]
+     },
+     {
+      "mode": "all",
+      "checks": [
+       {
+        "type": "has",
+        "column": "exchangeDepth",
+        "options": [
+         "conversation",
+         "living"
+        ]
+       }
+      ]
+     },
+     {
+      "mode": "all",
+      "checks": [
+       {
+        "type": "has",
+        "column": "exchangeDepth",
+        "options": [
+         "living"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "approvedBy": "brileysp@gmail.com (picked on the proposals page, 20-21 Oct 2026; recorded by Claude)",
+   "approvedAt": "2026-10-21T01:20:09.795Z",
+   "updatedBy": "Claude (owner picks, 21 Oct 2026)",
+   "updatedAt": "2026-10-21T03:58:17.314Z"
+  },
+  {
+   "interestKey": "indigenousCultures",
+   "questionKey": "q2",
+   "sortOrder": 2,
+   "text": "How basic a stay is fine?",
+   "options": [
+    "A comfortable hotel",
+    "A simple guesthouse",
+    "Rustic and shared"
+   ],
+   "maxPicks": 1,
+   "kind": "limit",
+   "columns": [],
+   "note": "New column: community lodging standards",
+   "missMessage": "Not the stay you want",
+   "fitRule": {
+    "answers": [
+     {
+      "mode": "all",
+      "checks": [
+       {
+        "type": "has",
+        "column": "stayStandard",
+        "options": [
+         "hotel"
+        ]
+       }
+      ]
+     },
+     {
+      "mode": "all",
+      "checks": [
+       {
+        "type": "has",
+        "column": "stayStandard",
+        "options": [
+         "hotel",
+         "guesthouse"
+        ]
+       }
+      ]
+     },
+     {
+      "mode": "all",
+      "checks": [
+       {
+        "type": "has",
+        "column": "stayStandard",
+        "options": [
+         "hotel",
+         "guesthouse",
+         "rustic"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "approvedBy": "brileysp@gmail.com (picked on the proposals page, 20-21 Oct 2026; recorded by Claude)",
+   "approvedAt": "2026-10-21T01:20:16.204Z",
+   "updatedBy": "Claude (owner picks, 21 Oct 2026)",
+   "updatedAt": "2026-10-21T03:58:17.314Z"
+  },
+  {
+   "interestKey": "indigenousCultures",
+   "questionKey": "q3",
+   "sortOrder": 3,
+   "text": "How far will you travel to reach it?",
+   "options": [
+    "Near a city",
+    "A day of travel",
+    "Remote, a few days"
+   ],
+   "maxPicks": 1,
+   "kind": "lean",
+   "columns": [],
+   "note": "New column: remoteness",
+   "missMessage": "Further than you want to go",
+   "fitRule": {
+    "answers": [
+     {
+      "mode": "all",
+      "checks": [
+       {
+        "type": "within",
+        "order": [
+         "near",
+         "day",
+         "remote"
+        ],
+        "column": "reachDistance",
+        "allowed": "near"
+       }
+      ]
+     },
+     {
+      "mode": "all",
+      "checks": [
+       {
+        "type": "within",
+        "order": [
+         "near",
+         "day",
+         "remote"
+        ],
+        "column": "reachDistance",
+        "allowed": "day"
+       }
+      ]
+     },
+     {
+      "mode": "all",
+      "checks": [
+       {
+        "type": "within",
+        "order": [
+         "near",
+         "day",
+         "remote"
+        ],
+        "column": "reachDistance",
+        "allowed": "remote"
+       }
+      ]
+     }
+    ]
+   },
+   "approvedBy": "brileysp@gmail.com (picked on the proposals page, 20-21 Oct 2026; recorded by Claude)",
+   "approvedAt": "2026-10-21T01:20:33.480Z",
+   "updatedBy": "Claude (owner picks, 21 Oct 2026)",
+   "updatedAt": "2026-10-21T03:58:17.314Z"
+  }
+ ],
+ "questionChips": [
+  {
+   "interestKey": "indigenousCultures",
+   "questionKey": "q2",
+   "chipKey": "homestays",
+   "suggested": false,
+   "createdBy": "Claude (suggested, 21 Oct 2026)",
+   "createdAt": "2026-10-21T04:50:51.779Z"
+  }
+ ]
+}
