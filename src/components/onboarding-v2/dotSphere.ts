@@ -207,7 +207,7 @@ export class DotSphere {
     const cw = Math.max(1, Math.round(canvas.clientWidth * dpr)), ch = Math.max(1, Math.round(canvas.clientHeight * dpr));
     if (canvas.width !== cw || canvas.height !== ch) { canvas.width = cw; canvas.height = ch; }
     const W = canvas.width, H = canvas.height;
-    const R = Math.min(canvas.clientWidth * 0.25, 105) * dpr;
+    const R = Math.min(canvas.clientWidth * 0.25, canvas.clientHeight * 0.42, 105) * dpr; // a short canvas (the intro on a phone) gets a smaller globe
     ctx.clearRect(0, 0, W, H);
     const cx = W / 2, cy = H * this.centerY;
     this.spin += dt * this.spinSpeed * 0.18;
