@@ -18,7 +18,7 @@ export function WhenScreen({ month, week, length, loc, windowMode, onMonth, onWe
     <>
       <div className="ob2-scr">
         <h2>When are you going?</h2>
-        <p className="ob2-sub">{windowMode ? 'Pick the month and how long, then the week you start.' : 'Just pick a month.'}</p>
+        {windowMode && <p className="ob2-sub">Pick the month and how long, then the week you start.</p>}
         <div className="ob2-card2">
           <h3>When?</h3>
           <div className="ob2-mgrid">

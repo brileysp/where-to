@@ -62,7 +62,6 @@ export function EssentialsScreen({ who, bands, continents, placeTypes, peak, las
     <>
       <div className="ob2-scr">
         <h2>The basics</h2>
-        <p className="ob2-sub">A few taps. Your shortlist appears right after.</p>
         {bandRow('budget')}
         {bandRow('weather')}
         <SummaryRow title="Where in the world" value={continentsText(continents)} short={allRegions(continents) ? undefined : `${continents.length} of ${REGION_KEYS.length}`} set={!allRegions(continents)} open={open.includes('where')} onToggle={() => toggle('where')}>

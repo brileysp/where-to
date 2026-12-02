@@ -719,3 +719,6 @@ html:has(.ob2), body:has(.ob2) { overscroll-behavior-y: none; }
 .ob2 .lq-btn { min-height: 42px; min-width: 96px; padding: 0 18px; border-radius: 12px; border: 1.5px solid var(--accent); background: var(--accent); color: var(--ob-on-accent); font-size: 15px; font-weight: 700; cursor: pointer; }
 .ob2 .lq-btn.ghost { background: var(--bg-card); color: var(--text); border-color: var(--border); }
 .ob2 .lq-btn:disabled { background: var(--bg-card); color: var(--text-faint); border-color: var(--border); cursor: default; }
+
+/* "What do you love to do?": Skip made small and quiet so people do not reach for it (owner, 2 Dec 2026). */
+.ob2 .ob2-lovehd .skip { font-size: 12px; font-weight: 500; color: var(--text-faint); opacity: .75; }
