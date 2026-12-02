@@ -2731,3 +2731,18 @@
 .stamps-map-wait { aspect-ratio: 2.1 / 1; }
 .stamps-pin { cursor: pointer; }
 .stamps-map-sel { margin-top: 6px; font-size: 13px; font-weight: 700; color: var(--text); }
+
+/* Helper tips, style B "Ping" (owner, 2 Dec 2026): rings on the real button, a small dark label, a green check when tapped. Rendered on document.body. */
+.ping-layer { position: fixed; inset: 0; pointer-events: none; z-index: 3000; }
+.ping-ring { position: fixed; border-radius: 999px; pointer-events: none; box-shadow: 0 0 0 2px #c4673a; }
+.ping-ring i { position: absolute; inset: 0; border-radius: inherit; border: 2px solid #c4673a; animation: ping-out 1.6s ease-out infinite; }
+.ping-ring i + i { animation-delay: .8s; }
+.ping-ring.calm i { animation: none; opacity: 0; }
+@keyframes ping-out { from { transform: scale(1); opacity: .7; } to { transform: scale(1.7); opacity: 0; } }
+.ping-label { position: fixed; width: 260px; pointer-events: auto; background: #1f2124; color: #fff; border-radius: 12px; padding: 9px 12px 8px; font: 500 14px/1.35 system-ui, -apple-system, sans-serif; box-shadow: 0 6px 18px rgba(0,0,0,.22); display: flex; flex-direction: column; gap: 3px; animation: ping-in .25s ease both; }
+.ping-label small { font-size: 11px; font-weight: 700; letter-spacing: .04em; color: #f0a77f; text-transform: uppercase; }
+.ping-label button { align-self: flex-end; background: none; border: 0; color: #b9b4ad; font: 600 12px system-ui, sans-serif; padding: 2px 0 0; cursor: pointer; }
+@keyframes ping-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.ping-check { position: fixed; width: 32px; height: 32px; border-radius: 50%; background: #3f8f5a; color: #fff; display: grid; place-items: center; font: 800 17px system-ui, sans-serif; animation: ping-pop .7s cubic-bezier(.2,1.6,.4,1) both; }
+@keyframes ping-pop { 0% { transform: scale(.3); opacity: 0; } 30% { transform: scale(1.15); opacity: 1; } 80% { transform: scale(1); opacity: 1; } 100% { transform: scale(1); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .ping-ring i, .ping-label, .ping-check { animation: none; } }

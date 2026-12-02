@@ -34,7 +34,7 @@ import type { LiveItem } from '@/lib/onboarding/live-questions';
 import { liveMatch, type MatchFitsByInterest } from '@/lib/onboarding/live-factors';
 import { useLiveFlow } from '../live/useLiveFlow';
 import { OPEN_LOCK, QuestionBox } from '../live/QuestionBox';
-import { HowToPopup } from '../live/HowToPopup';
+import { PingTips, type PingStep } from '@/components/results/PingTips';
 import { peakGain } from '@/lib/onboarding/peak';
 import { careMatch } from '@/lib/onboarding/care-match';
 import { TripSheet, monthShort, originOf, tripSetCount } from '../live/TripSheet';
@@ -120,6 +120,13 @@ export interface ShortlistProps {
   onCloseDna?: () => void;
   toast: (msg: string) => void;
 }
+
+/** The list's helper tips (owner, 2 Dec 2026: Ping style, and the list tips stop at the list; the place card has its own). */
+const LIST_TIPS: PingStep[] = [
+  { key: 'sort', selector: '.lq-chipstick .quick-chip-row .ichip:nth-child(2)', text: 'Tap an interest to sort your list by it' },
+  { key: 'search', selector: '.lq-lh .results-icon-btn', text: 'Search for any place by name' },
+  { key: 'mark', selector: '.card-bookmark-btn', text: 'Save a place, or mark where you’ve been' },
+];
 
 export function ShortlistScreen(p: ShortlistProps) {
   const { data, input } = p;
@@ -721,15 +728,7 @@ export function ShortlistScreen(p: ShortlistProps) {
         /></div>
       )}
       {showStamps && <div className="res-scope"><StampsSheet destinations={data.destinations} visited={visited} coords={data.coords} onToggleVisited={(id) => setVisited((v) => ({ ...v, [id]: !v[id] }))} onClose={() => setShowStamps(false)} /></div>}
-      {liveOn && howOpen && (
-        <HowToPopup
-          pool={shownBase.slice(0, 10)}
-          chips={chipSliders.map((x) => ({ key: x.key, emoji: data.emojiOverrides[x.key] ?? x.icon, label: shortInterestLabel(x.label, data.shortNames[x.key]), fullLabel: x.label }))}
-          month={p.month}
-          factors={matchFactors}
-          onClose={closeHow}
-        />
-      )}
+      {liveOn && howOpen && !openId && !showStamps && <PingTips steps={LIST_TIPS} onDone={closeHow} />}
       {liveOn && (
         <div className={`lq-pop${live.pop.on ? ' show' : ''}`} role="status" aria-live="polite">
           {OPEN_LOCK}
