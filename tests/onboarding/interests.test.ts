@@ -32,7 +32,7 @@ describe('the interest picker data', () => {
     // Owner, 30 Nov 2026: "change the name of yoga to just yoga"; Wellness stays only in Spa & Wellness.
     expect(label('yogaRetreats')).toBe('Yoga');
     expect(label('spaWellness')).toBe('Spa & Wellness');
-    expect(label('indigenousCultures')).toBe('Living Cultures & Crafts');
+    expect(label('indigenousCultures')).toBe('Local Traditions & Crafts');
     expect(label('wildflowerBlooms')).toBe('Blooms & Colors');
     expect(label('mountaineering')).toBe('Climbing & Mountaineering');
     expect(label('cyclingRoad')).toBe('Cycling');

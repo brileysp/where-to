@@ -81,7 +81,7 @@ export const SLIDERS: Slider[] = [
   { key: 'architecture', label: 'Architecture', icon: '🏛️', group: 'Culture & Discovery', formula: 'culture', audienceTier: 'iconic' },
   { key: 'cityExploration', label: 'Local Culture & City Exploration', icon: '🛵', group: 'Culture & Discovery', formula: 'culture', audienceTier: 'iconic', hidden: true }, // hidden from the picker, data kept: "What kind of place: City" and the sharper culture tiles cover it (owner, 2 Dec 2026)
   // 30 Nov 2026 (owner): Traditional Arts & Crafts merged into this one, renamed from Indigenous Cultures. Key kept so saved data still reads.
-  { key: 'indigenousCultures', label: 'Living Cultures & Crafts', icon: '🪶', group: 'Culture & Discovery', formula: 'culture', audienceTier: 'specialist' },
+  { key: 'indigenousCultures', label: 'Local Traditions & Crafts', icon: '🪶', group: 'Culture & Discovery', formula: 'culture', audienceTier: 'specialist' },
   { key: 'religiousSites', label: 'Religious & Spiritual Sites', icon: '🕌', group: 'Culture & Discovery', formula: 'culture', audienceTier: 'popular' },
   { key: 'festivals', label: 'Festivals & Live Events', icon: '🎉', group: 'Culture & Discovery', formula: 'culture', audienceTier: 'enthusiast' },
   // Retired 30 Nov 2026: merged into indigenousCultures (Living Cultures & Crafts) by scripts/merge-living-cultures-nov30.ts. Data kept for the record.
