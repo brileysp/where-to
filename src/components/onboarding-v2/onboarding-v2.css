@@ -697,7 +697,7 @@ html:has(.ob2), body:has(.ob2) { overscroll-behavior-y: none; }
 /* On a phone the globe gives way so "First up" is on screen without scrolling (owner, 2 Dec 2026): it takes whatever height the text leaves, between 90 and 250 px. */
 @media (max-height: 860px) {
   .ob2-intro { gap: 10px; padding-top: 0; }
-  .ob2-intro-cv { height: clamp(90px, calc(100svh - 425px), 250px); margin-bottom: -6px; }
+  .ob2-intro-cv { margin-bottom: -6px; } /* height set from the real space left, in IntroScreen */
   .ob2-intro .ob2-steps { gap: 10px; }
   .ob2-intro .ob2-steps li { font-size: 14px; line-height: 1.35; }
   .ob2-intro .ob2-steps li b { font-size: 15.5px; }

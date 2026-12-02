@@ -13,6 +13,24 @@ export const INTRO_DNA_PERCENT = 5;
 
 export function IntroScreen({ onContinue }: { onContinue: () => void }) {
   const cv = useRef<HTMLCanvasElement>(null);
+  const firstUp = useRef<HTMLDivElement>(null);
+  const foot = useRef<HTMLDivElement>(null);
+  // The globe takes only the height left over, measured on the real screen, so "First up" always sits above the button without scrolling (owner,
+  // 2 Dec 2026: a size worked out from the screen height still hid it on her iPhone). Between 70 and 250 px.
+  useEffect(() => {
+    const fit = () => {
+      const c = cv.current, f = firstUp.current, b = foot.current;
+      if (!c || !f || !b) return;
+      const spare = b.getBoundingClientRect().top - f.getBoundingClientRect().bottom - 12;
+      const next = Math.max(70, Math.min(250, Math.round(c.getBoundingClientRect().height + spare)));
+      if (Math.abs(next - c.getBoundingClientRect().height) > 1) c.style.height = `${next}px`;
+    };
+    fit();
+    const again = requestAnimationFrame(fit);
+    window.addEventListener('resize', fit);
+    document.fonts?.ready.then(fit).catch(() => {});
+    return () => { cancelAnimationFrame(again); window.removeEventListener('resize', fit); };
+  }, []);
   // The Travel DNA starts here: the meter counts from 0% to 5% while the first dots fill in, and the next animation picks up at 5% (owner, 30 Nov 2026).
   const [pct, setPct] = useState(0);
   // The same dot globe as the animations, almost empty: the first handful of dots fills in from the bottom, the way the later animations fill it
@@ -57,12 +75,12 @@ export function IntroScreen({ onContinue }: { onContinue: () => void }) {
             <span>We&apos;ll ask about the specific trip you&apos;re thinking about now.</span>
           </li>
         </ol>
-        <div className="ob2-firstup">
+        <div className="ob2-firstup" ref={firstUp}>
           <small>First up</small>
           <b>Pick everything that interests you in a vacation</b>
         </div>
       </div>
-      <div className="ob2-foot">
+      <div className="ob2-foot" ref={foot}>
         <button type="button" className="ob2-btn" onClick={onContinue}>
           Continue
         </button>
