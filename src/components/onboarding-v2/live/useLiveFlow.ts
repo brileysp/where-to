@@ -52,7 +52,7 @@ export function useLiveFlow(a: LiveFlowArgs) {
     // The interests starred as top; a traveler who starred none (or whose interests came from their photos) is asked about their first five.
     const starred = ordered.filter((k) => levels[k] === 'top');
     const top = starred.length ? starred : ordered.filter((k) => setups[k]).slice(0, 5);
-    return { all, keys: all.filter((k) => setups[k]), top, gate: gateItems(top, setups) };
+    return { all, keys: all.filter((k) => setups[k]), top, gate: gateItems(top, setups, subs) };
   });
   const gate = initial.gate;
   const applies = gate.length > 0;

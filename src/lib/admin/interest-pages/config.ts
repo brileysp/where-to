@@ -554,6 +554,17 @@ const CYCLING_ROAD_FACTS: FactDef[] = [
   tick('eBikeRental', 'E-bike rental', 'Tick when a visitor can rent an e-bike (a road or gravel e-bike, not only a city bike). Question 2 reads it.'),
   { key: 'touringSupport', label: 'Touring support', type: 'multi', group: 'practical', options: [{ value: 'guided', label: 'Guided tours with a support van' }, { value: 'luggage', label: 'Self-guided with luggage transfer' }, { value: 'selfSupported', label: 'Fully self-supported riding is practical (services every day)' }], hint: 'Which ways of touring are really available. Question 4 reads it.' },
   { key: 'signatureRides', label: 'Signature rides', type: 'text', group: 'experience', wide: true, hint: 'The two to four rides a trip is built around, with the kind of riding in brackets. Reading only; no question uses it.' },
+  // Added when Mountain Biking merged into Cycling (owner, 2 Dec 2026): the two old scores drive the Road riding and Mountain biking chips, and Mountain
+  // Biking's own columns came across with an "mtb" prefix where a name clashed (e-bike rental). The Mountain Biking evidence line is kept as mtbEvidence.
+  rate('roadRiding', 'Road riding', 'The old Road & Gravel Biking peak score, kept when the two cycling interests merged. Feeds the Road riding chip.'),
+  rate('mtbRiding', 'Mountain biking', 'The old Mountain Biking peak score, kept when the two cycling interests merged. Feeds the Mountain biking chip.'),
+  { key: 'trailGrades', label: 'Trail grades', type: 'multi', group: 'trails', options: [{ value: 'green', label: 'Green: easy' }, { value: 'intermediate', label: 'Intermediate: blue and red' }, { value: 'black', label: 'Black: advanced' }, { value: 'expert', label: 'Expert: big features' }], hint: 'Grades with at least 5 km of trail mapped (OpenStreetMap mtb:scale). The riding-level question (q5) and the technical answer of the trails question (q6) read it.' },
+  rate('easyFlowTrails', 'Easy flow trails', 'Kilometres of green trail mapped (from Mountain Biking): under 20 km gives 2, 20-50 gives 4, 50-150 gives 6, 150-400 gives 8, over 400 gives 10. The trails question (q6) reads it.'),
+  rate('liftServedParks', 'Lift-served bike parks', 'Lifts open to bikes (from Mountain Biking): none 0, 1 gives 4, 2-3 give 6, 4-6 give 8, 7-10 give 9, 11 or more 10; Crankworx hosts are 10. The trails question (q6) reads it.'),
+  rate('bikepackingRoutes', 'Bikepacking routes', 'Mountain-bike routes of 150 km or more (from Mountain Biking). Feeds the Multi-day touring chip and the self-supported answer of q4.'),
+  rate('mtbBikeRental', 'Mountain bike rental', 'Bike rental businesses in the area (from Mountain Biking\'s Bike rental). The shared rental question (q2) reads it.'),
+  rate('mtbEBikeRental', 'E-bike rental businesses', 'Rental businesses that list e-bikes (from Mountain Biking\'s E-bike rental rating). The shared rental question (q2) reads it.'),
+  { key: 'mtbEvidence', label: 'Mountain biking evidence', type: 'text', group: 'draw', wide: true, maxLength: 4000, hint: 'Mountain Biking\'s evidence line, kept when the interests merged.' },
   { key: 'drawSourceChecked', label: 'Source-checked', type: 'bool', group: 'draw', hint: 'Whether these entries were checked against a source.' },
 ];
 

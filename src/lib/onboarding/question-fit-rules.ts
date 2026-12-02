@@ -143,9 +143,12 @@ export const QUESTION_FIT_RULES: Record<string, QuestionFitRule> = {
 
   // ---- Cycling - Road & Gravel ---- (24 Oct 2026; traffic reads the quiet scenic rating, owner approved 23 Oct)
   'cyclingRoad.q1': R(has('rideLevels', 'easy'), has('rideLevels', 'moderate'), has('rideLevels', 'strong'), has('rideLevels', 'racer')),
-  'cyclingRoad.q2': R(within('roadBikeRental', GEAR_RENTAL, 'some'), null, has('eBikeRental', 'true')),
+  // Cycling (Road & Gravel and Mountain Biking merged, owner 2 Dec 2026). q2 is the one shared rental question, opened by every chip.
+  'cyclingRoad.q2': R(within('roadBikeRental', GEAR_RENTAL, 'some'), atLeast(4, 'mtbBikeRental'), any(kHas('eBikeRental', 'true'), kAtLeast(3, 'mtbEBikeRental')), null),
   'cyclingRoad.q3': R(atLeast(7, 'quietScenic'), atLeast(4, 'quietScenic'), null),
-  'cyclingRoad.q4': R(has('touringSupport', 'guided'), has('touringSupport', 'luggage'), has('touringSupport', 'selfSupported')),
+  'cyclingRoad.q4': R(has('touringSupport', 'guided'), has('touringSupport', 'luggage'), any(kHas('touringSupport', 'selfSupported'), kAtLeast(7, 'bikepackingRoutes'))),
+  'cyclingRoad.q5': R(has('trailGrades', 'green'), has('trailGrades', 'intermediate'), has('trailGrades', 'black'), has('trailGrades', 'expert')),
+  'cyclingRoad.q6': R(atLeast(6, 'easyFlowTrails'), has('trailGrades', 'black', 'expert'), atLeast(4, 'liftServedParks')),
 
   // ---- History & Archaeology ---- (25 Oct 2026; plan approved 25 Oct: sites in place read the best of the four site ratings)
   'historyArchaeology.q1': R(null, has('interpretation', 'audio'), has('interpretation', 'local'), has('interpretation', 'expert')),
@@ -327,6 +330,8 @@ export const PROPOSED_MISS_MESSAGES: Record<string, string> = {
   'cyclingRoad.q2': 'Hard to rent the bike you want',
   'cyclingRoad.q3': 'Busier roads than you want',
   'cyclingRoad.q4': 'Not the support you want',
+  'cyclingRoad.q5': 'Not suited to your level',
+  'cyclingRoad.q6': 'Not the trails you want',
   'historyArchaeology.q1': 'Not explained the way you want',
   'historyArchaeology.q2': 'Not the kind of history you want',
   'historyArchaeology.q3': 'Rougher ground than you want',

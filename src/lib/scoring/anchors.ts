@@ -195,12 +195,14 @@ export const INTEREST_ANCHORS: Record<string, InterestAnchor> = {
   },
   cyclingRoad: {
     definition:
-      'Road and gravel riding is a reason to fly there: legendary climbs, ' +
-      'surfaces and routes. City-cycling culture is a different thing and does ' +
-      'not earn a 10 here.',
+      'Riding is a reason to fly there: legendary road climbs, gravel routes, or a ' +
+      'trail network riders travel internationally for (Mountain Biking merged in on ' +
+      '2 Dec 2026). City-cycling culture is a different thing and does not earn a 10 here.',
     ten: [
       PLACE.mallorca, PLACE.dolomites, PLACE.provence, PLACE.tuscany, PLACE['chamonix-and-the-french-alps'], PLACE['zermatt-and-the-swiss-alps'],
       PLACE.andalucia, PLACE['colombian-andes'],
+      PLACE['vancouver-and-whistler'], PLACE['arches-and-canyonlands'], PLACE.queenstown, PLACE['bend-and-crater-lake'],
+      PLACE['north-island'], PLACE.tasmania, PLACE.sedona, PLACE.vermont, PLACE['cape-town'],
     ],
   },
   mountainBiking: {

@@ -44,8 +44,8 @@ export const SLIDERS: Slider[] = [
   // Sports & Recreation
   { key: 'hiking', label: 'Hiking & Trekking', icon: '🥾', group: 'Sports & Recreation', formula: 'hiking', audienceTier: 'popular' },
   { key: 'mountaineering', label: 'Mountaineering & Rock Climbing', icon: '🧗', group: 'Sports & Recreation', formula: 'hiking', audienceTier: 'specialist' },
-  { key: 'cyclingRoad', label: 'Cycling - Road & Gravel Biking', icon: '🚴', group: 'Sports & Recreation', formula: 'hiking', audienceTier: 'enthusiast' },
-  { key: 'mountainBiking', label: 'Mountain Biking', icon: '🚵', group: 'Sports & Recreation', formula: 'hiking', audienceTier: 'enthusiast' },
+  { key: 'cyclingRoad', label: 'Cycling', icon: '🚴', group: 'Sports & Recreation', formula: 'hiking', audienceTier: 'enthusiast' }, // Road & Gravel and Mountain Biking merged (owner, 2 Dec 2026)
+  { key: 'mountainBiking', label: 'Mountain Biking', icon: '🚵', group: 'Sports & Recreation', formula: 'hiking', audienceTier: 'enthusiast', hidden: true }, // merged into Cycling, data kept (owner, 2 Dec 2026)
   // Popular, not enthusiast. There is a global industry of destination
   // resorts — Chamonix, Aspen, Niseko, Whistler. Seasonal is not niche, and
   // at 0.4 it was tied with golf and fishing.

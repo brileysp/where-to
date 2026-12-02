@@ -136,7 +136,7 @@ Stargazing `stargazing`, Northern Lights/Aurora `auroraChasing` *(culture formul
 Wildflowers & Seasonal Blooms `wildflowerBlooms` *(wildlife formula)*
 
 **Sports & Recreation (15):** Hiking & Trekking `hiking`, Mountaineering & Rock Climbing
-`mountaineering`, Cycling `cyclingRoad`, Mountain Biking `mountainBiking`, Adventure
+`mountaineering`, Cycling `cyclingRoad` (Mountain Biking `mountainBiking` merged into it 2 Dec 2026), Adventure
 Sports `adventureSports`, Golf `golf`, Fishing `fishing`, Horseback Riding
 `horsebackRiding`, Trail Running `trailRunning` *(hiking formula)* · Skiing &
 Snowboarding `skiingSnowboarding` *(snow formula)* · Surfing `surfing`, Diving/Snorkeling

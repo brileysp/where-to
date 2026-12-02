@@ -230,7 +230,7 @@ Off, Curious, Like, Love, Top. The app stores a 0 to 10 weight for each interest
 
 ### 8.2 First eight in each category
 - Nature & Wildlife: Scenic Landscapes, Wildlife Viewing, Safari, Whale Watching, Camping & Backcountry, Stargazing, Birding, Landscape Photography.
-- Sports & Recreation: Hiking & Trekking, Skiing & Snowboarding, Road & Gravel Cycling, Surfing, Snorkeling & Diving, Golf, Fishing, Sailing & Boating.
+- Sports & Recreation: Hiking & Trekking, Skiing & Snowboarding, Cycling, Surfing, Snorkeling & Diving, Golf, Fishing, Sailing & Boating.
 - Culture & Discovery: History & Archaeology, Architecture, Local Culture & City Exploration, Street Food & Markets, Museums & Art, Fine Dining, Festivals & Live Events, Wine & Spirits.
 - Relaxation & Leisure: Beaches & Swimming, Sunbathing, Luxury Hotels, Nightlife, Shopping, Spa & Wellness, Hot Springs, Yoga (renamed from Yoga & Wellness Retreats on 30 Nov 2026).
 The rest of each category follow by the app's audience tier (iconic, popular, enthusiast, specialist), then the app's order. Display names: Blooms & Colors and Climbing & Mountaineering use the shorter labels (Yoga needs none since 30 Nov 2026). Culture & Discovery has Living Cultures & Crafts, which replaced Indigenous Cultures and Traditional Arts & Crafts on 30 Nov 2026.
