@@ -203,10 +203,10 @@ export function QuestionPanel({ ctx, item, measure }: { ctx: BoxContext; item: L
       </div>
       <div className="lq-foot">
         <div>{(measure || f.j > 0) && <button type="button" className="lq-link" onClick={f.back}>‹ Back</button>}</div>
-        <span className="fm">{measure ? 'Reshuffles ~3 of your top 5' : item.q.mapped ? ctx.impactText(item) : 'No effect on the list yet'}</span>
+        {/* No effect line under the question (owner, 2 Dec 2026): bigger, clearer Skip and Continue buttons instead. */}
         <div className="fr">
-          <button type="button" className="lq-link strong lq-next" disabled={!measure && picks.length === 0} onClick={() => { if (!busy.current && picks.length) { busy.current = true; f.answer(item, picks.slice()); } }}>Continue ›</button>
-          <button type="button" className="lq-link" onClick={() => { if (!busy.current && !measure) { busy.current = true; f.skip(item); } }}>Skip</button>
+          <button type="button" className="lq-btn ghost" onClick={() => { if (!busy.current && !measure) { busy.current = true; f.skip(item); } }}>Skip</button>
+          <button type="button" className="lq-btn" disabled={!measure && picks.length === 0} onClick={() => { if (!busy.current && picks.length) { busy.current = true; f.answer(item, picks.slice()); } }}>Continue ›</button>
         </div>
       </div>
     </div>

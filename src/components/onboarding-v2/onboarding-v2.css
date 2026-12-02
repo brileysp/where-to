@@ -702,3 +702,10 @@ html:has(.ob2), body:has(.ob2) { overscroll-behavior-y: none; }
 .ob2-firstup { display: flex; flex-direction: column; gap: 4px; align-items: center; margin-top: 6px; }
 .ob2-firstup small { font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
 .ob2-firstup b { font-size: 19px; line-height: 1.25; color: var(--text); text-wrap: balance; }
+
+/* Quiz box buttons (owner, 2 Dec 2026): the effect line is gone; Skip and Continue are full-size buttons. */
+.lq-foot:has(.lq-btn) { grid-template-columns: auto 1fr; padding-top: 10px; }
+.lq-foot .fr:has(.lq-btn) { gap: 8px; }
+.ob2 .lq-btn { min-height: 42px; min-width: 96px; padding: 0 18px; border-radius: 12px; border: 1.5px solid var(--accent); background: var(--accent); color: var(--ob-on-accent); font-size: 15px; font-weight: 700; cursor: pointer; }
+.ob2 .lq-btn.ghost { background: var(--bg-card); color: var(--text); border-color: var(--border); }
+.ob2 .lq-btn:disabled { background: var(--bg-card); color: var(--text-faint); border-color: var(--border); cursor: default; }
