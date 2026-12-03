@@ -3,7 +3,7 @@
 import { z } from 'zod';
 import { and, eq } from 'drizzle-orm';
 import { db } from '@/lib/db/client';
-import { interestChips, interestQuestionChips, interestQuestions, placeChipOverrides, places, INTEREST_CHIP_STATUSES, type InterestChipDriver } from '@/lib/db/schema';
+import { interestChips, interestQuestionChips, interestQuestions, placeChipOverrides, places, INTEREST_CHIP_STATUSES, INTEREST_CHIP_ROLES, type InterestChipDriver } from '@/lib/db/schema';
 import { requireAdminUser } from '@/lib/admin/auth';
 import { withAdminAudit } from '@/lib/admin/write';
 import { SLIDERS } from '@/lib/scoring/constants';
@@ -22,7 +22,7 @@ const fail = (message: string): { ok: false; message: string } => ({ ok: false, 
 const validInterest = (key: string) => SLIDERS.some((s) => s.key === key);
 
 type ChipDbRow = typeof interestChips.$inferSelect;
-const toRow = (c: ChipDbRow): ChipRow => ({ key: c.chipKey, label: c.label, order: c.sortOrder, status: c.status, drivers: c.drivers, needsColumn: c.needsColumn, approvedBy: c.approvedBy, approvedAt: c.approvedAt ? c.approvedAt.toISOString() : null });
+const toRow = (c: ChipDbRow): ChipRow => ({ key: c.chipKey, label: c.label, order: c.sortOrder, status: c.status, drivers: c.drivers, needsColumn: c.needsColumn, approvedBy: c.approvedBy, approvedAt: c.approvedAt ? c.approvedAt.toISOString() : null, role: c.role });
 const byOrder = (a: ChipDbRow, b: ChipDbRow) => a.sortOrder - b.sortOrder || a.label.localeCompare(b.label);
 
 const driverSchema = z.object({
@@ -35,6 +35,7 @@ const patchSchema = z.object({
   status: z.enum(INTEREST_CHIP_STATUSES).optional(),
   drivers: z.array(driverSchema).max(MAX_DRIVERS, `A chip can have up to ${MAX_DRIVERS} columns`).optional(),
   needsColumn: z.string().trim().max(200).optional(),
+  role: z.enum(INTEREST_CHIP_ROLES).optional(),
 });
 export type ChipPatch = z.input<typeof patchSchema>;
 
@@ -90,7 +91,7 @@ export async function updateChip(interestKey: string, chipKey: string, patch: Ch
     if (cur.status !== 'live' && !cur.approvedAt) return fail('This chip has not been approved yet. Approve it first, then it can go live.');
     if (cur.status !== 'live' && all.filter((c) => c.status === 'live').length >= MAX_LIVE_CHIPS) return fail(`Five chips are already live. Make one a draft first.`);
   }
-  const set = { label: next.label, status: next.status, drivers: next.drivers, needsColumn: next.needsColumn, updatedBy: admin.email, updatedAt: new Date() };
+  const set = { label: next.label, status: next.status, drivers: next.drivers, needsColumn: next.needsColumn, role: next.role, updatedBy: admin.email, updatedAt: new Date() };
   const [row] = await withAdminAudit<ChipDbRow[]>({
     actor: admin, skipPlaceCache: true, entityType: 'interest_chip', entityId: `${interestKey}:${chipKey}`, action: 'update', before: cur, after: { ...cur, ...set },
     write: (tx) => tx.update(interestChips).set(set).where(and(eq(interestChips.interestKey, interestKey), eq(interestChips.chipKey, chipKey))).returning(),

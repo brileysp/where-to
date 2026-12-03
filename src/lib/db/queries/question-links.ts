@@ -38,7 +38,7 @@ export async function getSuggestedLinkReview(): Promise<{ total: number; interes
       chips: chipRows
         .filter((c) => c.interestKey === k)
         .sort((a, b) => a.sortOrder - b.sortOrder)
-        .map((c): ChipRow => ({ key: c.chipKey, label: c.label, order: c.sortOrder, status: c.status, drivers: c.drivers, needsColumn: c.needsColumn, approvedBy: c.approvedBy, approvedAt: c.approvedAt ? c.approvedAt.toISOString() : null })),
+        .map((c): ChipRow => ({ key: c.chipKey, label: c.label, order: c.sortOrder, status: c.status, drivers: c.drivers, needsColumn: c.needsColumn, approvedBy: c.approvedBy, approvedAt: c.approvedAt ? c.approvedAt.toISOString() : null, role: c.role })),
       questions: questionRows
         .filter((r) => r.interestKey === k && withProposal.has(r.questionKey))
         .sort((a, b) => a.sortOrder - b.sortOrder)

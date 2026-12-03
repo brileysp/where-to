@@ -145,6 +145,8 @@ export interface ChipRow {
   /** Who agreed the chip and when (ISO date). Null/empty = not approved yet. A draft needs this before it can go live. */
   approvedBy: string;
   approvedAt: string | null;
+  /** 'defines' (a different way of doing the interest: sets its level) or 'bonus' (a flavour: only adds). Owner, 3 Dec 2026. */
+  role: 'bonus' | 'defines';
 }
 
 /** A fit typed by hand for one place and chip. */

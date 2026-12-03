@@ -21,17 +21,19 @@ export interface PlaceMatchFits {
   chips: Record<string, number | null>;
   /** Question key to one entry per answer option: a 0 to 1 fit, null for no data, or ASKS_NOTHING. An option that reads the traveler's month (Hot Springs: cold months) holds 12 entries instead, January first. Asked-about questions only. */
   answers: Record<string, Array<number | null | Array<number | null>>>;
+  /** The place's peak score for this interest (best month, 0 to 10). Chips need it to set the level or add points; missing = chips change nothing. */
+  peak?: number | null;
 }
 
 /** What the browser needs to know about an interest to combine picks with the tables (no place data in here). */
 export interface MatchContent {
-  chips: Array<{ key: string; label: string; live: boolean }>;
+  chips: Array<{ key: string; label: string; live: boolean; role?: 'bonus' | 'defines'; yesNo?: boolean; missLevel?: number }>;
   questions: Array<{ key: string; kind: 'lean' | 'limit'; whenChips: string[]; missMessage: string }>;
 }
 
 /** Server side: how well one place does for every chip and every answer option of one interest. Questions that are not approved or not mapped are left out. */
-export function buildPlaceFits(chips: MatchChipDef[], questions: MatchQuestionDef[], facts: Record<string, InterestFactValue>, defs: FactDef[]): PlaceMatchFits {
-  const out: PlaceMatchFits = { chips: {}, answers: {} };
+export function buildPlaceFits(chips: MatchChipDef[], questions: MatchQuestionDef[], facts: Record<string, InterestFactValue>, defs: FactDef[], peak?: number | null): PlaceMatchFits {
+  const out: PlaceMatchFits = { chips: {}, answers: {}, peak: peak ?? null };
   for (const c of chips) {
     if (!c.live) continue;
     out.chips[c.key] = c.drivers.length ? chipFit(c.drivers, defs, facts) : null;
@@ -81,7 +83,7 @@ export function matchFromFits(a: MatchFromFitsArgs): InterestMatchDetail {
   const live = a.content.chips.filter((c) => c.live);
   const liveKeys = live.map((c) => c.key);
   const tickedLive = live.filter((c) => a.ticked.includes(c.key));
-  const ticked: TickedChip[] = tickedLive.map((c) => ({ label: c.label, rating: a.fits?.chips[c.key] ?? null }));
+  const ticked: TickedChip[] = tickedLive.map((c) => ({ label: c.label, rating: a.fits?.chips[c.key] ?? null, role: c.role, yesNo: c.yesNo, missLevel: c.missLevel }));
   const asked = questionsToAsk(a.content.questions, tickedLive.map((c) => c.key), liveKeys);
   const answers: AnswerCheck[] = [];
   for (const q of asked) {
@@ -91,6 +93,6 @@ export function matchFromFits(a: MatchFromFitsArgs): InterestMatchDetail {
     if (!perOption) continue;
     answers.push({ kind: q.kind, fit: fitFromOptions(perOption, picked, a.month), message: q.missMessage });
   }
-  const m = matchInterest({ ticked, chipsOffered: live.length, answers }, s);
+  const m = matchInterest({ ticked, chipsOffered: live.length, definesOffered: live.filter((c) => c.role === 'defines').length, peak: a.fits?.peak, answers }, s);
   return { ...m, checked: answers.length };
 }

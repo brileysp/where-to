@@ -44,6 +44,16 @@ export interface FactDef {
   optional?: boolean;
   /** Overrides the default length limit for a text column. */
   maxLength?: number;
+  /**
+   * What an empty cell means to a chip (owner, 3 Dec 2026): 'none' = researched and none found, so the chip reads 0; 'unknown' = not researched,
+   * so the chip leaves the place alone. Defaults by type (see blankMeaning): animal text and ticks are 'none', ratings and the rest 'unknown'.
+   */
+  blank?: 'none' | 'unknown';
+}
+
+/** What an empty cell in this column means to a chip: the column's own setting, or the default for its type. */
+export function blankMeaning(def: Pick<FactDef, 'type' | 'blank'>): 'none' | 'unknown' {
+  return def.blank ?? (def.type === 'text' || def.type === 'bool' ? 'none' : 'unknown');
 }
 
 export const FACT_GROUP_LABELS: Record<FactGroup, { label: string; tone: 'app' | 'info' | 'draw' | 'new' }> = {

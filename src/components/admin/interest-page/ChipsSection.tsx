@@ -3,8 +3,8 @@
 import { useMemo, useState } from 'react';
 import type { InterestChipDriver } from '@/lib/db/schema';
 import type { ChipOverrideRow, ChipRow, InterestPlaceRow, QuestionRow } from '@/lib/admin/interest-pages/types';
-import type { FactDef } from '@/lib/admin/interest-pages/config';
-import { canDrive, chipFit, driverLabel, driverProblem, fitBasis, MAX_DRIVERS, MAX_LIVE_CHIPS, needsOption, roundFit } from '@/lib/admin/interest-pages/chips';
+import { blankMeaning, type FactDef } from '@/lib/admin/interest-pages/config';
+import { canDrive, chipFit, chipIsYesNo, HARD_MISS_CHIPS, driverLabel, driverProblem, fitBasis, MAX_DRIVERS, MAX_LIVE_CHIPS, needsOption, roundFit } from '@/lib/admin/interest-pages/chips';
 import { createChip, updateChip, moveChip, deleteChip, setChipApproval, saveChipOverride, clearChipOverride, type ChipPatch } from '@/app/admin/destinations/interests/[key]/chip-actions';
 
 const FIT_WELL = 7;
@@ -121,16 +121,19 @@ export function ChipsSection({
       <div className="ip-toolbar">
         <span className={`ip-chip ${liveCount >= MAX_LIVE_CHIPS ? 'warn' : 'good'}`}>{liveCount} of {MAX_LIVE_CHIPS} chips live</span>
         <span className="ip-chip dim">{sorted.length - liveCount} draft</span>
+        <span className="ip-chip info" title="Defining chips set the interest's level; bonus chips only add">{sorted.filter((c) => c.role === 'defines').length} defining · {sorted.filter((c) => c.role !== 'defines').length} bonus</span>
         <span className={`ip-chip ${sorted.some((c) => c.approvedAt) ? "info" : "dim"}`}>{sorted.filter((c) => c.approvedAt).length} of {sorted.length} approved</span>
         <span className="ip-faint">Live chips are the ones travelers will be offered, in this order.</span>
         <span className="grow" />
         {error && <span className="ip-err">{error}</span>}
       </div>
 
+      <ChipRules />
+
       {sorted.length > 0 && (
         <div className="ip-table-wrap">
           <table className="ip-table ip-ch-table">
-            <thead><tr><th style={{ width: 64 }}>Order</th><th>Chip</th><th>Status</th><th>Approved</th><th>Driven by</th><th title="The onboarding questions that are only asked when this chip is ticked">Opens questions</th><th title={`Places whose fit is ${FIT_WELL} or more, out of the places scored for this interest.`}>Fits well ({FIT_WELL}+)</th></tr></thead>
+            <thead><tr><th style={{ width: 64 }}>Order</th><th>Chip</th><th>Status</th><th title="Defines the activity: sets the interest's level. Adds points: a flavour, only adds.">Role</th><th>Approved</th><th>Driven by</th><th title="The onboarding questions that are only asked when this chip is ticked">Opens questions</th><th title={`Places whose fit is ${FIT_WELL} or more, out of the places scored for this interest.`}>Fits well ({FIT_WELL}+)</th></tr></thead>
             <tbody>
               {sorted.map((c, i) => {
                 const fits = scored.map((p) => shownFit(c, p));
@@ -161,6 +164,15 @@ export function ChipsSection({
                         title={!c.approvedAt && c.status !== 'live' ? 'Approve the chip first' : c.needsColumn ? 'Waiting on a new column' : c.drivers.length === 0 && c.status !== 'live' ? 'Add a column first' : liveCount >= MAX_LIVE_CHIPS && c.status !== 'live' ? 'Five chips are already live' : 'Switch between live and draft'}
                         onClick={() => patch(c, { status: c.status === 'live' ? 'draft' : 'live' })}
                       >{c.status === 'live' ? 'Live' : 'Draft'}</button>
+                    </td>
+                    <td onClick={(e) => e.stopPropagation()}>
+                      <button
+                        className={`ip-chip ${c.role === 'defines' ? 'new' : 'dim'}`}
+                        style={{ cursor: 'pointer', border: 0 }}
+                        disabled={busy}
+                        title={c.role === 'defines' ? 'Defines the activity: ticking it scores the interest at this chip\'s level. Click to make it a bonus chip.' : 'Adds points: a flavour that only adds. Click to make it a defining chip.'}
+                        onClick={() => patch(c, { role: c.role === 'defines' ? 'bonus' : 'defines' })}
+                      >{c.role === 'defines' ? 'Defines the activity' : 'Adds points'}</button>
                     </td>
                     <td onClick={(e) => e.stopPropagation()}>
                       {c.approvedAt
@@ -208,7 +220,13 @@ export function ChipsSection({
               ? <>Approved by {current.approvedBy} on {when(current.approvedAt)}. {current.status !== 'live' && <button className="ip-link-btn" disabled={busy} onClick={() => approve(current, false)}>Take back approval</button>}</>
               : <>Not approved yet. A chip must be approved before it can go live. <button className="ip-link-btn" disabled={busy} onClick={() => approve(current, true)}>Approve this chip</button></>}
           </div>
-          <div className="ip-faint">Driven by. A place&apos;s fit is the highest score among these columns.</div>
+          <div className="ip-faint">
+            <b>{current.role === 'defines' ? 'Defines the activity.' : 'Adds points.'}</b>{' '}
+            {current.role === 'defines'
+              ? <>A traveler who ticks this (and not every defining chip, unless it is the only one) gets this interest scored at the place&apos;s rating below, up or down.{chipIsYesNo(current.drivers, factDefs) && <> It is a yes-or-no chip: a place with it keeps its own score; a place without it is scored at {HARD_MISS_CHIPS[`${interestKey}/${current.key}`] ?? 'the yes-or-no level (3 by default)'}.</>}</>
+              : <>A place gains up to the bonus points (1 by default) for this interest when it has this chip; a place without it loses nothing.</>}
+          </div>
+          <div className="ip-faint">Driven by. A place&apos;s fit is the highest score among these columns. Empty cells: {current.drivers.length === 0 ? 'no columns yet' : [...new Set(current.drivers.map((d) => d.column))].map((col) => { const def = factDefs.find((x) => x.key === col); return def ? `${def.label}: ${blankMeaning(def) === 'none' ? 'none found (counts as 0)' : 'not researched (left alone)'}` : col; }).join(' · ')}.</div>
           {current.drivers.length === 0 && <div className="ip-faint">No columns yet. Add one.</div>}
           {current.drivers.map((d, ix) => (
             <DriverRow
@@ -370,5 +388,22 @@ function OverrideBox({ place, worked, basis, existing, busy, onSave, onClear, on
       </div>
       {err && <div className="ip-err">{err}</div>}
     </div>
+  );
+}
+
+/** The whole chip logic in plain words, on the Chips tab of every interest (owner, 3 Dec 2026: "make sure all of this new logic is documented"). */
+function ChipRules() {
+  return (
+    <details className="ip-card" style={{ marginBottom: 10 }}>
+      <summary style={{ cursor: 'pointer', fontWeight: 600 }}>How chips change a place&apos;s score</summary>
+      <div className="ip-muted" style={{ marginTop: 8, display: 'grid', gap: 6, lineHeight: 1.5 }}>
+        <div>Every chip has one of two roles. The full logic is in docs/matching-model.md; the numbers are on the Matching tab.</div>
+        <div><b>Defines the activity</b>: a different way of doing the interest (road riding vs mountain biking, snorkeling vs diving, safari vs primates). When a traveler ticks some of the defining chips but not all of them, the interest is scored at the place&apos;s rating for the best one they ticked. The place&apos;s month-by-month curve is scaled so its best month equals that rating, so it can go up or down. Only snorkeling at a place rated 8 for snorkeling &amp; diving and 4 for snorkeling: it scores 4. Only safari at a place rated 6 for wildlife and 9 for safari: it scores 9. Ticking every defining chip asks for nothing in particular, unless the interest has only one (Stargazing&apos;s southern sky), which always counts.</div>
+        <div><b>Yes-or-no defining chips</b> (a tick, a choice or a list, such as hut-to-hut or via ferrata): a place that has it keeps its own score (a tick cannot say how good it is); a place without it is scored at 3, not 0, since a &quot;no&quot; is rough. Southern sky and southern lights use 1, because a &quot;no&quot; means it truly cannot be done there.</div>
+        <div><b>Adds points</b>: a flavour of the interest (colourful reefs, wrecks, point breaks). A place gains up to 1 point for the interest when it has what was ticked, in proportion: one ticked and matched = the full point; one of three = a third. A chip rated 7 or more counts in full, lower ratings count in part. A miss costs nothing.</div>
+        <div><b>Empty cells</b>: in an animal column or a tick column, empty means it was researched and none was found, so the chip reads 0. In a rating, number or choice column, empty means it has not been researched yet, so the chip leaves the place alone. A place with no data for this interest at all is never changed by a chip.</div>
+        <div><b>What still lowers a place</b>: answers to the follow-up questions (Limits and Leans), budget, climate, crowds, trip length and the &quot;What else matters&quot; needs. Those never raise a score. However much is missed, answers leave an interest at least 30% of its level. No interest ever goes above 10.</div>
+      </div>
+    </details>
   );
 }

@@ -1,0 +1,1602 @@
+[
+ {
+  "group": "Nature & Wildlife",
+  "interest": "Wildlife Viewing",
+  "key": "wildlifeViewing",
+  "chip": "Safari",
+  "status": "live",
+  "role": "D",
+  "why": "Different animals: a safari park is not a primate or marine-life trip.",
+  "yesno": false
+ },
+ {
+  "group": "Nature & Wildlife",
+  "interest": "Wildlife Viewing",
+  "key": "wildlifeViewing",
+  "chip": "Primates",
+  "status": "live",
+  "role": "D",
+  "why": "Different animals: a safari park is not a primate or marine-life trip.",
+  "yesno": false
+ },
+ {
+  "group": "Nature & Wildlife",
+  "interest": "Wildlife Viewing",
+  "key": "wildlifeViewing",
+  "chip": "Predators",
+  "status": "live",
+  "role": "D",
+  "why": "Different animals: a safari park is not a primate or marine-life trip.",
+  "yesno": false
+ },
+ {
+  "group": "Nature & Wildlife",
+  "interest": "Wildlife Viewing",
+  "key": "wildlifeViewing",
+  "chip": "Birds",
+  "status": "live",
+  "role": "D",
+  "why": "Different animals: a safari park is not a primate or marine-life trip.",
+  "yesno": false
+ },
+ {
+  "group": "Nature & Wildlife",
+  "interest": "Wildlife Viewing",
+  "key": "wildlifeViewing",
+  "chip": "Reptiles & amphibians",
+  "status": "live",
+  "role": "D",
+  "why": "Different animals: a safari park is not a primate or marine-life trip.",
+  "yesno": false
+ },
+ {
+  "group": "Nature & Wildlife",
+  "interest": "Wildlife Viewing",
+  "key": "wildlifeViewing",
+  "chip": "Marine life",
+  "status": "live",
+  "role": "D",
+  "why": "Different animals: a safari park is not a primate or marine-life trip.",
+  "yesno": false
+ },
+ {
+  "group": "Nature & Wildlife",
+  "interest": "Birding",
+  "key": "birding",
+  "chip": "Rare birds and endemics",
+  "status": "live",
+  "role": "B",
+  "why": "A flavour of birding; any strong birding place still works.",
+  "yesno": false
+ },
+ {
+  "group": "Nature & Wildlife",
+  "interest": "Birding",
+  "key": "birding",
+  "chip": "As many species as possible",
+  "status": "live",
+  "role": "B",
+  "why": "A flavour of birding; any strong birding place still works.",
+  "yesno": false
+ },
+ {
+  "group": "Nature & Wildlife",
+  "interest": "Birding",
+  "key": "birding",
+  "chip": "Bird photography",
+  "status": "live",
+  "role": "B",
+  "why": "A flavour of birding; any strong birding place still works.",
+  "yesno": false
+ },
+ {
+  "group": "Nature & Wildlife",
+  "interest": "Birding",
+  "key": "birding",
+  "chip": "Colonies and migrations",
+  "status": "live",
+  "role": "B",
+  "why": "A flavour of birding; any strong birding place still works.",
+  "yesno": false
+ },
+ {
+  "group": "Nature & Wildlife",
+  "interest": "Birding",
+  "key": "birding",
+  "chip": "Seabirds and pelagic trips",
+  "status": "live",
+  "role": "D",
+  "why": "Needs open ocean; an inland hotspot cannot do it.",
+  "yesno": true
+ },
+ {
+  "group": "Nature & Wildlife",
+  "interest": "Whale Watching",
+  "key": "whaleWatching",
+  "chip": "Humpbacks",
+  "status": "live",
+  "role": "D",
+  "why": "Different species: an orca trip fails where there are only humpbacks.",
+  "yesno": false
+ },
+ {
+  "group": "Nature & Wildlife",
+  "interest": "Whale Watching",
+  "key": "whaleWatching",
+  "chip": "Orcas",
+  "status": "live",
+  "role": "D",
+  "why": "Different species: an orca trip fails where there are only humpbacks.",
+  "yesno": false
+ },
+ {
+  "group": "Nature & Wildlife",
+  "interest": "Whale Watching",
+  "key": "whaleWatching",
+  "chip": "Blue and fin whales",
+  "status": "live",
+  "role": "D",
+  "why": "Different species: an orca trip fails where there are only humpbacks.",
+  "yesno": false
+ },
+ {
+  "group": "Nature & Wildlife",
+  "interest": "Whale Watching",
+  "key": "whaleWatching",
+  "chip": "Dolphins and porpoises",
+  "status": "live",
+  "role": "D",
+  "why": "Different species: an orca trip fails where there are only humpbacks.",
+  "yesno": false
+ },
+ {
+  "group": "Nature & Wildlife",
+  "interest": "Scenic Landscapes",
+  "key": "scenicLandscapes",
+  "chip": "Deserts",
+  "status": "live",
+  "role": "D",
+  "why": "A different landscape: desert-only should not get the Alps.",
+  "yesno": false
+ },
+ {
+  "group": "Nature & Wildlife",
+  "interest": "Scenic Landscapes",
+  "key": "scenicLandscapes",
+  "chip": "Mountains",
+  "status": "live",
+  "role": "D",
+  "why": "A different landscape: desert-only should not get the Alps.",
+  "yesno": false
+ },
+ {
+  "group": "Nature & Wildlife",
+  "interest": "Scenic Landscapes",
+  "key": "scenicLandscapes",
+  "chip": "Coasts",
+  "status": "live",
+  "role": "D",
+  "why": "A different landscape: desert-only should not get the Alps.",
+  "yesno": false
+ },
+ {
+  "group": "Nature & Wildlife",
+  "interest": "Scenic Landscapes",
+  "key": "scenicLandscapes",
+  "chip": "Forests",
+  "status": "live",
+  "role": "D",
+  "why": "A different landscape: desert-only should not get the Alps.",
+  "yesno": false
+ },
+ {
+  "group": "Nature & Wildlife",
+  "interest": "Scenic Landscapes",
+  "key": "scenicLandscapes",
+  "chip": "Cities & villages",
+  "status": "draft",
+  "role": "D",
+  "why": "A different landscape: desert-only should not get the Alps.",
+  "yesno": false
+ },
+ {
+  "group": "Nature & Wildlife",
+  "interest": "Scenic Landscapes",
+  "key": "scenicLandscapes",
+  "chip": "Landscape photography",
+  "status": "live",
+  "role": "B",
+  "why": "A way of enjoying any landscape.",
+  "yesno": false
+ },
+ {
+  "group": "Nature & Wildlife",
+  "interest": "Camping & Backcountry",
+  "key": "campingBackcountry",
+  "chip": "Car camping",
+  "status": "live",
+  "role": "D",
+  "why": "Different trips: car camping, backpacking and glamping need different places.",
+  "yesno": false
+ },
+ {
+  "group": "Nature & Wildlife",
+  "interest": "Camping & Backcountry",
+  "key": "campingBackcountry",
+  "chip": "Backpacking",
+  "status": "live",
+  "role": "D",
+  "why": "Different trips: car camping, backpacking and glamping need different places.",
+  "yesno": false
+ },
+ {
+  "group": "Nature & Wildlife",
+  "interest": "Camping & Backcountry",
+  "key": "campingBackcountry",
+  "chip": "Glamping",
+  "status": "live",
+  "role": "D",
+  "why": "Different trips: car camping, backpacking and glamping need different places.",
+  "yesno": false
+ },
+ {
+  "group": "Nature & Wildlife",
+  "interest": "Camping & Backcountry",
+  "key": "campingBackcountry",
+  "chip": "Free wild camping allowed",
+  "status": "live",
+  "role": "B",
+  "why": "A permission that adds freedom; campers can still camp elsewhere.",
+  "yesno": true
+ },
+ {
+  "group": "Nature & Wildlife",
+  "interest": "Stargazing",
+  "key": "stargazing",
+  "chip": "Certified dark-sky places",
+  "status": "live",
+  "role": "B",
+  "why": "A flavour; any dark, clear sky still works.",
+  "yesno": false
+ },
+ {
+  "group": "Nature & Wildlife",
+  "interest": "Stargazing",
+  "key": "stargazing",
+  "chip": "Remote and high-altitude clear skies",
+  "status": "live",
+  "role": "B",
+  "why": "A flavour; any dark, clear sky still works.",
+  "yesno": false
+ },
+ {
+  "group": "Nature & Wildlife",
+  "interest": "Stargazing",
+  "key": "stargazing",
+  "chip": "Southern sky",
+  "status": "live",
+  "role": "D",
+  "why": "Only the southern hemisphere shows it.",
+  "yesno": true
+ },
+ {
+  "group": "Nature & Wildlife",
+  "interest": "Stargazing",
+  "key": "stargazing",
+  "chip": "Night sky photography",
+  "status": "live",
+  "role": "B",
+  "why": "A flavour; any dark, clear sky still works.",
+  "yesno": false
+ },
+ {
+  "group": "Nature & Wildlife",
+  "interest": "Northern Lights / Aurora",
+  "key": "auroraChasing",
+  "chip": "Easy from a town",
+  "status": "live",
+  "role": "B",
+  "why": "A comfort or add-on; the aurora is the same.",
+  "yesno": false
+ },
+ {
+  "group": "Nature & Wildlife",
+  "interest": "Northern Lights / Aurora",
+  "key": "auroraChasing",
+  "chip": "Aurora plus winter activities",
+  "status": "live",
+  "role": "B",
+  "why": "A comfort or add-on; the aurora is the same.",
+  "yesno": true
+ },
+ {
+  "group": "Nature & Wildlife",
+  "interest": "Northern Lights / Aurora",
+  "key": "auroraChasing",
+  "chip": "Southern lights",
+  "status": "live",
+  "role": "D",
+  "why": "Only the far south shows them.",
+  "yesno": true
+ },
+ {
+  "group": "Nature & Wildlife",
+  "interest": "Geology",
+  "key": "geologyVolcanoes",
+  "chip": "Active volcanoes",
+  "status": "live",
+  "role": "D",
+  "why": "Different features: caves-only should not get geysers.",
+  "yesno": false
+ },
+ {
+  "group": "Nature & Wildlife",
+  "interest": "Geology",
+  "key": "geologyVolcanoes",
+  "chip": "Geysers and geothermal fields",
+  "status": "live",
+  "role": "D",
+  "why": "Different features: caves-only should not get geysers.",
+  "yesno": false
+ },
+ {
+  "group": "Nature & Wildlife",
+  "interest": "Geology",
+  "key": "geologyVolcanoes",
+  "chip": "Caves and lava tubes",
+  "status": "live",
+  "role": "D",
+  "why": "Different features: caves-only should not get geysers.",
+  "yesno": false
+ },
+ {
+  "group": "Nature & Wildlife",
+  "interest": "Geology",
+  "key": "geologyVolcanoes",
+  "chip": "Glaciers and ice",
+  "status": "live",
+  "role": "D",
+  "why": "Different features: caves-only should not get geysers.",
+  "yesno": false
+ },
+ {
+  "group": "Nature & Wildlife",
+  "interest": "Geology",
+  "key": "geologyVolcanoes",
+  "chip": "Fossils",
+  "status": "draft",
+  "role": "D",
+  "why": "Different features: caves-only should not get geysers.",
+  "yesno": false
+ },
+ {
+  "group": "Nature & Wildlife",
+  "interest": "Blooms & Colors",
+  "key": "wildflowerBlooms",
+  "chip": "Cherry and spring blossoms",
+  "status": "live",
+  "role": "D",
+  "why": "Different events: fall foliage is not a desert superbloom.",
+  "yesno": false
+ },
+ {
+  "group": "Nature & Wildlife",
+  "interest": "Blooms & Colors",
+  "key": "wildflowerBlooms",
+  "chip": "Desert superblooms",
+  "status": "live",
+  "role": "D",
+  "why": "Different events: fall foliage is not a desert superbloom.",
+  "yesno": false
+ },
+ {
+  "group": "Nature & Wildlife",
+  "interest": "Blooms & Colors",
+  "key": "wildflowerBlooms",
+  "chip": "Flower fields & farms",
+  "status": "live",
+  "role": "D",
+  "why": "Different events: fall foliage is not a desert superbloom.",
+  "yesno": false
+ },
+ {
+  "group": "Nature & Wildlife",
+  "interest": "Blooms & Colors",
+  "key": "wildflowerBlooms",
+  "chip": "Fall foliage",
+  "status": "live",
+  "role": "D",
+  "why": "Different events: fall foliage is not a desert superbloom.",
+  "yesno": false
+ },
+ {
+  "group": "Nature & Wildlife",
+  "interest": "Hiking & Trekking",
+  "key": "hiking",
+  "chip": "Easy walks",
+  "status": "live",
+  "role": "D",
+  "why": "Different trips: easy walks are not multi-day treks.",
+  "yesno": true
+ },
+ {
+  "group": "Nature & Wildlife",
+  "interest": "Hiking & Trekking",
+  "key": "hiking",
+  "chip": "Day hikes",
+  "status": "live",
+  "role": "D",
+  "why": "Different trips: easy walks are not multi-day treks.",
+  "yesno": false
+ },
+ {
+  "group": "Nature & Wildlife",
+  "interest": "Hiking & Trekking",
+  "key": "hiking",
+  "chip": "Multi-day treks",
+  "status": "live",
+  "role": "D",
+  "why": "Different trips: easy walks are not multi-day treks.",
+  "yesno": false
+ },
+ {
+  "group": "Nature & Wildlife",
+  "interest": "Hiking & Trekking",
+  "key": "hiking",
+  "chip": "Hut-to-hut",
+  "status": "live",
+  "role": "D",
+  "why": "Different trips: easy walks are not multi-day treks.",
+  "yesno": true
+ },
+ {
+  "group": "Sports & Recreation",
+  "interest": "Climbing & Mountaineering",
+  "key": "mountaineering",
+  "chip": "Rock climbing",
+  "status": "live",
+  "role": "D",
+  "why": "Different sports: bouldering is not alpine climbing.",
+  "yesno": false
+ },
+ {
+  "group": "Sports & Recreation",
+  "interest": "Climbing & Mountaineering",
+  "key": "mountaineering",
+  "chip": "Alpine climbing",
+  "status": "live",
+  "role": "D",
+  "why": "Different sports: bouldering is not alpine climbing.",
+  "yesno": false
+ },
+ {
+  "group": "Sports & Recreation",
+  "interest": "Climbing & Mountaineering",
+  "key": "mountaineering",
+  "chip": "Via ferrata",
+  "status": "live",
+  "role": "D",
+  "why": "Different sports: bouldering is not alpine climbing.",
+  "yesno": true
+ },
+ {
+  "group": "Sports & Recreation",
+  "interest": "Climbing & Mountaineering",
+  "key": "mountaineering",
+  "chip": "Bouldering",
+  "status": "live",
+  "role": "D",
+  "why": "Different sports: bouldering is not alpine climbing.",
+  "yesno": false
+ },
+ {
+  "group": "Sports & Recreation",
+  "interest": "Cycling",
+  "key": "cyclingRoad",
+  "chip": "Road riding",
+  "status": "live",
+  "role": "D",
+  "why": "Different riding: road-only should not get Moab.",
+  "yesno": false
+ },
+ {
+  "group": "Sports & Recreation",
+  "interest": "Cycling",
+  "key": "cyclingRoad",
+  "chip": "Gravel biking",
+  "status": "live",
+  "role": "D",
+  "why": "Different riding: road-only should not get Moab.",
+  "yesno": false
+ },
+ {
+  "group": "Sports & Recreation",
+  "interest": "Cycling",
+  "key": "cyclingRoad",
+  "chip": "Mountain biking",
+  "status": "live",
+  "role": "D",
+  "why": "Different riding: road-only should not get Moab.",
+  "yesno": false
+ },
+ {
+  "group": "Sports & Recreation",
+  "interest": "Cycling",
+  "key": "cyclingRoad",
+  "chip": "Bike paths & easy rides",
+  "status": "live",
+  "role": "D",
+  "why": "Different riding: road-only should not get Moab.",
+  "yesno": false
+ },
+ {
+  "group": "Sports & Recreation",
+  "interest": "Cycling",
+  "key": "cyclingRoad",
+  "chip": "Multi-day touring",
+  "status": "live",
+  "role": "D",
+  "why": "Different riding: road-only should not get Moab.",
+  "yesno": false
+ },
+ {
+  "group": "Sports & Recreation",
+  "interest": "Skiing & Snowboarding",
+  "key": "skiingSnowboarding",
+  "chip": "Downhill resort skiing",
+  "status": "live",
+  "role": "D",
+  "why": "Different skiing: cross-country is not heli-skiing.",
+  "yesno": false
+ },
+ {
+  "group": "Sports & Recreation",
+  "interest": "Skiing & Snowboarding",
+  "key": "skiingSnowboarding",
+  "chip": "Off-piste and backcountry",
+  "status": "live",
+  "role": "D",
+  "why": "Different skiing: cross-country is not heli-skiing.",
+  "yesno": false
+ },
+ {
+  "group": "Sports & Recreation",
+  "interest": "Skiing & Snowboarding",
+  "key": "skiingSnowboarding",
+  "chip": "Cross-country skiing",
+  "status": "live",
+  "role": "D",
+  "why": "Different skiing: cross-country is not heli-skiing.",
+  "yesno": false
+ },
+ {
+  "group": "Sports & Recreation",
+  "interest": "Skiing & Snowboarding",
+  "key": "skiingSnowboarding",
+  "chip": "Heli-skiing and cat-skiing",
+  "status": "live",
+  "role": "D",
+  "why": "Different skiing: cross-country is not heli-skiing.",
+  "yesno": false
+ },
+ {
+  "group": "Sports & Recreation",
+  "interest": "Surfing",
+  "key": "surfing",
+  "chip": "Big, powerful waves",
+  "status": "live",
+  "role": "D",
+  "why": "Needs big swell; a mellow beach cannot do it.",
+  "yesno": false
+ },
+ {
+  "group": "Sports & Recreation",
+  "interest": "Surfing",
+  "key": "surfing",
+  "chip": "Point breaks",
+  "status": "live",
+  "role": "B",
+  "why": "A flavour of a good surf trip.",
+  "yesno": true
+ },
+ {
+  "group": "Sports & Recreation",
+  "interest": "Surfing",
+  "key": "surfing",
+  "chip": "Uncrowded waves",
+  "status": "live",
+  "role": "B",
+  "why": "A flavour of a good surf trip.",
+  "yesno": true
+ },
+ {
+  "group": "Sports & Recreation",
+  "interest": "Surfing",
+  "key": "surfing",
+  "chip": "Longboard-friendly",
+  "status": "live",
+  "role": "D",
+  "why": "Needs gentle waves; a heavy reef break cannot do it.",
+  "yesno": true
+ },
+ {
+  "group": "Sports & Recreation",
+  "interest": "Snorkeling & Diving",
+  "key": "diving",
+  "chip": "Colorful reefs",
+  "status": "live",
+  "role": "B",
+  "why": "What you see underwater; it adds to a good dive or snorkel place.",
+  "yesno": true
+ },
+ {
+  "group": "Sports & Recreation",
+  "interest": "Snorkeling & Diving",
+  "key": "diving",
+  "chip": "Wrecks",
+  "status": "live",
+  "role": "B",
+  "why": "What you see underwater; it adds to a good dive or snorkel place.",
+  "yesno": true
+ },
+ {
+  "group": "Sports & Recreation",
+  "interest": "Snorkeling & Diving",
+  "key": "diving",
+  "chip": "Snorkeling",
+  "status": "live",
+  "role": "D",
+  "why": "Snorkel-only should not get deep-dive-only places.",
+  "yesno": false
+ },
+ {
+  "group": "Sports & Recreation",
+  "interest": "Snorkeling & Diving",
+  "key": "diving",
+  "chip": "Diving",
+  "status": "live",
+  "role": "D",
+  "why": "Needs dive sites, not just shallow reefs.",
+  "yesno": false
+ },
+ {
+  "group": "Sports & Recreation",
+  "interest": "Windsurfing & Kitesurfing",
+  "key": "windSports",
+  "chip": "Kitesurfing",
+  "status": "live",
+  "role": "D",
+  "why": "Different sports with different gear and spots.",
+  "yesno": false
+ },
+ {
+  "group": "Sports & Recreation",
+  "interest": "Windsurfing & Kitesurfing",
+  "key": "windSports",
+  "chip": "Windsurfing",
+  "status": "live",
+  "role": "D",
+  "why": "Different sports with different gear and spots.",
+  "yesno": false
+ },
+ {
+  "group": "Sports & Recreation",
+  "interest": "Windsurfing & Kitesurfing",
+  "key": "windSports",
+  "chip": "Wing foiling",
+  "status": "live",
+  "role": "D",
+  "why": "Different sports with different gear and spots.",
+  "yesno": false
+ },
+ {
+  "group": "Sports & Recreation",
+  "interest": "Sailing & Boating",
+  "key": "sailing",
+  "chip": "Sheltered island hopping",
+  "status": "live",
+  "role": "D",
+  "why": "Different trips: island hopping is not expedition sailing.",
+  "yesno": false
+ },
+ {
+  "group": "Sports & Recreation",
+  "interest": "Sailing & Boating",
+  "key": "sailing",
+  "chip": "Racing and regattas",
+  "status": "live",
+  "role": "D",
+  "why": "Different trips: island hopping is not expedition sailing.",
+  "yesno": false
+ },
+ {
+  "group": "Sports & Recreation",
+  "interest": "Sailing & Boating",
+  "key": "sailing",
+  "chip": "Expedition sailing",
+  "status": "live",
+  "role": "D",
+  "why": "Different trips: island hopping is not expedition sailing.",
+  "yesno": false
+ },
+ {
+  "group": "Sports & Recreation",
+  "interest": "Kayaking & Rafting",
+  "key": "kayakingRafting",
+  "chip": "Whitewater rafting",
+  "status": "live",
+  "role": "D",
+  "why": "Different water: whitewater is not calm paddling.",
+  "yesno": false
+ },
+ {
+  "group": "Sports & Recreation",
+  "interest": "Kayaking & Rafting",
+  "key": "kayakingRafting",
+  "chip": "Sea kayaking",
+  "status": "live",
+  "role": "D",
+  "why": "Different water: whitewater is not calm paddling.",
+  "yesno": false
+ },
+ {
+  "group": "Sports & Recreation",
+  "interest": "Kayaking & Rafting",
+  "key": "kayakingRafting",
+  "chip": "Calm-water paddling",
+  "status": "live",
+  "role": "D",
+  "why": "Different water: whitewater is not calm paddling.",
+  "yesno": false
+ },
+ {
+  "group": "Sports & Recreation",
+  "interest": "Kayaking & Rafting",
+  "key": "kayakingRafting",
+  "chip": "Multi-day river trips",
+  "status": "live",
+  "role": "D",
+  "why": "Different water: whitewater is not calm paddling.",
+  "yesno": false
+ },
+ {
+  "group": "Sports & Recreation",
+  "interest": "Adventure Sports",
+  "key": "adventureSports",
+  "chip": "Paragliding",
+  "status": "live",
+  "role": "D",
+  "why": "Different activities: paragliding is not canyoneering.",
+  "yesno": false
+ },
+ {
+  "group": "Sports & Recreation",
+  "interest": "Adventure Sports",
+  "key": "adventureSports",
+  "chip": "Ziplining and aerial parks",
+  "status": "live",
+  "role": "D",
+  "why": "Different activities: paragliding is not canyoneering.",
+  "yesno": false
+ },
+ {
+  "group": "Sports & Recreation",
+  "interest": "Adventure Sports",
+  "key": "adventureSports",
+  "chip": "Skydiving and bungee",
+  "status": "live",
+  "role": "D",
+  "why": "Different activities: paragliding is not canyoneering.",
+  "yesno": false
+ },
+ {
+  "group": "Sports & Recreation",
+  "interest": "Adventure Sports",
+  "key": "adventureSports",
+  "chip": "Canyoneering",
+  "status": "live",
+  "role": "D",
+  "why": "Different activities: paragliding is not canyoneering.",
+  "yesno": false
+ },
+ {
+  "group": "Relaxation & Leisure",
+  "interest": "Golf",
+  "key": "golf",
+  "chip": "Links golf",
+  "status": "live",
+  "role": "B",
+  "why": "A flavour; any good golf place still works.",
+  "yesno": false
+ },
+ {
+  "group": "Relaxation & Leisure",
+  "interest": "Golf",
+  "key": "golf",
+  "chip": "Scenic coastal and mountain courses",
+  "status": "live",
+  "role": "B",
+  "why": "A flavour; any good golf place still works.",
+  "yesno": false
+ },
+ {
+  "group": "Relaxation & Leisure",
+  "interest": "Golf",
+  "key": "golf",
+  "chip": "Resort and stay-and-play",
+  "status": "live",
+  "role": "B",
+  "why": "A flavour; any good golf place still works.",
+  "yesno": false
+ },
+ {
+  "group": "Relaxation & Leisure",
+  "interest": "Golf",
+  "key": "golf",
+  "chip": "Bucket-list courses",
+  "status": "live",
+  "role": "B",
+  "why": "A flavour; any good golf place still works.",
+  "yesno": false
+ },
+ {
+  "group": "Sports & Recreation",
+  "interest": "Fishing",
+  "key": "fishing",
+  "chip": "Big ocean game fish",
+  "status": "live",
+  "role": "D",
+  "why": "Different fish and water: trout streams are not big-game boats.",
+  "yesno": false
+ },
+ {
+  "group": "Sports & Recreation",
+  "interest": "Fishing",
+  "key": "fishing",
+  "chip": "Flats fish",
+  "status": "live",
+  "role": "D",
+  "why": "Different fish and water: trout streams are not big-game boats.",
+  "yesno": false
+ },
+ {
+  "group": "Sports & Recreation",
+  "interest": "Fishing",
+  "key": "fishing",
+  "chip": "Trout and char",
+  "status": "live",
+  "role": "D",
+  "why": "Different fish and water: trout streams are not big-game boats.",
+  "yesno": false
+ },
+ {
+  "group": "Sports & Recreation",
+  "interest": "Fishing",
+  "key": "fishing",
+  "chip": "Salmon and steelhead",
+  "status": "live",
+  "role": "D",
+  "why": "Different fish and water: trout streams are not big-game boats.",
+  "yesno": false
+ },
+ {
+  "group": "Sports & Recreation",
+  "interest": "Fishing",
+  "key": "fishing",
+  "chip": "Freshwater predators",
+  "status": "live",
+  "role": "D",
+  "why": "Different fish and water: trout streams are not big-game boats.",
+  "yesno": false
+ },
+ {
+  "group": "Culture & Discovery",
+  "interest": "History & Archaeology",
+  "key": "historyArchaeology",
+  "chip": "Ancient ruins",
+  "status": "live",
+  "role": "D",
+  "why": "Different history: war history is not ancient ruins.",
+  "yesno": false
+ },
+ {
+  "group": "Culture & Discovery",
+  "interest": "History & Archaeology",
+  "key": "historyArchaeology",
+  "chip": "War and battlefield history",
+  "status": "live",
+  "role": "D",
+  "why": "Different history: war history is not ancient ruins.",
+  "yesno": false
+ },
+ {
+  "group": "Culture & Discovery",
+  "interest": "History & Archaeology",
+  "key": "historyArchaeology",
+  "chip": "Prehistoric sites",
+  "status": "live",
+  "role": "D",
+  "why": "Different history: war history is not ancient ruins.",
+  "yesno": false
+ },
+ {
+  "group": "Culture & Discovery",
+  "interest": "History & Archaeology",
+  "key": "historyArchaeology",
+  "chip": "Castles",
+  "status": "live",
+  "role": "D",
+  "why": "Different history: war history is not ancient ruins.",
+  "yesno": false
+ },
+ {
+  "group": "Culture & Discovery",
+  "interest": "Museums & Art",
+  "key": "museumsArt",
+  "chip": "Fine art masterworks",
+  "status": "live",
+  "role": "B",
+  "why": "Big museum cities cover these; it adds.",
+  "yesno": false
+ },
+ {
+  "group": "Culture & Discovery",
+  "interest": "Museums & Art",
+  "key": "museumsArt",
+  "chip": "Street art and murals",
+  "status": "live",
+  "role": "D",
+  "why": "Outdoor murals; a museum city may have few.",
+  "yesno": false
+ },
+ {
+  "group": "Culture & Discovery",
+  "interest": "Museums & Art",
+  "key": "museumsArt",
+  "chip": "History and natural history museums",
+  "status": "live",
+  "role": "B",
+  "why": "Big museum cities cover these; it adds.",
+  "yesno": false
+ },
+ {
+  "group": "Culture & Discovery",
+  "interest": "Museums & Art",
+  "key": "museumsArt",
+  "chip": "Modern Art",
+  "status": "live",
+  "role": "B",
+  "why": "Big museum cities cover these; it adds.",
+  "yesno": false
+ },
+ {
+  "group": "Culture & Discovery",
+  "interest": "Architecture",
+  "key": "architecture",
+  "chip": "Modern and contemporary",
+  "status": "live",
+  "role": "D",
+  "why": "A style you came to see; other styles do not stand in.",
+  "yesno": false
+ },
+ {
+  "group": "Culture & Discovery",
+  "interest": "Architecture",
+  "key": "architecture",
+  "chip": "Castles and palaces",
+  "status": "live",
+  "role": "D",
+  "why": "A style you came to see; other styles do not stand in.",
+  "yesno": false
+ },
+ {
+  "group": "Culture & Discovery",
+  "interest": "Architecture",
+  "key": "architecture",
+  "chip": "Art Nouveau and Art Deco",
+  "status": "live",
+  "role": "D",
+  "why": "A style you came to see; other styles do not stand in.",
+  "yesno": false
+ },
+ {
+  "group": "Culture & Discovery",
+  "interest": "Local Traditions & Crafts",
+  "key": "indigenousCultures",
+  "chip": "Artisan workshops",
+  "status": "live",
+  "role": "D",
+  "why": "Two interests merged: craft workshops are not homestays or Indigenous-led tours.",
+  "yesno": true
+ },
+ {
+  "group": "Culture & Discovery",
+  "interest": "Local Traditions & Crafts",
+  "key": "indigenousCultures",
+  "chip": "Craft markets",
+  "status": "live",
+  "role": "D",
+  "why": "Two interests merged: craft workshops are not homestays or Indigenous-led tours.",
+  "yesno": true
+ },
+ {
+  "group": "Culture & Discovery",
+  "interest": "Local Traditions & Crafts",
+  "key": "indigenousCultures",
+  "chip": "Indigenous-led tours",
+  "status": "live",
+  "role": "D",
+  "why": "Two interests merged: craft workshops are not homestays or Indigenous-led tours.",
+  "yesno": true
+ },
+ {
+  "group": "Culture & Discovery",
+  "interest": "Local Traditions & Crafts",
+  "key": "indigenousCultures",
+  "chip": "Village stays & homestays",
+  "status": "live",
+  "role": "D",
+  "why": "Two interests merged: craft workshops are not homestays or Indigenous-led tours.",
+  "yesno": true
+ },
+ {
+  "group": "Culture & Discovery",
+  "interest": "Religious & Spiritual Sites",
+  "key": "religiousSites",
+  "chip": "Cathedrals and churches",
+  "status": "live",
+  "role": "D",
+  "why": "Different faiths and buildings: temples are not cathedrals.",
+  "yesno": false
+ },
+ {
+  "group": "Culture & Discovery",
+  "interest": "Religious & Spiritual Sites",
+  "key": "religiousSites",
+  "chip": "Temples and shrines",
+  "status": "live",
+  "role": "D",
+  "why": "Different faiths and buildings: temples are not cathedrals.",
+  "yesno": false
+ },
+ {
+  "group": "Culture & Discovery",
+  "interest": "Religious & Spiritual Sites",
+  "key": "religiousSites",
+  "chip": "Mosques and Islamic heritage",
+  "status": "live",
+  "role": "D",
+  "why": "Different faiths and buildings: temples are not cathedrals.",
+  "yesno": false
+ },
+ {
+  "group": "Culture & Discovery",
+  "interest": "Religious & Spiritual Sites",
+  "key": "religiousSites",
+  "chip": "Pilgrimage routes",
+  "status": "live",
+  "role": "D",
+  "why": "Different faiths and buildings: temples are not cathedrals.",
+  "yesno": false
+ },
+ {
+  "group": "Culture & Discovery",
+  "interest": "Festivals & Live Events",
+  "key": "festivals",
+  "chip": "Music festivals",
+  "status": "live",
+  "role": "D",
+  "why": "Different events: a sports event is not a music festival.",
+  "yesno": false
+ },
+ {
+  "group": "Culture & Discovery",
+  "interest": "Festivals & Live Events",
+  "key": "festivals",
+  "chip": "Food and drink festivals",
+  "status": "live",
+  "role": "D",
+  "why": "Different events: a sports event is not a music festival.",
+  "yesno": false
+ },
+ {
+  "group": "Culture & Discovery",
+  "interest": "Festivals & Live Events",
+  "key": "festivals",
+  "chip": "Sporting events",
+  "status": "live",
+  "role": "D",
+  "why": "Different events: a sports event is not a music festival.",
+  "yesno": false
+ },
+ {
+  "group": "Culture & Discovery",
+  "interest": "Festivals & Live Events",
+  "key": "festivals",
+  "chip": "Cultural celebrations",
+  "status": "live",
+  "role": "D",
+  "why": "Different events: a sports event is not a music festival.",
+  "yesno": false
+ },
+ {
+  "group": "Culture & Discovery",
+  "interest": "Street Food & Markets",
+  "key": "streetFood",
+  "chip": "Night markets",
+  "status": "live",
+  "role": "B",
+  "why": "A way of eating street food; any strong food place still works.",
+  "yesno": false
+ },
+ {
+  "group": "Culture & Discovery",
+  "interest": "Street Food & Markets",
+  "key": "streetFood",
+  "chip": "Street stalls and hawker centers",
+  "status": "live",
+  "role": "B",
+  "why": "A way of eating street food; any strong food place still works.",
+  "yesno": false
+ },
+ {
+  "group": "Culture & Discovery",
+  "interest": "Street Food & Markets",
+  "key": "streetFood",
+  "chip": "Food tours",
+  "status": "live",
+  "role": "B",
+  "why": "A way of eating street food; any strong food place still works.",
+  "yesno": false
+ },
+ {
+  "group": "Culture & Discovery",
+  "interest": "Street Food & Markets",
+  "key": "streetFood",
+  "chip": "Cooking classes",
+  "status": "live",
+  "role": "B",
+  "why": "A way of eating street food; any strong food place still works.",
+  "yesno": false
+ },
+ {
+  "group": "Culture & Discovery",
+  "interest": "Street Food & Markets",
+  "key": "streetFood",
+  "chip": "Fresh produce markets",
+  "status": "live",
+  "role": "B",
+  "why": "A way of eating street food; any strong food place still works.",
+  "yesno": false
+ },
+ {
+  "group": "Culture & Discovery",
+  "interest": "Fine Dining",
+  "key": "fineDining",
+  "chip": "Michelin-starred restaurants",
+  "status": "live",
+  "role": "B",
+  "why": "A flavour of fine dining.",
+  "yesno": false
+ },
+ {
+  "group": "Culture & Discovery",
+  "interest": "Fine Dining",
+  "key": "fineDining",
+  "chip": "Tasting menus and chef's tables",
+  "status": "live",
+  "role": "B",
+  "why": "A flavour of fine dining.",
+  "yesno": false
+ },
+ {
+  "group": "Culture & Discovery",
+  "interest": "Fine Dining",
+  "key": "fineDining",
+  "chip": "Farm-to-table",
+  "status": "live",
+  "role": "B",
+  "why": "A flavour of fine dining.",
+  "yesno": false
+ },
+ {
+  "group": "Culture & Discovery",
+  "interest": "Fine Dining",
+  "key": "fineDining",
+  "chip": "Dining with a view",
+  "status": "live",
+  "role": "B",
+  "why": "A flavour of fine dining.",
+  "yesno": false
+ },
+ {
+  "group": "Culture & Discovery",
+  "interest": "Wine, Beer & Spirits",
+  "key": "wineSpirits",
+  "chip": "Vineyards and wine regions",
+  "status": "live",
+  "role": "D",
+  "why": "Different drinks: beer-only should not get Napa.",
+  "yesno": false
+ },
+ {
+  "group": "Culture & Discovery",
+  "interest": "Wine, Beer & Spirits",
+  "key": "wineSpirits",
+  "chip": "Whisky and spirits distilleries",
+  "status": "live",
+  "role": "D",
+  "why": "Different drinks: beer-only should not get Napa.",
+  "yesno": false
+ },
+ {
+  "group": "Culture & Discovery",
+  "interest": "Wine, Beer & Spirits",
+  "key": "wineSpirits",
+  "chip": "Craft beer and breweries",
+  "status": "live",
+  "role": "D",
+  "why": "Different drinks: beer-only should not get Napa.",
+  "yesno": false
+ },
+ {
+  "group": "Culture & Discovery",
+  "interest": "Specialty Coffee & Tea",
+  "key": "coffeeTea",
+  "chip": "Coffee farms",
+  "status": "live",
+  "role": "D",
+  "why": "Coffee is not tea, and farms are not caf\u00e9s.",
+  "yesno": false
+ },
+ {
+  "group": "Culture & Discovery",
+  "interest": "Specialty Coffee & Tea",
+  "key": "coffeeTea",
+  "chip": "Specialty caf\u00e9s and roasteries",
+  "status": "live",
+  "role": "D",
+  "why": "Coffee is not tea, and farms are not caf\u00e9s.",
+  "yesno": false
+ },
+ {
+  "group": "Culture & Discovery",
+  "interest": "Specialty Coffee & Tea",
+  "key": "coffeeTea",
+  "chip": "Tea plantations",
+  "status": "live",
+  "role": "D",
+  "why": "Coffee is not tea, and farms are not caf\u00e9s.",
+  "yesno": false
+ },
+ {
+  "group": "Culture & Discovery",
+  "interest": "Specialty Coffee & Tea",
+  "key": "coffeeTea",
+  "chip": "Tea ceremonies and tea houses",
+  "status": "live",
+  "role": "D",
+  "why": "Coffee is not tea, and farms are not caf\u00e9s.",
+  "yesno": false
+ },
+ {
+  "group": "Relaxation & Leisure",
+  "interest": "Beaches & Swimming",
+  "key": "beachesSwimming",
+  "chip": "Calm swimming water",
+  "status": "live",
+  "role": "B",
+  "why": "A flavour of a beach; any good beach still works.",
+  "yesno": false
+ },
+ {
+  "group": "Relaxation & Leisure",
+  "interest": "Beaches & Swimming",
+  "key": "beachesSwimming",
+  "chip": "White sand",
+  "status": "live",
+  "role": "B",
+  "why": "A flavour of a beach; any good beach still works.",
+  "yesno": false
+ },
+ {
+  "group": "Relaxation & Leisure",
+  "interest": "Beaches & Swimming",
+  "key": "beachesSwimming",
+  "chip": "Remote and empty beaches",
+  "status": "live",
+  "role": "B",
+  "why": "A flavour of a beach; any good beach still works.",
+  "yesno": false
+ },
+ {
+  "group": "Relaxation & Leisure",
+  "interest": "Beaches & Swimming",
+  "key": "beachesSwimming",
+  "chip": "Resort beaches",
+  "status": "live",
+  "role": "B",
+  "why": "A flavour of a beach; any good beach still works.",
+  "yesno": false
+ },
+ {
+  "group": "Relaxation & Leisure",
+  "interest": "Beaches & Swimming",
+  "key": "beachesSwimming",
+  "chip": "Wild, dramatic coastlines",
+  "status": "live",
+  "role": "B",
+  "why": "A flavour of a beach; any good beach still works.",
+  "yesno": false
+ },
+ {
+  "group": "Relaxation & Leisure",
+  "interest": "Sunbathing",
+  "key": "sunbathing",
+  "chip": "Quiet shores",
+  "status": "live",
+  "role": "B",
+  "why": "A setting for a sunny day.",
+  "yesno": false
+ },
+ {
+  "group": "Relaxation & Leisure",
+  "interest": "Sunbathing",
+  "key": "sunbathing",
+  "chip": "Beach clubs and loungers",
+  "status": "live",
+  "role": "B",
+  "why": "A setting for a sunny day.",
+  "yesno": false
+ },
+ {
+  "group": "Relaxation & Leisure",
+  "interest": "Sunbathing",
+  "key": "sunbathing",
+  "chip": "Resort pool days",
+  "status": "live",
+  "role": "B",
+  "why": "A setting for a sunny day.",
+  "yesno": false
+ },
+ {
+  "group": "Relaxation & Leisure",
+  "interest": "Luxury Hotels",
+  "key": "luxuryHotels",
+  "chip": "Grand and historic hotels",
+  "status": "live",
+  "role": "B",
+  "why": "A style of luxury stay.",
+  "yesno": false
+ },
+ {
+  "group": "Relaxation & Leisure",
+  "interest": "Luxury Hotels",
+  "key": "luxuryHotels",
+  "chip": "Boutique hotels",
+  "status": "live",
+  "role": "B",
+  "why": "A style of luxury stay.",
+  "yesno": false
+ },
+ {
+  "group": "Relaxation & Leisure",
+  "interest": "Luxury Hotels",
+  "key": "luxuryHotels",
+  "chip": "Remote luxury lodges",
+  "status": "live",
+  "role": "B",
+  "why": "A style of luxury stay.",
+  "yesno": false
+ },
+ {
+  "group": "Relaxation & Leisure",
+  "interest": "All-inclusive Resorts",
+  "key": "allInclusive",
+  "chip": "Family resorts",
+  "status": "live",
+  "role": "D",
+  "why": "Family and adults-only resorts are opposite trips.",
+  "yesno": false
+ },
+ {
+  "group": "Relaxation & Leisure",
+  "interest": "All-inclusive Resorts",
+  "key": "allInclusive",
+  "chip": "Adults-only",
+  "status": "live",
+  "role": "D",
+  "why": "Family and adults-only resorts are opposite trips.",
+  "yesno": false
+ },
+ {
+  "group": "Relaxation & Leisure",
+  "interest": "All-inclusive Resorts",
+  "key": "allInclusive",
+  "chip": "Luxury all-inclusive",
+  "status": "live",
+  "role": "B",
+  "why": "A higher tier of the same resort.",
+  "yesno": false
+ },
+ {
+  "group": "Relaxation & Leisure",
+  "interest": "Spa & Wellness",
+  "key": "spaWellness",
+  "chip": "Day spas and massage",
+  "status": "live",
+  "role": "D",
+  "why": "Three different things: day spas, thermal baths, resort stays.",
+  "yesno": false
+ },
+ {
+  "group": "Relaxation & Leisure",
+  "interest": "Spa & Wellness",
+  "key": "spaWellness",
+  "chip": "Thermal baths and hammams",
+  "status": "live",
+  "role": "D",
+  "why": "Three different things: day spas, thermal baths, resort stays.",
+  "yesno": false
+ },
+ {
+  "group": "Relaxation & Leisure",
+  "interest": "Spa & Wellness",
+  "key": "spaWellness",
+  "chip": "Wellness resort stays",
+  "status": "live",
+  "role": "D",
+  "why": "Three different things: day spas, thermal baths, resort stays.",
+  "yesno": false
+ },
+ {
+  "group": "Relaxation & Leisure",
+  "interest": "Yoga",
+  "key": "yogaRetreats",
+  "chip": "Yoga retreats",
+  "status": "live",
+  "role": "D",
+  "why": "Different retreats: silent meditation is not a detox.",
+  "yesno": false
+ },
+ {
+  "group": "Relaxation & Leisure",
+  "interest": "Yoga",
+  "key": "yogaRetreats",
+  "chip": "Meditation and silent retreats",
+  "status": "live",
+  "role": "D",
+  "why": "Different retreats: silent meditation is not a detox.",
+  "yesno": false
+ },
+ {
+  "group": "Relaxation & Leisure",
+  "interest": "Yoga",
+  "key": "yogaRetreats",
+  "chip": "Detox retreats",
+  "status": "live",
+  "role": "D",
+  "why": "Different retreats: silent meditation is not a detox.",
+  "yesno": false
+ },
+ {
+  "group": "Relaxation & Leisure",
+  "interest": "Theme Parks & Attractions",
+  "key": "themeParks",
+  "chip": "Thrill rides and coasters",
+  "status": "live",
+  "role": "D",
+  "why": "Different days out: coasters are not aquariums.",
+  "yesno": false
+ },
+ {
+  "group": "Relaxation & Leisure",
+  "interest": "Theme Parks & Attractions",
+  "key": "themeParks",
+  "chip": "Water parks",
+  "status": "live",
+  "role": "D",
+  "why": "Different days out: coasters are not aquariums.",
+  "yesno": false
+ },
+ {
+  "group": "Relaxation & Leisure",
+  "interest": "Theme Parks & Attractions",
+  "key": "themeParks",
+  "chip": "Zoos and aquariums",
+  "status": "live",
+  "role": "D",
+  "why": "Different days out: coasters are not aquariums.",
+  "yesno": false
+ },
+ {
+  "group": "Relaxation & Leisure",
+  "interest": "Nightlife",
+  "key": "nightlife",
+  "chip": "Clubs and dancing",
+  "status": "live",
+  "role": "D",
+  "why": "Different scenes: beach parties are not a live-music city.",
+  "yesno": false
+ },
+ {
+  "group": "Relaxation & Leisure",
+  "interest": "Nightlife",
+  "key": "nightlife",
+  "chip": "Live music venues",
+  "status": "live",
+  "role": "D",
+  "why": "Different scenes: beach parties are not a live-music city.",
+  "yesno": false
+ },
+ {
+  "group": "Relaxation & Leisure",
+  "interest": "Nightlife",
+  "key": "nightlife",
+  "chip": "Cocktail and rooftop bars",
+  "status": "live",
+  "role": "B",
+  "why": "Most nightlife cities have them; it adds.",
+  "yesno": false
+ },
+ {
+  "group": "Relaxation & Leisure",
+  "interest": "Nightlife",
+  "key": "nightlife",
+  "chip": "LGBTQ+ scene",
+  "status": "live",
+  "role": "D",
+  "why": "Different scenes: beach parties are not a live-music city.",
+  "yesno": false
+ },
+ {
+  "group": "Relaxation & Leisure",
+  "interest": "Nightlife",
+  "key": "nightlife",
+  "chip": "Beach and island parties",
+  "status": "live",
+  "role": "D",
+  "why": "Different scenes: beach parties are not a live-music city.",
+  "yesno": false
+ },
+ {
+  "group": "Relaxation & Leisure",
+  "interest": "Shopping",
+  "key": "shopping",
+  "chip": "Markets and bazaars",
+  "status": "live",
+  "role": "D",
+  "why": "Different shopping: designer is not bazaars.",
+  "yesno": false
+ },
+ {
+  "group": "Relaxation & Leisure",
+  "interest": "Shopping",
+  "key": "shopping",
+  "chip": "Luxury and designer",
+  "status": "live",
+  "role": "D",
+  "why": "Different shopping: designer is not bazaars.",
+  "yesno": false
+ },
+ {
+  "group": "Relaxation & Leisure",
+  "interest": "Shopping",
+  "key": "shopping",
+  "chip": "Local crafts and souvenirs",
+  "status": "live",
+  "role": "D",
+  "why": "Different shopping: designer is not bazaars.",
+  "yesno": false
+ },
+ {
+  "group": "Relaxation & Leisure",
+  "interest": "Shopping",
+  "key": "shopping",
+  "chip": "Vintage and antiques",
+  "status": "live",
+  "role": "D",
+  "why": "Different shopping: designer is not bazaars.",
+  "yesno": false
+ }
+]

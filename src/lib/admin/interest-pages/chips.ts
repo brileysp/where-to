@@ -1,5 +1,5 @@
 import type { InterestChipDriver, InterestFactValue } from '@/lib/db/schema';
-import { bestOdds, LIKELIHOODS, type FactDef } from './config';
+import { bestOdds, blankMeaning, LIKELIHOODS, type FactDef } from './config';
 
 /**
  * Sub-interest chips (Day hikes, Wrecks, Orcas...). A chip is a traveler's word; its drivers are the research columns that say how well a
@@ -59,6 +59,9 @@ export function driverFit(d: InterestChipDriver, defs: FactDef[], facts: Record<
   const def = defs.find((x) => x.key === d.column);
   if (!def || !hasAnyFact(facts)) return null;
   const v = facts[d.column];
+  // An empty cell: 0 where blank means "none found", no data where it means "not researched" (FactDef.blank, owner 3 Dec 2026).
+  const empty = v === undefined || v === null || v === '' || v === false || (Array.isArray(v) && v.length === 0);
+  if (empty) return blankMeaning(def) === 'none' ? 0 : null;
   switch (def.type) {
     case 'rating':
       return typeof v === 'number' ? Math.max(0, Math.min(10, v)) : null;
@@ -67,22 +70,29 @@ export function driverFit(d: InterestChipDriver, defs: FactDef[], facts: Record<
     case 'likelihood':
       return typeof v === 'string' && v in LIKELIHOOD_FIT ? LIKELIHOOD_FIT[v] : null;
     case 'text': {
-      // "Animal (likelihood, months)" cells. An empty cell means the animal is not a feature here; a cell with no odds in it says nothing.
+      // "Animal (likelihood, months)" cells. A cell with no odds in it says nothing.
       if (typeof v !== 'string' || v.trim() === '') return 0;
       const odds = bestOdds(v);
       return odds < 0 ? null : ODDS_FIT[odds];
     }
     case 'bool':
-      // Only a tick is ever stored for the whale and wildlife ticks, so a missing one reads as not ticked.
       return v === true ? 10 : 0;
     case 'choice':
-      return typeof v === 'string' && v !== '' ? (v === d.option ? 10 : 0) : null;
+      return typeof v === 'string' ? (v === d.option ? 10 : 0) : null;
     case 'multi':
-      return Array.isArray(v) && v.length > 0 ? (v.includes(d.option ?? '') ? 10 : 0) : null;
+      return Array.isArray(v) ? (v.includes(d.option ?? '') ? 10 : 0) : null;
     default:
       return null;
   }
 }
+
+/** A chip whose every driver can only say yes (10) or no (0): a tick, a choice or a list. A "no" on a defining one is scored at the yes-or-no miss level. */
+export function chipIsYesNo(drivers: InterestChipDriver[], defs: FactDef[]): boolean {
+  return drivers.length > 0 && drivers.every((d) => { const t = defs.find((x) => x.key === d.column)?.type; return t === 'bool' || t === 'choice' || t === 'multi'; });
+}
+
+/** Defining yes-or-no chips whose "no" means it truly cannot be done there, so a miss counts as 1 instead of the usual level (owner, 3 Dec 2026). */
+export const HARD_MISS_CHIPS: Record<string, number> = { 'stargazing/southern-sky': 1, 'auroraChasing/southern-lights': 1 };
 
 /** The best driver wins; null when no driver has data. */
 export function chipFit(drivers: InterestChipDriver[], defs: FactDef[], facts: Record<string, InterestFactValue>): number | null {

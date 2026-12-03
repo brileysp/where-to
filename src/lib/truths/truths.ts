@@ -59,14 +59,14 @@ const KEY = (a: string, b: string) => `${a}/${b}`;
 const canon = (v: unknown): string => JSON.stringify(v, (_k, x) => (x && typeof x === 'object' && !Array.isArray(x) ? Object.fromEntries(Object.entries(x as Record<string, unknown>).sort(([a], [b]) => a.localeCompare(b))) : x));
 
 // ---- small synthetic worlds for the matching truths ----
-const chip = (label: string, rating: number | null): TickedChip => ({ label, rating });
+const chip = (label: string, rating: number | null, role: 'bonus' | 'defines' = 'bonus', yesNo = false): TickedChip => ({ label, rating, role, yesNo });
 const limit = (fit: number | null, message = ''): AnswerCheck => ({ kind: 'limit', fit, message });
 const lean = (fit: number | null, message = ''): AnswerCheck => ({ kind: 'lean', fit, message });
 const defs = [{ key: 'level', label: 'Level', type: 'rating' as const, group: 'x' }, { key: 'kind', label: 'Kind', type: 'choice' as const, group: 'x', options: [{ value: 'a', label: 'A' }, { value: 'b', label: 'B' }] }];
 const world = (): { chips: MatchChipDef[]; questions: MatchQuestionDef[] } => ({
   chips: [
-    { key: 'one', label: 'One', live: true, drivers: [{ column: 'level' }] },
-    { key: 'two', label: 'Two', live: true, drivers: [{ column: 'kind', option: 'a' }] },
+    { key: 'one', label: 'One', live: true, drivers: [{ column: 'level' }], role: 'defines' },
+    { key: 'two', label: 'Two', live: true, drivers: [{ column: 'kind', option: 'a' }], role: 'defines', yesNo: true },
     { key: 'draft', label: 'Draft', live: false, drivers: [] },
   ],
   questions: [{ key: 'q1', kind: 'limit', whenChips: ['one'], fitRule: { answers: [{ checks: [{ type: 'atLeast', columns: ['level'], value: 8 }] }] }, missMessage: 'Too low', approved: true }],
@@ -74,12 +74,13 @@ const world = (): { chips: MatchChipDef[]; questions: MatchQuestionDef[] } => ({
 
 export const TRUTHS: Truth[] = [
   // ======================= Matching =======================
-  { id: 'M01', area: 'Matching', says: 'A missed answer or chip can only lower a place\'s score, never raise it.', check: () => {
+  { id: 'M01', area: 'Matching', says: 'A missed answer can only lower a place\'s score, and a missed bonus chip costs nothing.', check: () => {
     for (const fit of [0, 0.25, 0.5, 1, null]) for (const kind of [limit, lean]) {
-      const f = matchInterest({ ticked: [chip('X', fit === null ? null : fit * 10)], chipsOffered: 4, answers: [kind(fit)] }).factor;
+      const f = matchInterest({ ticked: [], chipsOffered: 4, answers: [kind(fit)], peak: 8 }).factor;
       if (f > 1 || f <= 0) return fail(`factor ${f} for fit ${fit}`);
     }
-    return pass;
+    const b = matchInterest({ ticked: [chip('Wrecks', 0)], chipsOffered: 4, answers: [], peak: 8 }).factor;
+    return b === 1 ? pass : fail(`a missed bonus chip gave ${b}`);
   } },
   { id: 'M02', area: 'Matching', says: 'However much is missed, an interest keeps at least the floor (30% by default) of its original score.', check: () => {
     const f = matchInterest({ ticked: [chip('X', 0)], chipsOffered: 4, answers: [limit(0), limit(0), limit(0), lean(0), lean(0)] }).factor;
@@ -91,8 +92,8 @@ export const TRUTHS: Truth[] = [
   } },
   { id: 'M04', area: 'Matching', says: 'Ticking no chips, or every chip, asks for nothing in particular and changes nothing.', check: () => {
     const w = world();
-    const none = interestMatchFor({ ...w, ticked: [], answers: {}, facts: { level: 0, kind: 'b' }, defs: defs as never }).factor;
-    const all = interestMatchFor({ ...w, ticked: ['one', 'two'], answers: {}, facts: { level: 0, kind: 'b' }, defs: defs as never }).factor;
+    const none = interestMatchFor({ ...w, ticked: [], answers: {}, facts: { level: 0, kind: 'b' }, defs: defs as never, peak: 8 }).factor;
+    const all = interestMatchFor({ ...w, ticked: ['one', 'two'], answers: {}, facts: { level: 0, kind: 'b' }, defs: defs as never, peak: 8 }).factor;
     return none === 1 && all === 1 ? pass : fail(`none ${none}, all ${all}`);
   } },
   { id: 'M05', area: 'Matching', says: 'A question that chips open is ignored until one of those chips is ticked, then it counts.', check: () => {
@@ -113,9 +114,9 @@ export const TRUTHS: Truth[] = [
     for (let i = 1; i < r.reasons.length; i++) if (r.reasons[i].cost > r.reasons[i - 1].cost) return fail('not biggest first');
     return pass;
   } },
-  { id: 'M08', area: 'Matching', says: 'Missing a Limit answer costs more than missing a Lean answer, and a missed chip is as mild as a missed Lean (a wish, never a wall).', check: () => {
+  { id: 'M08', area: 'Matching', says: 'Missing a Limit answer costs more than missing a Lean answer.', check: () => {
     const s = DEFAULT_MATCH_SETTINGS;
-    return s.keepIfLimitMissed < s.keepIfLeanMissed && s.keepIfChipMissed >= s.keepIfLeanMissed ? pass : fail(`chip ${s.keepIfChipMissed}, limit ${s.keepIfLimitMissed}, lean ${s.keepIfLeanMissed}`);
+    return s.keepIfLimitMissed < s.keepIfLeanMissed ? pass : fail(`limit ${s.keepIfLimitMissed}, lean ${s.keepIfLeanMissed}`);
   } },
   { id: 'M09', area: 'Matching', says: 'Answers are kept while a chip is unticked and count again the moment it is ticked again.', check: () => {
     const w = world();
@@ -137,6 +138,30 @@ export const TRUTHS: Truth[] = [
   { id: 'M12', area: 'Matching', says: 'The matching numbers saved in the admin are valid, and any left over from the defaults are listed.', check: (ctx) => {
     const merged = mergeMatchSettings(ctx.matchOverride ?? {});
     return matchSettingsProblem(merged) ? fail(matchSettingsProblem(merged)!) : pass;
+  } },
+
+  { id: 'M13', area: 'Matching', says: 'Ticking some but not all defining chips scores the interest at the best ticked one\'s rating, up or down (only snorkeling at a dive place rated 8 for the interest and 4 for snorkeling scores 4).', check: () => {
+    const down = matchInterest({ ticked: [chip('Snorkeling', 4, 'defines')], chipsOffered: 3, definesOffered: 2, answers: [], peak: 8 }).factor * 8;
+    const up = matchInterest({ ticked: [chip('Safari', 9, 'defines')], chipsOffered: 6, definesOffered: 6, answers: [], peak: 6 }).factor * 6;
+    const best = matchInterest({ ticked: [chip('Road', 4, 'defines'), chip('Gravel', 7, 'defines')], chipsOffered: 4, definesOffered: 4, answers: [], peak: 9 }).factor * 9;
+    return Math.abs(down - 4) < 1e-9 && Math.abs(up - 9) < 1e-9 && Math.abs(best - 7) < 1e-9 ? pass : fail(`snorkel ${down}, safari ${up}, best of two ${best}`);
+  } },
+  { id: 'M14', area: 'Matching', says: 'Bonus chips only add: up to the bonus points when the place has everything ticked, a share for part of it (one of three = a third).', check: () => {
+    const s = DEFAULT_MATCH_SETTINGS;
+    const full = matchInterest({ ticked: [chip('Reefs', 10)], chipsOffered: 4, answers: [], peak: 6 }).factor * 6;
+    const third = matchInterest({ ticked: [chip('Reefs', 10), chip('Wrecks', 0), chip('Walls', 0)], chipsOffered: 4, answers: [], peak: 6 }).factor * 6;
+    return Math.abs(full - (6 + s.chipBonusPoints)) < 1e-9 && Math.abs(third - (6 + s.chipBonusPoints / 3)) < 1e-9 ? pass : fail(`full ${full}, one of three ${third}`);
+  } },
+  { id: 'M15', area: 'Matching', says: 'A defining yes-or-no chip the place lacks scores the interest at the yes-or-no miss level (3), or 1 where that is set (southern sky, southern lights).', check: () => {
+    const s = DEFAULT_MATCH_SETTINGS;
+    const miss = matchInterest({ ticked: [chip('Hut-to-hut', 0, 'defines', true)], chipsOffered: 5, definesOffered: 5, answers: [], peak: 8 }).factor * 8;
+    const hard = matchInterest({ ticked: [{ ...chip('Southern sky', 0, 'defines', true), missLevel: 1 }], chipsOffered: 4, definesOffered: 2, answers: [], peak: 9 }).factor * 9;
+    return Math.abs(miss - s.chipYesNoMissLevel) < 1e-9 && Math.abs(hard - 1) < 1e-9 ? pass : fail(`miss ${miss}, southern sky ${hard}`);
+  } },
+  { id: 'M16', area: 'Matching', says: 'Chips never push an interest above 10, and without a known peak they change nothing.', check: () => {
+    const top = matchInterest({ ticked: [chip('Safari', 10, 'defines'), chip('Big cats', 10)], chipsOffered: 6, definesOffered: 3, answers: [], peak: 9.5 }).factor * 9.5;
+    const noPeak = matchInterest({ ticked: [chip('Safari', 2, 'defines'), chip('Big cats', 10)], chipsOffered: 6, definesOffered: 3, answers: [] }).factor;
+    return top <= 10 + 1e-9 && noPeak === 1 ? pass : fail(`top ${top}, no peak ${noPeak}`);
   } },
 
   // ======================= Chips and questions =======================

@@ -13,7 +13,7 @@ import type { MatchSetups } from './live-types';
 export type MatchFitsByInterest = Record<string, Record<string, PlaceMatchFits>>;
 
 export interface PlaceNote {
-  /** What this interest keeps of the place's score, 0.3 to 1. */
+  /** What this interest's score is multiplied by: below 1 lowers it, above 1 raises it (a defining chip the place is stronger at, or a bonus). */
   factor: number;
   reasons: MatchReason[];
   matches: string[];
@@ -48,8 +48,9 @@ export function liveMatch(args: {
     if (ticked.length === 0 && Object.keys(answers).length === 0) continue;
     for (const [placeId, fits] of Object.entries(perPlace)) {
       const m = matchFromFits({ content: setup.content, fits, ticked, answers, month: args.month, settings: args.settings });
-      if (m.factor < 0.999999) (factors[placeId] ??= {})[k] = m.factor;
-      if (m.factor < 0.999999 || m.matches.length) (notes[placeId] ??= {})[k] = { factor: m.factor, reasons: m.reasons, matches: m.matches };
+      const moved = Math.abs(m.factor - 1) > 1e-6;
+      if (moved) (factors[placeId] ??= {})[k] = m.factor;
+      if (moved || m.matches.length) (notes[placeId] ??= {})[k] = { factor: m.factor, reasons: m.reasons, matches: m.matches };
     }
   }
   return { factors, notes };

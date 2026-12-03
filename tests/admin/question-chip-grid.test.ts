@@ -9,7 +9,7 @@ vi.mock('@/app/admin/destinations/interests/[key]/question-actions', () => ({
   dismissSuggestedLinks: vi.fn(),
 }));
 
-const chip = (key: string, label: string, order: number, status: 'live' | 'draft' = 'draft'): ChipRow => ({ key, label, order, status, drivers: [], needsColumn: '', approvedBy: 'x', approvedAt: '2026-10-21T00:00:00Z' });
+const chip = (key: string, label: string, order: number, status: 'live' | 'draft' = 'draft'): ChipRow => ({ key, label, order, status, drivers: [], needsColumn: '', approvedBy: 'x', approvedAt: '2026-10-21T00:00:00Z', role: 'bonus' });
 const q = (key: string, text: string, order: number, whenChips: string[], suggestedChips: string[], kind: 'lean' | 'limit' = 'lean'): QuestionRow => ({ key, order, text, options: ['a', 'b'], maxPicks: 1, kind, columns: [], note: '', missMessage: '', fitSummary: [], whenChips, suggestedChips, approvedBy: 'x', approvedAt: '2026-10-21T00:00:00Z' });
 
 describe('the question and chip grid', () => {

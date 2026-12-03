@@ -1,20 +1,30 @@
 import { DEFAULT_MATCH_SETTINGS, type MatchSettings } from './matchSettings';
 
 /**
- * Personalizing one interest's score (docs/matching-model.md). The place's original score is the ceiling: chips and answers can only keep it or
- * lower it. For every check, what survives is
+ * Personalizing one interest's score (docs/matching-model.md; chip roles: owner, 2 Dec 2026).
  *
- *   1 - (1 - keep) * (1 - fit)        keep = what a complete miss leaves (from the settings), fit = how well the place matches, 0 to 1
+ * Chips come in two roles:
+ *  - Defining chips (road riding, snorkeling, safari: a different way of doing the interest). When the traveler ticks some but not all of an
+ *    interest's defining chips (or the only one it has), the interest is scored at the level of the best one they ticked: the place's curve is scaled so its peak equals
+ *    that chip's rating. It can go up or down. A yes-or-no chip keeps the place's own level when it has it, and counts as `chipYesNoMissLevel`
+ *    (3) when it lacks it, or 1 where a "no" means it truly cannot be done there (southern sky). A chip with no data recorded is left out.
+ *  - Bonus chips (flavours: colourful reefs, links golf). They only add: up to `chipBonusPoints` on top, in proportion to how much of what was
+ *    ticked the place has (one of one = full, one of three = a third). A miss costs nothing.
  *
- * Chips are one check: the best rating among the chips the traveler ticked. Each answered question is one more check, a Limit (wall) or a Lean
- * (wish). The checks multiply, the interest never keeps less than the floor, and a check with no data counts as a pass. The result replaces the
- * interest's score before the existing blend across interests, so an interest the traveler cares little about barely moves the match.
+ * Each answered question is then a check, a Limit (wall) or a Lean (wish): what survives is 1 - (1 - keep) * (1 - fit). The checks multiply,
+ * answers never take it below the floor (a share of the chip-set level), it never goes above 10, and a check with no data counts as a pass.
  */
 
 export interface TickedChip {
   label: string;
   /** The place's 0 to 10 rating for this chip (for the month being scored when the chip is timed). Null = not recorded, which counts as fine. */
   rating: number | null;
+  /** 'defines' sets the interest's level; 'bonus' (the default) only adds. */
+  role?: 'bonus' | 'defines';
+  /** A yes-or-no chip: a 0 means "no", which counts as the yes-or-no miss level rather than 0. */
+  yesNo?: boolean;
+  /** For a yes-or-no chip whose "no" means it truly cannot be done there (southern sky): the level a miss counts as instead. */
+  missLevel?: number;
 }
 
 export interface AnswerCheck {
@@ -30,6 +40,10 @@ export interface InterestMatchInput {
   ticked: TickedChip[];
   /** How many chips the interest offers (live ones). */
   chipsOffered: number;
+  /** How many of those are defining chips. Ticking all of them asks for nothing in particular. */
+  definesOffered?: number;
+  /** The place's peak score for this interest (0 to 10). Needed to scale to a defining chip's level and to add bonus points; without it chips change nothing. */
+  peak?: number | null;
   /** Only the questions that are currently asked (see question-rules.ts), answered. */
   answers: AnswerCheck[];
 }
@@ -42,7 +56,7 @@ export interface MatchReason {
 }
 
 export interface InterestMatch {
-  /** What survives, 0.3 to 1 with the default floor. Multiply the interest's original score by this. */
+  /** Multiply the interest's original score by this: below 1 lowers it, above 1 raises it (a defining chip the place is stronger at, or a bonus). */
   factor: number;
   /** The biggest knock-downs worth a chip, biggest first, at most `maxReasons`. */
   reasons: MatchReason[];
@@ -56,21 +70,40 @@ export function matchInterest(input: InterestMatchInput, s: MatchSettings = DEFA
   const parts: MatchReason[] = [];
   const matches: string[] = [];
   let factor = 1;
+  const peak = input.peak && input.peak > 0 ? input.peak : null;
+  // A yes-or-no chip cannot say how good a place is: a "yes" keeps the place's own level, a "no" brings it down to the miss level.
+  const level = (c: TickedChip): number | null => {
+    if (c.rating === null) return null;
+    if (!c.yesNo) return c.rating;
+    return c.rating > 0 ? peak : Math.min(peak ?? 10, c.missLevel ?? s.chipYesNoMissLevel);
+  };
 
-  const asksForSomething = input.ticked.length > 0 && input.ticked.length < input.chipsOffered;
-  if (asksForSomething) {
-    const known = input.ticked.filter((c) => c.rating !== null) as Array<TickedChip & { rating: number }>;
+  // Defining chips: the interest is scored at the best ticked one's level. Ticking every one of several asks for nothing in particular; an
+  // interest with a single defining chip (Stargazing's southern sky) always counts it.
+  const defining = input.ticked.filter((c) => c.role === 'defines');
+  const definesOffered = input.definesOffered ?? defining.length;
+  if (peak && defining.length > 0 && (defining.length < definesOffered || definesOffered === 1)) {
+    const known = defining.map((c) => ({ c, v: level(c) })).filter((x): x is { c: TickedChip; v: number } => x.v !== null);
     if (known.length) {
-      const best = known.reduce((a, b) => (b.rating > a.rating ? b : a));
-      const fit = Math.min(1, best.rating / s.chipFullMatchRating);
-      const f = survives(s.keepIfChipMissed, fit);
-      factor *= f;
-      const names = input.ticked.map((c) => c.label);
-      if (1 - f > 0) parts.push({ source: 'chip', message: names.length === 1 ? `Not much for: ${names[0]}` : 'Not much of what you picked', cost: 1 - f });
-      for (const c of known) if (c.rating >= s.chipFullMatchRating) matches.push(c.label);
+      const best = known.reduce((a, b) => (b.v > a.v ? b : a));
+      factor = Math.min(10, best.v) / peak;
+      const names = defining.map((c) => c.label);
+      if (factor < 1) parts.push({ source: 'chip', message: names.length === 1 ? `Not much for: ${names[0]}` : 'Not much of what you picked', cost: 1 - factor });
     }
   }
 
+  // Bonus chips: only add, in proportion to how much of what was ticked the place has.
+  const bonus = input.ticked.filter((c) => c.role !== 'defines');
+  const knownBonus = bonus.filter((c) => c.rating !== null) as Array<TickedChip & { rating: number }>;
+  if (peak && knownBonus.length) {
+    const share = bonus.reduce((sum, c) => sum + (c.rating === null ? 0 : Math.min(1, c.rating / s.chipFullMatchRating)), 0) / bonus.length;
+    const base = peak * factor;
+    if (base > 0 && share > 0) factor = (base + s.chipBonusPoints * share) / peak;
+  }
+  for (const c of input.ticked) if (c.rating !== null && c.rating >= s.chipFullMatchRating) matches.push(c.label);
+
+  // The floor guards against answers piling up; it applies on top of the chip level, so a defining chip can still bring an interest down to 1.
+  const chipFactor = factor;
   for (const a of input.answers) {
     if (a.fit === null) continue;
     const f = survives(a.kind === 'limit' ? s.keepIfLimitMissed : s.keepIfLeanMissed, a.fit);
@@ -78,7 +111,8 @@ export function matchInterest(input: InterestMatchInput, s: MatchSettings = DEFA
     if (1 - f > 0 && a.message) parts.push({ source: a.kind, message: a.message, cost: 1 - f });
   }
 
-  factor = Math.max(s.interestFloor, factor);
+  factor = Math.max(s.interestFloor * chipFactor, factor);
+  if (peak) factor = Math.min(factor, 10 / peak);
   const reasons = parts.filter((p) => p.cost >= s.reasonThreshold).sort((a, b) => b.cost - a.cost).slice(0, s.maxReasons);
   return { factor, reasons, matches };
 }

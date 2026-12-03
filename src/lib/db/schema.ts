@@ -1088,6 +1088,9 @@ export interface InterestChipDriver {
   fullAt?: number;
 }
 
+export const INTEREST_CHIP_ROLES = ['bonus', 'defines'] as const;
+export type InterestChipRole = (typeof INTEREST_CHIP_ROLES)[number];
+
 export const INTEREST_CHIP_STATUSES = ['live', 'draft'] as const;
 export type InterestChipStatus = (typeof INTEREST_CHIP_STATUSES)[number];
 
@@ -1106,6 +1109,12 @@ export const interestChips = pgTable(
     status: text('status').$type<InterestChipStatus>().notNull().default('draft'),
     drivers: jsonb('drivers').notNull().default([]).$type<InterestChipDriver[]>(),
     needsColumn: text('needs_column').notNull().default(''),
+    /**
+     * What ticking the chip does to the score (owner, 2 Dec 2026). 'bonus': a flavour; a place that has it gets up to about one extra point, one
+     * that lacks it loses nothing. 'defines': a different way of doing the interest (road riding or mountain biking); when a traveler ticks
+     * defining chips, the interest is scored at the level of the best one they ticked, up or down. New chips start as 'bonus'.
+     */
+    role: text('role').$type<InterestChipRole>().notNull().default('bonus'),
     /** Who agreed the chip, and when. Empty/null = not approved. A draft chip needs this before it can go live. */
     approvedBy: text('approved_by').notNull().default(''),
     approvedAt: timestamp('approved_at', { withTimezone: true }),

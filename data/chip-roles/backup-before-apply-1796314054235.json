@@ -1,0 +1,917 @@
+[
+ {
+  "interestKey": "mountaineering",
+  "chipKey": "alpine-climbing",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "birding",
+  "chipKey": "seabirds",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "cyclingRoad",
+  "chipKey": "road-riding",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "cyclingRoad",
+  "chipKey": "gravel-biking",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "cyclingRoad",
+  "chipKey": "mountain-biking",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "cyclingRoad",
+  "chipKey": "bike-paths",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "cyclingRoad",
+  "chipKey": "multi-day-touring",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "hiking",
+  "chipKey": "multi-day-treks",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "birding",
+  "chipKey": "endemic-species",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "birding",
+  "chipKey": "colonies-and-migrations",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "diving",
+  "chipKey": "colorful-reefs",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "diving",
+  "chipKey": "wrecks",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "whaleWatching",
+  "chipKey": "humpbacks",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "whaleWatching",
+  "chipKey": "orcas",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "whaleWatching",
+  "chipKey": "dolphins-and-porpoises",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "birding",
+  "chipKey": "rare-birds-and-lifers",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "safari",
+  "chipKey": "great-migration",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "mountaineering",
+  "chipKey": "bouldering",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "mountaineering",
+  "chipKey": "rock-climbing",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "mountaineering",
+  "chipKey": "via-ferrata",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "wildflowerBlooms",
+  "chipKey": "desert-superblooms",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "indigenousCultures",
+  "chipKey": "artisan-workshops",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "indigenousCultures",
+  "chipKey": "craft-markets",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "indigenousCultures",
+  "chipKey": "indigenous-led-tours",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "indigenousCultures",
+  "chipKey": "village-stays",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "skiingSnowboarding",
+  "chipKey": "off-piste-and-backcountry",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "skiingSnowboarding",
+  "chipKey": "cross-country-skiing",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "stargazing",
+  "chipKey": "certified-dark-sky-places",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "campingBackcountry",
+  "chipKey": "glamping",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "campingBackcountry",
+  "chipKey": "free-wild-camping-allowed",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "geologyVolcanoes",
+  "chipKey": "active-volcanoes",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "windSports",
+  "chipKey": "windsurfing",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "auroraChasing",
+  "chipKey": "aurora-plus-winter-activities",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "golf",
+  "chipKey": "resort-courses",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "sailing",
+  "chipKey": "sheltered-island-hopping",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "kayakingRafting",
+  "chipKey": "whitewater-rafting",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "kayakingRafting",
+  "chipKey": "sea-kayaking",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "kayakingRafting",
+  "chipKey": "calm-water-paddling",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "kayakingRafting",
+  "chipKey": "multi-day-river-trips",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "wildlifeViewing",
+  "chipKey": "safari",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "wildlifeViewing",
+  "chipKey": "primates",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "wildlifeViewing",
+  "chipKey": "predators",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "wildlifeViewing",
+  "chipKey": "birds",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "wildlifeViewing",
+  "chipKey": "reptiles-and-amphibians",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "historyArchaeology",
+  "chipKey": "ancient-ruins",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "wildlifeViewing",
+  "chipKey": "marine-life",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "architecture",
+  "chipKey": "castles-and-palaces",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "architecture",
+  "chipKey": "modern-and-contemporary",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "museumsArt",
+  "chipKey": "fine-art-masterworks",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "adventureSports",
+  "chipKey": "paragliding",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "adventureSports",
+  "chipKey": "ziplining-and-aerial-parks",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "golf",
+  "chipKey": "links-golf",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "beachesSwimming",
+  "chipKey": "calm-swimming-water",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "beachesSwimming",
+  "chipKey": "resort-beaches",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "beachesSwimming",
+  "chipKey": "white-sand",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "religiousSites",
+  "chipKey": "mosques-and-islamic-heritage",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "sunbathing",
+  "chipKey": "beach-clubs-and-loungers",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "streetFood",
+  "chipKey": "cooking-classes",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "religiousSites",
+  "chipKey": "pilgrimage-routes",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "coffeeTea",
+  "chipKey": "specialty-caf-s-and-roasteries",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "coffeeTea",
+  "chipKey": "tea-ceremonies-and-tea-houses",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "traditionalCrafts",
+  "chipKey": "pottery-and-ceramics",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "streetFood",
+  "chipKey": "fresh-produce-markets",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "festivals",
+  "chipKey": "music-festivals",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "luxuryHotels",
+  "chipKey": "boutique-hotels",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "fineDining",
+  "chipKey": "farm-to-table",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "sunbathing",
+  "chipKey": "quiet-shores",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "festivals",
+  "chipKey": "sporting-events",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "wineSpirits",
+  "chipKey": "craft-beer-and-breweries",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "luxuryHotels",
+  "chipKey": "grand-and-historic-hotels",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "cityExploration",
+  "chipKey": "markets-and-street-life",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "fineDining",
+  "chipKey": "dining-with-a-view",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "wineSpirits",
+  "chipKey": "whisky-and-spirits-distilleries",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "streetFood",
+  "chipKey": "night-markets",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "cityExploration",
+  "chipKey": "neighborhoods-off-the-tourist-trail",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "hotSprings",
+  "chipKey": "natural-outdoor-pools",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "streetFood",
+  "chipKey": "street-stalls-and-hawker-centres",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "nightlife",
+  "chipKey": "cocktail-and-rooftop-bars",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "allInclusive",
+  "chipKey": "adults-only",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "allInclusive",
+  "chipKey": "family-resorts",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "allInclusive",
+  "chipKey": "luxury-all-inclusive",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "spaWellness",
+  "chipKey": "day-spas-and-massage",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "spaWellness",
+  "chipKey": "thermal-baths-and-hammams",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "nightlife",
+  "chipKey": "lgbtq-scene",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "nightlife",
+  "chipKey": "beach-and-island-parties",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "fineDining",
+  "chipKey": "michelin-starred-restaurants",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "yogaRetreats",
+  "chipKey": "yoga-retreats",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "nightlife",
+  "chipKey": "clubs-and-dancing",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "yogaRetreats",
+  "chipKey": "detox-retreats",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "nightlife",
+  "chipKey": "live-music-venues",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "shopping",
+  "chipKey": "luxury-and-designer",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "shopping",
+  "chipKey": "markets-and-bazaars",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "shopping",
+  "chipKey": "local-crafts-and-souvenirs",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "birding",
+  "chipKey": "easy-close-up-birding",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "hiking",
+  "chipKey": "easy-walks",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "hiking",
+  "chipKey": "day-hikes",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "hiking",
+  "chipKey": "hut-to-hut",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "coffeeTea",
+  "chipKey": "tea-plantations",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "beachesSwimming",
+  "chipKey": "remote-and-empty-beaches",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "traditionalCrafts",
+  "chipKey": "textiles-and-weaving",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "beachesSwimming",
+  "chipKey": "wild-dramatic-coastlines",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "whaleWatching",
+  "chipKey": "blue-and-fin-whales",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "campingBackcountry",
+  "chipKey": "car-camping",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "windSports",
+  "chipKey": "kitesurfing",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "windSports",
+  "chipKey": "wing-foiling",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "streetFood",
+  "chipKey": "food-tours",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "campingBackcountry",
+  "chipKey": "backpacking",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "cityExploration",
+  "chipKey": "historic-old-towns",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "skiingSnowboarding",
+  "chipKey": "downhill-resort-skiing",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "fineDining",
+  "chipKey": "tasting-menus-and-chef-s-tables",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "coffeeTea",
+  "chipKey": "coffee-farms",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "spaWellness",
+  "chipKey": "wellness-resort-stays",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "wildflowerBlooms",
+  "chipKey": "cherry-and-spring-blossoms",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "auroraChasing",
+  "chipKey": "southern-lights",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "scenicLandscapes",
+  "chipKey": "mountains",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "stargazing",
+  "chipKey": "remote-and-high-altitude-clear-skies",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "stargazing",
+  "chipKey": "night-sky-photography",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "wineSpirits",
+  "chipKey": "vineyards-and-wine-regions",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "geologyVolcanoes",
+  "chipKey": "glaciers-and-ice-caves",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "yogaRetreats",
+  "chipKey": "meditation-and-silent-retreats",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "geologyVolcanoes",
+  "chipKey": "fossils-and-dinosaur-sites",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "sunbathing",
+  "chipKey": "resort-pool-days",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "religiousSites",
+  "chipKey": "cathedrals-and-churches",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "religiousSites",
+  "chipKey": "temples-and-shrines",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "safari",
+  "chipKey": "walking-safaris",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "safari",
+  "chipKey": "self-drive",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "safari",
+  "chipKey": "boat-and-canoe-safaris",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "fishing",
+  "chipKey": "trout-and-char",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "fishing",
+  "chipKey": "salmon-and-steelhead",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "auroraChasing",
+  "chipKey": "easy-from-a-town",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "wildflowerBlooms",
+  "chipKey": "flower-fields",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "scenicLandscapes",
+  "chipKey": "deserts-and-canyons",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "scenicLandscapes",
+  "chipKey": "coasts",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "scenicLandscapes",
+  "chipKey": "tropical-rainforests",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "scenicLandscapes",
+  "chipKey": "landscape-photography",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "scenicLandscapes",
+  "chipKey": "cities",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "diving",
+  "chipKey": "diving",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "geologyVolcanoes",
+  "chipKey": "caves-and-lava-tubes",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "trailRunning",
+  "chipKey": "coastal-and-island-trails",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "fishing",
+  "chipKey": "freshwater-predators",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "geologyVolcanoes",
+  "chipKey": "geysers-and-geothermal-fields",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "sailing",
+  "chipKey": "racing-and-regattas",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "sailing",
+  "chipKey": "expedition-sailing",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "golf",
+  "chipKey": "scenic-coastal-and-mountain-courses",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "skiingSnowboarding",
+  "chipKey": "heli-skiing-and-cat-skiing",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "stargazing",
+  "chipKey": "southern-sky",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "shopping",
+  "chipKey": "vintage-and-antiques",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "festivals",
+  "chipKey": "food-and-drink-festivals",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "fishing",
+  "chipKey": "big-ocean-game-fish",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "fishing",
+  "chipKey": "flats-fish",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "museumsArt",
+  "chipKey": "modern-art",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "surfing",
+  "chipKey": "big-powerful-waves",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "surfing",
+  "chipKey": "point-breaks",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "surfing",
+  "chipKey": "uncrowded-waves",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "surfing",
+  "chipKey": "longboard-friendly",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "diving",
+  "chipKey": "snorkeling-friendly",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "wildflowerBlooms",
+  "chipKey": "fall-foliage",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "horsebackRiding",
+  "chipKey": "beach-rides",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "horsebackRiding",
+  "chipKey": "ranch-stays-and-cattle-drives",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "horsebackRiding",
+  "chipKey": "multi-day-treks",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "mountainBiking",
+  "chipKey": "bikepacking",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "mountainBiking",
+  "chipKey": "easy-flow-trails",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "trailRunning",
+  "chipKey": "mountain-trail-running",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "trailRunning",
+  "chipKey": "ultra-distances-and-races",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "mountainBiking",
+  "chipKey": "lift-served-downhill-parks",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "trailRunning",
+  "chipKey": "hut-to-hut-running",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "museumsArt",
+  "chipKey": "history-and-natural-history-museums",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "adventureSports",
+  "chipKey": "skydiving-and-bungee",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "golf",
+  "chipKey": "bucket-list-courses",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "adventureSports",
+  "chipKey": "canyoneering",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "museumsArt",
+  "chipKey": "street-art-and-murals",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "historyArchaeology",
+  "chipKey": "prehistoric-sites",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "historyArchaeology",
+  "chipKey": "castles",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "architecture",
+  "chipKey": "art-nouveau-and-art-deco",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "historyArchaeology",
+  "chipKey": "war-and-battlefield-history",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "hotSprings",
+  "chipKey": "onsen-and-ryokan",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "hotSprings",
+  "chipKey": "geothermal-spas",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "traditionalCrafts",
+  "chipKey": "carving-and-metalwork",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "festivals",
+  "chipKey": "cultural-celebrations",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "themeParks",
+  "chipKey": "thrill-rides-and-coasters",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "themeParks",
+  "chipKey": "water-parks",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "themeParks",
+  "chipKey": "zoos-and-aquariums",
+  "role": "bonus"
+ },
+ {
+  "interestKey": "luxuryHotels",
+  "chipKey": "remote-luxury-lodges",
+  "role": "bonus"
+ }
+]
