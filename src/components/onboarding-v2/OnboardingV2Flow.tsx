@@ -662,7 +662,7 @@ export function OnboardingV2Flow({ data, entry }: { data: FlowData; entry: FlowE
             duration={5600}
             sort={{ popShare: 0.33 }}
             ready={!waitingForFits}
-            next={{ title: 'See your top places' }}
+            next={{ title: 'Answer a few more questions to unlock your full list of places' }}
             onDone={() => { setMapping(false); window.scrollTo({ top: 0 }); }}
           />
         ) : screen === 'results' && waitingForFits ? (

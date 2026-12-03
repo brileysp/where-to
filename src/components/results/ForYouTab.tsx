@@ -285,7 +285,8 @@ function InterestDetail({
     return (
       <div className="interest-detail">
         {heading}
-        <p className="interest-place-blurb">Not available here.</p>
+        {/* The authored reason when there is one; otherwise the default (owner, 2 Dec 2026). */}
+        <p className="interest-place-blurb">{dest.naReasonText?.[slider.key] || 'Not a reason people come here.'}</p>
       </div>
     );
   }

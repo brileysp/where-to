@@ -181,6 +181,8 @@ export interface ScoringDestination {
   // month slot) just means that interest hasn't been authored yet for
   // this destination, not that there's nothing to say.
   sliderOverview: Record<string, string>;
+  /** Why an interest is N/A here, by interest: only the reason text, loaded with the place's text when it is opened (owner, 2 Dec 2026). */
+  naReasonText?: Record<string, string>;
   sliderMonthlyWeather: Record<string, (string | null)[]>;
   naSliders: string[];
   // Specialist place: only listed for travellers who weight one of gatedInterests highly (gating.ts).
@@ -236,4 +238,4 @@ export interface DerivedScores {
 export type ScoredDestination = ScoringDestination & DerivedScores;
 
 /** The text of one place, fetched when a visitor opens it. The ranked list carries these fields empty (see list-place-rows.ts). */
-export type PlaceDetailText = Pick<ScoringDestination, 'about' | 'overview' | 'costOverview' | 'costItems' | 'costSeasonality' | 'monthlyWeather' | 'specialSeasons' | 'sliderOverview' | 'sliderMonthlyWeather'>;
+export type PlaceDetailText = Pick<ScoringDestination, 'about' | 'overview' | 'costOverview' | 'costItems' | 'costSeasonality' | 'monthlyWeather' | 'specialSeasons' | 'sliderOverview' | 'sliderMonthlyWeather' | 'naReasonText'>;

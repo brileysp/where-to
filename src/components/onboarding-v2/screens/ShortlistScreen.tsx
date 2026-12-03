@@ -123,8 +123,8 @@ export interface ShortlistProps {
 
 /** The list's helper tips (owner, 2 Dec 2026: Ping style, the list tips stop at the list, the place card has its own; no search tip). */
 const LIST_TIPS: PingStep[] = [
-  { key: 'sort', selector: '.lq-chipstick .quick-chip-row .ichip:nth-child(2)', accept: '.lq-chipstick .quick-chip-row .ichip', text: 'Tap an interest to sort your list by it' },
-  { key: 'mark', selector: '.card-bookmark-btn', accept: '.card-bookmark-btn', text: 'Save a place, or mark where you’ve been' },
+  { key: 'sort', selector: '.lq-chipstick .quick-chip-row .ichip:nth-child(2)', accept: '.lq-chipstick .quick-chip-row .ichip', text: 'Tap an interest to sort your list by it', place: 'below' },
+  { key: 'mark', selector: '.card-bookmark-btn', accept: '.card-bookmark-btn', text: 'Save a place, or mark where you’ve been', place: 'above', clear: ['.results-list article.card'] },
 ];
 
 export function ShortlistScreen(p: ShortlistProps) {
