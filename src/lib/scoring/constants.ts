@@ -42,7 +42,7 @@ export const SLIDERS: Slider[] = [
   { key: 'geologyVolcanoes', label: 'Geology', icon: '🌋', group: 'Nature & Wildlife', formula: 'hiking', audienceTier: 'enthusiast' },
   { key: 'wildflowerBlooms', label: 'Blooms and Fall Colors', icon: '🌸', group: 'Nature & Wildlife', formula: 'wildlife', audienceTier: 'specialist' },
   // Sports & Recreation
-  { key: 'hiking', label: 'Hiking & Trekking', icon: '🥾', group: 'Sports & Recreation', formula: 'hiking', audienceTier: 'popular' },
+  { key: 'hiking', label: 'Hiking & Trekking', icon: '🥾', group: 'Nature & Wildlife', formula: 'hiking', audienceTier: 'popular' }, // moved from Sports & Recreation (owner, 2 Dec 2026)
   { key: 'mountaineering', label: 'Mountaineering & Rock Climbing', icon: '🧗', group: 'Sports & Recreation', formula: 'hiking', audienceTier: 'specialist' },
   { key: 'cyclingRoad', label: 'Cycling', icon: '🚴', group: 'Sports & Recreation', formula: 'hiking', audienceTier: 'enthusiast' }, // Road & Gravel and Mountain Biking merged (owner, 2 Dec 2026)
   { key: 'mountainBiking', label: 'Mountain Biking', icon: '🚵', group: 'Sports & Recreation', formula: 'hiking', audienceTier: 'enthusiast', hidden: true }, // merged into Cycling, data kept (owner, 2 Dec 2026)
@@ -63,7 +63,7 @@ export const SLIDERS: Slider[] = [
   { key: 'sailing', label: 'Sailing & Boating', icon: '⛵', group: 'Sports & Recreation', formula: 'swim', audienceTier: 'specialist' },
   { key: 'kayakingRafting', label: 'Kayaking & Rafting', icon: '🛶', group: 'Sports & Recreation', formula: 'swim', audienceTier: 'enthusiast' },
   { key: 'adventureSports', label: 'Adventure Sports', icon: '🪂', group: 'Sports & Recreation', formula: 'hiking', audienceTier: 'enthusiast' },
-  { key: 'golf', label: 'Golf', icon: '⛳', group: 'Sports & Recreation', formula: 'hiking', audienceTier: 'enthusiast' },
+  { key: 'golf', label: 'Golf', icon: '⛳', group: 'Relaxation & Leisure', formula: 'hiking', audienceTier: 'enthusiast' }, // moved from Sports & Recreation (owner, 2 Dec 2026)
   { key: 'fishing', label: 'Fishing', icon: '🎣', group: 'Sports & Recreation', formula: 'hiking', audienceTier: 'enthusiast' },
   { key: 'horsebackRiding', label: 'Horseback Riding', icon: '🐴', group: 'Sports & Recreation', formula: 'hiking', audienceTier: 'specialist', hidden: true }, // hidden from the picker, data kept (owner, 2 Dec 2026)
   // Hidden 21 Nov 2026 (owner): it was already on the fence, and hiding it leaves an even number in every section of the picker (10, 14, 12, 10).
