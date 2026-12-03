@@ -13,14 +13,16 @@ import { CostsTab } from './CostsTab';
 import { PLACE_TIPS_SEEN_KEY } from './PlaceCardTips';
 import { PingTips, type PingStep } from './PingTips';
 
-/** The place card's helper tips, shown the first time any card opens (owner, 2 Dec 2026: Ping style, separate from the list tips). */
-const CARD_TIPS: PingStep[] = [
-  { key: 'interest', selector: '.interest-chip-row .ichip:nth-child(2)', text: 'Tap an interest to see how this place does for it' },
-  { key: 'month', selector: '.detail-tab-panel.active .months-chart-bar-wrap:not(.months-chart-bar-wrap-selected)', text: 'Tap a month to compare' },
-];
 import type { InterestFactors, PlaceAdjust, SelectedBands, SelectedStyles } from '@/lib/scoring/rank';
 import type { PlaceNote } from '@/lib/onboarding/live-factors';
 import type { ScoredDestination } from '@/lib/scoring/types';
+
+/** The place card's helper tips, shown the first time any card opens (owner, 2 Dec 2026: Ping style, separate from the list tips). */
+const CARD_TIPS: PingStep[] = [
+  { key: 'interest', selector: '.interest-chip-row .ichip:nth-child(2)', accept: '.interest-chip-row .ichip', text: 'Tap an interest to see how this place does for it' },
+  { key: 'month', selector: '.detail-tab-panel.active .months-chart-bar-wrap:not(.months-chart-bar-wrap-selected)', accept: '.detail-tab-panel.active .months-chart-bar-wrap', text: 'Tap a month to compare' },
+];
+
 
 type DetailTab = 'foryou' | 'about' | 'costs';
 

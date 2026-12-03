@@ -94,7 +94,9 @@ export function StampBadge({
 }) {
   const rawId = useId();
   const uid = rawId.replace(/[^a-zA-Z0-9]/g, '');
-  const { code, shape, color, rotate, opacity, roughness, seed } = stampVisualFor(destinationId);
+  const { code, shape, color: ink, colorDark, rotate, opacity, roughness, seed } = stampVisualFor(destinationId);
+  // The ink comes from CSS (--stamp-c), so a dark background can switch to the lighter tint of the same ink (see .stamp-ink in results.css).
+  const color = 'var(--stamp-c)';
 
   const roughId = `stamp-rough-${uid}`;
   const inkId = `stamp-ink-${uid}`;
@@ -109,7 +111,9 @@ export function StampBadge({
         {
           flexShrink: 0,
           transform: `rotate(${rotate}deg)`,
-          opacity,
+          '--stamp-op': opacity,
+          '--stamp-ink': ink,
+          '--stamp-ink-dark': colorDark,
           '--stamp-rotate': `${rotate}deg`,
         } as React.CSSProperties
       }

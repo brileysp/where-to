@@ -8,26 +8,29 @@ export interface PingStep {
   key: string;
   /** CSS selector for the real button the tip points at (the first match inside `scope`). */
   selector: string;
+  /** Any button matching this counts as doing the tip, not only the one with the rings (owner, 2 Dec 2026: "tapping on a different filter pill is
+   *  also perfectly good"). Defaults to `selector`. */
+  accept?: string;
   text: string;
 }
 
 /** Rings stop pulsing after this long without a tap, so the tip calms down (owner pick B "Ping", 2 Dec 2026). */
 const CALM_MS = 6000;
-/** How long the green check shows before the next tip starts. */
-const CHECK_MS = 750;
+/** How long the soft confirmation shows before the next tip starts. */
+const CHECK_MS = 600;
 /** A step whose button never appears (a list still loading, a tab with no chart) is skipped after this long. */
 const MISSING_MS = 4000;
 
 /**
  * Helper tips, style B "Ping" (owner, 2 Dec 2026): nothing is covered or dimmed. The one real button for each tip sends out soft rings, with a small
- * dark label, docked at the bottom of the screen so it never covers what is around the button, saying what it does. Tapping that button does what it always does, a green check pops, and the next tip starts. "Skip tips" ends it.
+ * dark label, docked at the bottom of the screen so it never covers what is around the button, saying what it does. Tapping that button (or any button of the same kind) does what it always does, it gets a soft green outline, and the next tip starts. "Skip tips" ends it.
  * Two separate flows use it: the results list (sort, search, save or mark), and the first place card opened (an interest, a month), so the list
  * tips never lead into a card.
  */
 export function PingTips({ steps, scope, onDone }: { steps: PingStep[]; scope?: React.RefObject<HTMLElement | null>; onDone: () => void }) {
   const [i, setI] = useState(0);
   const [box, setBox] = useState<DOMRect | null>(null);
-  const [check, setCheck] = useState<{ x: number; y: number } | null>(null);
+  const [check, setCheck] = useState<DOMRect | null>(null);
   // The step whose rings have calmed down (-1: none yet), so a new step always starts with moving rings.
   const [calmFor, setCalmFor] = useState(-1);
   const calm = calmFor === i;
@@ -71,11 +74,11 @@ export function PingTips({ steps, scope, onDone }: { steps: PingStep[]; scope?: 
   useEffect(() => {
     if (!step || check) return;
     const onClick = (e: MouseEvent) => {
-      const el = find(step);
       const t = e.target as Element | null;
-      if (!el || !t || !(el === t || el.contains(t))) return;
-      const r = el.getBoundingClientRect();
-      setCheck({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
+      const hit = t?.closest<HTMLElement>(step.accept ?? step.selector);
+      const root = scope?.current ?? document.body;
+      if (!hit || !root.contains(hit)) return;
+      setCheck(hit.getBoundingClientRect());
     };
     document.addEventListener('click', onClick, true);
     return () => document.removeEventListener('click', onClick, true);
@@ -113,7 +116,8 @@ export function PingTips({ steps, scope, onDone }: { steps: PingStep[]; scope?: 
           </div>
         </>
       )}
-      {check && <span className="ping-check" style={{ left: check.x - 16, top: check.y - 16 }} aria-hidden="true">✓</span>}
+      {/* A quiet confirmation (owner, 2 Dec 2026: the green check badge was "a bit tacky"): the tapped button gets a soft green outline that fades. */}
+      {check && <span className="ping-done" style={{ left: check.left - 4, top: check.top - 4, width: check.width + 8, height: check.height + 8 }} aria-hidden="true" />}
     </div>,
     document.body,
   );

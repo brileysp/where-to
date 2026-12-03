@@ -1036,13 +1036,19 @@
 
 /* ---- Passport stamps ---- */
 
+/* Each stamp keeps its own ink: the dark ink on light backgrounds, a light tint of the same ink on dark ones, at full strength, so stamps show
+   clearly in both themes (owner, 2 Dec 2026). The cream stamps sheet is paper in both themes, so it keeps the dark ink (below). */
 .stamp-ink {
+  --stamp-c: var(--stamp-ink);
+  opacity: max(0.9, var(--stamp-op, 0.9));
   mix-blend-mode: multiply;
 }
 
 @media (prefers-color-scheme: dark) {
   .stamp-ink {
-    mix-blend-mode: screen;
+    --stamp-c: var(--stamp-ink-dark);
+    opacity: 1;
+    mix-blend-mode: normal;
   }
 }
 
@@ -1961,6 +1967,8 @@
 
 /* Ink on paper: multiply lets the page grain and waves show through the stamp. */
 .stamps-sheet .stamp-ink {
+  --stamp-c: var(--stamp-ink);
+  opacity: var(--stamp-op, 0.85);
   mix-blend-mode: multiply;
 }
 
@@ -2737,6 +2745,6 @@
 .ping-label small { font-size: 11px; font-weight: 700; letter-spacing: .04em; color: #f0a77f; text-transform: uppercase; }
 .ping-label button { position: absolute; right: 12px; top: 9px; background: none; border: 0; color: #b9b4ad; font: 600 12px system-ui, sans-serif; padding: 2px 0 0; cursor: pointer; }
 @keyframes ping-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
-.ping-check { position: fixed; width: 32px; height: 32px; border-radius: 50%; background: #3f8f5a; color: #fff; display: grid; place-items: center; font: 800 17px system-ui, sans-serif; animation: ping-pop .7s cubic-bezier(.2,1.6,.4,1) both; }
-@keyframes ping-pop { 0% { transform: scale(.3); opacity: 0; } 30% { transform: scale(1.15); opacity: 1; } 80% { transform: scale(1); opacity: 1; } 100% { transform: scale(1); opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .ping-ring i, .ping-label, .ping-check { animation: none; } }
+.ping-done { position: fixed; border-radius: 12px; box-shadow: 0 0 0 2px #4c9a68; animation: ping-done .6s ease-out both; }
+@keyframes ping-done { 0% { opacity: 0; } 25% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .ping-ring i, .ping-label, .ping-done { animation: none; } }
