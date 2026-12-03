@@ -22,7 +22,7 @@ const SHUFFLE_MS = 1100;
  * The list before it unlocks (owner, 2 Dec 2026, "Results reveal" #1): the top places, blurred so names are unreadable while scores show through,
  * under a "Your list unlocks at N%" pill. The whole cards are blurred, as in the mockup. Every answer moves something: the real new order when it
  * changed, otherwise one or two neighbouring cards lower down briefly trade places (never the top two). The order it settles on is the real one.
- * At the unlock the blur lifts in one go.
+ * At the unlock the cards fade away still blurred, and the real list rises into the blank space.
  */
 export function BlurredPreview({ rows, answers, clearing, gatePct, remaining }: { rows: PreviewRow[]; answers: number; clearing: boolean; gatePct: number; remaining: number }) {
   const real = rows.map((r) => r.id);

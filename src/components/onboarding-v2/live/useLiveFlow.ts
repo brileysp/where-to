@@ -72,7 +72,7 @@ export function useLiveFlow(a: LiveFlowArgs) {
   const [unlocked, setUnlocked] = useState(alreadyOpen);
   const [pulse, setPulse] = useState(false);
   const [listShown, setListShown] = useState(alreadyOpen);
-  const [fill, setFill] = useState<FillState>('none');
+  const [fill] = useState<FillState>('none'); // the old two-stage fill is gone (2 Dec 2026); kept so callers still read 'none'
   const [teaser, setTeaser] = useState<TeaserState>('off');
   // The pop-up keeps its words while it fades out.
   const [pop, setPopState] = useState({ text: '', on: false });
@@ -109,9 +109,10 @@ export function useLiveFlow(a: LiveFlowArgs) {
     later(() => { setPulse(true); setOpenState(false); }, 700); // 1 the box folds into the DNA button
     later(() => { setStep('chips'); setDir(0); setMsg(''); setPop('Full list unlocked'); }, 1350); // 2 a message that goes away
     later(() => setPop(null), 4950);
-    later(() => { setListShown(true); setFill('hold'); }, 1900); // 3 the rest of the list, held invisible
-    later(() => setFill('run'), 2900); // 5 the places fill in
-    later(() => { setFill('none'); setTeaser('on'); busy.current = false; }, 4300); // 6 the teaser shows how to mark places
+    // 3 The blurred cards fade to a blank list (see BlurredPreview), then the real list's cards rise in one smooth run (owner, 2 Dec 2026: the
+    // un-blurred preview followed by a different list was confusing; the first readable cards must be the final list).
+    later(() => setListShown(true), 650);
+    later(() => { setTeaser('on'); busy.current = false; }, 2400); // 4 the tips, once the cards have landed
   }
 
   function advance() {

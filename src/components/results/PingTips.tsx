@@ -12,6 +12,8 @@ export interface PingStep {
    *  also perfectly good"). Defaults to `selector`. */
   accept?: string;
   text: string;
+  /** Picks the button in code when a selector cannot (the month that differs most from the selected one). Overrides `selector` for the rings. */
+  pick?: (root: ParentNode) => HTMLElement | null;
   /** Which side of the button the tip sits on. Default: whichever side has more room. */
   place?: 'above' | 'below';
   /** Nearby things the tip must not cover (a chart's heading and month letters, say): the tip clears them as well as the button. */
@@ -48,7 +50,7 @@ export function PingTips({ steps, scope, onDone }: { steps: PingStep[]; scope?: 
   const find = (s: PingStep | undefined): HTMLElement | null => {
     if (!s) return null;
     const root: ParentNode = scope?.current ?? document;
-    return root.querySelector<HTMLElement>(s.selector);
+    return s.pick ? s.pick(root) : root.querySelector<HTMLElement>(s.selector);
   };
 
   // Follow the target as the page scrolls or the layout shifts.

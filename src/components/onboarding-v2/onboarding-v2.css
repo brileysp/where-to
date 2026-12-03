@@ -752,7 +752,8 @@ html:has(.ob2), body:has(.ob2) { overscroll-behavior-y: none; }
 /* The blurred list before it unlocks (owner, 2 Dec 2026, "Results reveal" #1): the real cards, same size, blurred whole (edges too), shuffling a little. */
 .ob2 .bp { position: relative; }
 .ob2 .bp .bp-card { position: absolute; left: 0; right: 0; top: 0; margin: 0; filter: blur(6px); pointer-events: none; user-select: none; transition: transform 0.6s cubic-bezier(0.3, 1.2, 0.4, 1), filter 0.9s ease; }
-.ob2 .bp.clear .bp-card { filter: none; }
+/* At the unlock the blurred cards fade away (still blurred), leaving a blank list for the real cards to rise into. */
+.ob2 .bp.clear .bp-card { opacity: 0; transition: opacity 0.5s ease; }
 .ob2 .bp .bp-bm { display: inline-block; }
 .ob2 .bp-pill { position: absolute; left: 50%; top: 150px; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 99px; background: var(--bg-card); border: 1.5px solid var(--border); color: var(--text); font-size: 14px; font-weight: 700; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12); white-space: nowrap; z-index: 2; }
 .ob2 .bp-pill small { font-weight: 500; color: var(--text-dim); font-size: 12.5px; }
