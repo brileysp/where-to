@@ -76,6 +76,10 @@ export const QUESTION_FIT_RULES: Record<string, QuestionFitRule> = {
   'wildlifeViewing.q1': R(has('howWatch', 'vehicle'), has('howWatch', 'onFoot'), has('howWatch', 'boat'), has('howWatch', 'hide'), has('howWatch', 'water')),
   'wildlifeViewing.q2': R(atLeast(4, 'density'), null, null),
   'wildlifeViewing.q3': R(atLeast(6, 'spectacle'), null, atLeast(6, 'closeUp')),
+  // Safari folded in (owner, 2 Dec 2026): its three questions, opened by the Safari chip, read the safari columns copied onto Wildlife.
+  'wildlifeViewing.q4': R(atLeast(8, 'leopard'), atLeast(8, 'lion'), atLeast(8, 'cheetah'), atLeast(8, 'elephant'), atLeast(8, 'rhino'), atLeast(5, 'wildDog'), atLeast(8, 'tiger')),
+  'wildlifeViewing.q5': R(within('crowding', CROWDING, 'low'), within('crowding', CROWDING, 'medium'), null),
+  'wildlifeViewing.q6': R(has('access', 'road', 'mixed'), null, null),
 
   // ---- Diving ----
   'diving.q1': R(atLeast(5, 'snorkelingRating'), within('certification', CERTIFICATION, 'openWater'), within('certification', CERTIFICATION, 'advanced'), null),
@@ -288,6 +292,9 @@ export const PROPOSED_MISS_MESSAGES: Record<string, string> = {
   'wildlifeViewing.q1': 'Not the way you like to watch',
   'wildlifeViewing.q2': 'Less abundant',
   'wildlifeViewing.q3': 'Not the style of encounter you like',
+  'wildlifeViewing.q4': 'Less likely to see your animal',
+  'wildlifeViewing.q5': 'More vehicles around',
+  'wildlifeViewing.q6': 'Different way into camp',
   'diving.q1': 'Needs more certification',
   'diving.q2': 'Stronger current',
   'diving.q3': 'Colder water',

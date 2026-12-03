@@ -1,0 +1,7310 @@
+{
+ "note": "Before folding safari into wildlifeViewing (scripts/fold-safari-dec02.ts).",
+ "places": [
+  {
+   "id": "p0089",
+   "before": {
+    "baseScores": {
+     "golf": 1,
+     "diving": 1,
+     "hiking": 5,
+     "safari": 6,
+     "birding": 7,
+     "fishing": 3,
+     "sailing": 1,
+     "surfing": 1,
+     "roadtrip": 7,
+     "shopping": 3,
+     "familyFun": 5,
+     "festivals": 1,
+     "nightlife": 1,
+     "fineDining": 3.2,
+     "museumsArt": 1,
+     "stargazing": 9.1,
+     "streetFood": 2,
+     "sunbathing": 3.9,
+     "cyclingRoad": 1,
+     "spaWellness": 4,
+     "wineSpirits": 1,
+     "architecture": 1,
+     "luxuryHotels": 10,
+     "trailRunning": 1,
+     "nationalParks": 8,
+     "mountainBiking": 1,
+     "adventureSports": 3,
+     "beachesSwimming": 1,
+     "cityExploration": 1,
+     "wildlifeViewing": 6,
+     "geologyVolcanoes": 1,
+     "scenicLandscapes": 6.8,
+     "campingBackcountry": 5,
+     "skiingSnowboarding": 0,
+     "landscapePhotography": 4
+    },
+    "sliderCaps": {},
+    "sliderEvents": {
+     "safari": [
+      {
+       "label": "Drier bush eases sightlines",
+       "months": {
+        "5": 0.5,
+        "6": 0.85,
+        "7": 1,
+        "8": 1,
+        "9": 0.7
+       },
+       "weight": 3
+      }
+     ],
+     "birding": [
+      {
+       "label": "Palearctic migrant arrivals",
+       "months": {
+        "1": 1,
+        "2": 1,
+        "3": 0.6,
+        "4": 0.3,
+        "10": 0.4,
+        "11": 0.7,
+        "12": 1
+       },
+       "weight": 2
+      }
+     ],
+     "wildlifeViewing": [
+      {
+       "label": "Drier bush eases sightlines",
+       "months": {
+        "5": 0.5,
+        "6": 0.85,
+        "7": 1,
+        "8": 1,
+        "9": 0.7
+       },
+       "weight": 1.5
+      }
+     ]
+    },
+    "sliderCurves": {
+     "golf": {
+      "anchors": [
+       {
+        "month": 1,
+        "value": 0,
+        "steepness": 4
+       },
+       {
+        "month": 4,
+        "value": 1,
+        "steepness": 4
+       },
+       {
+        "month": 5,
+        "value": 3.8,
+        "steepness": 2
+       },
+       {
+        "month": 9,
+        "value": 3.8,
+        "steepness": 1
+       },
+       {
+        "month": 10,
+        "value": 1,
+        "steepness": 2
+       }
+      ]
+     },
+     "hiking": {
+      "anchors": [
+       {
+        "month": 2,
+        "value": 1.3,
+        "steepness": 1
+       },
+       {
+        "month": 5,
+        "value": 5.8,
+        "steepness": 1
+       },
+       {
+        "month": 8,
+        "value": 5.8,
+        "steepness": 1
+       },
+       {
+        "month": 9,
+        "value": 5.2,
+        "steepness": 2
+       },
+       {
+        "month": 11,
+        "value": 1.3,
+        "steepness": 1
+       }
+      ]
+     },
+     "safari": {
+      "anchors": [
+       {
+        "month": 1,
+        "value": 6,
+        "steepness": 3
+       },
+       {
+        "month": 9,
+        "value": 9.5,
+        "steepness": 2
+       }
+      ]
+     },
+     "birding": {
+      "anchors": [
+       {
+        "month": 1,
+        "value": 8.1,
+        "steepness": 2
+       },
+       {
+        "month": 2,
+        "value": 7.9,
+        "steepness": 2
+       },
+       {
+        "month": 5,
+        "value": 6.7,
+        "steepness": 1
+       },
+       {
+        "month": 6,
+        "value": 6.5,
+        "steepness": 2
+       },
+       {
+        "month": 7,
+        "value": 6.6,
+        "steepness": 2
+       },
+       {
+        "month": 8,
+        "value": 6.8,
+        "steepness": 2
+       },
+       {
+        "month": 9,
+        "value": 7.1,
+        "steepness": 2
+       },
+       {
+        "month": 10,
+        "value": 7.5,
+        "steepness": 2
+       },
+       {
+        "month": 12,
+        "value": 8.1,
+        "steepness": 1
+       }
+      ]
+     },
+     "fishing": {
+      "anchors": [
+       {
+        "month": 1,
+        "value": 3
+       }
+      ]
+     },
+     "roadtrip": {
+      "anchors": [
+       {
+        "month": 1,
+        "value": 2.8,
+        "steepness": 2
+       },
+       {
+        "month": 2,
+        "value": 2.8,
+        "steepness": 2
+       },
+       {
+        "month": 3,
+        "value": 5.9,
+        "steepness": 2
+       },
+       {
+        "month": 4,
+        "value": 5.9,
+        "steepness": 2
+       },
+       {
+        "month": 5,
+        "value": 7.9,
+        "steepness": 2
+       },
+       {
+        "month": 9,
+        "value": 7.9,
+        "steepness": 1
+       },
+       {
+        "month": 10,
+        "value": 5.9,
+        "steepness": 2
+       },
+       {
+        "month": 11,
+        "value": 5.9,
+        "steepness": 2
+       },
+       {
+        "month": 12,
+        "value": 2.8,
+        "steepness": 2
+       }
+      ]
+     },
+     "shopping": {
+      "anchors": [
+       {
+        "month": 1,
+        "value": 2.8,
+        "steepness": 4
+       },
+       {
+        "month": 5,
+        "value": 2.8,
+        "steepness": 1
+       },
+       {
+        "month": 6,
+        "value": 4.2,
+        "steepness": 2
+       }
+      ]
+     },
+     "familyFun": {
+      "anchors": [
+       {
+        "month": 1,
+        "value": 3.4,
+        "steepness": 1
+       },
+       {
+        "month": 3,
+        "value": 3.4,
+        "steepness": 1
+       },
+       {
+        "month": 5,
+        "value": 6.2,
+        "steepness": 1
+       },
+       {
+        "month": 9,
+        "value": 6.2,
+        "steepness": 1
+       },
+       {
+        "month": 11,
+        "value": 3.4,
+        "steepness": 1
+       }
+      ]
+     },
+     "nightlife": {
+      "anchors": [
+       {
+        "month": 5,
+        "value": 1,
+        "steepness": 1
+       },
+       {
+        "month": 6,
+        "value": 2,
+        "steepness": 2
+       },
+       {
+        "month": 9,
+        "value": 2,
+        "steepness": 1
+       },
+       {
+        "month": 10,
+        "value": 1,
+        "steepness": 2
+       }
+      ]
+     },
+     "fineDining": {
+      "anchors": [
+       {
+        "month": 1,
+        "value": 3.2
+       }
+      ]
+     },
+     "stargazing": {
+      "anchors": [
+       {
+        "month": 1,
+        "value": 4,
+        "steepness": 2
+       },
+       {
+        "month": 2,
+        "value": 3.8,
+        "steepness": 2
+       },
+       {
+        "month": 3,
+        "value": 6,
+        "steepness": 2
+       },
+       {
+        "month": 4,
+        "value": 7.7,
+        "steepness": 2
+       },
+       {
+        "month": 6,
+        "value": 9.1,
+        "steepness": 1
+       },
+       {
+        "month": 7,
+        "value": 8.9,
+        "steepness": 2
+       },
+       {
+        "month": 9,
+        "value": 7.9,
+        "steepness": 1
+       },
+       {
+        "month": 10,
+        "value": 5.9,
+        "steepness": 2
+       },
+       {
+        "month": 11,
+        "value": 5.3,
+        "steepness": 2
+       },
+       {
+        "month": 12,
+        "value": 3.8,
+        "steepness": 2
+       }
+      ]
+     },
+     "streetFood": {
+      "anchors": [
+       {
+        "month": 1,
+        "value": 1.9,
+        "steepness": 4
+       },
+       {
+        "month": 5,
+        "value": 1.9,
+        "steepness": 1
+       },
+       {
+        "month": 6,
+        "value": 3.3,
+        "steepness": 2
+       }
+      ]
+     },
+     "sunbathing": {
+      "anchors": [
+       {
+        "month": 2,
+        "value": 3.2,
+        "steepness": 1
+       },
+       {
+        "month": 5,
+        "value": 3.6,
+        "steepness": 2
+       },
+       {
+        "month": 6,
+        "value": 3.2,
+        "steepness": 2
+       },
+       {
+        "month": 7,
+        "value": 3.2,
+        "steepness": 2
+       },
+       {
+        "month": 8,
+        "value": 3.8,
+        "steepness": 2
+       },
+       {
+        "month": 9,
+        "value": 3.9,
+        "steepness": 2
+       },
+       {
+        "month": 12,
+        "value": 3.2,
+        "steepness": 1
+       }
+      ]
+     },
+     "cyclingRoad": {
+      "anchors": [
+       {
+        "month": 2,
+        "value": 0,
+        "steepness": 1
+       },
+       {
+        "month": 4,
+        "value": 1,
+        "steepness": 1
+       },
+       {
+        "month": 5,
+        "value": 4,
+        "steepness": 2
+       },
+       {
+        "month": 9,
+        "value": 4,
+        "steepness": 1
+       },
+       {
+        "month": 10,
+        "value": 1,
+        "steepness": 2
+       },
+       {
+        "month": 12,
+        "value": 0,
+        "steepness": 1
+       }
+      ]
+     },
+     "spaWellness": {
+      "anchors": [
+       {
+        "month": 1,
+        "value": 4.1,
+        "steepness": 4
+       },
+       {
+        "month": 5,
+        "value": 4.1,
+        "steepness": 1
+       },
+       {
+        "month": 6,
+        "value": 5.2,
+        "steepness": 2
+       }
+      ]
+     },
+     "luxuryHotels": {
+      "anchors": [
+       {
+        "month": 1,
+        "value": 7.5,
+        "steepness": 1
+       },
+       {
+        "month": 3,
+        "value": 7.5,
+        "steepness": 1
+       },
+       {
+        "month": 4,
+        "value": 10,
+        "steepness": 2
+       },
+       {
+        "month": 10,
+        "value": 10,
+        "steepness": 1
+       },
+       {
+        "month": 11,
+        "value": 7.5,
+        "steepness": 2
+       }
+      ]
+     },
+     "trailRunning": {
+      "anchors": [
+       {
+        "month": 2,
+        "value": 0,
+        "steepness": 1
+       },
+       {
+        "month": 4,
+        "value": 1,
+        "steepness": 1
+       },
+       {
+        "month": 5,
+        "value": 4,
+        "steepness": 2
+       },
+       {
+        "month": 9,
+        "value": 4,
+        "steepness": 1
+       },
+       {
+        "month": 10,
+        "value": 1,
+        "steepness": 2
+       },
+       {
+        "month": 12,
+        "value": 0,
+        "steepness": 1
+       }
+      ]
+     },
+     "nationalParks": {
+      "anchors": [
+       {
+        "month": 1,
+        "value": 4,
+        "steepness": 4
+       },
+       {
+        "month": 4,
+        "value": 8,
+        "steepness": 4
+       },
+       {
+        "month": 5,
+        "value": 10,
+        "steepness": 2
+       },
+       {
+        "month": 9,
+        "value": 10,
+        "steepness": 1
+       },
+       {
+        "month": 10,
+        "value": 8,
+        "steepness": 2
+       }
+      ]
+     },
+     "mountainBiking": {
+      "anchors": [
+       {
+        "month": 2,
+        "value": 0,
+        "steepness": 1
+       },
+       {
+        "month": 4,
+        "value": 1,
+        "steepness": 1
+       },
+       {
+        "month": 5,
+        "value": 4,
+        "steepness": 2
+       },
+       {
+        "month": 9,
+        "value": 4,
+        "steepness": 1
+       },
+       {
+        "month": 10,
+        "value": 1,
+        "steepness": 2
+       },
+       {
+        "month": 12,
+        "value": 0,
+        "steepness": 1
+       }
+      ]
+     },
+     "adventureSports": {
+      "anchors": [
+       {
+        "month": 1,
+        "value": 0,
+        "steepness": 4
+       },
+       {
+        "month": 2,
+        "value": 0,
+        "steepness": 2
+       },
+       {
+        "month": 3,
+        "value": 3.4,
+        "steepness": 2
+       },
+       {
+        "month": 4,
+        "value": 3.4,
+        "steepness": 2
+       },
+       {
+        "month": 5,
+        "value": 6.1,
+        "steepness": 2
+       },
+       {
+        "month": 9,
+        "value": 6.1,
+        "steepness": 1
+       },
+       {
+        "month": 10,
+        "value": 3,
+        "steepness": 2
+       }
+      ]
+     },
+     "cityExploration": {
+      "anchors": [
+       {
+        "month": 3,
+        "value": 0,
+        "steepness": 1
+       },
+       {
+        "month": 5,
+        "value": 2,
+        "steepness": 1
+       },
+       {
+        "month": 9,
+        "value": 2,
+        "steepness": 1
+       },
+       {
+        "month": 11,
+        "value": 0,
+        "steepness": 1
+       }
+      ]
+     },
+     "wildlifeViewing": {
+      "anchors": [
+       {
+        "month": 2,
+        "value": 6.7,
+        "steepness": 1
+       },
+       {
+        "month": 8,
+        "value": 9,
+        "steepness": 1
+       },
+       {
+        "month": 10,
+        "value": 8,
+        "steepness": 1
+       }
+      ]
+     },
+     "geologyVolcanoes": {
+      "anchors": [
+       {
+        "month": 2,
+        "value": 0,
+        "steepness": 1
+       },
+       {
+        "month": 4,
+        "value": 1,
+        "steepness": 1
+       },
+       {
+        "month": 5,
+        "value": 4,
+        "steepness": 2
+       },
+       {
+        "month": 9,
+        "value": 4,
+        "steepness": 1
+       },
+       {
+        "month": 10,
+        "value": 1,
+        "steepness": 2
+       },
+       {
+        "month": 12,
+        "value": 0,
+        "steepness": 1
+       }
+      ]
+     },
+     "scenicLandscapes": {
+      "anchors": [
+       {
+        "month": 2,
+        "value": 6.8,
+        "steepness": 1
+       },
+       {
+        "month": 3,
+        "value": 6.5,
+        "steepness": 2
+       },
+       {
+        "month": 7,
+        "value": 5.3,
+        "steepness": 3
+       },
+       {
+        "month": 10,
+        "value": 5.5,
+        "steepness": 4
+       },
+       {
+        "month": 12,
+        "value": 6.6,
+        "steepness": 1
+       }
+      ]
+     },
+     "campingBackcountry": {
+      "anchors": [
+       {
+        "month": 1,
+        "value": 1.3,
+        "steepness": 2
+       },
+       {
+        "month": 2,
+        "value": 1.3,
+        "steepness": 2
+       },
+       {
+        "month": 3,
+        "value": 4.6,
+        "steepness": 2
+       },
+       {
+        "month": 4,
+        "value": 4.6,
+        "steepness": 2
+       },
+       {
+        "month": 5,
+        "value": 8.1,
+        "steepness": 2
+       },
+       {
+        "month": 9,
+        "value": 8.1,
+        "steepness": 1
+       },
+       {
+        "month": 10,
+        "value": 5.4,
+        "steepness": 2
+       },
+       {
+        "month": 11,
+        "value": 5.4,
+        "steepness": 2
+       },
+       {
+        "month": 12,
+        "value": 1.3,
+        "steepness": 2
+       }
+      ]
+     },
+     "landscapePhotography": {
+      "anchors": [
+       {
+        "month": 1,
+        "value": 0,
+        "steepness": 2
+       },
+       {
+        "month": 2,
+        "value": 0,
+        "steepness": 2
+       },
+       {
+        "month": 3,
+        "value": 3.4,
+        "steepness": 2
+       },
+       {
+        "month": 4,
+        "value": 3.4,
+        "steepness": 2
+       },
+       {
+        "month": 5,
+        "value": 5.9,
+        "steepness": 2
+       },
+       {
+        "month": 9,
+        "value": 5.9,
+        "steepness": 1
+       },
+       {
+        "month": 10,
+        "value": 3.4,
+        "steepness": 2
+       },
+       {
+        "month": 11,
+        "value": 3.4,
+        "steepness": 2
+       },
+       {
+        "month": 12,
+        "value": 0,
+        "steepness": 2
+       }
+      ]
+     }
+    },
+    "scoreOverrides": {},
+    "signatureTier": {
+     "safari": "signature",
+     "nationalParks": "casual",
+     "scenicLandscapes": "strong",
+     "campingBackcountry": "casual"
+    },
+    "activityStyleTiers": {},
+    "naReasons": {
+     "diving": {
+      "at": "2026-10-11T17:53:18.148Z",
+      "by": "import from docs/diving-clear-na.json",
+      "reason": "Savanna park, no dive draw.",
+      "source": "imported"
+     },
+     "sailing": {
+      "at": "2026-10-31T04:17:33.920Z",
+      "by": "Claude (cause rewrite, owner-ruled 31 Oct 2026)",
+      "reason": "No marinas; only small inland lakes.",
+      "source": "manual"
+     },
+     "surfing": {
+      "at": "2026-10-12T01:50:33.058Z",
+      "by": "import from docs/surfing-clear-na.json",
+      "reason": "Inland bushveld, far from the coast.",
+      "source": "imported"
+     },
+     "coffeeTea": {
+      "at": "2026-10-31T04:33:48.966Z",
+      "by": "Claude (data rule, 29 Oct 2026)",
+      "reason": "A natural area, not known for specialty coffee and tea.",
+      "source": "manual"
+     },
+     "festivals": {
+      "at": "2026-10-31T04:33:48.966Z",
+      "by": "Claude (data rule, 29 Oct 2026)",
+      "reason": "A natural area, not known for festivals.",
+      "source": "manual"
+     },
+     "hotSprings": {
+      "at": "2026-10-31T04:39:28.551Z",
+      "by": "Claude (data rule, 29 Oct 2026)",
+      "reason": "No hot springs listed.",
+      "source": "manual"
+     },
+     "museumsArt": {
+      "at": "2026-10-31T04:33:48.966Z",
+      "by": "Claude (data rule, 29 Oct 2026)",
+      "reason": "A natural area, not known for museums and art.",
+      "source": "manual"
+     },
+     "streetFood": {
+      "at": "2026-11-03T13:27:45.280Z",
+      "by": "Claude (map evidence, owner-ruled 31 Oct 2026)",
+      "reason": "Wildlife reserves lack street food stalls and markets.",
+      "source": "manual"
+     },
+     "themeParks": {
+      "at": "2026-10-31T04:33:48.966Z",
+      "by": "Claude (data rule, 29 Oct 2026)",
+      "reason": "Not a theme-park destination.",
+      "source": "manual"
+     },
+     "windSports": {
+      "at": "2026-10-31T04:39:28.551Z",
+      "by": "Claude (data rule, 29 Oct 2026)",
+      "reason": "No coast.",
+      "source": "manual"
+     },
+     "wineSpirits": {
+      "at": "2026-10-31T04:33:48.966Z",
+      "by": "Claude (data rule, 29 Oct 2026)",
+      "reason": "A natural area, not known for wine, beer and spirits.",
+      "source": "manual"
+     },
+     "allInclusive": {
+      "at": "2026-10-31T04:33:48.966Z",
+      "by": "Claude (data rule, 29 Oct 2026)",
+      "reason": "Not an all-inclusive destination.",
+      "source": "manual"
+     },
+     "architecture": {
+      "at": "2026-10-31T04:33:48.966Z",
+      "by": "Claude (data rule, 29 Oct 2026)",
+      "reason": "A natural area, not known for architecture.",
+      "source": "manual"
+     },
+     "yogaRetreats": {
+      "at": "2026-10-31T04:33:48.966Z",
+      "by": "Claude (data rule, 29 Oct 2026)",
+      "reason": "Not a yoga-retreat destination.",
+      "source": "manual"
+     },
+     "auroraChasing": {
+      "at": "2026-10-31T04:39:28.551Z",
+      "by": "Claude (data rule, 29 Oct 2026)",
+      "reason": "Far outside the aurora zone.",
+      "source": "manual"
+     },
+     "whaleWatching": {
+      "at": "2026-10-11T17:50:24.511Z",
+      "by": "import from docs/whaleWatching-clear-na.json",
+      "reason": "Lowveld, Indian Ocean 5+ hours.",
+      "source": "imported"
+     },
+     "mountaineering": {
+      "at": "2026-10-31T04:39:28.551Z",
+      "by": "Claude (data rule, 29 Oct 2026)",
+      "reason": "No mountains.",
+      "source": "manual"
+     },
+     "religiousSites": {
+      "at": "2026-10-31T04:33:48.966Z",
+      "by": "Claude (data rule, 29 Oct 2026)",
+      "reason": "A natural area, not known for religious sites.",
+      "source": "manual"
+     },
+     "beachesSwimming": {
+      "at": "2026-10-31T04:39:28.551Z",
+      "by": "Claude (data rule, 29 Oct 2026)",
+      "reason": "Inland, no beaches.",
+      "source": "manual"
+     },
+     "horsebackRiding": {
+      "at": "2026-10-31T04:33:48.966Z",
+      "by": "Claude (data rule, 29 Oct 2026)",
+      "reason": "Not a horseback-riding destination.",
+      "source": "manual"
+     },
+     "kayakingRafting": {
+      "at": "2026-10-31T04:17:33.920Z",
+      "by": "Claude (cause rewrite, owner-ruled 31 Oct 2026)",
+      "reason": "No paddling launches or rentals.",
+      "source": "manual"
+     },
+     "wildflowerBlooms": {
+      "at": "2026-10-31T04:33:48.966Z",
+      "by": "Claude (data rule, 29 Oct 2026)",
+      "reason": "Not known for blooms or fall colors.",
+      "source": "manual"
+     },
+     "traditionalCrafts": {
+      "at": "2026-10-31T04:33:48.966Z",
+      "by": "Claude (data rule, 29 Oct 2026)",
+      "reason": "A natural area, not known for traditional crafts.",
+      "source": "manual"
+     },
+     "historyArchaeology": {
+      "at": "2026-10-31T04:33:48.966Z",
+      "by": "Claude (data rule, 29 Oct 2026)",
+      "reason": "A natural area, not known for history and archaeology.",
+      "source": "manual"
+     },
+     "indigenousCultures": {
+      "at": "2026-10-31T04:33:48.966Z",
+      "by": "Claude (data rule, 29 Oct 2026)",
+      "reason": "A natural area, not known for Indigenous cultures.",
+      "source": "manual"
+     },
+     "skiingSnowboarding": {
+      "at": "2026-10-31T04:39:28.551Z",
+      "by": "Claude (data rule, 29 Oct 2026)",
+      "reason": "Too warm for snow.",
+      "source": "manual"
+     }
+    },
+    "naSliders": [
+     "skiingSnowboarding",
+     "beachesSwimming",
+     "surfing",
+     "diving",
+     "sailing",
+     "museumsArt",
+     "architecture",
+     "festivals",
+     "wineSpirits",
+     "kayakingRafting",
+     "whaleWatching",
+     "auroraChasing",
+     "wildflowerBlooms",
+     "mountaineering",
+     "horsebackRiding",
+     "historyArchaeology",
+     "indigenousCultures",
+     "religiousSites",
+     "traditionalCrafts",
+     "coffeeTea",
+     "allInclusive",
+     "hotSprings",
+     "yogaRetreats",
+     "themeParks",
+     "windSports",
+     "streetFood"
+    ],
+    "gatedInterests": [],
+    "authoredCurves": [
+     "scenicLandscapes",
+     "landscapePhotography",
+     "roadtrip",
+     "hiking",
+     "birding",
+     "campingBackcountry",
+     "golf",
+     "nationalParks",
+     "adventureSports",
+     "shopping",
+     "familyFun",
+     "fineDining",
+     "stargazing",
+     "streetFood",
+     "spaWellness",
+     "luxuryHotels",
+     "wildlifeViewing",
+     "safari",
+     "sunbathing"
+    ]
+   }
+  },
+  {
+   "id": "p0128",
+   "before": {
+    "baseScores": {
+     "golf": 1,
+     "diving": 1,
+     "hiking": 3,
+     "safari": 10,
+     "birding": 6,
+     "fishing": 4,
+     "sailing": 3,
+     "surfing": 1,
+     "roadtrip": 3,
+     "shopping": 2,
+     "familyFun": 6,
+     "festivals": 1,
+     "nightlife": 1,
+     "fineDining": 2.4,
+     "museumsArt": 1,
+     "stargazing": 9.9,
+     "streetFood": 2,
+     "sunbathing": 4.4,
+     "cyclingRoad": 1,
+     "spaWellness": 3,
+     "wineSpirits": 1,
+     "architecture": 1,
+     "luxuryHotels": 10,
+     "trailRunning": 1,
+     "nationalParks": 7,
+     "adventureSports": 3,
+     "beachesSwimming": 2,
+     "cityExploration": 1,
+     "horsebackRiding": 5,
+     "kayakingRafting": 7,
+     "wildlifeViewing": 9,
+     "geologyVolcanoes": 1,
+     "scenicLandscapes": 8.6,
+     "campingBackcountry": 8,
+     "indigenousCultures": 6,
+     "skiingSnowboarding": 0,
+     "landscapePhotography": 6
+    },
+    "sliderCaps": {},
+    "sliderEvents": {
+     "safari": [
+      {
+       "label": "Okavango flood-pulse (delayed Angolan floodwater)",
+       "months": {
+        "6": 0.6,
+        "7": 1,
+        "8": 1,
+        "9": 1,
+        "10": 0.5
+       },
+       "weight": 3
+      }
+     ],
+     "birding": [
+      {
+       "label": "Okavango Delta flood season",
+       "months": {
+        "6": 1,
+        "7": 1,
+        "8": 1,
+        "9": 1
+       },
+       "weight": 3
+      }
+     ],
+     "kayakingRafting": [
+      {
+       "label": "Okavango Delta flood season (mokoro)",
+       "months": {
+        "6": 1,
+        "7": 1,
+        "8": 1,
+        "9": 1
+       },
+       "weight": 1
+      }
+     ],
+     "wildlifeViewing": [
+      {
+       "label": "Okavango flood-pulse (delayed Angolan floodwater)",
+       "months": {
+        "6": 0.6,
+        "7": 1,
+        "8": 1,
+        "9": 1,
+        "10": 0.5
+       },
+       "weight": 3
+      }
+     ]
+    },
+    "sliderCurves": {
+     "golf": {
+      "anchors": [
+       {
+        "month": 4,
+        "value": 0,
+        "steepness": 1
+       },
+       {
+        "month": 5,
+        "value": 4,
+        "steepness": 2
+       },
+       {
+        "month": 10,
+        "value": 4,
+        "steepness": 1
+       },
+       {
+        "month": 11,
+        "value": 0,
+        "steepness": 2
+       }
+      ]
+     },
+     "hiking": {
+      "anchors": [
+       {
+        "month": 3,
+        "value": 1.2,
+        "steepness": 1
+       },
+       {
+        "month": 6,
+        "value": 1.9,
+        "steepness": 1
+       },
+       {
+        "month": 9,
+        "value": 1.9,
+        "steepness": 1
+       },
+       {
+        "month": 12,
+        "value": 1.2,
+        "steepness": 1
+       }
+      ]
+     },
+     "safari": {
+      "anchors": [
+       {
+        "month": 2,
+        "value": 4.9,
+        "steepness": 1
+       },
+       {
+        "month": 3,
+        "value": 5.3,
+        "steepness": 2
+       },
+       {
+        "month": 4,
+        "value": 6.8,
+        "steepness": 2
+       },
+       {
+        "month": 6,
+        "value": 9.1,
+        "steepness": 1
+       },
+       {
+        "month": 8,
+        "value": 10,
+        "steepness": 1
+       },
+       {
+        "month": 10,
+        "value": 9.7,
+        "steepness": 1
+       },
+       {
+        "month": 12,
+        "value": 6.1,
+        "steepness": 1
+       }
+      ]
+     },
+     "birding": {
+      "anchors": [
+       {
+        "month": 1,
+        "value": 8.9,
+        "steepness": 1
+       },
+       {
+        "month": 6,
+        "value": 7.3,
+        "steepness": 2
+       }
+      ]
+     },
+     "fishing": {
+      "anchors": [
+       {
+        "month": 1,
+        "value": 4
+       }
+      ]
+     },
+     "sailing": {
+      "anchors": [
+       {
+        "month": 4,
+        "value": 1,
+        "steepness": 1
+       },
+       {
+        "month": 5,
+        "value": 4,
+        "steepness": 2
+       },
+       {
+        "month": 10,
+        "value": 4,
+        "steepness": 1
+       },
+       {
+        "month": 11,
+        "value": 1,
+        "steepness": 2
+       }
+      ]
+     },
+     "roadtrip": {
+      "anchors": [
+       {
+        "month": 4,
+        "value": 1.5,
+        "steepness": 1
+       },
+       {
+        "month": 5,
+        "value": 6,
+        "steepness": 2
+       },
+       {
+        "month": 10,
+        "value": 6,
+        "steepness": 1
+       },
+       {
+        "month": 11,
+        "value": 1.5,
+        "steepness": 2
+       }
+      ]
+     },
+     "shopping": {
+      "anchors": [
+       {
+        "month": 1,
+        "value": 1.7,
+        "steepness": 4
+       },
+       {
+        "month": 5,
+        "value": 1.7,
+        "steepness": 1
+       },
+       {
+        "month": 6,
+        "value": 3.4,
+        "steepness": 2
+       }
+      ]
+     },
+     "familyFun": {
+      "anchors": [
+       {
+        "month": 1,
+        "value": 4.5,
+        "steepness": 1
+       },
+       {
+        "month": 4,
+        "value": 4.5,
+        "steepness": 1
+       },
+       {
+        "month": 5,
+        "value": 7.1,
+        "steepness": 2
+       },
+       {
+        "month": 10,
+        "value": 7.1,
+        "steepness": 1
+       },
+       {
+        "month": 11,
+        "value": 4.5,
+        "steepness": 2
+       }
+      ]
+     },
+     "nightlife": {
+      "anchors": [
+       {
+        "month": 5,
+        "value": 1,
+        "steepness": 1
+       },
+       {
+        "month": 6,
+        "value": 2,
+        "steepness": 2
+       },
+       {
+        "month": 9,
+        "value": 2,
+        "steepness": 1
+       },
+       {
+        "month": 10,
+        "value": 1,
+        "steepness": 2
+       }
+      ]
+     },
+     "fineDining": {
+      "anchors": [
+       {
+        "month": 1,
+        "value": 2.4
+       }
+      ]
+     },
+     "stargazing": {
+      "anchors": [
+       {
+        "month": 1,
+        "value": 6.7,
+        "steepness": 1
+       },
+       {
+        "month": 2,
+        "value": 7.4,
+        "steepness": 2
+       },
+       {
+        "month": 3,
+        "value": 8.6,
+        "steepness": 2
+       },
+       {
+        "month": 5,
+        "value": 9.7,
+        "steepness": 1
+       },
+       {
+        "month": 7,
+        "value": 9.9,
+        "steepness": 1
+       },
+       {
+        "month": 9,
+        "value": 9.7,
+        "steepness": 1
+       },
+       {
+        "month": 10,
+        "value": 8.9,
+        "steepness": 2
+       },
+       {
+        "month": 11,
+        "value": 8.5,
+        "steepness": 2
+       }
+      ]
+     },
+     "streetFood": {
+      "anchors": [
+       {
+        "month": 1,
+        "value": 2.1,
+        "steepness": 4
+       },
+       {
+        "month": 5,
+        "value": 2.1,
+        "steepness": 1
+       },
+       {
+        "month": 6,
+        "value": 3.4,
+        "steepness": 2
+       }
+      ]
+     },
+     "sunbathing": {
+      "anchors": [
+       {
+        "month": 1,
+        "value": 2.4,
+        "steepness": 1
+       },
+       {
+        "month": 6,
+        "value": 4.4,
+        "steepness": 2
+       },
+       {
+        "month": 7,
+        "value": 4.4,
+        "steepness": 2
+       },
+       {
+        "month": 8,
+        "value": 3.9,
+        "steepness": 2
+       }
+      ]
+     },
+     "cyclingRoad": {
+      "anchors": [
+       {
+        "month": 4,
+        "value": 0,
+        "steepness": 1
+       },
+       {
+        "month": 5,
+        "value": 4,
+        "steepness": 2
+       },
+       {
+        "month": 10,
+        "value": 4,
+        "steepness": 1
+       },
+       {
+        "month": 11,
+        "value": 0,
+        "steepness": 2
+       }
+      ]
+     },
+     "spaWellness": {
+      "anchors": [
+       {
+        "month": 1,
+        "value": 3.1,
+        "steepness": 4
+       },
+       {
+        "month": 5,
+        "value": 3.1,
+        "steepness": 1
+       },
+       {
+        "month": 6,
+        "value": 4.4,
+        "steepness": 2
+       }
+      ]
+     },
+     "luxuryHotels": {
+      "anchors": [
+       {
+        "month": 1,
+        "value": 8.5,
+        "steepness": 1
+       },
+       {
+        "month": 4,
+        "value": 8.5,
+        "steepness": 1
+       },
+       {
+        "month": 5,
+        "value": 10,
+        "steepness": 2
+       },
+       {
+        "month": 10,
+        "value": 10,
+        "steepness": 1
+       },
+       {
+        "month": 11,
+        "value": 8.5,
+        "steepness": 2
+       }
+      ]
+     },
+     "trailRunning": {
+      "anchors": [
+       {
+        "month": 4,
+        "value": 0,
+        "steepness": 1
+       },
+       {
+        "month": 5,
+        "value": 4,
+        "steepness": 2
+       },
+       {
+        "month": 10,
+        "value": 4,
+        "steepness": 1
+       },
+       {
+        "month": 11,
+        "value": 0,
+        "steepness": 2
+       }
+      ]
+     },
+     "nationalParks": {
+      "anchors": [
+       {
+        "month": 1,
+        "value": 5.5,
+        "steepness": 1
+       },
+       {
+        "month": 4,
+        "value": 5.5,
+        "steepness": 1
+       },
+       {
+        "month": 5,
+        "value": 8.8,
+        "steepness": 2
+       },
+       {
+        "month": 10,
+        "value": 8.8,
+        "steepness": 1
+       },
+       {
+        "month": 11,
+        "value": 5.5,
+        "steepness": 2
+       }
+      ]
+     },
+     "adventureSports": {
+      "anchors": [
+       {
+        "month": 4,
+        "value": 1.5,
+        "steepness": 1
+       },
+       {
+        "month": 5,
+        "value": 6,
+        "steepness": 2
+       },
+       {
+        "month": 10,
+        "value": 6,
+        "steepness": 1
+       },
+       {
+        "month": 11,
+        "value": 1.5,
+        "steepness": 2
+       }
+      ]
+     },
+     "beachesSwimming": {
+      "anchors": [
+       {
+        "month": 1,
+        "value": 0,
+        "steepness": 1
+       },
+       {
+        "month": 4,
+        "value": 0,
+        "steepness": 1
+       },
+       {
+        "month": 5,
+        "value": 2.6,
+        "steepness": 2
+       },
+       {
+        "month": 10,
+        "value": 2.6,
+        "steepness": 1
+       },
+       {
+        "month": 11,
+        "value": 0,
+        "steepness": 2
+       }
+      ]
+     },
+     "cityExploration": {
+      "anchors": [
+       {
+        "month": 4,
+        "value": 0,
+        "steepness": 1
+       },
+       {
+        "month": 5,
+        "value": 2,
+        "steepness": 2
+       },
+       {
+        "month": 10,
+        "value": 2,
+        "steepness": 1
+       },
+       {
+        "month": 11,
+        "value": 0,
+        "steepness": 2
+       }
+      ]
+     },
+     "horsebackRiding": {
+      "anchors": [
+       {
+        "month": 4,
+        "value": 3.5,
+        "steepness": 1
+       },
+       {
+        "month": 5,
+        "value": 8,
+        "steepness": 2
+       },
+       {
+        "month": 10,
+        "value": 8,
+        "steepness": 1
+       },
+       {
+        "month": 11,
+        "value": 3.5,
+        "steepness": 2
+       }
+      ]
+     },
+     "kayakingRafting": {
+      "anchors": [
+       {
+        "month": 4,
+        "value": 4.6,
+        "steepness": 1
+       },
+       {
+        "month": 6,
+        "value": 7.6,
+        "steepness": 1
+       },
+       {
+        "month": 9,
+        "value": 7.6,
+        "steepness": 1
+       },
+       {
+        "month": 11,
+        "value": 4.6,
+        "steepness": 1
+       }
+      ]
+     },
+     "wildlifeViewing": {
+      "anchors": [
+       {
+        "month": 2,
+        "value": 6.2,
+        "steepness": 1
+       },
+       {
+        "month": 6,
+        "value": 9.2,
+        "steepness": 1
+       },
+       {
+        "month": 9,
+        "value": 9.9,
+        "steepness": 1
+       },
+       {
+        "month": 10,
+        "value": 9.7,
+        "steepness": 2
+       },
+       {
+        "month": 11,
+        "value": 7.6,
+        "steepness": 2
+       }
+      ]
+     },
+     "geologyVolcanoes": {
+      "anchors": [
+       {
+        "month": 4,
+        "value": 0,
+        "steepness": 1
+       },
+       {
+        "month": 5,
+        "value": 4,
+        "steepness": 2
+       },
+       {
+        "month": 10,
+        "value": 4,
+        "steepness": 1
+       },
+       {
+        "month": 11,
+        "value": 0,
+        "steepness": 2
+       }
+      ]
+     },
+     "scenicLandscapes": {
+      "anchors": [
+       {
+        "month": 3,
+        "value": 6.9,
+        "steepness": 1
+       },
+       {
+        "month": 7,
+        "value": 8.6,
+        "steepness": 1
+       },
+       {
+        "month": 8,
+        "value": 8.6,
+        "steepness": 2
+       },
+       {
+        "month": 12,
+        "value": 6.9,
+        "steepness": 1
+       }
+      ]
+     },
+     "campingBackcountry": {
+      "anchors": [
+       {
+        "month": 1,
+        "value": 6.5,
+        "steepness": 1
+       },
+       {
+        "month": 4,
+        "value": 6.5,
+        "steepness": 1
+       },
+       {
+        "month": 5,
+        "value": 8.8,
+        "steepness": 2
+       },
+       {
+        "month": 10,
+        "value": 8.8,
+        "steepness": 1
+       },
+       {
+        "month": 11,
+        "value": 6.5,
+        "steepness": 2
+       }
+      ]
+     },
+     "indigenousCultures": {
+      "anchors": [
+       {
+        "month": 1,
+        "value": 4.3,
+        "steepness": 1
+       },
+       {
+        "month": 4,
+        "value": 4.3,
+        "steepness": 1
+       },
+       {
+        "month": 5,
+        "value": 6.9,
+        "steepness": 2
+       },
+       {
+        "month": 10,
+        "value": 6.9,
+        "steepness": 1
+       },
+       {
+        "month": 11,
+        "value": 4.3,
+        "steepness": 2
+       }
+      ]
+     },
+     "landscapePhotography": {
+      "anchors": [
+       {
+        "month": 1,
+        "value": 4.5,
+        "steepness": 1
+       },
+       {
+        "month": 4,
+        "value": 4.5,
+        "steepness": 1
+       },
+       {
+        "month": 5,
+        "value": 7.9,
+        "steepness": 2
+       },
+       {
+        "month": 10,
+        "value": 7.9,
+        "steepness": 1
+       },
+       {
+        "month": 11,
+        "value": 4.5,
+        "steepness": 2
+       }
+      ]
+     }
+    },
+    "scoreOverrides": {},
+    "signatureTier": {
+     "safari": "signature",
+     "birding": "strong",
+     "familyFun": "casual",
+     "nationalParks": "none",
+     "horsebackRiding": "casual",
+     "kayakingRafting": "strong",
+     "scenicLandscapes": "strong",
+     "campingBackcountry": "strong",
+     "indigenousCultures": "casual",
+     "landscapePhotography": "casual"
+    },
+    "activityStyleTiers": {},
+    "naReasons": {
+     "diving": {
+      "at": "2026-10-11T17:52:46.811Z",
+      "by": "import from docs/diving-clear-na.json",
+      "reason": "Landlocked, no snorkeling or diving draw.",
+      "source": "imported"
+     },
+     "surfing": {
+      "at": "2026-10-12T01:49:59.619Z",
+      "by": "import from docs/surfing-clear-na.json",
+      "reason": "Landlocked inland delta with no ocean coast.",
+      "source": "imported"
+     },
+     "coffeeTea": {
+      "at": "2026-10-31T04:33:48.966Z",
+      "by": "Claude (data rule, 29 Oct 2026)",
+      "reason": "A natural area, not known for specialty coffee and tea.",
+      "source": "manual"
+     },
+     "festivals": {
+      "at": "2026-10-31T04:33:48.966Z",
+      "by": "Claude (data rule, 29 Oct 2026)",
+      "reason": "A natural area, not known for festivals.",
+      "source": "manual"
+     },
+     "hotSprings": {
+      "at": "2026-10-31T04:39:28.551Z",
+      "by": "Claude (data rule, 29 Oct 2026)",
+      "reason": "No hot springs listed.",
+      "source": "manual"
+     },
+     "museumsArt": {
+      "at": "2026-10-31T04:33:48.966Z",
+      "by": "Claude (data rule, 29 Oct 2026)",
+      "reason": "A natural area, not known for museums and art.",
+      "source": "manual"
+     },
+     "streetFood": {
+      "at": "2026-11-03T13:27:45.280Z",
+      "by": "Claude (map evidence, owner-ruled 31 Oct 2026)",
+      "reason": "Wilderness area with no markets or street food.",
+      "source": "manual"
+     },
+     "themeParks": {
+      "at": "2026-10-31T04:33:48.966Z",
+      "by": "Claude (data rule, 29 Oct 2026)",
+      "reason": "Not a theme-park destination.",
+      "source": "manual"
+     },
+     "windSports": {
+      "at": "2026-10-31T04:39:28.551Z",
+      "by": "Claude (data rule, 29 Oct 2026)",
+      "reason": "No coast.",
+      "source": "manual"
+     },
+     "wineSpirits": {
+      "at": "2026-10-31T04:33:48.966Z",
+      "by": "Claude (data rule, 29 Oct 2026)",
+      "reason": "A natural area, not known for wine, beer and spirits.",
+      "source": "manual"
+     },
+     "allInclusive": {
+      "at": "2026-10-31T04:33:48.966Z",
+      "by": "Claude (data rule, 29 Oct 2026)",
+      "reason": "Not an all-inclusive destination.",
+      "source": "manual"
+     },
+     "architecture": {
+      "at": "2026-10-31T04:33:48.966Z",
+      "by": "Claude (data rule, 29 Oct 2026)",
+      "reason": "A natural area, not known for architecture.",
+      "source": "manual"
+     },
+     "yogaRetreats": {
+      "at": "2026-10-31T04:33:48.966Z",
+      "by": "Claude (data rule, 29 Oct 2026)",
+      "reason": "Not a yoga-retreat destination.",
+      "source": "manual"
+     },
+     "auroraChasing": {
+      "at": "2026-10-31T04:39:28.551Z",
+      "by": "Claude (data rule, 29 Oct 2026)",
+      "reason": "Far outside the aurora zone.",
+      "source": "manual"
+     },
+     "whaleWatching": {
+      "at": "2026-10-11T17:50:55.219Z",
+      "by": "import from docs/whaleWatching-clear-na.json",
+      "reason": "Landlocked (river dolphins excluded).",
+      "source": "imported"
+     },
+     "mountaineering": {
+      "at": "2026-10-31T04:39:28.551Z",
+      "by": "Claude (data rule, 29 Oct 2026)",
+      "reason": "No mountains.",
+      "source": "manual"
+     },
+     "religiousSites": {
+      "at": "2026-10-31T04:33:48.966Z",
+      "by": "Claude (data rule, 29 Oct 2026)",
+      "reason": "A natural area, not known for religious sites.",
+      "source": "manual"
+     },
+     "beachesSwimming": {
+      "at": "2026-10-22T14:04:15.468Z",
+      "by": "owner rule 22 Oct 2026 (too far from the coast for surfing means too far for a beach)",
+      "reason": "Too far from the sea for a beach holiday. Lake and river swimming does not make a place a beach destination.",
+      "source": "imported"
+     },
+     "wildflowerBlooms": {
+      "at": "2026-10-31T04:33:48.966Z",
+      "by": "Claude (data rule, 29 Oct 2026)",
+      "reason": "Not known for blooms or fall colors.",
+      "source": "manual"
+     },
+     "traditionalCrafts": {
+      "at": "2026-10-31T04:33:48.966Z",
+      "by": "Claude (data rule, 29 Oct 2026)",
+      "reason": "A natural area, not known for traditional crafts.",
+      "source": "manual"
+     },
+     "historyArchaeology": {
+      "at": "2026-10-31T04:33:48.966Z",
+      "by": "Claude (data rule, 29 Oct 2026)",
+      "reason": "A natural area, not known for history and archaeology.",
+      "source": "manual"
+     },
+     "skiingSnowboarding": {
+      "at": "2026-10-31T04:39:28.551Z",
+      "by": "Claude (data rule, 29 Oct 2026)",
+      "reason": "Too warm for snow.",
+      "source": "manual"
+     }
+    },
+    "naSliders": [
+     "skiingSnowboarding",
+     "surfing",
+     "diving",
+     "museumsArt",
+     "architecture",
+     "festivals",
+     "wineSpirits",
+     "mountainBiking",
+     "whaleWatching",
+     "auroraChasing",
+     "wildflowerBlooms",
+     "mountaineering",
+     "historyArchaeology",
+     "religiousSites",
+     "traditionalCrafts",
+     "coffeeTea",
+     "allInclusive",
+     "hotSprings",
+     "yogaRetreats",
+     "themeParks",
+     "windSports",
+     "beachesSwimming",
+     "streetFood"
+    ],
+    "gatedInterests": [],
+    "authoredCurves": [
+     "scenicLandscapes",
+     "landscapePhotography",
+     "nationalParks",
+     "birding",
+     "campingBackcountry",
+     "shopping",
+     "familyFun",
+     "fineDining",
+     "stargazing",
+     "streetFood",
+     "spaWellness",
+     "luxuryHotels",
+     "beachesSwimming",
+     "indigenousCultures",
+     "wildlifeViewing",
+     "safari",
+     "kayakingRafting",
+     "hiking",
+     "sunbathing"
+    ]
+   }
+  }
+ ],
+ "facts": [
+  {
+   "placeId": "p0106",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "moderate",
+    "birds": "Nene (likely)",
+    "closeUp": 6,
+    "density": 5,
+    "howWatch": [
+     "onFoot",
+     "boat",
+     "water"
+    ],
+    "spectacle": 5,
+    "marineLife": "Green sea turtle (guaranteed), Spinner dolphin (likely), Hawaiian monk seal (possible)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:55.434Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0014",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "moderate",
+    "closeUp": 4,
+    "density": 6,
+    "howWatch": [
+     "boat"
+    ],
+    "spectacle": 5,
+    "marineLife": "Sperm whale (guaranteed), Common dolphin (guaranteed), Bottlenose dolphin (likely), Blue whale (possible), Blue shark (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:39.448Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0034",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "moderate",
+    "closeUp": 5,
+    "density": 3,
+    "howWatch": [
+     "vehicle",
+     "onFoot",
+     "boat"
+    ],
+    "primates": "Long-tailed macaque (guaranteed), Pileated gibbon (possible)",
+    "spectacle": 2,
+    "otherMammals": "Lyle's flying fox colony (guaranteed)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:38.123Z",
+   "scopeVersion": 2
+  },
+  {
+   "placeId": "p0023",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "weak",
+    "closeUp": 2,
+    "density": 2,
+    "howWatch": [
+     "onFoot"
+    ],
+    "spectacle": 1,
+    "herbivores": "Chamois (likely), Alpine ibex (possible)",
+    "otherMammals": "Alpine marmot (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:41.109Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0043",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "weak",
+    "closeUp": 1,
+    "density": 1,
+    "howWatch": [
+     "onFoot"
+    ],
+    "spectacle": 0,
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:44.944Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0013",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "weak",
+    "herps": "Marginated tortoise (possible)",
+    "closeUp": 1,
+    "density": 1,
+    "howWatch": [
+     "onFoot"
+    ],
+    "spectacle": 0,
+    "herbivores": "Red deer (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:39.281Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0089",
+   "interestKey": "safari",
+   "facts": {
+    "boat": "no",
+    "draw": "strong",
+    "lion": "likely",
+    "herds": "likely",
+    "hippo": "guaranteed",
+    "rhino": "likely",
+    "tiger": "notPresent",
+    "access": "road",
+    "cheetah": "unlikely",
+    "closeUp": 8,
+    "density": 9,
+    "giraffe": "guaranteed",
+    "leopard": "possible",
+    "malaria": "seasonal",
+    "offRoad": "yes",
+    "walking": "yes",
+    "wildDog": "possible",
+    "crowding": "medium",
+    "elephant": "guaranteed",
+    "landModel": "mix",
+    "selfDrive": "yes",
+    "spectacle": 5,
+    "nightDrives": "yes",
+    "otherMegafauna": "Buffalo (guaranteed)",
+    "headlineAnimals": [
+     "Leopard (Sabi Sands)",
+     "Lion",
+     "Elephant",
+     "White rhino"
+    ],
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-28T16:38:21.807Z",
+   "scopeVersion": 2
+  },
+  {
+   "placeId": "p0081",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "weak",
+    "closeUp": 3,
+    "density": 1,
+    "howWatch": [
+     "onFoot",
+     "boat"
+    ],
+    "primates": "Rhesus macaque (guaranteed)",
+    "spectacle": 0,
+    "marineLife": "Chinese white dolphin (unlikely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:46:27.582Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0180",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "weak",
+    "closeUp": 2,
+    "density": 3,
+    "howWatch": [
+     "vehicle",
+     "onFoot"
+    ],
+    "spectacle": 5,
+    "herbivores": "White-tailed deer (likely)",
+    "otherMammals": "Mexican free-tailed bat colonies (guaranteed)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:47:55.057Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0111",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "moderate",
+    "closeUp": 4,
+    "density": 5,
+    "howWatch": [
+     "vehicle"
+    ],
+    "predators": "Snow leopard (unlikely)",
+    "spectacle": 4,
+    "herbivores": "Przewalski's horse (guaranteed), Mongolian gazelle (likely), Argali sheep (possible), Siberian ibex (possible)",
+    "otherMammals": "Tarbagan marmot (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:56.264Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0055",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "weak",
+    "closeUp": 2,
+    "density": 1,
+    "howWatch": [
+     "onFoot"
+    ],
+    "spectacle": 1,
+    "herbivores": "Desert bighorn sheep (possible)",
+    "otherMammals": "Salt Creek pupfish (guaranteed in spring)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:46.610Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0071",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "strong",
+    "birds": "Blue-footed booby (guaranteed), Galápagos penguin (likely), Flightless cormorant (likely)",
+    "herps": "Giant tortoise (guaranteed), Marine iguana (guaranteed), Land iguana (likely)",
+    "closeUp": 10,
+    "density": 9,
+    "howWatch": [
+     "onFoot",
+     "boat",
+     "water"
+    ],
+    "spectacle": 10,
+    "marineLife": "Galápagos sea lion (guaranteed),  Galapagos fur seal (possible)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T03:19:47.390Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0098",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "strong",
+    "closeUp": 10,
+    "density": 10,
+    "howWatch": [
+     "vehicle"
+    ],
+    "predators": "Lion (guaranteed), Cheetah (likely), Leopard (likely)",
+    "spectacle": 10,
+    "herbivores": "Elephant (guaranteed), Wildebeest migration (guaranteed Jul–Oct), Giraffe (guaranteed), Hippo (guaranteed), Black rhino (unlikely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:52.438Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0080",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "strong",
+    "birds": "Red-crowned crane (likely), Steller's sea-eagle (likely)",
+    "closeUp": 6,
+    "density": 6,
+    "howWatch": [
+     "onFoot",
+     "boat",
+     "hide"
+    ],
+    "predators": "Brown bear (likely)",
+    "spectacle": 5,
+    "herbivores": "Ezo sika deer (guaranteed)",
+    "marineLife": "Orca (possible), Sperm whale (possible)",
+    "otherMammals": "Ezo red fox (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:50.762Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0092",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "moderate",
+    "birds": "Osprey (likely in summer)",
+    "closeUp": 2,
+    "density": 2,
+    "howWatch": [
+     "onFoot"
+    ],
+    "spectacle": 1,
+    "herbivores": "Red deer (likely)",
+    "otherMammals": "Red squirrel (guaranteed at feeders)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:53.440Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0104",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "moderate",
+    "birds": "Little blue penguin (possible)",
+    "closeUp": 5,
+    "density": 5,
+    "howWatch": [
+     "onFoot",
+     "boat"
+    ],
+    "spectacle": 4,
+    "marineLife": "New Zealand fur seal (guaranteed), Dusky dolphin (likely), Bottlenose dolphin (likely), Hector's dolphin (possible)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:55.265Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0197",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "strong",
+    "closeUp": 7,
+    "density": 9,
+    "howWatch": [
+     "vehicle",
+     "onFoot"
+    ],
+    "predators": "Gray wolf (likely), Grizzly bear (likely)",
+    "spectacle": 5,
+    "herbivores": "Bison (guaranteed), Elk (guaranteed), Moose (possible)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T03:20:44.783Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0049",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "weak",
+    "closeUp": 4,
+    "density": 4,
+    "howWatch": [
+     "onFoot",
+     "boat"
+    ],
+    "spectacle": 4,
+    "marineLife": "Grey seal (guaranteed), Common dolphin (likely), Harbor porpoise (likely), Basking shark (possible), Minke whale (possible)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:45:44.812Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0026",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "weak",
+    "closeUp": 2,
+    "density": 3,
+    "howWatch": [
+     "vehicle",
+     "onFoot"
+    ],
+    "spectacle": 2,
+    "herbivores": "Mule deer (guaranteed), Pronghorn (possible)",
+    "otherMammals": "Yellow-bellied marmot (likely), Pika (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:45:16.400Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0133",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "moderate",
+    "birds": "Palawan hornbill (possible)",
+    "herps": "Saltwater crocodile (possible)",
+    "closeUp": 4,
+    "density": 4,
+    "howWatch": [
+     "onFoot",
+     "boat"
+    ],
+    "spectacle": 3,
+    "herbivores": "Calamian deer (likely)",
+    "marineLife": "Sea turtles (likely)",
+    "otherMammals": "Palawan binturong (unlikely), Philippine pangolin (unlikely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:59.252Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0152",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "moderate",
+    "herps": "Pacific giant salamander (possible)",
+    "closeUp": 6,
+    "density": 5,
+    "howWatch": [
+     "vehicle",
+     "onFoot"
+    ],
+    "predators": "Black bear (unlikely)",
+    "spectacle": 3,
+    "herbivores": "Roosevelt elk (guaranteed)",
+    "marineLife": "Harbor seal (likely), Steller sea lion (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:33:02.082Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0165",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "weak",
+    "closeUp": 2,
+    "density": 2,
+    "howWatch": [
+     "onFoot"
+    ],
+    "spectacle": 1,
+    "herbivores": "Mule deer (likely)",
+    "otherMammals": "Javelina (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:33:03.917Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0175",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "strong",
+    "closeUp": 6,
+    "density": 7,
+    "howWatch": [
+     "boat"
+    ],
+    "predators": "Polar bear (likely), Arctic fox (likely)",
+    "spectacle": 7,
+    "herbivores": "Svalbard reindeer (likely)",
+    "marineLife": "Walrus (likely), Beluga (possible)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:33:05.596Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0199",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "weak",
+    "birds": "Bearded vulture (possible)",
+    "closeUp": 3,
+    "density": 3,
+    "howWatch": [
+     "onFoot"
+    ],
+    "spectacle": 2,
+    "herbivores": "Alpine ibex (likely), Chamois (likely)",
+    "otherMammals": "Alpine marmot (guaranteed)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:33:05.762Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0176",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "moderate",
+    "birds": "Rainbow lorikeet (guaranteed), Sulphur-crested cockatoo (guaranteed)",
+    "closeUp": 3,
+    "density": 3,
+    "howWatch": [
+     "onFoot",
+     "boat"
+    ],
+    "spectacle": 3,
+    "marineLife": "Humpback whale (likely), Grey nurse shark (possible)",
+    "otherMammals": "Grey-headed flying fox (guaranteed), Brushtail possum (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:33:05.930Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0128",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "strong",
+    "herps": "Nile crocodile (guaranteed)",
+    "closeUp": 9,
+    "density": 9,
+    "howWatch": [
+     "vehicle",
+     "boat"
+    ],
+    "predators": "Lion (likely), Leopard (likely), African wild dog (possible)",
+    "spectacle": 6,
+    "herbivores": "Elephant (guaranteed), Hippo (guaranteed)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:43.109Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0136",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "strong",
+    "birds": "Hyacinth macaw (likely), Jabiru stork (likely)",
+    "herps": "Yacare caiman (guaranteed)",
+    "closeUp": 9,
+    "density": 9,
+    "howWatch": [
+     "boat"
+    ],
+    "predators": "Jaguar (guaranteed), Giant river otter (likely)",
+    "spectacle": 5,
+    "otherMammals": "Capybara (guaranteed), Giant anteater (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:59.592Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0114",
+   "interestKey": "safari",
+   "facts": {
+    "boat": "no",
+    "draw": "strong",
+    "lion": "likely",
+    "herds": "likely",
+    "hippo": "possible",
+    "rhino": "likely",
+    "tiger": "notPresent",
+    "access": "road",
+    "cheetah": "possible",
+    "closeUp": 6,
+    "density": 6,
+    "giraffe": "guaranteed",
+    "leopard": "possible",
+    "malaria": "seasonal",
+    "offRoad": "no",
+    "walking": "no",
+    "wildDog": "unlikely",
+    "crowding": "low",
+    "elephant": "guaranteed",
+    "landModel": "nationalPark",
+    "selfDrive": "yes",
+    "spectacle": 5,
+    "nightDrives": "yes",
+    "headlineAnimals": [
+     "Black rhino",
+     "Elephant",
+     "Lion",
+     "Giraffe"
+    ],
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-28T16:38:21.473Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0099",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "strong",
+    "herps": "Panther chameleon (likely), Parson's chameleon (likely), Leaf-tailed gecko (likely)",
+    "closeUp": 8,
+    "density": 6,
+    "howWatch": [
+     "onFoot"
+    ],
+    "primates": "Ring-tailed lemur (guaranteed), Indri (likely), Mouse lemurs (likely), Aye-aye (unlikely), 100+ lemur species",
+    "predators": "Fossa (unlikely)",
+    "spectacle": 3,
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:54.602Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0125",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "moderate",
+    "birds": "Atlantic puffin (likely), White-tailed eagle (likely)",
+    "closeUp": 4,
+    "density": 4,
+    "howWatch": [
+     "vehicle",
+     "boat"
+    ],
+    "spectacle": 5,
+    "herbivores": "Musk ox (likely)",
+    "marineLife": "Orca (likely), Humpback whale (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:48.941Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0158",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "strong",
+    "closeUp": 9,
+    "density": 6,
+    "howWatch": [
+     "vehicle",
+     "onFoot"
+    ],
+    "primates": "Mountain gorilla (guaranteed, habituated), Chimpanzee (likely, habituated), Golden monkey (likely, habituated), Rwenzori colobus (likely)",
+    "predators": "Lion (possible)",
+    "spectacle": 3,
+    "herbivores": "Elephant (likely), Hippo (likely), White rhino (possible), Black rhino (unlikely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:33:03.086Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0193",
+   "interestKey": "safari",
+   "facts": {
+    "boat": "yes",
+    "draw": "strong",
+    "lion": "likely",
+    "herds": "likely",
+    "hippo": "likely",
+    "rhino": "unlikely",
+    "tiger": "notPresent",
+    "access": "road",
+    "cheetah": "possible",
+    "closeUp": 7,
+    "density": 8,
+    "giraffe": "guaranteed",
+    "leopard": "possible",
+    "malaria": "seasonal",
+    "offRoad": "no",
+    "walking": "yes",
+    "wildDog": "possible",
+    "crowding": "low",
+    "elephant": "guaranteed",
+    "landModel": "nationalPark",
+    "selfDrive": "yes",
+    "spectacle": 6,
+    "nightDrives": "yes",
+    "headlineAnimals": [
+     "Elephant",
+     "Lion",
+     "African wild dog",
+     "Cheetah"
+    ],
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-28T16:38:21.138Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0186",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "strong",
+    "birds": "Shoebill (likely)",
+    "herps": "Nile crocodile (likely)",
+    "closeUp": 9,
+    "density": 7,
+    "howWatch": [
+     "vehicle",
+     "onFoot"
+    ],
+    "primates": "Mountain gorilla (guaranteed, habituated), Chimpanzee (likely, habituated), 12 monkey species",
+    "predators": "Lion (likely), Leopard (unlikely)",
+    "spectacle": 3,
+    "herbivores": "Elephant (guaranteed), Hippo (guaranteed)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:33:07.919Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0171",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "strong",
+    "herps": "Nile crocodile (guaranteed)",
+    "closeUp": 9,
+    "density": 9,
+    "howWatch": [
+     "vehicle",
+     "onFoot"
+    ],
+    "predators": "Leopard (likely)",
+    "spectacle": 5,
+    "herbivores": "Elephant (likely), Thornicroft's giraffe (likely), Hippo (guaranteed)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:33:10.080Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0136",
+   "interestKey": "safari",
+   "facts": {
+    "boat": "yes",
+    "draw": "strong",
+    "lion": "notPresent",
+    "herds": "possible",
+    "hippo": "notPresent",
+    "rhino": "notPresent",
+    "tiger": "notPresent",
+    "access": "road",
+    "cheetah": "notPresent",
+    "closeUp": 8,
+    "density": 8,
+    "giraffe": "notPresent",
+    "leopard": "notPresent",
+    "malaria": "low",
+    "offRoad": "yes",
+    "walking": "yes",
+    "wildDog": "notPresent",
+    "crowding": "high",
+    "elephant": "notPresent",
+    "landModel": "privateConcessions",
+    "selfDrive": "partly",
+    "spectacle": 5,
+    "nightDrives": "yes",
+    "otherMegafauna": "Jaguar (guaranteed), Giant river otter (likely), Capybara (guaranteed), Yacare caiman (guaranteed), Lowland tapir (possible), Giant anteater (possible), Green anaconda (possible)",
+    "headlineAnimals": [
+     "Jaguar",
+     "Giant river otter",
+     "Capybara",
+     "Caiman"
+    ],
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-28T16:38:23.157Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0077",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "moderate",
+    "closeUp": 4,
+    "density": 5,
+    "howWatch": [
+     "boat"
+    ],
+    "predators": "Polar bear (unlikely), Arctic fox (possible)",
+    "spectacle": 6,
+    "herbivores": "Muskox (likely), Reindeer (likely)",
+    "marineLife": "Ringed seal (likely), Harp seal (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:50.103Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0173",
+   "interestKey": "safari",
+   "facts": {
+    "boat": "no",
+    "draw": "strong",
+    "lion": "notPresent",
+    "herds": "likely",
+    "hippo": "notPresent",
+    "rhino": "notPresent",
+    "tiger": "notPresent",
+    "access": "road",
+    "cheetah": "notPresent",
+    "closeUp": 8,
+    "density": 7,
+    "giraffe": "notPresent",
+    "leopard": "likely",
+    "malaria": "none",
+    "offRoad": "no",
+    "walking": "no",
+    "wildDog": "notPresent",
+    "crowding": "high",
+    "elephant": "guaranteed",
+    "landModel": "nationalPark",
+    "selfDrive": "no",
+    "spectacle": 7,
+    "nightDrives": "no",
+    "otherMegafauna": "Sloth bear (possible)",
+    "headlineAnimals": [
+     "Asian elephant",
+     "Leopard",
+     "Sloth bear"
+    ],
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:38:22.136Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0072",
+   "interestKey": "safari",
+   "facts": {
+    "boat": "no",
+    "draw": "weak",
+    "lion": "unlikely",
+    "herds": "unlikely",
+    "rhino": "notPresent",
+    "tiger": "notPresent",
+    "access": "road",
+    "cheetah": "notPresent",
+    "closeUp": 5,
+    "density": 3,
+    "giraffe": "notPresent",
+    "leopard": "unlikely",
+    "malaria": "high",
+    "offRoad": "no",
+    "walking": "yes",
+    "wildDog": "notPresent",
+    "crowding": "low",
+    "elephant": "likely",
+    "landModel": "nationalPark",
+    "selfDrive": "partly",
+    "spectacle": 2,
+    "nightDrives": "no",
+    "headlineAnimals": [
+     "Elephant"
+    ],
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-28T16:38:23.831Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0116",
+   "interestKey": "safari",
+   "facts": {
+    "boat": "yes",
+    "draw": "moderate",
+    "lion": "notPresent",
+    "hippo": "notPresent",
+    "rhino": "likely",
+    "tiger": "possible",
+    "access": "road",
+    "cheetah": "notPresent",
+    "closeUp": 6,
+    "density": 5,
+    "giraffe": "notPresent",
+    "leopard": "unlikely",
+    "malaria": "low",
+    "offRoad": "no",
+    "walking": "yes",
+    "wildDog": "notPresent",
+    "crowding": "medium",
+    "elephant": "possible",
+    "landModel": "nationalPark",
+    "selfDrive": "no",
+    "spectacle": 3,
+    "nightDrives": "no",
+    "otherMegafauna": "Gharial (likely), Sloth bear (unlikely)",
+    "headlineAnimals": [
+     "One-horned rhino",
+     "Bengal tiger",
+     "Gharial"
+    ],
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:38:21.632Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0114",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "strong",
+    "closeUp": 7,
+    "density": 7,
+    "howWatch": [
+     "vehicle"
+    ],
+    "predators": "Lion (possible), Leopard (unlikely)",
+    "spectacle": 5,
+    "herbivores": "Black rhino (likely), Elephant (likely), Giraffe (guaranteed)",
+    "marineLife": "Cape fur seal (guaranteed), Bottlenose dolphin (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:56.756Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0173",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "strong",
+    "closeUp": 8,
+    "density": 7,
+    "howWatch": [
+     "vehicle"
+    ],
+    "primates": "Toque macaque (guaranteed), Purple-faced langur (likely)",
+    "predators": "Leopard (likely), Sloth Bear (possible)",
+    "spectacle": 7,
+    "herbivores": "Asian elephant (guaranteed)",
+    "marineLife": "Blue whale (possible)",
+    "otherMammals": "Sloth bear (possible)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:33:05.266Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0150",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "strong",
+    "birds": "Migratory waterfowl flocks at Keoladeo (guaranteed)",
+    "closeUp": 7,
+    "density": 5,
+    "howWatch": [
+     "vehicle"
+    ],
+    "predators": "Bengal tiger (likely), Leopard (possible), Sloth bear (possible)",
+    "spectacle": 2,
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T03:20:14.742Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0183",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "strong",
+    "birds": "Andean condor (likely), Lesser rhea (likely)",
+    "closeUp": 6,
+    "density": 6,
+    "howWatch": [
+     "vehicle",
+     "onFoot"
+    ],
+    "predators": "Puma (likely)",
+    "spectacle": 3,
+    "herbivores": "Guanaco (guaranteed)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T03:20:35.696Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0193",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "strong",
+    "herps": "Nile crocodile (likely)",
+    "closeUp": 8,
+    "density": 8,
+    "howWatch": [
+     "vehicle",
+     "boat"
+    ],
+    "predators": "Lion (likely), Leopard (possible), African wild dog (possible)",
+    "spectacle": 6,
+    "herbivores": "Elephant (guaranteed), Hippo (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:33:10.247Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0006",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "strong",
+    "birds": "Gentoo penguin (guaranteed), Chinstrap penguin (guaranteed), Adélie penguin (guaranteed)",
+    "closeUp": 9,
+    "density": 9,
+    "howWatch": [
+     "onFoot",
+     "boat"
+    ],
+    "spectacle": 10,
+    "marineLife": "Humpback whale (guaranteed), Minke whale (guaranteed), Killer whale (likely), Weddell seal (guaranteed), Crabeater seal (likely), Leopard seal (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:38.287Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0158",
+   "interestKey": "safari",
+   "facts": {
+    "boat": "yes",
+    "draw": "moderate",
+    "lion": "possible",
+    "herds": "unlikely",
+    "hippo": "guaranteed",
+    "rhino": "unlikely",
+    "tiger": "notPresent",
+    "access": "road",
+    "cheetah": "notPresent",
+    "closeUp": 6,
+    "density": 5,
+    "giraffe": "likely",
+    "leopard": "unlikely",
+    "malaria": "high",
+    "offRoad": "no",
+    "walking": "limited",
+    "wildDog": "notPresent",
+    "crowding": "low",
+    "elephant": "likely",
+    "landModel": "nationalPark",
+    "selfDrive": "partly",
+    "spectacle": 3,
+    "nightDrives": "yes",
+    "otherMegafauna": "Mountain gorilla (guaranteed, habituated), Chimpanzee (likely, habituated)",
+    "headlineAnimals": [
+     "Lion",
+     "Eastern black rhino",
+     "Elephant",
+     "Hippo"
+    ],
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-28T16:38:24.164Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0098",
+   "interestKey": "safari",
+   "facts": {
+    "boat": "no",
+    "draw": "strong",
+    "lion": "likely",
+    "herds": "guaranteed",
+    "hippo": "guaranteed",
+    "rhino": "unlikely",
+    "tiger": "notPresent",
+    "access": "mixed",
+    "cheetah": "likely",
+    "closeUp": 10,
+    "density": 10,
+    "giraffe": "guaranteed",
+    "leopard": "possible",
+    "malaria": "high",
+    "offRoad": "yes",
+    "walking": "limited",
+    "wildDog": "unlikely",
+    "crowding": "high",
+    "elephant": "guaranteed",
+    "landModel": "mix",
+    "selfDrive": "no",
+    "spectacle": 10,
+    "nightDrives": "yes",
+    "headlineAnimals": [
+     "Wildebeest river crossings",
+     "Lion",
+     "Cheetah",
+     "Elephant (Amboseli)"
+    ],
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-28T23:47:53.415Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0149",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "strong",
+    "birds": "Wilson's bird-of-paradise (likely), Red bird-of-paradise (likely)",
+    "closeUp": 6,
+    "density": 9,
+    "howWatch": [
+     "water"
+    ],
+    "spectacle": 6,
+    "marineLife": "Reef manta ray (likely), Walking shark (likely), Bryde's whale (possible), Sperm whale (possible)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:33:01.751Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0010",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "weak",
+    "closeUp": 4,
+    "density": 3,
+    "howWatch": [
+     "vehicle",
+     "onFoot"
+    ],
+    "spectacle": 2,
+    "herbivores": "Mule deer (guaranteed), Elk (guaranteed), Moose (possible)",
+    "otherMammals": "Yellow-bellied marmot (likely), Pika (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:45:18.963Z",
+   "scopeVersion": 2
+  },
+  {
+   "placeId": "p0088",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "strong",
+    "herps": "Komodo dragon (guaranteed)",
+    "closeUp": 8,
+    "density": 6,
+    "howWatch": [
+     "onFoot",
+     "boat",
+     "water"
+    ],
+    "spectacle": 3,
+    "marineLife": "Reef manta ray (likely), Green turtle (likely)",
+    "otherMammals": "Flying fox colony (guaranteed)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:52.779Z",
+   "scopeVersion": 2
+  },
+  {
+   "placeId": "p0112",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "moderate",
+    "closeUp": 6,
+    "density": 7,
+    "howWatch": [
+     "onFoot",
+     "boat"
+    ],
+    "spectacle": 5,
+    "marineLife": "Southern sea otter (guaranteed), California sea lion (guaranteed), Harbor seal (guaranteed), Northern elephant seal (guaranteed), Humpback whale (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T03:21:21.940Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0091",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "strong",
+    "closeUp": 4,
+    "density": 5,
+    "howWatch": [
+     "vehicle",
+     "onFoot"
+    ],
+    "predators": "Snow leopard (possible)",
+    "spectacle": 3,
+    "herbivores": "Blue sheep (likely), Asiatic ibex (likely), Kiang (likely), Tibetan antelope (unlikely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:53.276Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0181",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "strong",
+    "birds": "Magellanic penguin (guaranteed), Gentoo penguin (guaranteed), King penguin (likely)",
+    "closeUp": 6,
+    "density": 6,
+    "howWatch": [
+     "onFoot",
+     "boat"
+    ],
+    "spectacle": 6,
+    "herbivores": "Guanaco (likely)",
+    "marineLife": "South American sea lion (guaranteed), South American fur seal (guaranteed)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:33:07.089Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0190",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "strong",
+    "birds": "Bald eagle (likely)",
+    "closeUp": 6,
+    "density": 7,
+    "howWatch": [
+     "boat"
+    ],
+    "predators": "Black bear (likely)",
+    "spectacle": 6,
+    "marineLife": "Orca (likely), Sea otter (likely), Steller sea lion (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:33:08.751Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0075",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "strong",
+    "closeUp": 7,
+    "density": 8,
+    "howWatch": [
+     "boat",
+     "water"
+    ],
+    "spectacle": 7,
+    "marineLife": "Green turtle (guaranteed), Loggerhead turtle (guaranteed), Whitetip reef shark (likely), Manta ray (likely), Dugong (unlikely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:49.275Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0061",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "moderate",
+    "birds": "Andean condor (likely), Hummingbirds at feeders (guaranteed)",
+    "closeUp": 5,
+    "density": 3,
+    "howWatch": [
+     "onFoot",
+     "hide"
+    ],
+    "predators": "Andean bear (possible)",
+    "spectacle": 2,
+    "herbivores": "Mountain tapir (unlikely), Vicuña (likely)",
+    "otherMammals": "Kinkajou (possible), Olingo (possible)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T03:21:41.571Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0037",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "moderate",
+    "birds": "African penguin (guaranteed)",
+    "closeUp": 7,
+    "density": 5,
+    "howWatch": [
+     "vehicle",
+     "onFoot"
+    ],
+    "primates": "Chacma baboon (guaranteed)",
+    "spectacle": 4,
+    "herbivores": "Bontebok (likely), Eland (likely)",
+    "marineLife": "Cape fur seal (guaranteed)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:43.951Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0168",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "strong",
+    "birds": "Seychelles black parrot (likely)",
+    "herps": "Aldabra giant tortoise (guaranteed)",
+    "closeUp": 7,
+    "density": 6,
+    "howWatch": [
+     "onFoot",
+     "water"
+    ],
+    "spectacle": 4,
+    "marineLife": "Hawksbill turtle (likely), Green turtle (likely), Whale shark (possible)",
+    "otherMammals": "Seychelles flying fox (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:33:04.416Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0097",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "strong",
+    "herps": "Spiny-tailed Iguana (likely)",
+    "closeUp": 5,
+    "density": 6,
+    "howWatch": [
+     "onFoot",
+     "boat",
+     "water"
+    ],
+    "spectacle": 6,
+    "marineLife": "Humpback whale (likely), Gray whale (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:54.267Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0132",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "strong",
+    "closeUp": 7,
+    "density": 7,
+    "howWatch": [
+     "water"
+    ],
+    "spectacle": 6,
+    "marineLife": "Grey reef shark (guaranteed), Reef manta ray (likely), Golden jellyfish (guaranteed), Dugong (unlikely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:59.089Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0029",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "moderate",
+    "birds": "Nene (possible)",
+    "closeUp": 7,
+    "density": 5,
+    "howWatch": [
+     "onFoot",
+     "water"
+    ],
+    "spectacle": 3,
+    "marineLife": "Reef manta ray (guaranteed), Green sea turtle (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:42.277Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0156",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "strong",
+    "closeUp": 8,
+    "density": 8,
+    "howWatch": [
+     "vehicle",
+     "onFoot"
+    ],
+    "spectacle": 4,
+    "herbivores": "Elk (guaranteed), Mule deer (guaranteed), Moose (likely), Bighorn sheep (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:33:02.753Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0057",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "weak",
+    "closeUp": 3,
+    "density": 3,
+    "howWatch": [
+     "onFoot"
+    ],
+    "spectacle": 2,
+    "herbivores": "Chamois (likely), Alpine ibex (likely)",
+    "otherMammals": "Alpine marmot (guaranteed)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:45:49.048Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0073",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "strong",
+    "closeUp": 7,
+    "density": 7,
+    "howWatch": [
+     "vehicle",
+     "onFoot"
+    ],
+    "predators": "Grizzly bear (likely), Black bear (likely)",
+    "spectacle": 3,
+    "herbivores": "Mountain goat (guaranteed), Bighorn sheep (guaranteed), Moose (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:49.606Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0064",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "strong",
+    "closeUp": 7,
+    "density": 6,
+    "howWatch": [
+     "onFoot"
+    ],
+    "primates": "Gelada (guaranteed)",
+    "predators": "Ethiopian wolf (likely)",
+    "spectacle": 5,
+    "herbivores": "Walia ibex (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:48.096Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0065",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "strong",
+    "birds": "Roseate spoonbill (likely), Wood stork (likely)",
+    "herps": "American alligator (guaranteed)",
+    "closeUp": 7,
+    "density": 8,
+    "howWatch": [
+     "onFoot",
+     "boat"
+    ],
+    "predators": "Florida panther (unlikely)",
+    "spectacle": 5,
+    "marineLife": "West Indian manatee (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:48.263Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0015",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "moderate",
+    "closeUp": 8,
+    "density": 6,
+    "howWatch": [
+     "vehicle"
+    ],
+    "spectacle": 4,
+    "herbivores": "American bison (guaranteed), Pronghorn (likely), Elk (likely), Bighorn sheep (likely)",
+    "otherMammals": "Black-tailed prairie dog (guaranteed)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:39.613Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0119",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "moderate",
+    "birds": "Great green macaw (unlikely)",
+    "herps": "Caiman (possible)",
+    "closeUp": 3,
+    "density": 3,
+    "howWatch": [
+     "onFoot"
+    ],
+    "primates": "Mantled howler monkey (likely), White-faced capuchin (likely)",
+    "spectacle": 2,
+    "herbivores": "Baird's tapir (unlikely)",
+    "otherMammals": "Brown-throated sloth (possible)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:57.418Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0131",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "moderate",
+    "closeUp": 2,
+    "density": 3,
+    "howWatch": [
+     "vehicle"
+    ],
+    "predators": "Snow leopard (unlikely), Himalayan brown bear (possible)",
+    "spectacle": 2,
+    "herbivores": "Markhor (unlikely), Himalayan ibex (likely)",
+    "marineLife": "Indus river dolphin (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:58.922Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0042",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "moderate",
+    "herps": "Morelet's crocodile (likely)",
+    "closeUp": 4,
+    "density": 4,
+    "howWatch": [
+     "onFoot",
+     "boat"
+    ],
+    "primates": "Mantled howler monkey (likely), Spider monkey (likely)",
+    "spectacle": 2,
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:44.780Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0074",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "moderate",
+    "birds": "California condor (likely)",
+    "closeUp": 4,
+    "density": 3,
+    "howWatch": [
+     "onFoot",
+     "boat"
+    ],
+    "spectacle": 2,
+    "herbivores": "Elk (likely), Mule deer (likely), Desert bighorn sheep (possible)",
+    "otherMammals": "Kaibab squirrel (possible)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:49.774Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0083",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "moderate",
+    "birds": "Atlantic puffin (guaranteed)",
+    "closeUp": 5,
+    "density": 5,
+    "howWatch": [
+     "onFoot",
+     "boat"
+    ],
+    "predators": "Arctice fox (possible)",
+    "spectacle": 6,
+    "marineLife": "Humpback whale (likely), Harbor seal (guaranteed), Grey seal (guaranteed), Minke whale (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:51.273Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0028",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "moderate",
+    "birds": "Black-necked crane (likely in winter)",
+    "closeUp": 3,
+    "density": 5,
+    "howWatch": [
+     "onFoot"
+    ],
+    "primates": "Golden langur (likely)",
+    "spectacle": 3,
+    "herbivores": "Takin (possible), Blue sheep (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:42.109Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0164",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "moderate",
+    "birds": "Golden eagle (possible), White-tailed eagle (possible)",
+    "closeUp": 4,
+    "density": 5,
+    "howWatch": [
+     "onFoot",
+     "boat"
+    ],
+    "predators": "Eurasian otter (unlikely)",
+    "spectacle": 4,
+    "herbivores": "Red deer (likely)",
+    "marineLife": "Harbor seal (guaranteed)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:33:03.751Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0070",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "moderate",
+    "closeUp": 6,
+    "density": 1,
+    "howWatch": [
+     "water"
+    ],
+    "spectacle": 0,
+    "marineLife": "Blacktip reef shark (guaranteed), Pink whipray (guaranteed), Green turtle (likely), Hawksbill turtle (likely), Humpback whale (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:42.612Z",
+   "scopeVersion": 2
+  },
+  {
+   "placeId": "p0122",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "moderate",
+    "birds": "Little spotted kiwi (likely), Kiwi night walks",
+    "herps": "Tuatara (likely)",
+    "closeUp": 4,
+    "density": 5,
+    "howWatch": [
+     "onFoot"
+    ],
+    "spectacle": 3,
+    "marineLife": "New Zealand fur seal (likely), Bryde's whale (possible)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:57.920Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0127",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "moderate",
+    "herps": "Olive ridley sea turtle (likely at arribadas), American crocodile (likely), Green iguana (likely)",
+    "closeUp": 3,
+    "density": 2,
+    "howWatch": [
+     "boat"
+    ],
+    "spectacle": 2,
+    "marineLife": "Humpback whale (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:58.425Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0195",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "moderate",
+    "birds": "Green Peafowl (possible)",
+    "closeUp": 2,
+    "density": 3,
+    "howWatch": [
+     "vehicle",
+     "onFoot",
+     "boat"
+    ],
+    "primates": "Red-shanked douc langur (likely), Delacour's langur (likely), Yellow-cheeked gibbon (likely)",
+    "spectacle": 2,
+    "herbivores": "Gaur (possible)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:33:09.419Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0129",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "moderate",
+    "herps": "Habu pit viper (possible)",
+    "closeUp": 3,
+    "density": 3,
+    "howWatch": [
+     "onFoot",
+     "boat"
+    ],
+    "spectacle": 3,
+    "marineLife": "Humpback whale (likely in winter)",
+    "otherMammals": "Ryukyu flying fox (possible)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:58.589Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0076",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "moderate",
+    "herps": "Salamanders, 30+ species (likely)",
+    "closeUp": 6,
+    "density": 6,
+    "howWatch": [
+     "vehicle"
+    ],
+    "predators": "Black bear (likely)",
+    "spectacle": 3,
+    "herbivores": "Elk (guaranteed), White-tailed deer (guaranteed)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:49.938Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0011",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "strong",
+    "closeUp": 8,
+    "density": 8,
+    "howWatch": [
+     "vehicle"
+    ],
+    "predators": "Bengal tiger (unlikely)",
+    "spectacle": 4,
+    "herbivores": "Greater one-horned rhino (guaranteed), Asian elephant (likely), Wild water buffalo (likely), Swamp deer (possible)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:52.271Z",
+   "scopeVersion": 2
+  },
+  {
+   "placeId": "p0110",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "moderate",
+    "birds": "Kea (likely), Weka (likely)",
+    "closeUp": 4,
+    "density": 5,
+    "howWatch": [
+     "boat"
+    ],
+    "spectacle": 3,
+    "marineLife": "New Zealand fur seal (guaranteed), Bottlenose dolphin (possible)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:56.098Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0147",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "moderate",
+    "closeUp": 5,
+    "density": 4,
+    "howWatch": [
+     "onFoot",
+     "boat"
+    ],
+    "predators": "Black bear (unlikely)",
+    "spectacle": 5,
+    "herbivores": "Moose (likely)",
+    "marineLife": "Beluga whale (guaranteed), Minke whale (guaranteed)",
+    "otherMammals": "Beaver (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:33:01.418Z",
+   "scopeVersion": 2
+  },
+  {
+   "placeId": "p0072",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "moderate",
+    "closeUp": 4,
+    "density": 4,
+    "howWatch": [
+     "onFoot"
+    ],
+    "primates": "Lesser spot-nosed monkey (likely)",
+    "spectacle": 2,
+    "herbivores": "African savanna elephant (guaranteed), Roan antelope (likely), Kob (likely)",
+    "otherMammals": "Warthog (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:49.439Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0126",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "moderate",
+    "birds": "Bald eagle (likely)",
+    "closeUp": 4,
+    "density": 4,
+    "howWatch": [
+     "onFoot",
+     "boat"
+    ],
+    "spectacle": 4,
+    "herbivores": "Moose (likely)",
+    "marineLife": "Harbor seal (likely), Grey seal (likely), Whales on boat tours (possible)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:58.087Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0040",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "moderate",
+    "herps": "American alligator (likely)",
+    "closeUp": 4,
+    "density": 3,
+    "howWatch": [
+     "onFoot",
+     "boat"
+    ],
+    "spectacle": 2,
+    "marineLife": "Bottlenose dolphin (guaranteed), Loggerhead turtle (possible), Manatee (possible)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:44.446Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0177",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "moderate",
+    "closeUp": 4,
+    "density": 3,
+    "howWatch": [
+     "onFoot",
+     "boat"
+    ],
+    "primates": "Formosan rock macaque (guaranteed)",
+    "spectacle": 2,
+    "herbivores": "Formosan sika deer (likely)",
+    "marineLife": "Dolphins off Hualien (likely), Green turtle (guaranteed)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:33:06.096Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0130",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "moderate",
+    "birds": "Bald eagle (likely)",
+    "closeUp": 5,
+    "density": 5,
+    "howWatch": [
+     "onFoot"
+    ],
+    "predators": "Black bear (possible)",
+    "spectacle": 3,
+    "herbivores": "Roosevelt elk (likely)",
+    "marineLife": "Harbor seal (likely), Sea otter (likely)",
+    "otherMammals": "Olympic marmot (possible)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:58.757Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0036",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "moderate",
+    "closeUp": 5,
+    "density": 4,
+    "howWatch": [
+     "onFoot",
+     "boat"
+    ],
+    "spectacle": 4,
+    "marineLife": "Humpback whale (likely), Fin whale (likely), Minke whale (likely), Gray seal (guaranteed), Harbor seal (guaranteed)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:43.783Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0151",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "moderate",
+    "herps": "Nile crocodile (guaranteed)",
+    "closeUp": 5,
+    "density": 4,
+    "howWatch": [
+     "boat",
+     "water"
+    ],
+    "spectacle": 3,
+    "herbivores": "Nubian ibex (unlikely)",
+    "marineLife": "Spinner dolphin (guaranteed), Dugong (possible), Sea turtles (possible)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:47.765Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0069",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "moderate",
+    "closeUp": 5,
+    "density": 3,
+    "howWatch": [
+     "onFoot",
+     "hide"
+    ],
+    "predators": "Brown bear (possible at hides), Wolverine (possible at hides)",
+    "spectacle": 2,
+    "herbivores": "Reindeer (guaranteed), Moose (possible)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:53.605Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0020",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "moderate",
+    "closeUp": 6,
+    "density": 4,
+    "howWatch": [
+     "onFoot",
+     "water"
+    ],
+    "primates": "Vervet monkey (likely)",
+    "spectacle": 3,
+    "marineLife": "Green turtle (guaranteed), Hawksbill turtle (guaranteed)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:40.613Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0001",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "moderate",
+    "closeUp": 4,
+    "density": 4,
+    "howWatch": [
+     "vehicle",
+     "onFoot"
+    ],
+    "spectacle": 2,
+    "herbivores": "White-tailed deer (likely)",
+    "marineLife": "Harbor seal (likely)",
+    "otherMammals": "Porcupine (possible), Beaver (possible)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:33:03.493Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0100",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "moderate",
+    "herps": "Madeiran wall lizard (guaranteed)",
+    "closeUp": 4,
+    "density": 5,
+    "howWatch": [
+     "onFoot",
+     "boat"
+    ],
+    "spectacle": 4,
+    "marineLife": "Sperm whale (guaranteed), Bottlenose dolphin (guaranteed), Mediterranean monk seal (unlikely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:54.770Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0107",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "moderate",
+    "birds": "Mauritius kestrel (likely), Pink pigeon (likely), Echo parakeet (likely)",
+    "closeUp": 3,
+    "density": 3,
+    "howWatch": [
+     "onFoot",
+     "boat",
+     "water"
+    ],
+    "spectacle": 2,
+    "marineLife": "Sperm whale (likely), Spinner dolphin (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:55.599Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0174",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "moderate",
+    "birds": "Atlantic puffin (guaranteed), puffin and seabird colonies on the Isle of May (seasonal)",
+    "closeUp": 3,
+    "density": 3,
+    "howWatch": [
+     "boat"
+    ],
+    "spectacle": 3,
+    "marineLife": "Grey seal (guaranteed), Minke whale (possible), Bottlenose dolphin (possible)",
+    "otherMammals": "Red squirrel (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:33:05.431Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0142",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "moderate",
+    "closeUp": 2,
+    "density": 2,
+    "howWatch": [
+     "onFoot"
+    ],
+    "predators": "Wolf (unlikely)",
+    "spectacle": 1,
+    "herbivores": "Alpine ibex (likely), Chamois (likely)",
+    "otherMammals": "Alpine marmot (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:33:00.419Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0144",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "moderate",
+    "birds": "Greater flamingo (guaranteed)",
+    "herps": "Hermann's tortoise (unlikely)",
+    "closeUp": 2,
+    "density": 1,
+    "howWatch": [
+     "onFoot",
+     "boat"
+    ],
+    "spectacle": 0,
+    "marineLife": "Fin whale (possible), Sperm whale (possible)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:33:00.751Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0068",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "moderate",
+    "closeUp": 5,
+    "density": 5,
+    "howWatch": [
+     "boat",
+     "water"
+    ],
+    "spectacle": 3,
+    "marineLife": "Reef shark (likely), Sea turtles (likely), Manta ray (likely), Spinner dolphin (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:48.777Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0167",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "moderate",
+    "closeUp": 5,
+    "density": 4,
+    "howWatch": [
+     "onFoot"
+    ],
+    "predators": "Black bear (likely)",
+    "spectacle": 2,
+    "herbivores": "Mule deer (guaranteed)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:33:04.248Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0035",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "moderate",
+    "herps": "Gallotia lizards (likely)",
+    "closeUp": 4,
+    "density": 5,
+    "howWatch": [
+     "onFoot",
+     "boat"
+    ],
+    "spectacle": 4,
+    "marineLife": "Short-finned pilot whale (guaranteed), Bottlenose dolphin (guaranteed), Loggerhead turtle (likely), Green turtle (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:43.612Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0198",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "moderate",
+    "closeUp": 5,
+    "density": 4,
+    "howWatch": [
+     "vehicle",
+     "onFoot"
+    ],
+    "predators": "Black bear (likely), Bobcat (possible)",
+    "spectacle": 2,
+    "herbivores": "Mule deer (likely), Sierra Nevada bighorn sheep (unlikely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:33:09.914Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0188",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "moderate",
+    "closeUp": 3,
+    "density": 4,
+    "howWatch": [
+     "vehicle",
+     "boat"
+    ],
+    "predators": "Black bear (likely)",
+    "spectacle": 2,
+    "herbivores": "Moose (likely)",
+    "otherMammals": "Beaver (likely), River otter (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:33:08.255Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0170",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "moderate",
+    "herps": "Water monitor (likely), Saltwater crocodile (possible)",
+    "closeUp": 6,
+    "density": 3,
+    "howWatch": [
+     "onFoot"
+    ],
+    "primates": "Long-tailed macaque (guaranteed)",
+    "predators": "Smooth-coated otter (likely)",
+    "spectacle": 1,
+    "otherMammals": "Malayan colugo (possible), Sunda pangolin (unlikely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:33:04.753Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0192",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "moderate",
+    "closeUp": 2,
+    "density": 3,
+    "howWatch": [
+     "vehicle",
+     "onFoot"
+    ],
+    "predators": "Black bear (unlikely)",
+    "spectacle": 1,
+    "herbivores": "Moose (unlikely), White-tailed deer (guaranteed)",
+    "otherMammals": "Beaver (likely), River Otter (possible)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:44:09.089Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0041",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "weak",
+    "closeUp": 2,
+    "density": 3,
+    "howWatch": [
+     "onFoot"
+    ],
+    "primates": "Long-tailed macaque (likely)",
+    "spectacle": 2,
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:44.609Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0194",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "weak",
+    "closeUp": 1,
+    "density": 1,
+    "howWatch": [
+     "onFoot"
+    ],
+    "spectacle": 0,
+    "herbivores": "Red deer (likely), Mouflon (likely)",
+    "otherMammals": "Wild boar (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:33:09.252Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0134",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "weak",
+    "herps": "Desert tortoise (unlikely), Chuckwalla (likely)",
+    "closeUp": 2,
+    "density": 2,
+    "howWatch": [
+     "onFoot"
+    ],
+    "spectacle": 1,
+    "herbivores": "Desert bighorn sheep (possible)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:52.107Z",
+   "scopeVersion": 2
+  },
+  {
+   "placeId": "p0121",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "moderate",
+    "closeUp": 3,
+    "density": 3,
+    "howWatch": [
+     "onFoot"
+    ],
+    "predators": "Black bear (possible)",
+    "spectacle": 2,
+    "herbivores": "Mountain goat (likely)",
+    "otherMammals": "Hoary marmot (likely), Pika (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:57.754Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0044",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "weak",
+    "closeUp": 2,
+    "density": 3,
+    "howWatch": [
+     "onFoot"
+    ],
+    "spectacle": 2,
+    "herbivores": "Southern pudú (unlikely)",
+    "otherMammals": "Monito del monte (unlikely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:45.116Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0200",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "moderate",
+    "birds": "California condor (possible)",
+    "closeUp": 3,
+    "density": 3,
+    "howWatch": [
+     "onFoot"
+    ],
+    "spectacle": 2,
+    "herbivores": "Desert bighorn sheep (likely)",
+    "otherMammals": "Utah prairie dog (likely), Ringtail (possible)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:33:10.413Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0002",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "moderate",
+    "birds": "Greater flamingo (guaranteed)",
+    "herps": "Mediterranean chameleon (unlikely)",
+    "closeUp": 3,
+    "density": 1,
+    "howWatch": [
+     "onFoot",
+     "boat"
+    ],
+    "spectacle": 0,
+    "marineLife": "Common dolphin (likely), Bottlenose dolphin (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:33:54.052Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0054",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "weak",
+    "closeUp": 2,
+    "density": 1,
+    "howWatch": [
+     "onFoot",
+     "boat"
+    ],
+    "spectacle": 0,
+    "marineLife": "Bottlenose dolphin (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:58:59.878Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0007",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "weak",
+    "closeUp": 2,
+    "density": 2,
+    "howWatch": [
+     "vehicle",
+     "onFoot"
+    ],
+    "spectacle": 1,
+    "herbivores": "Desert bighorn sheep (possible), Mule deer (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:55:49.979Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0159",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "moderate",
+    "birds": "Andean flamingo (guaranteed), Chilean flamingo (guaranteed), James's flamingo (guaranteed)",
+    "closeUp": 3,
+    "density": 3,
+    "howWatch": [
+     "vehicle"
+    ],
+    "spectacle": 4,
+    "herbivores": "Vicuña (likely)",
+    "otherMammals": "Andean viscacha (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:33:08.418Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0067",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "moderate",
+    "birds": "Atlantic puffin (guaranteed)",
+    "closeUp": 5,
+    "density": 5,
+    "howWatch": [
+     "onFoot",
+     "boat"
+    ],
+    "spectacle": 6,
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:38:53.868Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0058",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "weak",
+    "herps": "Rhinoceros iguana (guaranteed)",
+    "closeUp": 3,
+    "density": 2,
+    "howWatch": [
+     "onFoot",
+     "boat",
+     "water"
+    ],
+    "spectacle": 2,
+    "marineLife": "Bottlenose dolphin (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:57:03.545Z",
+   "scopeVersion": 2
+  },
+  {
+   "placeId": "p0123",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "weak",
+    "birds": "Atlantic puffin (likely in summer)",
+    "closeUp": 3,
+    "density": 3,
+    "howWatch": [
+     "onFoot",
+     "boat"
+    ],
+    "spectacle": 3,
+    "marineLife": "Grey seal (likely), Harbor seal (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:58:30.880Z",
+   "scopeVersion": 2
+  },
+  {
+   "placeId": "p0016",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "moderate",
+    "birds": "West Indian flamingo (likely)",
+    "herps": "Bahamian rock iguana (likely)",
+    "closeUp": 6,
+    "density": 6,
+    "howWatch": [
+     "onFoot",
+     "boat",
+     "water"
+    ],
+    "spectacle": 4,
+    "marineLife": "Tiger shark (guaranteed)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:34:26.086Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0169",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "weak",
+    "birds": "Greater flamingo (guaranteed in winter)",
+    "closeUp": 2,
+    "density": 1,
+    "howWatch": [
+     "onFoot",
+     "boat"
+    ],
+    "spectacle": 0,
+    "marineLife": "Bottlenose dolphin (likely), Sperm whale (possible)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:58:37.096Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0030",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "weak",
+    "closeUp": 1,
+    "density": 2,
+    "howWatch": [
+     "onFoot"
+    ],
+    "predators": "Eurasian lynx (unlikely)",
+    "spectacle": 1,
+    "herbivores": "Red deer (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:42.448Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0084",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "moderate",
+    "closeUp": 4,
+    "density": 3,
+    "howWatch": [
+     "onFoot",
+     "boat"
+    ],
+    "predators": "Pine marten (unlikely)",
+    "spectacle": 3,
+    "herbivores": "Red deer (guaranteed)",
+    "marineLife": "Grey seal (likely), Harbor seal (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:39:22.595Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0086",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "weak",
+    "birds": "Red-billed streamertail (likely)",
+    "herps": "American crocodile (guaranteed)",
+    "closeUp": 3,
+    "density": 2,
+    "howWatch": [
+     "onFoot",
+     "boat",
+     "water"
+    ],
+    "spectacle": 1,
+    "marineLife": "West Indian manatee (possible)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:57:09.219Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0009",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "weak",
+    "herps": "Aruban whiptail (likely)",
+    "closeUp": 3,
+    "density": 2,
+    "howWatch": [
+     "onFoot"
+    ],
+    "spectacle": 1,
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:38.789Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0018",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "strong",
+    "closeUp": 7,
+    "density": 7,
+    "howWatch": [
+     "vehicle",
+     "onFoot"
+    ],
+    "predators": "Black bear (likely), Grizzly bear (possible), Wolf (unlikely), Cougar (unlikely)",
+    "spectacle": 4,
+    "herbivores": "Elk (guaranteed), Bighorn sheep (guaranteed), Moose (possible)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:40.281Z",
+   "scopeVersion": 2
+  },
+  {
+   "placeId": "p0117",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "weak",
+    "herps": "American alligator (guaranteed)",
+    "closeUp": 4,
+    "density": 2,
+    "howWatch": [
+     "boat"
+    ],
+    "spectacle": 1,
+    "otherMammals": "Nutria (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:57.249Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0108",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "weak",
+    "birds": "Andean condor (likely)",
+    "closeUp": 2,
+    "density": 1,
+    "howWatch": [
+     "vehicle",
+     "onFoot"
+    ],
+    "spectacle": 0,
+    "herbivores": "Guanaco (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:50:11.458Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0187",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "weak",
+    "birds": "Emu (likely)",
+    "herps": "Perentie (possible), Thorny devil (unlikely)",
+    "closeUp": 3,
+    "density": 4,
+    "howWatch": [
+     "vehicle",
+     "onFoot"
+    ],
+    "predators": "Dingo (possible)",
+    "spectacle": 2,
+    "herbivores": "Red kangaroo (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:51:05.745Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0163",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "weak",
+    "closeUp": 2,
+    "density": 1,
+    "howWatch": [
+     "onFoot",
+     "boat"
+    ],
+    "spectacle": 0,
+    "herbivores": "Sardinian deer (possible)",
+    "marineLife": "Fin whale (possible), Sperm whale (possible), Cuvier's beaked whale (possible)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:52:28.493Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0160",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "weak",
+    "closeUp": 2,
+    "density": 1,
+    "howWatch": [
+     "vehicle"
+    ],
+    "spectacle": 1,
+    "herbivores": "Goitered gazelle (likely), Kulan (likely), Przewalski's horse (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:33:08.584Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0185",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "weak",
+    "closeUp": 1,
+    "density": 1,
+    "howWatch": [
+     "onFoot",
+     "boat"
+    ],
+    "spectacle": 0,
+    "herbivores": "Roe deer (likely), Wild boar (possible)",
+    "marineLife": "Bottlenose dolphin (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:55:28.363Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0004",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "weak",
+    "closeUp": 1,
+    "density": 1,
+    "howWatch": [
+     "onFoot"
+    ],
+    "spectacle": 0,
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T03:15:06.589Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0038",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "weak",
+    "closeUp": 3,
+    "density": 3,
+    "howWatch": [
+     "onFoot"
+    ],
+    "spectacle": 2,
+    "herbivores": "Alpine ibex (likely), Chamois (likely)",
+    "otherMammals": "Alpine marmot (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:44.117Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0052",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "weak",
+    "closeUp": 1,
+    "density": 2,
+    "howWatch": [
+     "onFoot"
+    ],
+    "spectacle": 1,
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:50.596Z",
+   "scopeVersion": 2
+  },
+  {
+   "placeId": "p0143",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "weak",
+    "closeUp": 1,
+    "density": 1,
+    "howWatch": [
+     "onFoot"
+    ],
+    "predators": "Red fox (unlikely)",
+    "spectacle": 0,
+    "otherMammals": "Red squirrel (likely), Nutria (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:33:00.583Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0060",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "weak",
+    "closeUp": 3,
+    "density": 1,
+    "howWatch": [
+     "vehicle"
+    ],
+    "spectacle": 0,
+    "herbivores": "Arabian oryx (likely), Sand gazelle (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:47.274Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0103",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "weak",
+    "birds": "Black vulture (likely)",
+    "herps": "Lilford's wall lizard (guaranteed)",
+    "closeUp": 2,
+    "density": 1,
+    "howWatch": [
+     "onFoot",
+     "boat"
+    ],
+    "spectacle": 0,
+    "marineLife": "Bottlenose dolphin (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:55:26.147Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0105",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "weak",
+    "herps": "Mediterranean chameleon (possible)",
+    "closeUp": 4,
+    "density": 2,
+    "howWatch": [
+     "onFoot"
+    ],
+    "primates": "Barbary macaque (likely)",
+    "spectacle": 1,
+    "herbivores": "Barbary sheep (unlikely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:56.592Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0138",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "weak",
+    "closeUp": 1,
+    "density": 1,
+    "howWatch": [
+     "onFoot"
+    ],
+    "predators": "Red fox (unlikely)",
+    "spectacle": 0,
+    "otherMammals": "Red squirrel (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:59.925Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0157",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "weak",
+    "closeUp": 1,
+    "density": 1,
+    "howWatch": [
+     "onFoot"
+    ],
+    "spectacle": 0,
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:33:02.918Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0191",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "weak",
+    "closeUp": 1,
+    "density": 1,
+    "howWatch": [
+     "boat"
+    ],
+    "spectacle": 0,
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:33:08.916Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0085",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "weak",
+    "birds": "Migrating raptors and storks (guaranteed in autumn)",
+    "closeUp": 2,
+    "density": 1,
+    "howWatch": [
+     "boat"
+    ],
+    "spectacle": 0,
+    "marineLife": "Bottlenose dolphin (likely), Common dolphin (likely), Harbor porpoise (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:51.608Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0039",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "weak",
+    "closeUp": 1,
+    "density": 1,
+    "howWatch": [
+     "onFoot"
+    ],
+    "spectacle": 0,
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T03:15:09.178Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0059",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "weak",
+    "closeUp": 1,
+    "density": 1,
+    "howWatch": [
+     "onFoot"
+    ],
+    "spectacle": 0,
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T03:18:06.495Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0079",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "weak",
+    "closeUp": 1,
+    "density": 1,
+    "howWatch": [
+     "onFoot"
+    ],
+    "spectacle": 1,
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T03:18:16.010Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0032",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "weak",
+    "closeUp": 1,
+    "density": 1,
+    "howWatch": [
+     "onFoot"
+    ],
+    "spectacle": 0,
+    "otherMammals": "Red squirrel (likely), Wild boar (possible)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:43.277Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0090",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "weak",
+    "closeUp": 1,
+    "density": 3,
+    "howWatch": [
+     "onFoot"
+    ],
+    "predators": "Snow leopard (unlikely)",
+    "spectacle": 1,
+    "herbivores": "Argali (unlikely), Siberian ibex (possible)",
+    "otherMammals": "Long-tailed marmot (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:53.107Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0008",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "weak",
+    "birds": "Andean condor (likely)",
+    "closeUp": 2,
+    "density": 3,
+    "howWatch": [
+     "onFoot"
+    ],
+    "spectacle": 2,
+    "herbivores": "Guanaco (likely), Pudú (unlikely), Huemul (unlikely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:38.622Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0021",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "weak",
+    "closeUp": 1,
+    "density": 1,
+    "howWatch": [
+     "onFoot",
+     "boat"
+    ],
+    "spectacle": 0,
+    "marineLife": "Fin whale (possible)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T03:13:03.806Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0115",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "weak",
+    "closeUp": 1,
+    "density": 1,
+    "howWatch": [
+     "onFoot"
+    ],
+    "spectacle": 0,
+    "herbivores": "Black-tailed deer (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:56.921Z",
+   "scopeVersion": 2
+  },
+  {
+   "placeId": "p0154",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "weak",
+    "birds": "Griffon vulture (guaranteed)",
+    "closeUp": 1,
+    "density": 1,
+    "howWatch": [
+     "onFoot"
+    ],
+    "spectacle": 0,
+    "herbivores": "Roe deer (possible)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:33:02.420Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0161",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "weak",
+    "closeUp": 1,
+    "density": 1,
+    "howWatch": [
+     "onFoot"
+    ],
+    "spectacle": 0,
+    "otherMammals": "Rock squirrel (likely), Ringtail (unlikely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:33:03.252Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0196",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "weak",
+    "birds": "Red kite (likely)",
+    "closeUp": 2,
+    "density": 3,
+    "howWatch": [
+     "onFoot"
+    ],
+    "predators": "Otter (unlikely)",
+    "spectacle": 2,
+    "marineLife": "Grey seal (guaranteed)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:33:04.917Z",
+   "scopeVersion": 2
+  },
+  {
+   "placeId": "p0096",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "weak",
+    "closeUp": 3,
+    "density": 1,
+    "howWatch": [
+     "onFoot"
+    ],
+    "predators": "Red fox (likely)",
+    "spectacle": 0,
+    "herbivores": "Red deer (guaranteed), Fallow deer (guaranteed)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:54.103Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0024",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "weak",
+    "closeUp": 1,
+    "density": 1,
+    "howWatch": [
+     "onFoot"
+    ],
+    "spectacle": 0,
+    "otherMammals": "Siberian chipmunk (likely), Pallas's squirrel (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:41.275Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0027",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "weak",
+    "closeUp": 1,
+    "density": 1,
+    "howWatch": [
+     "onFoot"
+    ],
+    "predators": "Red fox (likely)",
+    "spectacle": 0,
+    "otherMammals": "Wild boar (likely), European hare (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:41.940Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0048",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "weak",
+    "closeUp": 2,
+    "density": 1,
+    "howWatch": [
+     "onFoot"
+    ],
+    "spectacle": 0,
+    "herbivores": "Red deer (likely), Fallow deer (likely)",
+    "marineLife": "Harbor seal (possible)",
+    "otherMammals": "Red squirrel (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:45.783Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0003",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "weak",
+    "closeUp": 2,
+    "density": 1,
+    "howWatch": [
+     "onFoot",
+     "boat"
+    ],
+    "spectacle": 0,
+    "marineLife": "Bottlenose dolphin (likely), Striped dolphin (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T03:15:04.475Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0166",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "weak",
+    "birds": "Red-crowned crane (guaranteed in winter)",
+    "closeUp": 1,
+    "density": 1,
+    "howWatch": [
+     "onFoot"
+    ],
+    "spectacle": 0,
+    "herbivores": "Korean water deer (likely)",
+    "otherMammals": "Raccoon dog (possible)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:33:04.081Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0113",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "weak",
+    "closeUp": 1,
+    "density": 1,
+    "howWatch": [
+     "onFoot",
+     "boat"
+    ],
+    "spectacle": 1,
+    "otherMammals": "Bats roosting in temples (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T03:11:17.448Z",
+   "scopeVersion": 2
+  },
+  {
+   "placeId": "p0162",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "weak",
+    "closeUp": 1,
+    "density": 1,
+    "howWatch": [
+     "onFoot",
+     "boat"
+    ],
+    "spectacle": 0,
+    "marineLife": "Bottlenose dolphin (possible), Striped dolphin (possible)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T03:15:00.627Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0062",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "weak",
+    "closeUp": 2,
+    "density": 1,
+    "howWatch": [
+     "onFoot",
+     "boat"
+    ],
+    "predators": "Red fox (likely)",
+    "spectacle": 0,
+    "marineLife": "Grey seal (likely), Bottlenose dolphin (possible)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T03:14:55.319Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0182",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "weak",
+    "closeUp": 4,
+    "density": 1,
+    "howWatch": [
+     "onFoot",
+     "boat"
+    ],
+    "primates": "Japanese macaque (guaranteed)",
+    "spectacle": 0,
+    "otherMammals": "Tanuki (unlikely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T03:14:05.000Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0033",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "weak",
+    "birds": "Black-necked swan (guaranteed)",
+    "closeUp": 1,
+    "density": 1,
+    "howWatch": [
+     "onFoot"
+    ],
+    "spectacle": 0,
+    "otherMammals": "Coypu (guaranteed)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T03:14:10.827Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0118",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "weak",
+    "closeUp": 1,
+    "density": 1,
+    "howWatch": [
+     "onFoot"
+    ],
+    "spectacle": 1,
+    "marineLife": "Harbor seal (likely in winter)",
+    "otherMammals": "Horseshoe crab spawning (likely in spring)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T03:13:13.240Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0109",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "weak",
+    "closeUp": 1,
+    "density": 1,
+    "howWatch": [
+     "onFoot"
+    ],
+    "spectacle": 0,
+    "otherMammals": "Volcano rabbit (unlikely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:55.931Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0019",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "weak",
+    "herps": "Asian water monitor (guaranteed)",
+    "closeUp": 3,
+    "density": 1,
+    "howWatch": [
+     "onFoot"
+    ],
+    "primates": "Long-tailed macaque (likely)",
+    "spectacle": 0,
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:40.445Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0022",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "weak",
+    "closeUp": 2,
+    "density": 1,
+    "howWatch": [
+     "onFoot",
+     "boat"
+    ],
+    "spectacle": 0,
+    "herbivores": "Red deer (possible)",
+    "marineLife": "Fin whale (possible), Sperm whale (possible), Pilot whale (possible)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:50:08.229Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0031",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "weak",
+    "closeUp": 1,
+    "density": 1,
+    "howWatch": [
+     "onFoot",
+     "boat"
+    ],
+    "spectacle": 0,
+    "herbivores": "Roe deer (possible)",
+    "marineLife": "Bottlenose dolphin (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T03:11:39.166Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0047",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "moderate",
+    "birds": "American flamingo (likely)",
+    "herps": "Green iguana (likely), American crocodile (likely)",
+    "closeUp": 3,
+    "density": 3,
+    "howWatch": [
+     "onFoot"
+    ],
+    "primates": "Cotton-top tamarin (likely), Mantled howler monkey (likely)",
+    "spectacle": 2,
+    "otherMammals": "Brown-throated sloth (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:45.618Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0053",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "weak",
+    "birds": "Andean condor (likely)",
+    "closeUp": 2,
+    "density": 3,
+    "howWatch": [
+     "onFoot"
+    ],
+    "predators": "Andean bear (possible)",
+    "spectacle": 2,
+    "herbivores": "Vicuña (possible)",
+    "otherMammals": "Viscacha (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:33:00.089Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0063",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "weak",
+    "birds": "Andean condor (possible)",
+    "closeUp": 3,
+    "density": 3,
+    "howWatch": [
+     "vehicle",
+     "onFoot"
+    ],
+    "spectacle": 2,
+    "herbivores": "Guanaco (likely), Huemul (unlikely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:59:28.038Z",
+   "scopeVersion": 2
+  },
+  {
+   "placeId": "p0082",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "weak",
+    "closeUp": 2,
+    "density": 2,
+    "howWatch": [
+     "vehicle",
+     "onFoot"
+    ],
+    "spectacle": 1,
+    "herbivores": "White-tailed deer (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T03:09:26.815Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0094",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "weak",
+    "closeUp": 2,
+    "density": 1,
+    "howWatch": [
+     "onFoot",
+     "boat"
+    ],
+    "spectacle": 0,
+    "marineLife": "Bottlenose dolphin (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:46:57.927Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0137",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "strong",
+    "birds": "Birds-of-paradise (guaranteed), Southern cassowary (unlikely), three species of cassowary",
+    "closeUp": 3,
+    "density": 4,
+    "howWatch": [
+     "onFoot"
+    ],
+    "spectacle": 4,
+    "otherMammals": "Spotted cuscus (unlikely), Long-beaked echidna (unlikely), Tree kangaroo (unlikely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:59.758Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0139",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "strong",
+    "birds": "Macaws at clay licks (guaranteed)",
+    "herps": "Frogs and snakes on night walks (likely)",
+    "closeUp": 4,
+    "density": 5,
+    "howWatch": [
+     "onFoot",
+     "boat"
+    ],
+    "primates": "Brown capuchin (likely), Woolly monkey (likely), Emperor tamarin (likely), Saddleback tamarin (likely)",
+    "predators": "Giant river otter (likely), Jaguar (possible)",
+    "spectacle": 7,
+    "otherMammals": "Capybara (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T03:20:26.369Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0046",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "moderate",
+    "birds": "Andean condor (likely), Hummingbirds (guaranteed), Toucans (likely)",
+    "herps": "Poison dart frog (possible), Glass frog (possible)",
+    "closeUp": 3,
+    "density": 3,
+    "howWatch": [
+     "onFoot",
+     "hide"
+    ],
+    "primates": "Red howler monkey (likely), Brown spider monkey (likely)",
+    "predators": "Spectacled bear (unlikely)",
+    "spectacle": 2,
+    "herbivores": "Mountain tapir (unlikely)",
+    "otherMammals": "Two-toed sloth (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:45.451Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0178",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "strong",
+    "birds": "Little penguin (guaranteed)",
+    "closeUp": 8,
+    "density": 7,
+    "howWatch": [
+     "onFoot"
+    ],
+    "spectacle": 3,
+    "otherMammals": "Bare-nosed wombat (guaranteed), Tasmanian pademelon (guaranteed), Platypus (likely), Short-beaked echidna (likely), Tasmanian devil (unlikely), Eastern quoll (unlikely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T03:21:06.500Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0140",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "weak",
+    "closeUp": 2,
+    "density": 2,
+    "howWatch": [
+     "onFoot"
+    ],
+    "spectacle": 1,
+    "herbivores": "Nubian ibex (unlikely)",
+    "otherMammals": "Rock hyrax (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:51.940Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0155",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "moderate",
+    "herps": "Iguanas (likely), Morelet's crocodile (possible)",
+    "closeUp": 6,
+    "density": 4,
+    "howWatch": [
+     "onFoot",
+     "boat",
+     "water"
+    ],
+    "primates": "Spider monkey (likely), Howler monkey (likely)",
+    "spectacle": 3,
+    "marineLife": "Whale shark (likely), Green turtle (guaranteed), Loggerhead turtle (guaranteed), Manatee (possible)",
+    "otherMammals": "White-nosed coati (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:33:02.586Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0189",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "moderate",
+    "closeUp": 3,
+    "density": 4,
+    "howWatch": [
+     "onFoot"
+    ],
+    "predators": "Black bear (likely), Grizzly bear (possible)",
+    "spectacle": 2,
+    "otherMammals": "Hoary marmot (guaranteed), Pika (guaranteed)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:33:09.583Z",
+   "scopeVersion": 2
+  },
+  {
+   "placeId": "p0095",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "moderate",
+    "birds": "White-tailed eagle (guaranteed)",
+    "closeUp": 4,
+    "density": 4,
+    "howWatch": [
+     "boat"
+    ],
+    "spectacle": 5,
+    "herbivores": "Moose (possible)",
+    "marineLife": "Harbor seal (likely), Grey seal (likely), Sperm whale (possible)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:53.935Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0051",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "weak",
+    "closeUp": 1,
+    "density": 1,
+    "howWatch": [
+     "onFoot"
+    ],
+    "predators": "Red fox (likely)",
+    "spectacle": 0,
+    "herbivores": "Roe deer (likely), Muntjac deer (likely)",
+    "otherMammals": "Badger (possible), Brown hare (possible)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:46.278Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0148",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "weak",
+    "birds": "Kea (possible)",
+    "closeUp": 1,
+    "density": 2,
+    "howWatch": [
+     "onFoot"
+    ],
+    "spectacle": 1,
+    "herbivores": "Himalayan tahr (unlikely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:33:01.583Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0179",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "weak",
+    "closeUp": 1,
+    "density": 2,
+    "howWatch": [
+     "onFoot"
+    ],
+    "predators": "Brown bear (unlikely), Gray wolf (unlikely)",
+    "spectacle": 1,
+    "herbivores": "Caucasian tur (unlikely), Goitered gazelle (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:33:06.595Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0145",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "weak",
+    "birds": "Puerto Rican parrot (unlikely)",
+    "herps": "Coquí frog (guaranteed)",
+    "closeUp": 4,
+    "density": 3,
+    "howWatch": [
+     "onFoot",
+     "boat",
+     "water"
+    ],
+    "spectacle": 2,
+    "marineLife": "West Indian manatee (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:44:06.842Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0093",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "weak",
+    "closeUp": 2,
+    "density": 2,
+    "howWatch": [
+     "onFoot",
+     "boat"
+    ],
+    "primates": "Long-tailed macaque (likely)",
+    "spectacle": 1,
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:46:23.587Z",
+   "scopeVersion": 2
+  },
+  {
+   "placeId": "p0120",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "weak",
+    "closeUp": 2,
+    "density": 1,
+    "howWatch": [
+     "boat"
+    ],
+    "spectacle": 0,
+    "marineLife": "Fin whale (possible), Sperm whale (possible), Pilot whale (possible)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T03:10:02.981Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0050",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "strong",
+    "birds": "Scarlet macaw (likely), Keel-billed Toucan (likely), Collared Aracari (likely), Resplendant Quetzal (possible)",
+    "herps": "Red-eyed tree frog (likely), Eyelash viper (possible)",
+    "closeUp": 6,
+    "density": 8,
+    "howWatch": [
+     "onFoot",
+     "boat",
+     "hide"
+    ],
+    "primates": "Central American squirrel monkey (Likely), White-faced Capuchin (Guaranteed), Mantled Howler Monkey (likely), Geoffroy's Spider Monkey (Likely)",
+    "predators": "Puma (unlikely)",
+    "spectacle": 4,
+    "herbivores": "Baird's tapir (possible)",
+    "otherMammals": "Two-toed and three-toed sloths (likely), White-nosed coati (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:46.114Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0124",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "strong",
+    "closeUp": 10,
+    "density": 10,
+    "howWatch": [
+     "vehicle"
+    ],
+    "primates": "Olive baboon (likely)",
+    "predators": "Lion (guaranteed), Cheetah (likely), Leopard (likely)",
+    "spectacle": 10,
+    "herbivores": "Wildebeest migration (guaranteed), Plains zebra (guaranteed), Elephant (guaranteed), Giraffe (guaranteed)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:33:06.263Z",
+   "scopeVersion": 2
+  },
+  {
+   "placeId": "p0089",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "strong",
+    "birds": "Kori Bustard (likely), Lilac-breasted Roller (guaranteed), Southern Ground Hornbill (possible)",
+    "herps": "Nile Crocodile (likely)",
+    "closeUp": 9,
+    "density": 9,
+    "howWatch": [
+     "vehicle"
+    ],
+    "predators": "Lion (likely), Leopard (possible), African wild dog (possible), Cheetah (unlikely)",
+    "spectacle": 5,
+    "herbivores": "Elephant (guaranteed), Buffalo (guaranteed), White rhino (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:52.943Z",
+   "scopeVersion": 2
+  },
+  {
+   "placeId": "p0025",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "strong",
+    "closeUp": 6,
+    "density": 5,
+    "howWatch": [
+     "onFoot",
+     "water"
+    ],
+    "primates": "Black howler monkey (likely)",
+    "predators": "Jaguar (unlikely)",
+    "spectacle": 3,
+    "herbivores": "Baird's tapir (unlikely)",
+    "marineLife": "Nurse shark (guaranteed), Southern stingray (guaranteed), West Indian manatee (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:41.607Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0101",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "strong",
+    "birds": "Rhinoceros Hornbill (possible), eight hornbill species",
+    "herps": "Saltwater crocodile (likely)",
+    "closeUp": 6,
+    "density": 7,
+    "howWatch": [
+     "onFoot",
+     "boat"
+    ],
+    "primates": "Orangutan (likely), Proboscis monkey (guaranteed), Slow loris (possible), Tarsier (possible), Maroon leaf monkey (possible",
+    "predators": "Clouded Leopard (Unlikely), Leopard Cat (Possible)",
+    "spectacle": 3,
+    "herbivores": "Pygmy elephant (possible)",
+    "marineLife": "Green turtle (guaranteed), Hawksbill turtle (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:42.944Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0066",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "strong",
+    "birds": "King penguin (guaranteed), Rockhopper penguin (guaranteed), Black-browed albatross (guaranteed)",
+    "closeUp": 9,
+    "density": 9,
+    "howWatch": [
+     "onFoot",
+     "boat"
+    ],
+    "spectacle": 9,
+    "marineLife": "Southern elephant seal (guaranteed), South American sea lion (guaranteed), Orca (possible)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:48.447Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0087",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "moderate",
+    "closeUp": 5,
+    "density": 1,
+    "howWatch": [
+     "vehicle",
+     "onFoot"
+    ],
+    "primates": "Lion-tailed macaque (possible)",
+    "predators": "Bengal tiger (unlikely), Leopard (unlikely)",
+    "spectacle": 0,
+    "herbivores": "Asian elephant (likely), Nilgiri tahr (guaranteed)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:52.608Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0141",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "moderate",
+    "birds": "Great hornbill (likely)",
+    "closeUp": 4,
+    "density": 5,
+    "howWatch": [
+     "boat",
+     "water"
+    ],
+    "primates": "White-handed gibbon (likely by call), Dusky langur (possible)",
+    "predators": "Sun bear (unlikely)",
+    "spectacle": 3,
+    "herbivores": "Asian elephant (unlikely)",
+    "marineLife": "Whale shark (possible), Manta ray (possible)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:33:06.925Z",
+   "scopeVersion": 2
+  },
+  {
+   "placeId": "p0102",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "moderate",
+    "closeUp": 7,
+    "density": 7,
+    "howWatch": [
+     "boat",
+     "water"
+    ],
+    "spectacle": 5,
+    "marineLife": "Whale shark (likely), Reef manta ray (likely), Grey reef shark (likely), Hawksbill turtle (likely), Green turtle (likely), Sperm whale (unlikely)",
+    "otherMammals": "Indian flying fox (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:54.934Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0172",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "strong",
+    "birds": "Bald eagle (guaranteed)",
+    "closeUp": 5,
+    "density": 8,
+    "howWatch": [
+     "boat"
+    ],
+    "predators": "Brown bear (likely), Black bear (likely)",
+    "spectacle": 7,
+    "marineLife": "Humpback whale (likely), Orca (likely), Steller sea lion (guaranteed), Sea otter (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T03:20:39.553Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0116",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "strong",
+    "herps": "Gharial (likely)",
+    "closeUp": 7,
+    "density": 6,
+    "howWatch": [
+     "vehicle",
+     "boat"
+    ],
+    "predators": "Bengal tiger (possible), Snow leopard (unlikely)",
+    "spectacle": 3,
+    "herbivores": "Greater one-horned rhino (likely)",
+    "otherMammals": "Red panda (unlikely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:57.085Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0135",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "strong",
+    "herps": "Strawberry poison dart frog (guaranteed)",
+    "closeUp": 5,
+    "density": 6,
+    "howWatch": [
+     "onFoot",
+     "hide",
+     "water"
+    ],
+    "primates": "Mantled howler monkey (likely), White-faced capuchin (likely), Geoffroy's tamarin (likely)",
+    "spectacle": 3,
+    "marineLife": "Hammerhead shark (likely), Whale shark (possible)",
+    "otherMammals": "Two-toed sloth (possible), three-toed sloth (possible), Lesser capybara (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:59.420Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0017",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "moderate",
+    "closeUp": 5,
+    "density": 3,
+    "howWatch": [
+     "onFoot",
+     "water"
+    ],
+    "primates": "Javan langur (likely), Long-tailed macaque (guaranteed)",
+    "spectacle": 2,
+    "herbivores": "Javan rusa deer (likely)",
+    "marineLife": "Reef manta ray (likely), Green turtle (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:40.111Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0186",
+   "interestKey": "safari",
+   "facts": {
+    "boat": "yes",
+    "draw": "strong",
+    "lion": "possible",
+    "hippo": "guaranteed",
+    "rhino": "unlikely",
+    "tiger": "notPresent",
+    "access": "road",
+    "cheetah": "unlikely",
+    "closeUp": 6,
+    "density": 6,
+    "giraffe": "likely",
+    "leopard": "unlikely",
+    "malaria": "high",
+    "offRoad": "no",
+    "walking": "limited",
+    "wildDog": "notPresent",
+    "crowding": "low",
+    "elephant": "guaranteed",
+    "landModel": "nationalPark",
+    "selfDrive": "partly",
+    "spectacle": 3,
+    "nightDrives": "yes",
+    "otherMegafauna": "Mountain gorilla (guaranteed, habituated), Chimpanzee (likely, habituated)",
+    "headlineAnimals": [
+     "Tree-climbing lion",
+     "Elephant",
+     "Hippo",
+     "Rothschild's giraffe"
+    ],
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:38:20.948Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0124",
+   "interestKey": "safari",
+   "facts": {
+    "boat": "no",
+    "draw": "strong",
+    "lion": "guaranteed",
+    "herds": "guaranteed",
+    "hippo": "guaranteed",
+    "rhino": "possible",
+    "tiger": "notPresent",
+    "access": "mixed",
+    "cheetah": "likely",
+    "closeUp": 10,
+    "density": 10,
+    "giraffe": "guaranteed",
+    "leopard": "likely",
+    "malaria": "high",
+    "offRoad": "no",
+    "walking": "limited",
+    "wildDog": "unlikely",
+    "crowding": "medium",
+    "elephant": "guaranteed",
+    "landModel": "nationalPark",
+    "selfDrive": "no",
+    "spectacle": 10,
+    "nightDrives": "yes",
+    "headlineAnimals": [
+     "Wildebeest migration",
+     "Lion",
+     "Cheetah",
+     "Leopard",
+     "Serval"
+    ],
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-28T23:47:53.750Z",
+   "scopeVersion": 2
+  },
+  {
+   "placeId": "p0184",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "moderate",
+    "birds": "Caribbean flamingo (likely)",
+    "herps": "Turks and Caicos rock iguana (guaranteed)",
+    "closeUp": 5,
+    "density": 4,
+    "howWatch": [
+     "onFoot",
+     "water"
+    ],
+    "spectacle": 3,
+    "marineLife": "Green turtle (likely), Hawksbill turtle (likely), Southern stingray (likely), Nurse shark (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:38:28.884Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0153",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "weak",
+    "birds": "Channel-billed toucan (likely)",
+    "closeUp": 3,
+    "density": 2,
+    "howWatch": [
+     "onFoot",
+     "boat"
+    ],
+    "primates": "Black-tufted marmoset (likely), Brown capuchin (likely)",
+    "spectacle": 1,
+    "otherMammals": "Brown-throated sloth (possible), South American coati (possible)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:52:23.452Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0146",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "weak",
+    "birds": "Greater flamingo (guaranteed)",
+    "closeUp": 1,
+    "density": 1,
+    "howWatch": [
+     "onFoot",
+     "boat"
+    ],
+    "spectacle": 0,
+    "marineLife": "Bottlenose dolphin (likely), Striped dolphin (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T03:10:21.588Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0056",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "strong",
+    "closeUp": 4,
+    "density": 7,
+    "howWatch": [
+     "vehicle"
+    ],
+    "predators": "Grizzly bear (likely), Gray wolf (possible)",
+    "spectacle": 4,
+    "herbivores": "Moose (likely), Caribou (likely), Dall sheep (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T03:19:54.379Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0005",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "strong",
+    "herps": "Mediterranean chameleon (unlikely)",
+    "closeUp": 5,
+    "density": 4,
+    "howWatch": [
+     "onFoot",
+     "hide"
+    ],
+    "predators": "Iberian lynx (possible)",
+    "spectacle": 3,
+    "herbivores": "Spanish ibex (likely)",
+    "marineLife": "Dolphins (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T03:21:17.538Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0011",
+   "interestKey": "safari",
+   "facts": {
+    "boat": "no",
+    "draw": "strong",
+    "lion": "notPresent",
+    "herds": "possible",
+    "hippo": "notPresent",
+    "rhino": "guaranteed",
+    "tiger": "unlikely",
+    "access": "road",
+    "cheetah": "notPresent",
+    "closeUp": 8,
+    "density": 8,
+    "giraffe": "notPresent",
+    "leopard": "unlikely",
+    "malaria": "seasonal",
+    "offRoad": "no",
+    "walking": "no",
+    "wildDog": "notPresent",
+    "crowding": "medium",
+    "elephant": "likely",
+    "landModel": "nationalPark",
+    "selfDrive": "no",
+    "spectacle": 5,
+    "nightDrives": "no",
+    "otherMegafauna": "Wild water buffalo (guaranteed), Gaur (unlikely)",
+    "headlineAnimals": [
+     "One-horned rhino",
+     "Wild elephant",
+     "Wild water buffalo",
+     "Tiger"
+    ],
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-28T16:38:22.476Z",
+   "scopeVersion": 2
+  },
+  {
+   "placeId": "p0101",
+   "interestKey": "safari",
+   "facts": {
+    "boat": "yes",
+    "draw": "moderate",
+    "lion": "notPresent",
+    "herds": "unlikely",
+    "hippo": "notPresent",
+    "rhino": "notPresent",
+    "tiger": "notPresent",
+    "access": "road",
+    "cheetah": "notPresent",
+    "closeUp": 4,
+    "density": 4,
+    "giraffe": "notPresent",
+    "leopard": "notPresent",
+    "malaria": "low",
+    "offRoad": "no",
+    "walking": "yes",
+    "wildDog": "notPresent",
+    "crowding": "low",
+    "elephant": "possible",
+    "landModel": "nationalPark",
+    "selfDrive": "no",
+    "spectacle": 3,
+    "nightDrives": "yes",
+    "otherMegafauna": "Orangutan (likely), Sun bear (unlikely), Clouded leopard (unlikely)",
+    "headlineAnimals": [
+     "Orangutan",
+     "Proboscis monkey",
+     "Pygmy elephant",
+     "Hornbills"
+    ],
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-28T16:38:23.490Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0012",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "moderate",
+    "birds": "Chilean flamingo (guaranteed), Andean Flamingo (likely), James's flamingo (likely)",
+    "closeUp": 5,
+    "density": 4,
+    "howWatch": [
+     "vehicle"
+    ],
+    "spectacle": 5,
+    "herbivores": "Vicuña (guaranteed), Guanaco (likely)",
+    "otherMammals": "Southern viscacha (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:39.118Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0045",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "strong",
+    "closeUp": 8,
+    "density": 6,
+    "howWatch": [
+     "vehicle",
+     "boat"
+    ],
+    "predators": "Polar bear (likely Oct–Nov), Arctic fox (possible)",
+    "spectacle": 8,
+    "herbivores": "Caribou (possible), Moose (unlikely)",
+    "marineLife": "Beluga whale (guaranteed Jul–Aug)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:45.282Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0078",
+   "interestKey": "wildlifeViewing",
+   "facts": {
+    "draw": "moderate",
+    "birds": "Ocellated turkey (likely)",
+    "closeUp": 3,
+    "density": 2,
+    "howWatch": [
+     "onFoot"
+    ],
+    "primates": "Yucatan black howler monkey (likely), Geoffroy's spider monkey (likely)",
+    "predators": "Jaguar (unlikely)",
+    "spectacle": 1,
+    "herbivores": "Baird's tapir (unlikely)",
+    "otherMammals": "White-nosed coati (likely)",
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-20T02:32:50.266Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0064",
+   "interestKey": "safari",
+   "facts": {
+    "boat": "yes",
+    "draw": "weak",
+    "lion": "unlikely",
+    "herds": "possible",
+    "hippo": "guaranteed",
+    "rhino": "notPresent",
+    "tiger": "notPresent",
+    "access": "road",
+    "cheetah": "notPresent",
+    "closeUp": 5,
+    "density": 4,
+    "leopard": "unlikely",
+    "malaria": "high",
+    "offRoad": "no",
+    "walking": "yes",
+    "wildDog": "notPresent",
+    "crowding": "low",
+    "elephant": "unlikely",
+    "landModel": "nationalPark",
+    "selfDrive": "no",
+    "spectacle": 5,
+    "nightDrives": "yes",
+    "otherMegafauna": "Ethiopian wolf (possible)",
+    "headlineAnimals": [
+     "Beisa oryx",
+     "Soemmerring's gazelle",
+     "Greater kudu",
+     "Burchell's zebra"
+    ],
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-28T16:38:22.138Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0150",
+   "interestKey": "safari",
+   "facts": {
+    "boat": "no",
+    "draw": "strong",
+    "lion": "notPresent",
+    "herds": "possible",
+    "hippo": "notPresent",
+    "rhino": "notPresent",
+    "tiger": "likely",
+    "access": "road",
+    "cheetah": "notPresent",
+    "closeUp": 6,
+    "density": 5,
+    "giraffe": "notPresent",
+    "leopard": "unlikely",
+    "malaria": "low",
+    "offRoad": "no",
+    "walking": "no",
+    "crowding": "high",
+    "elephant": "notPresent",
+    "landModel": "nationalPark",
+    "selfDrive": "no",
+    "spectacle": 3,
+    "nightDrives": "no",
+    "otherMegafauna": "Sloth bear (possible)",
+    "headlineAnimals": [
+     "Bengal tiger",
+     "Sloth bear",
+     "Leopard"
+    ],
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-28T16:38:22.821Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0171",
+   "interestKey": "safari",
+   "facts": {
+    "boat": "no",
+    "draw": "strong",
+    "lion": "likely",
+    "herds": "likely",
+    "hippo": "guaranteed",
+    "rhino": "notPresent",
+    "tiger": "notPresent",
+    "access": "mixed",
+    "cheetah": "unlikely",
+    "closeUp": 9,
+    "density": 8,
+    "giraffe": "guaranteed",
+    "leopard": "likely",
+    "malaria": "high",
+    "offRoad": "yes",
+    "walking": "yes",
+    "wildDog": "possible",
+    "crowding": "low",
+    "elephant": "guaranteed",
+    "landModel": "mix",
+    "selfDrive": "partly",
+    "spectacle": 5,
+    "nightDrives": "yes",
+    "headlineAnimals": [
+     "Leopard",
+     "Lion",
+     "Hippo",
+     "Thornicroft's giraffe"
+    ],
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-28T16:38:20.448Z",
+   "scopeVersion": 1
+  },
+  {
+   "placeId": "p0128",
+   "interestKey": "safari",
+   "facts": {
+    "boat": "yes",
+    "draw": "strong",
+    "lion": "likely",
+    "herds": "likely",
+    "hippo": "guaranteed",
+    "rhino": "unlikely",
+    "tiger": "notPresent",
+    "access": "flyIn",
+    "cheetah": "possible",
+    "closeUp": 8,
+    "density": 9,
+    "giraffe": "likely",
+    "leopard": "likely",
+    "malaria": "seasonal",
+    "offRoad": "yes",
+    "walking": "yes",
+    "wildDog": "possible",
+    "crowding": "low",
+    "elephant": "guaranteed",
+    "landModel": "privateConcessions",
+    "selfDrive": "partly",
+    "spectacle": 6,
+    "nightDrives": "yes",
+    "headlineAnimals": [
+     "Elephant",
+     "African wild dog",
+     "Lion",
+     "Leopard"
+    ],
+    "drawSourceChecked": false
+   },
+   "updatedAt": "2026-10-28T16:38:20.803Z",
+   "scopeVersion": 1
+  }
+ ],
+ "questions": [
+  {
+   "interestKey": "safari",
+   "questionKey": "q4",
+   "sortOrder": 4,
+   "text": "How do you want to reach camp?",
+   "options": [
+    "By road the whole way",
+    "Short flights in small bush planes are fine",
+    "Remote fly-in camps are the dream"
+   ],
+   "maxPicks": 1,
+   "kind": "lean",
+   "columns": [
+    "access"
+   ],
+   "note": "Access.",
+   "missMessage": "Different way into camp",
+   "fitRule": {
+    "answers": [
+     {
+      "mode": "all",
+      "checks": [
+       {
+        "type": "has",
+        "column": "access",
+        "options": [
+         "road",
+         "mixed"
+        ]
+       }
+      ]
+     },
+     null,
+     null
+    ]
+   },
+   "approvedBy": "brileysp@gmail.com (selected in chat 17 Oct 2026; recorded by Claude on 19 Oct)",
+   "approvedAt": "2026-10-17T12:00:00.000Z",
+   "updatedBy": "Claude (owner picks, 21 Oct 2026)",
+   "updatedAt": "2026-10-21T03:58:57.545Z"
+  },
+  {
+   "interestKey": "safari",
+   "questionKey": "q5",
+   "sortOrder": 5,
+   "text": "How much do night drives and going off-road matter?",
+   "options": [
+    "Not at all",
+    "Nice to have",
+    "Must have"
+   ],
+   "maxPicks": 1,
+   "kind": "lean",
+   "columns": [
+    "nightDrives",
+    "offRoad"
+   ],
+   "note": "Night drives, off-road driving.",
+   "missMessage": "No night drives or off-road",
+   "fitRule": {
+    "answers": [
+     null,
+     {
+      "mode": "any",
+      "checks": [
+       {
+        "type": "has",
+        "column": "nightDrives",
+        "options": [
+         "yes"
+        ]
+       },
+       {
+        "type": "has",
+        "column": "offRoad",
+        "options": [
+         "yes"
+        ]
+       }
+      ]
+     },
+     {
+      "mode": "all",
+      "checks": [
+       {
+        "type": "has",
+        "column": "nightDrives",
+        "options": [
+         "yes"
+        ]
+       },
+       {
+        "type": "has",
+        "column": "offRoad",
+        "options": [
+         "yes"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "approvedBy": "brileysp@gmail.com (selected in chat 17 Oct 2026; recorded by Claude on 19 Oct)",
+   "approvedAt": "2026-10-17T12:00:00.000Z",
+   "updatedBy": "Claude (moved from QUESTIONS.md, 19 Oct 2026)",
+   "updatedAt": "2026-10-20T03:19:17.825Z"
+  },
+  {
+   "interestKey": "wildlifeViewing",
+   "questionKey": "q1",
+   "sortOrder": 1,
+   "text": "Favorite ways to watch animals?",
+   "options": [
+    "From a vehicle",
+    "On foot with a guide",
+    "From a boat",
+    "From a hide",
+    "In the water"
+   ],
+   "maxPicks": 2,
+   "kind": "lean",
+   "columns": [],
+   "note": "How you watch",
+   "missMessage": "Not the way you like to watch",
+   "fitRule": {
+    "answers": [
+     {
+      "mode": "all",
+      "checks": [
+       {
+        "type": "has",
+        "column": "howWatch",
+        "options": [
+         "vehicle"
+        ]
+       }
+      ]
+     },
+     {
+      "mode": "all",
+      "checks": [
+       {
+        "type": "has",
+        "column": "howWatch",
+        "options": [
+         "onFoot"
+        ]
+       }
+      ]
+     },
+     {
+      "mode": "all",
+      "checks": [
+       {
+        "type": "has",
+        "column": "howWatch",
+        "options": [
+         "boat"
+        ]
+       }
+      ]
+     },
+     {
+      "mode": "all",
+      "checks": [
+       {
+        "type": "has",
+        "column": "howWatch",
+        "options": [
+         "hide"
+        ]
+       }
+      ]
+     },
+     {
+      "mode": "all",
+      "checks": [
+       {
+        "type": "has",
+        "column": "howWatch",
+        "options": [
+         "water"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "approvedBy": "brileysp@gmail.com (picked on the proposals page, 20-21 Oct 2026; recorded by Claude)",
+   "approvedAt": "2026-10-20T13:26:03.838Z",
+   "updatedBy": "Claude (owner picks, 21 Oct 2026)",
+   "updatedAt": "2026-10-21T03:58:17.314Z"
+  },
+  {
+   "interestKey": "wildlifeViewing",
+   "questionKey": "q2",
+   "sortOrder": 2,
+   "text": "How much will you trade abundance for a shot at a rare animal?",
+   "options": [
+    "I love watching all wildlife and I’m not picky about rare species",
+    "A balance, some waiting is okay",
+    "Okay with waiting or hiking for hours for one special animal"
+   ],
+   "maxPicks": 1,
+   "kind": "lean",
+   "columns": [],
+   "note": "Density against the odds of the rarer animals (columns: density, draw)",
+   "missMessage": "Less abundant",
+   "fitRule": {
+    "answers": [
+     {
+      "mode": "all",
+      "checks": [
+       {
+        "type": "atLeast",
+        "value": 4,
+        "columns": [
+         "density"
+        ]
+       }
+      ]
+     },
+     null,
+     null
+    ]
+   },
+   "approvedBy": "brileysp@gmail.com (picked on the proposals page, 20-21 Oct 2026; recorded by Claude)",
+   "approvedAt": "2026-10-20T13:26:14.903Z",
+   "updatedBy": "Claude (wording fixes the owner approved, 21 Oct 2026)",
+   "updatedAt": "2026-10-21T15:46:14.313Z"
+  },
+  {
+   "interestKey": "wildlifeViewing",
+   "questionKey": "q3",
+   "sortOrder": 3,
+   "text": "Big gatherings or quiet one-on-ones?",
+   "options": [
+    "Spectacle: migrations, colonies",
+    "A mix",
+    "Intimate, close encounters"
+   ],
+   "maxPicks": 1,
+   "kind": "lean",
+   "columns": [],
+   "note": "Spectacle against close-up ease",
+   "missMessage": "Not the style of encounter you like",
+   "fitRule": {
+    "answers": [
+     {
+      "mode": "all",
+      "checks": [
+       {
+        "type": "atLeast",
+        "value": 6,
+        "columns": [
+         "spectacle"
+        ]
+       }
+      ]
+     },
+     null,
+     {
+      "mode": "all",
+      "checks": [
+       {
+        "type": "atLeast",
+        "value": 6,
+        "columns": [
+         "closeUp"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "approvedBy": "brileysp@gmail.com (picked on the proposals page, 20-21 Oct 2026; recorded by Claude)",
+   "approvedAt": "2026-10-20T13:26:29.552Z",
+   "updatedBy": "Claude (owner picks, 21 Oct 2026)",
+   "updatedAt": "2026-10-21T03:58:17.314Z"
+  },
+  {
+   "interestKey": "safari",
+   "questionKey": "q2",
+   "sortOrder": 2,
+   "text": "Are you willing to pay more to stay on private reserves with fewer vehicles around?",
+   "options": [
+    "Yes! Prefer just my vehicle",
+    "A few vehicles is fine",
+    "Lots of vehicles around is okay if the sighting is great"
+   ],
+   "maxPicks": 1,
+   "kind": "lean",
+   "columns": [
+    "crowding"
+   ],
+   "note": "Crowding.",
+   "missMessage": "More vehicles around",
+   "fitRule": {
+    "answers": [
+     {
+      "mode": "all",
+      "checks": [
+       {
+        "type": "within",
+        "order": [
+         "low",
+         "medium",
+         "high"
+        ],
+        "column": "crowding",
+        "allowed": "low"
+       }
+      ]
+     },
+     {
+      "mode": "all",
+      "checks": [
+       {
+        "type": "within",
+        "order": [
+         "low",
+         "medium",
+         "high"
+        ],
+        "column": "crowding",
+        "allowed": "medium"
+       }
+      ]
+     },
+     null
+    ]
+   },
+   "approvedBy": "brileysp@gmail.com (picked on the proposals page, 20-21 Oct 2026; recorded by Claude)",
+   "approvedAt": "2026-10-21T03:58:17.251Z",
+   "updatedBy": "Claude (wording fixes the owner approved, 21 Oct 2026)",
+   "updatedAt": "2026-10-21T15:46:13.967Z"
+  },
+  {
+   "interestKey": "safari",
+   "questionKey": "q1",
+   "sortOrder": 1,
+   "text": "Which animal would make the trip for you?",
+   "options": [
+    "Leopard",
+    "Lion",
+    "Cheetah",
+    "Elephant",
+    "Rhino",
+    "Wild dog",
+    "Tiger"
+   ],
+   "maxPicks": 2,
+   "kind": "lean",
+   "columns": [
+    "leopard",
+    "lion",
+    "cheetah",
+    "elephant",
+    "rhino",
+    "wildDog",
+    "tiger"
+   ],
+   "note": "The odds grid, one column per animal.",
+   "missMessage": "Less likely to see your animal",
+   "fitRule": {
+    "answers": [
+     {
+      "mode": "all",
+      "checks": [
+       {
+        "type": "atLeast",
+        "value": 8,
+        "columns": [
+         "leopard"
+        ]
+       }
+      ]
+     },
+     {
+      "mode": "all",
+      "checks": [
+       {
+        "type": "atLeast",
+        "value": 8,
+        "columns": [
+         "lion"
+        ]
+       }
+      ]
+     },
+     {
+      "mode": "all",
+      "checks": [
+       {
+        "type": "atLeast",
+        "value": 8,
+        "columns": [
+         "cheetah"
+        ]
+       }
+      ]
+     },
+     {
+      "mode": "all",
+      "checks": [
+       {
+        "type": "atLeast",
+        "value": 8,
+        "columns": [
+         "elephant"
+        ]
+       }
+      ]
+     },
+     {
+      "mode": "all",
+      "checks": [
+       {
+        "type": "atLeast",
+        "value": 8,
+        "columns": [
+         "rhino"
+        ]
+       }
+      ]
+     },
+     {
+      "mode": "all",
+      "checks": [
+       {
+        "type": "atLeast",
+        "value": 5,
+        "columns": [
+         "wildDog"
+        ]
+       }
+      ]
+     },
+     {
+      "mode": "all",
+      "checks": [
+       {
+        "type": "atLeast",
+        "value": 8,
+        "columns": [
+         "tiger"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "approvedBy": "brileysp@gmail.com (approved in chat, 21 Oct 2026; recorded by Claude)",
+   "approvedAt": "2026-10-21T15:46:15.177Z",
+   "updatedBy": "Claude (removed at owner request, 21 Oct 2026)",
+   "updatedAt": "2026-10-21T13:55:07.944Z"
+  }
+ ],
+ "questionChips": [
+  {
+   "interestKey": "safari",
+   "questionKey": "q4",
+   "chipKey": "boat-and-canoe-safaris",
+   "suggested": false,
+   "createdBy": "Claude (suggested, 21 Oct 2026)",
+   "createdAt": "2026-10-21T04:50:51.779Z"
+  },
+  {
+   "interestKey": "safari",
+   "questionKey": "q4",
+   "chipKey": "great-migration",
+   "suggested": false,
+   "createdBy": "Claude (suggested, 21 Oct 2026)",
+   "createdAt": "2026-10-21T04:50:51.779Z"
+  },
+  {
+   "interestKey": "safari",
+   "questionKey": "q4",
+   "chipKey": "walking-safaris",
+   "suggested": false,
+   "createdBy": "Claude (suggested, 21 Oct 2026)",
+   "createdAt": "2026-10-21T04:50:51.779Z"
+  }
+ ],
+ "chips": [
+  {
+   "interestKey": "safari",
+   "chipKey": "great-migration",
+   "label": "Great migration",
+   "sortOrder": 1,
+   "status": "live",
+   "drivers": [
+    {
+     "column": "herds"
+    },
+    {
+     "column": "spectacle"
+    }
+   ],
+   "needsColumn": "",
+   "approvedBy": "brileysp@gmail.com (live before approvals were tracked; recorded by Claude on 19 Oct)",
+   "approvedAt": "2026-10-17T12:00:00.000Z",
+   "updatedBy": "Claude (owner picks, 21 Oct 2026)",
+   "updatedAt": "2026-10-21T03:58:21.395Z"
+  },
+  {
+   "interestKey": "wildlifeViewing",
+   "chipKey": "primates",
+   "label": "Primates",
+   "sortOrder": 2,
+   "status": "live",
+   "drivers": [
+    {
+     "column": "primates"
+    }
+   ],
+   "needsColumn": "",
+   "approvedBy": "brileysp@gmail.com (live before approvals were tracked; recorded by Claude on 19 Oct)",
+   "approvedAt": "2026-10-17T12:00:00.000Z",
+   "updatedBy": "Claude (owner picks, 21 Oct 2026)",
+   "updatedAt": "2026-10-21T03:58:20.737Z"
+  },
+  {
+   "interestKey": "wildlifeViewing",
+   "chipKey": "reptiles-and-amphibians",
+   "label": "Reptiles and amphibians",
+   "sortOrder": 4,
+   "status": "live",
+   "drivers": [
+    {
+     "column": "herps"
+    }
+   ],
+   "needsColumn": "",
+   "approvedBy": "brileysp@gmail.com (live before approvals were tracked; recorded by Claude on 19 Oct)",
+   "approvedAt": "2026-10-17T12:00:00.000Z",
+   "updatedBy": "Claude (owner picks, 21 Oct 2026)",
+   "updatedAt": "2026-10-21T03:58:21.059Z"
+  },
+  {
+   "interestKey": "wildlifeViewing",
+   "chipKey": "big-predators",
+   "label": "Big predators",
+   "sortOrder": 1,
+   "status": "live",
+   "drivers": [
+    {
+     "column": "predators"
+    }
+   ],
+   "needsColumn": "",
+   "approvedBy": "brileysp@gmail.com (live before approvals were tracked; recorded by Claude on 19 Oct)",
+   "approvedAt": "2026-10-17T12:00:00.000Z",
+   "updatedBy": "Claude (first set, 17 Oct 2026)",
+   "updatedAt": "2026-10-17T18:29:22.673Z"
+  },
+  {
+   "interestKey": "wildlifeViewing",
+   "chipKey": "birds",
+   "label": "Birds",
+   "sortOrder": 5,
+   "status": "live",
+   "drivers": [
+    {
+     "column": "birds"
+    }
+   ],
+   "needsColumn": "",
+   "approvedBy": "brileysp@gmail.com (picked on the proposals page, 20-21 Oct 2026; recorded by Claude)",
+   "approvedAt": "2026-10-20T15:30:00.000Z",
+   "updatedBy": "claude-sonnet-5@system",
+   "updatedAt": "2026-10-23T16:11:22.217Z"
+  },
+  {
+   "interestKey": "wildlifeViewing",
+   "chipKey": "marine-life",
+   "label": "Marine life",
+   "sortOrder": 3,
+   "status": "live",
+   "drivers": [
+    {
+     "column": "marineLife"
+    }
+   ],
+   "needsColumn": "",
+   "approvedBy": "brileysp@gmail.com (live before approvals were tracked; recorded by Claude on 19 Oct)",
+   "approvedAt": "2026-10-17T12:00:00.000Z",
+   "updatedBy": "Claude (owner picks, 21 Oct 2026)",
+   "updatedAt": "2026-10-21T03:58:20.898Z"
+  },
+  {
+   "interestKey": "safari",
+   "chipKey": "walking-safaris",
+   "label": "Walking safaris",
+   "sortOrder": 2,
+   "status": "live",
+   "drivers": [
+    {
+     "column": "walking",
+     "option": "yes"
+    }
+   ],
+   "needsColumn": "",
+   "approvedBy": "brileysp@gmail.com (live before approvals were tracked; recorded by Claude on 19 Oct)",
+   "approvedAt": "2026-10-17T12:00:00.000Z",
+   "updatedBy": "Claude (owner picks, 21 Oct 2026)",
+   "updatedAt": "2026-10-21T03:58:21.580Z"
+  },
+  {
+   "interestKey": "safari",
+   "chipKey": "self-drive",
+   "label": "Self-drive",
+   "sortOrder": 3,
+   "status": "live",
+   "drivers": [
+    {
+     "column": "selfDrive",
+     "option": "yes"
+    }
+   ],
+   "needsColumn": "",
+   "approvedBy": "brileysp@gmail.com (live before approvals were tracked; recorded by Claude on 19 Oct)",
+   "approvedAt": "2026-10-17T12:00:00.000Z",
+   "updatedBy": "Claude (owner picks, 21 Oct 2026)",
+   "updatedAt": "2026-10-21T03:58:21.798Z"
+  },
+  {
+   "interestKey": "safari",
+   "chipKey": "boat-and-canoe-safaris",
+   "label": "Boat and canoe safaris",
+   "sortOrder": 4,
+   "status": "live",
+   "drivers": [
+    {
+     "column": "boat",
+     "option": "yes"
+    }
+   ],
+   "needsColumn": "",
+   "approvedBy": "brileysp@gmail.com (live before approvals were tracked; recorded by Claude on 19 Oct)",
+   "approvedAt": "2026-10-17T12:00:00.000Z",
+   "updatedBy": "Claude (owner picks, 21 Oct 2026)",
+   "updatedAt": "2026-10-21T03:58:21.954Z"
+  }
+ ],
+ "interestMeta": [
+  {
+   "key": "wildlifeViewing",
+   "emoji": "🐾",
+   "shortName": "Wildlife",
+   "label": null,
+   "groupName": null,
+   "hidden": null,
+   "audienceTier": null,
+   "sortOrder": null,
+   "seasonalVariance": 6,
+   "evergreen": 6,
+   "stakes": 4,
+   "refreshEffort": 7,
+   "planningNotes": {
+    "approved": {
+     "evergreen": {
+      "at": "2026-10-29",
+      "by": "Owner (brileysp@gmail.com)",
+      "via": "Planning scores proposal artifact, question 8"
+     },
+     "seasonalVariance": {
+      "at": "2026-10-29",
+      "by": "Owner (brileysp@gmail.com)",
+      "via": "Planning scores proposal artifact, question 8"
+     }
+    },
+    "stakesWhy": "Dangerous-animal advice and park rules matter, but most trips are low risk; a wrong guess mostly wastes a day.",
+    "proposedBy": "Claude, 29 Oct 2026",
+    "refreshWhy": "Gemini-written overviews and 12 monthly blurbs for 200 places, with every risky claim fact-checked (333 checked claims). A refresh means regenerating and re-checking.",
+    "staleFirst": "Park rules, operators and fees",
+    "seasonalWhy": "Migrations, calving and dry-season waterhole viewing, but many places have wildlife all year",
+    "reviewTrigger": "A park closes or bans an activity"
+   },
+   "updatedAt": "2026-10-29T15:42:21.143Z"
+  },
+  {
+   "key": "safari",
+   "emoji": null,
+   "shortName": null,
+   "label": null,
+   "groupName": null,
+   "hidden": null,
+   "audienceTier": null,
+   "sortOrder": null,
+   "seasonalVariance": 8,
+   "evergreen": 5,
+   "stakes": 7,
+   "refreshEffort": 6,
+   "planningNotes": {
+    "approved": {
+     "evergreen": {
+      "at": "2026-10-29",
+      "by": "Owner (brileysp@gmail.com)",
+      "via": "Planning scores proposal artifact, question 8"
+     },
+     "seasonalVariance": {
+      "at": "2026-10-29",
+      "by": "Owner (brileysp@gmail.com)",
+      "via": "Planning scores proposal artifact, question 8"
+     }
+    },
+    "stakesWhy": "Dangerous wildlife, park fees and lodge bookings: a wrong park or season costs thousands, and big-game advice is a safety matter.",
+    "proposedBy": "Claude, 29 Oct 2026",
+    "refreshWhy": "17 places with Gemini text and fact-check plus a hand-built great-herds evidence file.",
+    "staleFirst": "Park fees, concession and camp changes, road closures",
+    "seasonalWhy": "Dry season concentrates game, wet season closes roads, migrations have dates",
+    "reviewTrigger": "New fee rules or a lodge closing"
+   },
+   "updatedAt": "2026-10-29T15:42:22.486Z"
+  }
+ ]
+}

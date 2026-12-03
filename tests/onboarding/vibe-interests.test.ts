@@ -69,8 +69,8 @@ describe('photo picks after the audit (owner, 2 Dec 2026)', () => {
     expect(photoWeights(['beach'], { beachesSwimming: 'top', sunbathing: 'like' }, 5)).toBeNull();
     expect(photoWeights(['beach'], like(['beachesSwimming', 'golf']), 5)).toBeNull();
   });
-  it('"Wild animals up close" is wildlife and safari only', () => {
-    expect(ALL_VIBES.find((v) => v.key === 'wild')!.interests).toEqual(['wildlifeViewing', 'safari']);
+  it('"Wild animals up close" is Wildlife only, since Safari folded into it (2 Dec 2026)', () => {
+    expect(ALL_VIBES.find((v) => v.key === 'wild')!.interests).toEqual(['wildlifeViewing']);
   });
   it('"Total quiet" keeps only Secluded & Quiet, unless the traveler narrowed Social Vibe', () => {
     const all = ['secluded', 'easygoing', 'lively', 'highenergy'];

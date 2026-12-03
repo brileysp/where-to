@@ -175,6 +175,15 @@ const WILDLIFE_FACTS: FactDef[] = [
   { key: 'drawSourceChecked', label: 'Source-checked', type: 'bool', group: 'draw', hint: 'Whether these entries were checked against a source.' },
 ];
 
+/** Safari folded into Wildlife (owner, 2 Dec 2026): its columns are kept on Wildlife for the 17 safari places. Five share a name with a Wildlife
+ *  column and get a "safari" prefix. safariScore is the old Safari peak score and feeds the Safari chip. */
+export const SAFARI_RENAMED: Record<string, string> = { density: 'safariDensity', closeUp: 'safariCloseUp', spectacle: 'safariSpectacle', draw: 'safariDraw', drawSourceChecked: 'safariSourceChecked' };
+const SAFARI_FACTS_MERGED: FactDef[] = [
+  { key: 'safariScore', label: 'Safari', type: 'rating', group: 'experience', hint: '0-10. The old Safari peak score, kept when Safari folded into Wildlife (2 Dec 2026). Feeds the Safari chip.' },
+  ...SAFARI_FACTS.map((f) => (SAFARI_RENAMED[f.key] ? { ...f, key: SAFARI_RENAMED[f.key], label: `Safari ${f.label.toLowerCase()}` } : f)),
+];
+WILDLIFE_FACTS.push(...SAFARI_FACTS_MERGED);
+
 const whaleCol = (key: string, label: string, hint: string): FactDef => ({ key, label, type: 'text', group: 'species', wide: true, animals: true, hint: `${hint} Format: Name (likelihood, months), for example "Humpback whale (likely, Jun–Sep)". Likelihood is guaranteed, likely, possible or unlikely for a boat trip of a few days at the best time of year. Give the months the animal is there, or "year-round". A place can list a few kinds in one cell.` });
 
 const WHALE_FACTS: FactDef[] = [

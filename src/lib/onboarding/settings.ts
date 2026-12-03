@@ -49,7 +49,7 @@ export const DEFAULT_ONBOARDING_SETTINGS: OnboardingSettings = {
   airportMatches: 6,
   airportMinLetters: 2,
   primaryInterests: {
-    'Nature & Wildlife': ['scenicLandscapes', 'wildlifeViewing', 'hiking', 'safari', 'whaleWatching', 'campingBackcountry', 'stargazing', 'birding'], // hiking moved in 2 Dec 2026
+    'Nature & Wildlife': ['scenicLandscapes', 'wildlifeViewing', 'hiking', 'whaleWatching', 'campingBackcountry', 'stargazing', 'birding', 'auroraChasing'], // hiking moved in, safari folded into wildlife 2 Dec 2026
     'Sports & Recreation': ['skiingSnowboarding', 'cyclingRoad', 'surfing', 'diving', 'fishing', 'sailing', 'kayakingRafting', 'adventureSports'], // hiking to Nature, golf to Leisure 2 Dec 2026
     'Culture & Discovery': ['historyArchaeology', 'architecture', 'streetFood', 'museumsArt', 'fineDining', 'festivals', 'wineSpirits', 'religiousSites'], // cityExploration hidden 2 Dec 2026
     'Relaxation & Leisure': ['beachesSwimming', 'sunbathing', 'luxuryHotels', 'nightlife', 'shopping', 'spaWellness', 'yogaRetreats', 'allInclusive'], // hotSprings hidden 2 Dec 2026

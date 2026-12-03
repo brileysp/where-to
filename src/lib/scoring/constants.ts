@@ -22,7 +22,7 @@ export const SLIDERS: Slider[] = [
   // Nature & Wildlife
   { key: 'wildlifeViewing', label: 'Wildlife Viewing', icon: '🐾', group: 'Nature & Wildlife', formula: 'wildlife', audienceTier: 'popular' },
   { key: 'birding', label: 'Birding', icon: '🦜', group: 'Nature & Wildlife', formula: 'birding', audienceTier: 'specialist' },
-  { key: 'safari', label: 'Safari', icon: '🐘', group: 'Nature & Wildlife', formula: 'wildlife', audienceTier: 'enthusiast' },
+  { key: 'safari', label: 'Safari', icon: '🐘', group: 'Nature & Wildlife', formula: 'wildlife', audienceTier: 'enthusiast' , hidden: true }, // folded into Wildlife Viewing, data kept (owner, 2 Dec 2026)
   { key: 'whaleWatching', label: 'Whale Watching', icon: '🐋', group: 'Nature & Wildlife', formula: 'wildlife', audienceTier: 'enthusiast' },
   { key: 'scenicLandscapes', label: 'Scenic Landscapes', icon: '⛰️', group: 'Nature & Wildlife', formula: 'hiking', audienceTier: 'iconic' },
   // Folded into Scenic Landscapes as the "Landscape photography" chip (20 Oct 2026), so no longer a separate pick. Kept scored and stored, like
