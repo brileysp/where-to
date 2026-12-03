@@ -334,6 +334,25 @@ export function effectiveWeights(weights: Record<string, number>): Record<string
  * the specialist match and concentrates credit on the traveler's clearest
  * priorities specifically, not just "whatever has a high weight number."
  */
+/** A top interest (starred in onboarding, 9.5; a Love is 7): weights at or above this decide a place's score when the traveler has any. */
+export const TOP_INTEREST_WEIGHT = 9;
+/** The most the traveler's other interests can add to a place's score, in proportion to how many of them it does well this month. */
+export const OTHER_INTERESTS_MAX_BONUS = 1;
+/** An other interest counts as done well at or above this score for the month. */
+export const OTHER_INTEREST_GOOD_SCORE = 7;
+
+/**
+ * The traveler's top interests and the rest, when they have both: the score is built from the top ones alone and the rest can only add, up to
+ * OTHER_INTERESTS_MAX_BONUS (owner, 3 Dec 2026). Null when there are no top interests, or nothing else counts (then the usual blend applies).
+ */
+export function topInterestSplit(stated: Record<string, number>): { top: Record<string, number>; others: string[] } | null {
+  const eff = effectiveWeights(stated);
+  const top = Object.fromEntries(Object.entries(stated).filter(([k, w]) => w >= TOP_INTEREST_WEIGHT && (eff[k] || 0) > 0));
+  if (!Object.keys(top).length) return null;
+  const others = Object.keys(eff).filter((k) => (eff[k] || 0) > 0 && !(k in top));
+  return others.length ? { top, others } : null;
+}
+
 export function scoreForMonth(
   dest: ScoredDestination,
   stated: Record<string, number>,
@@ -348,6 +367,18 @@ export function scoreForMonth(
   const weights = effectiveWeights(stated);
   const placeFactors = factors?.[dest.id];
   const scoreFor = (key: string) => personalScore(styleAdjustedScore(dest, key, monthIdx, selectedStyles), placeFactors, key);
+
+  // Top interests decide; the others can only add (owner, 3 Dec 2026: "other interests can help but not hurt"). Measured before: three top
+  // interests plus ten unrelated likes took Northern Tanzania from 9.3 (#1) to 6.5 and Glacier & Waterton from #3 to #57.
+  const split = topInterestSplit(stated);
+  if (split) {
+    // A place where every top interest is not applicable scores nothing from them (not the general appeal score an empty profile gets).
+    const anyTopApplies = Object.keys(split.top).some((k) => !isSliderNA(dest, k));
+    const core = anyTopApplies ? scoreForMonth(dest, split.top, monthIdx, selectedBands, selectedStyles, factors, bandKeep) : 0;
+    const others = split.others.filter((k) => !isSliderNA(dest, k));
+    const share = others.length ? others.filter((k) => scoreFor(k) >= OTHER_INTEREST_GOOD_SCORE).length / others.length : 0;
+    return Math.min(10, core + OTHER_INTERESTS_MAX_BONUS * share * bandPenalty(dest, monthIdx, selectedBands, bandKeep));
+  }
 
   // N/A sliders (isSliderNA) never count toward the BROAD average, in
   // either direction — that average's job is measuring breadth across

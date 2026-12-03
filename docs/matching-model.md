@@ -23,6 +23,12 @@ For every answer check, what survives is `1 - (1 - keep) * (1 - fit)`: `keep` is
 - The checks multiply, and answers never take the interest below the floor (a share of the level the chips set).
 - The result replaces that interest's score **before** the existing blend across interests, so an interest the traveler cares little about barely moves the match. The weather, budget and other bands apply afterwards, unchanged.
 
+## Top interests decide, the others only add (3 Dec 2026)
+
+Owner: "other interests can help but not hurt". When a traveler has top interests (weight 9 or more; a starred interest is 9.5, a Love 7, a Like 5) and other interests too, the place's score is built from the top interests alone (the usual blend, over them only). The other interests then add up to `OTHER_INTERESTS_MAX_BONUS` (1 point), in proportion to how many of them the place scores 7 or more on that month; they never subtract. A place where every top interest is not applicable scores 0 from them, plus that bonus. Travelers with no top interests keep the usual blend. Code: `topInterestSplit` and the top of `scoreForMonth` in `src/lib/scoring/rank.ts`.
+
+Measured before the change (hiking, wildlife and scenery starred, ten unrelated likes, July): Northern Tanzania fell from 9.3 (#1) to 6.5, Glacier & Waterton from #3 to #57, and Bali (#59 on the top interests) became #1. After it: the top seven are the same as the top interests alone, a few nudged up by the likes they also do well.
+
 ## The numbers (admin: Matching tab, saved in `app_settings`, code in `src/lib/scoring/matchSettings.ts`)
 
 | Setting | Default |

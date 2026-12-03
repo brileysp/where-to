@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { styleAdjustedScore, scoreForMonth, timingScoreForMonth, scoreLabel, smoothedMonthlyDisplay, effectiveWeights } from '@/lib/scoring/rank';
+import { styleAdjustedScore, scoreForMonth, timingScoreForMonth, scoreLabel, smoothedMonthlyDisplay, effectiveWeights, topInterestSplit } from '@/lib/scoring/rank';
 import type { ScoredDestination } from '@/lib/scoring/types';
 import { SLIDERS, allBandsSelected } from '@/lib/scoring/constants';
 
@@ -174,7 +174,9 @@ describe('scoreForMonth — N/A sliders', () => {
     // Pinned value moved from 6.6667 when the specialist read changed from
     // ordinal rank decay to proportional priority weighting; the three
     // behavioural assertions around it are unchanged and still hold.
-    expect(scoreExcludingDiving).toBeCloseTo(6.4571, 3);
+    // 3 Dec 2026 (owner: other interests help but never hurt): the three 9s are top interests and decide (6.0 with diving N/A); hiking and
+    // scenery at 6 score 8, so they add the full point.
+    expect(scoreExcludingDiving).toBeCloseTo(7, 3);
     expect(scoreExcludingDiving).toBeLessThan(8);
     expect(scoreExcludingDiving).toBeGreaterThan(6);
   });
@@ -199,8 +201,9 @@ describe('scoreForMonth — N/A sliders', () => {
     // costs materially more than the near-tied case above — a small floor
     // above 0 (the broad average, and birding/wildlife's lower specialist
     // share, still contribute something), not a wipeout.
-    expect(score).toBeGreaterThan(4);
-    expect(score).toBeLessThan(6);
+    // 3 Dec 2026 (owner: top interests decide, others only add): N/A on the one top interest leaves nothing but the others' bonus, which
+    // birding and wildlife at 9 earn in full (1 point). Before, the broad average kept it between 4 and 6.
+    expect(score).toBeCloseTo(1, 5);
   });
 
   // The scenario that motivated this split: a searcher's stated #1
@@ -233,8 +236,9 @@ describe('scoreForMonth — N/A sliders', () => {
     // worth (5/10)^2 = a quarter of diving's say rather than an ordinal
     // half, so the destination that HAS the dominant interest gains and the
     // one that lacks it loses — which is the direction this case asserts.
-    expect(scoreHasDiving).toBeCloseTo(7.3, 5);
-    expect(scoreNoDiving).toBeCloseTo(3.6, 5);
+    // 3 Dec 2026: diving (10) is the top interest and decides; scenery (5) can only add, and only where it scores 7+.
+    expect(scoreHasDiving).toBeCloseTo(8, 5);
+    expect(scoreNoDiving).toBeCloseTo(1, 5);
   });
 });
 
@@ -269,8 +273,9 @@ describe('scoreForMonth — rank-decayed specialist read', () => {
     // highly. Proportional weighting lets their weak scores (4) drag, which
     // is what the stated preference asks for. The read still leans above a
     // pure weighted average of the same numbers (7.275).
-    expect(score).toBeGreaterThan(7.3);
-    expect(score).toBeLessThan(7.6);
+    // 3 Dec 2026 (owner: other interests help but never hurt): fishing (10) and scenery (9) are top interests and decide (9); of the other
+    // three only adventure scores 7+, so they add a third of a point. Before, diving and sailing at 4 dragged it to 7.3-7.6.
+    expect(score).toBeCloseTo(9 + 1 / 3, 5);
   });
 
   it('leans hard toward the top interest when the traveller\'s priorities are genuinely steep', () => {
@@ -888,5 +893,27 @@ describe('scoreForMonth with interest factors (chips and answers)', () => {
     const lowDiving = scoreForMonth(dest, w, 0, {}, undefined, { 'test-dest': { diving: 0.3 } });
     const lowHiking = scoreForMonth(dest, w, 0, {}, undefined, { 'test-dest': { hiking: 0.3 } });
     expect(base - lowDiving).toBeLessThan(base - lowHiking);
+  });
+});
+
+describe('scoreForMonth — top interests decide, the others only add (owner, 3 Dec 2026)', () => {
+  const flat = (v: number) => { const m: Record<string, number[]> = {}; SLIDERS.forEach((x) => (m[x.key] = new Array(12).fill(v))); return m; };
+  it('ten unrelated likes never drag down a place that is great for the three top interests', () => {
+    const monthly = flat(1);
+    for (const k of ['hiking', 'wildlifeViewing', 'scenicLandscapes']) monthly[k] = new Array(12).fill(9);
+    const dest = makeDestination({ monthly });
+    const tops = { hiking: 9.5, wildlifeViewing: 9.5, scenicLandscapes: 9.5 };
+    const likes = Object.fromEntries(['nightlife', 'shopping', 'fineDining', 'museumsArt', 'beachesSwimming', 'surfing', 'golf', 'wineSpirits', 'festivals', 'themeParks'].map((k) => [k, 5]));
+    expect(scoreForMonth(dest, { ...tops, ...likes }, 0, allBandsSelected())).toBeCloseTo(scoreForMonth(dest, tops, 0, allBandsSelected()), 9);
+  });
+  it('likes the place does well add up to one point, in proportion', () => {
+    const monthly = flat(8);
+    for (const k of ['hiking']) monthly[k] = new Array(12).fill(7);
+    monthly.golf = new Array(12).fill(2);
+    const dest = makeDestination({ monthly });
+    const score = scoreForMonth(dest, { hiking: 9.5, nightlife: 5, golf: 5 }, 0, allBandsSelected());
+    expect(score).toBeCloseTo(7.5, 9);
+    expect(topInterestSplit({ hiking: 9.5, nightlife: 5 })?.others).toEqual(['nightlife']);
+    expect(topInterestSplit({ hiking: 7, nightlife: 5 })).toBeNull();
   });
 });
