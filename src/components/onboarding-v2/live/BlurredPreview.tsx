@@ -17,8 +17,8 @@ const SHUFFLE_MS = 1100;
 
 /**
  * The list before it unlocks (owner, 2 Dec 2026, "Results reveal" #1): the top places, blurred so names are unreadable while scores show through,
- * under a "Your list unlocks at N%" pill. Every answer shuffles the rows: a quick scramble of a few places moving up and down, then they settle into
- * the real new order. The scramble is for effect (the real order often barely moves in the top few); the order it settles on is the real one.
+ * under a "Your list unlocks at N%" pill. The whole cards are blurred, as in the mockup. Every answer moves something: the real new order when it
+ * changed, otherwise one or two neighbouring cards lower down briefly trade places (never the top two). The order it settles on is the real one.
  * At the unlock the blur lifts in one go.
  */
 export function BlurredPreview({ rows, answers, clearing, gatePct, remaining }: { rows: PreviewRow[]; answers: number; clearing: boolean; gatePct: number; remaining: number }) {
@@ -38,13 +38,18 @@ export function BlurredPreview({ rows, answers, clearing, gatePct, remaining }: 
       const t = setTimeout(() => setOrder(target), 0);
       return () => clearTimeout(t);
     }
-    // A visible scramble: a few rows jump up or down two or three places, then everything settles where it really belongs.
+    // A light shuffle (owner, 2 Dec 2026: "dont make every answer cause a big shift in the top ranked card, that looks fake"): one or two
+    // neighbouring cards lower down trade places, never the top two. When the real order already changed, that movement is enough on its own.
+    const before = order.join();
+    if (before !== target.join() && order.length === target.length) {
+      const t = setTimeout(() => setOrder(target), 0);
+      return () => clearTimeout(t);
+    }
     const mixed = [...target];
-    const swaps = 3 + (answers % 2);
+    const swaps = answers % 3 === 0 ? 2 : 1;
     for (let k = 0; k < swaps; k++) {
-      const a = (answers * 7 + k * 3) % Math.max(1, mixed.length - 3);
-      const b = Math.min(mixed.length - 1, a + 2 + ((answers + k) % 2));
-      [mixed[a], mixed[b]] = [mixed[b], mixed[a]];
+      const a = 2 + ((answers * 5 + k * 3) % Math.max(1, mixed.length - 3));
+      if (a + 1 < mixed.length) [mixed[a], mixed[a + 1]] = [mixed[a + 1], mixed[a]];
     }
     const t1 = setTimeout(() => setOrder(mixed), 0);
     const t2 = setTimeout(() => setOrder(target), SHUFFLE_MS);

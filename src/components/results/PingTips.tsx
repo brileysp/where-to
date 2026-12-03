@@ -77,8 +77,16 @@ export function PingTips({ steps, scope, onDone }: { steps: PingStep[]; scope?: 
         if (q.top < 150 || q.bottom > window.innerHeight * 0.65) { lastScroll = now; el.scrollIntoView({ block: 'center', behavior: prefersReducedMotion() ? 'auto' : 'smooth' }); }
       }
       const r = el?.getBoundingClientRect();
-      const visible = !!r && r.width > 0 && r.height > 0;
-      if (visible) missingSince = performance.now();
+      const exists = !!r && r.width > 0 && r.height > 0;
+      if (exists) missingSince = performance.now();
+      // Shown only while the button can really be seen: on screen and not under a sticky header or a sheet (owner, 2 Dec 2026: the ring was
+      // drawing over the header and the box hanging off the top when the list was scrolled).
+      let visible = exists && r!.bottom > 0 && r!.top < window.innerHeight;
+      if (visible) {
+        const cx = Math.min(window.innerWidth - 1, Math.max(0, r!.left + r!.width / 2)), cy = Math.min(window.innerHeight - 1, Math.max(0, r!.top + r!.height / 2));
+        const hit = document.elementFromPoint(cx, cy);
+        visible = !!hit && (hit === el || el!.contains(hit) || !!hit.closest('.ping-layer'));
+      }
       setBox((prev) => (visible ? (prev && prev.x === r!.x && prev.y === r!.y && prev.width === r!.width && prev.height === r!.height ? prev : r!) : null));
       if (visible) {
         const root: ParentNode = scope?.current ?? document;
@@ -86,11 +94,15 @@ export function PingTips({ steps, scope, onDone }: { steps: PingStep[]; scope?: 
         const top = Math.min(r!.top, ...extra.map((x) => x.top)), bottom = Math.max(r!.bottom, ...extra.map((x) => x.bottom));
         setZone((prev) => (prev && prev.top === top && prev.bottom === bottom ? prev : { top, bottom }));
       }
-      if (!visible && performance.now() - missingSince > MISSING_MS) { setI((n) => n + 1); return; }
-      raf = requestAnimationFrame(tick);
+      if (!exists && performance.now() - missingSince > MISSING_MS) { setI((n) => n + 1); return false; }
+      return true;
     };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
+    const loop = () => { if (tick()) raf = requestAnimationFrame(loop); };
+    raf = requestAnimationFrame(loop);
+    // Also on every scroll (including inside a sheet), so the ring and box keep up even when frames are throttled.
+    const onScroll = () => { tick(); };
+    window.addEventListener('scroll', onScroll, { capture: true, passive: true });
+    return () => { cancelAnimationFrame(raf); window.removeEventListener('scroll', onScroll, { capture: true }); };
   }, [step]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // A real tap on the target counts; the tap itself goes through untouched.
@@ -134,7 +146,13 @@ export function PingTips({ steps, scope, onDone }: { steps: PingStep[]; scope?: 
           {/* Beside the button with a pointer, never on top of it or of the headers around it (owner, 2 Dec 2026: the bottom dock was too easy to miss). */}
           {zone && (() => {
             const room = { above: zone.top, below: window.innerHeight - zone.bottom };
-            const side = step.place ?? (room.below >= room.above ? 'below' : 'above');
+            const LABEL_H = 84; // a little more than the tallest box (two lines of text)
+            const fits = (sd: 'above' | 'below') => (sd === 'below' ? room.below : room.above) >= LABEL_H + 20;
+            const pref = step.place ?? (room.below >= room.above ? 'below' : 'above');
+            const other = pref === 'below' ? 'above' : 'below';
+            // The preferred side if it fits, else the other side; if neither fits, only the ring shows.
+            const side = fits(pref) ? pref : fits(other) ? other : null;
+            if (!side) return null;
             const w = Math.min(300, window.innerWidth - 24);
             const cx = box.left + box.width / 2;
             const left = Math.min(Math.max(12, cx - w / 2), window.innerWidth - 12 - w);
