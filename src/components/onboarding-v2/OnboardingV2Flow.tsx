@@ -43,6 +43,7 @@ import { WhenScreen } from './screens/WhenScreen';
 import { EssentialsScreen, type CareHandlers } from './screens/EssentialsScreen';
 import { DnaBasicsScreen } from './screens/DnaBasicsScreen';
 import { VibesScreen } from './screens/VibesScreen';
+import { peakAfterVibes } from '@/lib/onboarding/vibes';
 import { CardsScreen } from './screens/CardsScreen';
 import { ShortlistScreen } from './screens/ShortlistScreen';
 import { GlobeMoment, type NextUp } from './GlobeMoment';
@@ -124,6 +125,8 @@ export function OnboardingV2Flow({ data, entry }: { data: FlowData; entry: FlowE
   const [maxHours, setMaxHours] = useState(start?.maxHours ?? 0);
   /** Peak or off peak (a step from 0 to 4, starting in the middle). */
   const [peak, setPeak] = useState(openEff ? openEff.peak : (start?.peak ?? DEFAULT_PEAK));
+  /** Whether the "Total quiet" photo moved Crowds & prices (so dropping the photo can take the step back). */
+  const [peakNudged, setPeakNudged] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const [vibes, setVibes] = useState<string[]>(start?.vibes ?? []);
   /** Taste-card swipes, and sharpen-question answers (kept apart: only sharpen answers count toward the unlock). */
@@ -183,6 +186,11 @@ export function OnboardingV2Flow({ data, entry }: { data: FlowData; entry: FlowE
   function go(next: ScreenId | null) {
     if (!next) return;
     if (next === 'results' && PREFERENCE_SCREENS.includes(screen)) setMapping(true);
+    if (screen === 'vibes') {
+      const r = peakAfterVibes(peak, defaults.peak, vibes, peakNudged);
+      setPeakNudged(r.nudged);
+      if (r.peak !== peak) setPeak(r.peak);
+    }
     if ((screen === 'vibes' || next === 'results') && (Object.keys(levels).length === 0 || autoLevels)) {
       const auto = startingLevels();
       if (Object.keys(auto).length) {

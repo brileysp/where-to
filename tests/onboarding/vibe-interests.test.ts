@@ -33,3 +33,17 @@ describe('interests from photo picks', () => {
     for (const v of VIBES) expect(v.interests.length).toBeGreaterThan(0);
   });
 });
+
+import { peakAfterVibes } from '@/lib/onboarding/vibes';
+
+describe('"Total quiet" nudges Crowds & prices (owner, 2 Dec 2026)', () => {
+  it('moves a setting still at its start one step toward off peak', () => {
+    expect(peakAfterVibes(2, 2, ['quiet'], false)).toEqual({ peak: 3, nudged: true });
+    expect(peakAfterVibes(2, 2, ['beach'], false)).toEqual({ peak: 2, nudged: false });
+  });
+  it('never overrides a step the traveler chose, and takes its step back when the photo is dropped', () => {
+    expect(peakAfterVibes(0, 2, ['quiet'], false)).toEqual({ peak: 0, nudged: false });
+    expect(peakAfterVibes(3, 2, ['beach'], true)).toEqual({ peak: 2, nudged: false });
+    expect(peakAfterVibes(3, 2, ['quiet'], true)).toEqual({ peak: 3, nudged: true });
+  });
+});

@@ -18,12 +18,9 @@ export function VibesScreen({ picked, onToggle, onContinue }: { picked: string[]
         </div>
       </div>
       <div className="ob2-foot">
-        {/* The photo picks now come first on their path (owner, 2 Dec 2026), so the trip screens still follow. */}
-        <button type="button" className="ob2-btn" onClick={onContinue}>
-          Continue
-        </button>
-        <button type="button" className="ob2-link" onClick={onContinue}>
-          Skip, surprise me
+        {/* No skip link (owner, 2 Dec 2026: "it's easy enough to pick a photo or 2"); Continue waits for one. */}
+        <button type="button" className="ob2-btn" disabled={picked.length === 0} onClick={onContinue}>
+          {picked.length === 0 ? 'Pick at least one' : 'Continue'}
         </button>
       </div>
     </>
