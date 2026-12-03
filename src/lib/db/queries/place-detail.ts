@@ -13,6 +13,7 @@ export async function getPlaceDetailText(id: string): Promise<PlaceDetailText | 
     .select({
       about: places.about, overview: places.overview, costOverview: places.costOverview, costItems: places.costItems, monthlyWeather: places.monthlyWeather,
       specialSeasons: places.specialSeasons, sliderOverview: places.sliderOverview, sliderMonthlyWeather: places.sliderMonthlyWeather,
+      naReasons: places.naReasons,
     })
     .from(places)
     .where(and(eq(places.id, id), eq(places.isPrimaryDestination, true), eq(places.isPublished, true)));
@@ -29,5 +30,7 @@ export async function getPlaceDetailText(id: string): Promise<PlaceDetailText | 
     sliderOverview: r.sliderOverview,
     sliderMonthlyWeather: r.sliderMonthlyWeather,
     costSeasonality: costSeasonalityFor(id),
+    // Only the reason text reaches the public page, never who wrote it or when.
+    naReasonText: Object.fromEntries(Object.entries((r.naReasons ?? {}) as Record<string, { reason?: string } | string>).map(([k, v]) => [k, (typeof v === 'string' ? v : v?.reason ?? '').trim()]).filter(([, v]) => v)),
   };
 }

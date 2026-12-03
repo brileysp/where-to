@@ -10,10 +10,40 @@ import { MONTH_NAMES } from '@/lib/scoring/constants';
 import { ForYouTab } from './ForYouTab';
 import { AboutTab } from './AboutTab';
 import { CostsTab } from './CostsTab';
-import { PlaceCardTips, PLACE_TIPS_SEEN_KEY } from './PlaceCardTips';
+import { PLACE_TIPS_SEEN_KEY } from './PlaceCardTips';
+import { PingTips, type PingStep } from './PingTips';
+
 import type { InterestFactors, PlaceAdjust, SelectedBands, SelectedStyles } from '@/lib/scoring/rank';
 import type { PlaceNote } from '@/lib/onboarding/live-factors';
 import type { ScoredDestination } from '@/lib/scoring/types';
+
+/**
+ * The month for the "Tap a month to compare" tip: the one whose score differs most from the selected month (ties go to the one further away in
+ * the year), so tapping it visibly changes the card (owner, 2 Dec 2026: a month next to the selected one "doesn't really work").
+ */
+function farthestMonth(root: ParentNode): HTMLElement | null {
+  const bars = [...root.querySelectorAll<HTMLElement>('.detail-tab-panel.active .months-chart-bar-wrap')];
+  const sel = bars.findIndex((b) => b.classList.contains('months-chart-bar-wrap-selected'));
+  if (sel < 0 || bars.length < 2) return bars.find((b, i) => i !== sel) ?? null;
+  const val = (b: HTMLElement) => parseFloat((b.getAttribute('aria-label') ?? '').split(',').pop() ?? '0') || 0;
+  const v0 = val(bars[sel]);
+  const gap = (i: number) => Math.min(Math.abs(i - sel), bars.length - Math.abs(i - sel));
+  let best = -1;
+  bars.forEach((b, i) => {
+    if (i === sel) return;
+    if (best < 0) { best = i; return; }
+    const d = Math.abs(val(b) - v0), db = Math.abs(val(bars[best]) - v0);
+    if (d > db + 0.05 || (Math.abs(d - db) <= 0.05 && gap(i) > gap(best))) best = i;
+  });
+  return best >= 0 ? bars[best] : null;
+}
+
+/** The place card's helper tips, shown the first time any card opens (owner, 2 Dec 2026: Ping style, separate from the list tips). */
+const CARD_TIPS: PingStep[] = [
+  { key: 'interest', selector: '.interest-chip-row .ichip:nth-child(2)', accept: '.interest-chip-row .ichip', text: 'Tap an interest to see how this place does for it' },
+  { key: 'month', selector: '.detail-tab-panel.active .months-chart-bar-wrap:not(.months-chart-bar-wrap-selected)', pick: farthestMonth, accept: '.detail-tab-panel.active .months-chart-bar-wrap', text: 'Tap a month to compare', place: 'above', clear: ['.detail-tab-panel.active .interest-detail-months-title', '.detail-tab-panel.active .months-chart-labels'] },
+];
+
 
 type DetailTab = 'foryou' | 'about' | 'costs';
 
@@ -93,7 +123,7 @@ export function DestinationDetailSheet({
   const [tipsReady, setTipsReady] = useState(false);
   useEffect(() => {
     if (!tipsOpen) return;
-    const t = setTimeout(() => setTipsReady(true), 900);
+    const t = setTimeout(() => setTipsReady(true), 0); // the tips wait their own 2 seconds (PingTips)
     return () => clearTimeout(t);
   }, [tipsOpen]);
   function closeTips() {
@@ -252,22 +282,7 @@ export function DestinationDetailSheet({
           </div>
         </div>
       </div>
-      {tipsOpen && tipsReady && (
-        <PlaceCardTips
-          dest={withText}
-          weights={weights}
-          emojiOverrides={emojiOverrides}
-          shortNames={shortNames}
-          bands={bands}
-          selectedStyles={selectedStyles}
-          startMonth={monthIdx}
-          factors={factors}
-          adjust={adjust}
-          notes={notes}
-          interestKeys={interestKeys}
-          onClose={closeTips}
-        />
-      )}
+      {tipsOpen && tipsReady && <PingTips steps={CARD_TIPS} scope={sheetRef} onDone={closeTips} />}
     </>
   );
 }

@@ -22,7 +22,7 @@ export const SLIDERS: Slider[] = [
   // Nature & Wildlife
   { key: 'wildlifeViewing', label: 'Wildlife Viewing', icon: '🐾', group: 'Nature & Wildlife', formula: 'wildlife', audienceTier: 'popular' },
   { key: 'birding', label: 'Birding', icon: '🦜', group: 'Nature & Wildlife', formula: 'birding', audienceTier: 'specialist' },
-  { key: 'safari', label: 'Safari', icon: '🐘', group: 'Nature & Wildlife', formula: 'wildlife', audienceTier: 'enthusiast' },
+  { key: 'safari', label: 'Safari', icon: '🐘', group: 'Nature & Wildlife', formula: 'wildlife', audienceTier: 'enthusiast' , hidden: true }, // folded into Wildlife Viewing, data kept (owner, 2 Dec 2026)
   { key: 'whaleWatching', label: 'Whale Watching', icon: '🐋', group: 'Nature & Wildlife', formula: 'wildlife', audienceTier: 'enthusiast' },
   { key: 'scenicLandscapes', label: 'Scenic Landscapes', icon: '⛰️', group: 'Nature & Wildlife', formula: 'hiking', audienceTier: 'iconic' },
   // Folded into Scenic Landscapes as the "Landscape photography" chip (20 Oct 2026), so no longer a separate pick. Kept scored and stored, like
@@ -42,10 +42,10 @@ export const SLIDERS: Slider[] = [
   { key: 'geologyVolcanoes', label: 'Geology', icon: '🌋', group: 'Nature & Wildlife', formula: 'hiking', audienceTier: 'enthusiast' },
   { key: 'wildflowerBlooms', label: 'Blooms and Fall Colors', icon: '🌸', group: 'Nature & Wildlife', formula: 'wildlife', audienceTier: 'specialist' },
   // Sports & Recreation
-  { key: 'hiking', label: 'Hiking & Trekking', icon: '🥾', group: 'Sports & Recreation', formula: 'hiking', audienceTier: 'popular' },
+  { key: 'hiking', label: 'Hiking & Trekking', icon: '🥾', group: 'Nature & Wildlife', formula: 'hiking', audienceTier: 'popular' }, // moved from Sports & Recreation (owner, 2 Dec 2026)
   { key: 'mountaineering', label: 'Mountaineering & Rock Climbing', icon: '🧗', group: 'Sports & Recreation', formula: 'hiking', audienceTier: 'specialist' },
-  { key: 'cyclingRoad', label: 'Cycling - Road & Gravel Biking', icon: '🚴', group: 'Sports & Recreation', formula: 'hiking', audienceTier: 'enthusiast' },
-  { key: 'mountainBiking', label: 'Mountain Biking', icon: '🚵', group: 'Sports & Recreation', formula: 'hiking', audienceTier: 'enthusiast' },
+  { key: 'cyclingRoad', label: 'Cycling', icon: '🚴', group: 'Sports & Recreation', formula: 'hiking', audienceTier: 'enthusiast' }, // Road & Gravel and Mountain Biking merged (owner, 2 Dec 2026)
+  { key: 'mountainBiking', label: 'Mountain Biking', icon: '🚵', group: 'Sports & Recreation', formula: 'hiking', audienceTier: 'enthusiast', hidden: true }, // merged into Cycling, data kept (owner, 2 Dec 2026)
   // Popular, not enthusiast. There is a global industry of destination
   // resorts — Chamonix, Aspen, Niseko, Whistler. Seasonal is not niche, and
   // at 0.4 it was tied with golf and fishing.
@@ -63,9 +63,9 @@ export const SLIDERS: Slider[] = [
   { key: 'sailing', label: 'Sailing & Boating', icon: '⛵', group: 'Sports & Recreation', formula: 'swim', audienceTier: 'specialist' },
   { key: 'kayakingRafting', label: 'Kayaking & Rafting', icon: '🛶', group: 'Sports & Recreation', formula: 'swim', audienceTier: 'enthusiast' },
   { key: 'adventureSports', label: 'Adventure Sports', icon: '🪂', group: 'Sports & Recreation', formula: 'hiking', audienceTier: 'enthusiast' },
-  { key: 'golf', label: 'Golf', icon: '⛳', group: 'Sports & Recreation', formula: 'hiking', audienceTier: 'enthusiast' },
+  { key: 'golf', label: 'Golf', icon: '⛳', group: 'Relaxation & Leisure', formula: 'hiking', audienceTier: 'enthusiast' }, // moved from Sports & Recreation (owner, 2 Dec 2026)
   { key: 'fishing', label: 'Fishing', icon: '🎣', group: 'Sports & Recreation', formula: 'hiking', audienceTier: 'enthusiast' },
-  { key: 'horsebackRiding', label: 'Horseback Riding', icon: '🐴', group: 'Sports & Recreation', formula: 'hiking', audienceTier: 'specialist' },
+  { key: 'horsebackRiding', label: 'Horseback Riding', icon: '🐴', group: 'Sports & Recreation', formula: 'hiking', audienceTier: 'specialist', hidden: true }, // hidden from the picker, data kept (owner, 2 Dec 2026)
   // Hidden 21 Nov 2026 (owner): it was already on the fence, and hiding it leaves an even number in every section of the picker (10, 14, 12, 10).
   { key: 'trailRunning', label: 'Trail Running', icon: '🏃', group: 'Sports & Recreation', formula: 'hiking', audienceTier: 'specialist', hidden: true },
   // Culture & Discovery
@@ -79,11 +79,13 @@ export const SLIDERS: Slider[] = [
   // the tier's own test ("how many people decide where to travel based, at
   // least partly, on this?") Barcelona, Rome, Venice and Chicago answer it.
   { key: 'architecture', label: 'Architecture', icon: '🏛️', group: 'Culture & Discovery', formula: 'culture', audienceTier: 'iconic' },
-  { key: 'cityExploration', label: 'Local Culture & City Exploration', icon: '🛵', group: 'Culture & Discovery', formula: 'culture', audienceTier: 'iconic' },
-  { key: 'indigenousCultures', label: 'Indigenous Cultures', icon: '🪶', group: 'Culture & Discovery', formula: 'culture', audienceTier: 'specialist' },
+  { key: 'cityExploration', label: 'Local Culture & City Exploration', icon: '🛵', group: 'Culture & Discovery', formula: 'culture', audienceTier: 'iconic', hidden: true }, // hidden from the picker, data kept: "What kind of place: City" and the sharper culture tiles cover it (owner, 2 Dec 2026)
+  // 30 Nov 2026 (owner): Traditional Arts & Crafts merged into this one, renamed from Indigenous Cultures. Key kept so saved data still reads.
+  { key: 'indigenousCultures', label: 'Local Traditions & Crafts', icon: '🪶', group: 'Culture & Discovery', formula: 'culture', audienceTier: 'specialist' },
   { key: 'religiousSites', label: 'Religious & Spiritual Sites', icon: '🕌', group: 'Culture & Discovery', formula: 'culture', audienceTier: 'popular' },
   { key: 'festivals', label: 'Festivals & Live Events', icon: '🎉', group: 'Culture & Discovery', formula: 'culture', audienceTier: 'enthusiast' },
-  { key: 'traditionalCrafts', label: 'Traditional Arts & Crafts', icon: '🧵', group: 'Culture & Discovery', formula: 'culture', audienceTier: 'specialist' },
+  // Retired 30 Nov 2026: merged into indigenousCultures (Living Cultures & Crafts) by scripts/merge-living-cultures-nov30.ts. Data kept for the record.
+  { key: 'traditionalCrafts', label: 'Traditional Arts & Crafts', icon: '🧵', group: 'Culture & Discovery', formula: 'culture', audienceTier: 'specialist', hidden: true },
   { key: 'streetFood', label: 'Street Food & Markets', icon: '🥘', group: 'Culture & Discovery', formula: 'food', audienceTier: 'iconic' },
   // Popular, not enthusiast. streetFood is iconic and this was enthusiast —
   // a 2.5x gap between two halves of the same motivation. San Sebastian,
@@ -108,8 +110,9 @@ export const SLIDERS: Slider[] = [
   { key: 'luxuryHotels', label: 'Luxury Hotels', icon: '✨', group: 'Relaxation & Leisure', formula: 'luxury', audienceTier: 'popular' },
   { key: 'allInclusive', label: 'All-inclusive Resorts', icon: '🍹', group: 'Relaxation & Leisure', formula: 'luxury', audienceTier: 'popular' },
   { key: 'spaWellness', label: 'Spa & Wellness', icon: '💆', group: 'Relaxation & Leisure', formula: 'food', audienceTier: 'enthusiast' },
-  { key: 'hotSprings', label: 'Hot Springs', icon: '♨️', group: 'Relaxation & Leisure', formula: 'swim', audienceTier: 'enthusiast' },
-  { key: 'yogaRetreats', label: 'Yoga & Wellness Retreats', icon: '🧘', group: 'Relaxation & Leisure', formula: 'food', audienceTier: 'specialist' },
+  { key: 'hotSprings', label: 'Hot Springs', icon: '♨️', group: 'Relaxation & Leisure', formula: 'swim', audienceTier: 'enthusiast', hidden: true }, // hidden from the picker, data kept; Spa & Wellness covers thermal baths (owner, 2 Dec 2026)
+  // Renamed 30 Nov 2026 (owner: "change the name of yoga to just yoga"), so "Wellness" is only in Spa & Wellness.
+  { key: 'yogaRetreats', label: 'Yoga', icon: '🧘', group: 'Relaxation & Leisure', formula: 'food', audienceTier: 'specialist' },
   { key: 'themeParks', label: 'Theme Parks & Attractions', icon: '🎢', group: 'Relaxation & Leisure', formula: 'luxury', audienceTier: 'popular' },
   { key: 'nightlife', label: 'Nightlife', icon: '🍸', group: 'Relaxation & Leisure', formula: 'food', audienceTier: 'popular' },
   { key: 'shopping', label: 'Shopping', icon: '🛍️', group: 'Relaxation & Leisure', formula: 'shopping', audienceTier: 'popular' },
@@ -239,7 +242,7 @@ export const PERSONAS: Persona[] = [
     weights: buildWeights({
       cityExploration: 9, streetFood: 8, museumsArt: 8, architecture: 8,
       historyArchaeology: 7, fineDining: 6, festivals: 5, nightlife: 5,
-      religiousSites: 4, wineSpirits: 4, shopping: 4, traditionalCrafts: 3,
+      religiousSites: 4, wineSpirits: 4, shopping: 4, indigenousCultures: 3,
       coffeeTea: 3, crowds: 3, deals: 3,
     }),
   },

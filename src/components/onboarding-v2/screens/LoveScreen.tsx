@@ -147,19 +147,21 @@ export function LoveScreen({
             <InterestBox key={i.key} i={i} on={!!levels[i.key]} onToggle={onToggle} />
           ))}
         </div>
-        {next && (
-          <button type="button" className="ob2-btn ghost contg" onClick={() => onGroup(next, true)}>
-            <span>{nextIcon} Continue to {next}</span>
-            <i aria-hidden="true">›</i>
-          </button>
-        )}
       </div>
       <div className="ob2-foot ob2-float">
         <div className="fl-card">
           {n > 0 && <Tray icons={picked.map((k) => interestByKey(k)!.icon)} />}
-          <button type="button" className="ob2-btn" disabled={n === 0} onClick={onContinue}>
-            {n ? `Done, ${n} picked` : 'Pick at least one'}
-          </button>
+          {/* One button that walks through the categories (owner, 30 Nov 2026, option C): "Next: <category>" until every category has been
+              seen, then "Done, N picked". Nobody can finish without seeing all four, and there is never a moment with no button. The tabs still jump. */}
+          {next ? (
+            <button type="button" className="ob2-btn" onClick={() => onGroup(next, true)}>
+              {nextIcon} Next: {next} ›
+            </button>
+          ) : (
+            <button type="button" className="ob2-btn" disabled={n === 0} onClick={onContinue}>
+              {n ? `Done, ${n} picked` : 'Pick at least one'}
+            </button>
+          )}
         </div>
       </div>
     </>

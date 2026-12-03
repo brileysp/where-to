@@ -21,6 +21,9 @@ export const TRIP_LENGTHS: TripLengthChoice[] = [
   { key: '3w', label: '3+ weeks', sub: '', days: 21 },
 ];
 
+/** The place-page reason when the flight is long for the trip (owner, 2 Dec 2026: "far for a long weekend", "far for a week"). */
+const FAR_FOR: Record<TripLength, string> = { wk: 'Far for a long weekend', '1w': 'Far for a week', '2w': 'Far for two weeks', '3w': 'Far for three weeks' };
+export const farForLabel = (len: TripLength): string => FAR_FOR[len];
 export const isTripLength = (v: unknown): v is TripLength => TRIP_LENGTHS.some((l) => l.key === v);
 export const daysFor = (len: TripLength | null | undefined): number | null => TRIP_LENGTHS.find((l) => l.key === len)?.days ?? null;
 
@@ -40,4 +43,14 @@ export function lengthTier(days: number, hoursEachWay: number, s: MatchSettings 
 export function lengthFactor(days: number, hoursEachWay: number, s: MatchSettings = DEFAULT_MATCH_SETTINGS): number {
   const t = lengthTier(days, hoursEachWay, s);
   return t === 'ok' ? 1 : t === 'stretch' ? s.keepIfTripStretch : s.keepIfTripFar;
+}
+
+/** The longest flight each way that fits the trip (hours), or 0 for no limit (two weeks or more, or no length chosen). */
+export function flightLimitFor(len: TripLength | null | undefined, s: MatchSettings = DEFAULT_MATCH_SETTINGS): number {
+  return len === 'wk' ? s.tripLimitWeekendHours : len === '1w' ? s.tripLimitWeekHours : 0;
+}
+
+/** Our straight-line flight hours, plus a stop for the long flights that usually need one. */
+export function travelHours(straightHours: number, s: MatchSettings = DEFAULT_MATCH_SETTINGS): number {
+  return straightHours > s.tripStopOverHours ? straightHours + s.tripStopHours : straightHours;
 }

@@ -136,7 +136,7 @@ Stargazing `stargazing`, Northern Lights/Aurora `auroraChasing` *(culture formul
 Wildflowers & Seasonal Blooms `wildflowerBlooms` *(wildlife formula)*
 
 **Sports & Recreation (15):** Hiking & Trekking `hiking`, Mountaineering & Rock Climbing
-`mountaineering`, Cycling `cyclingRoad`, Mountain Biking `mountainBiking`, Adventure
+`mountaineering`, Cycling `cyclingRoad` (Mountain Biking `mountainBiking` merged into it 2 Dec 2026), Adventure
 Sports `adventureSports`, Golf `golf`, Fishing `fishing`, Horseback Riding
 `horsebackRiding`, Trail Running `trailRunning` *(hiking formula)* · Skiing &
 Snowboarding `skiingSnowboarding` *(snow formula)* · Surfing `surfing`, Diving/Snorkeling
@@ -145,16 +145,15 @@ Kayaking & Rafting `kayakingRafting` *(swim formula)*
 
 **Culture & Discovery (12):** History & Archaeology `historyArchaeology`, Museums & Art
 `museumsArt`, Architecture `architecture`, Local Culture & City Exploration
-`cityExploration`, Indigenous Cultures `indigenousCultures`, Religious & Spiritual Sites
-`religiousSites`, Festivals & Live Events `festivals`, Traditional Arts & Crafts
-`traditionalCrafts` *(culture formula)* · Street Food & Markets `streetFood`, Fine Dining
+`cityExploration`, Living Cultures & Crafts `indigenousCultures` (was Indigenous Cultures; Traditional Arts & Crafts merged in on 30 Nov 2026), Religious & Spiritual Sites
+`religiousSites`, Festivals & Live Events `festivals` *(culture formula; `traditionalCrafts` retired 30 Nov 2026)* · Street Food & Markets `streetFood`, Fine Dining
 `fineDining`, Wine & Spirits Tasting `wineSpirits`, Specialty Coffee & Tea `coffeeTea`
 *(food formula)*
 
 **Relaxation & Leisure (10):** Beaches & Swimming `beachesSwimming`, Hot Springs
 `hotSprings` *(swim formula)* · Sunbathing `sunbathing` *(sun formula)* · Luxury Hotels
 `luxuryHotels`, All-inclusive Resorts `allInclusive`, Theme Parks `themeParks` *(luxury
-formula)* · Spa & Wellness `spaWellness`, Yoga & Wellness Retreats `yogaRetreats`,
+formula)* · Spa & Wellness `spaWellness`, Yoga `yogaRetreats` (renamed 30 Nov 2026),
 Nightlife `nightlife` *(food formula)* · Shopping `shopping` *(shopping formula)*
 
 **Value (3, no content needed):** Low-Season Deals `deals`, Avoiding Crowds `crowds`,

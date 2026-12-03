@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { saveUserPreferences } from '@/app/actions';
 import { allBandsSelected } from '@/lib/scoring/constants';
@@ -14,7 +14,7 @@ import { startingInterests } from '@/lib/onboarding/vibe-interests';
 import { DEFAULT_PEAK } from '@/lib/onboarding/peak';
 import type { FlowData } from './FlowData';
 import './onboarding-v2.css';
-import { backTarget, buildPath, chooseDoor, emptyDoors, nextScreen, progressPercent, type DoorKey, type Doors, type FlowMode, type ScreenId } from '@/lib/onboarding/path';
+import { backTarget, buildPath, chapterMarks, chooseDoor, emptyDoors, nextScreen, type DoorKey, type Doors, type FlowMode, type ScreenId } from '@/lib/onboarding/path';
 import { getOnboardingSettings } from '@/lib/onboarding/settings';
 import { pickerGroups, setInterestEmojiOverrides } from '@/lib/onboarding/interests';
 import { orderedByLevel, setLevel, togglePick, toggleSpecific, toggleTop, type Levels } from '@/lib/onboarding/levels';
@@ -35,6 +35,7 @@ import { TopBar } from './TopBar';
 import { Toast } from './Toast';
 import { TopLimitModal } from './TopLimitModal';
 import { DoorScreen } from './screens/DoorScreen';
+import { INTRO_DNA_PERCENT, IntroScreen } from './screens/IntroScreen';
 import { PlaceholderScreen } from './screens/PlaceholderScreen';
 import { LoveScreen } from './screens/LoveScreen';
 import { RankScreen } from './screens/RankScreen';
@@ -42,15 +43,18 @@ import { WhenScreen } from './screens/WhenScreen';
 import { EssentialsScreen, type CareHandlers } from './screens/EssentialsScreen';
 import { DnaBasicsScreen } from './screens/DnaBasicsScreen';
 import { VibesScreen } from './screens/VibesScreen';
+import { MAX_VIBES, peakAfterVibes, vibeBandsAfterVibes } from '@/lib/onboarding/vibes';
+import { BAND_DIMENSIONS } from '@/lib/scoring/constants';
 import { CardsScreen } from './screens/CardsScreen';
 import { ShortlistScreen } from './screens/ShortlistScreen';
-import { GlobeMoment } from './GlobeMoment';
+import { GlobeMoment, type NextUp } from './GlobeMoment';
 import { kindsOrAll, kindsToSave } from '@/lib/onboarding/place-types';
 import { DNA_PREFERENCES_PERCENT, DNA_START_PERCENT } from './live/useLiveFlow';
 import { DnaPage } from './screens/DnaPage';
 import { SavedScreen } from './screens/SavedScreen';
 import { KIDS_ITEM } from './KidsAges';
 import { WelcomeScreen } from './screens/WelcomeScreen';
+import { RESUME_KEY, decodeResume, encodeResume, screenToSave, shouldResume } from '@/lib/onboarding/resume';
 
 /**
  * The new onboarding flow (docs/onboarding-v2/SPEC.md). Built beside the old one, reached only through /onboarding-v2 while the switch
@@ -72,7 +76,10 @@ export interface FlowEntry {
 }
 
 /** The screens where the traveler picks preferences: finishing the last of them is what plays the globe moment before the list. */
-const PREFERENCE_SCREENS: ScreenId[] = ['door', 'when', 'love', 'rank', 'essentials', 'vibes'];
+/** The "Next up" line on the animation before the trip questions (owner, 2 Dec 2026). */
+const TRIP_NEXT = 'Tell us about the trip you’re thinking about';
+
+const PREFERENCE_SCREENS: ScreenId[] = ['door', 'intro', 'when', 'love', 'rank', 'essentials', 'vibes'];
 
 export function OnboardingV2Flow({ data, entry }: { data: FlowData; entry: FlowEntry }) {
   const router = useRouter();
@@ -122,6 +129,10 @@ export function OnboardingV2Flow({ data, entry }: { data: FlowData; entry: FlowE
   const [maxHours, setMaxHours] = useState(start?.maxHours ?? 0);
   /** Peak or off peak (a step from 0 to 4, starting in the middle). */
   const [peak, setPeak] = useState(openEff ? openEff.peak : (start?.peak ?? DEFAULT_PEAK));
+  /** Whether the "Total quiet" photo moved Crowds & prices (so dropping the photo can take the step back). */
+  const [peakNudged, setPeakNudged] = useState(false);
+  /** Whether "Total quiet" narrowed the Social Vibe bands (so dropping the photo opens them again). */
+  const [vibeNarrowed, setVibeNarrowed] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const [vibes, setVibes] = useState<string[]>(start?.vibes ?? []);
   /** Taste-card swipes, and sharpen-question answers (kept apart: only sharpen answers count toward the unlock). */
@@ -177,10 +188,19 @@ export function OnboardingV2Flow({ data, entry }: { data: FlowData; entry: FlowE
   // The globe moment between the preferences and the first list: on only while arriving at the list from another screen.
   const [mapping, setMapping] = useState(false);
   // The two earlier globe moments (owner, 22 Nov 2026): after the interests (the meter goes 0 to 10) and before the dates (10 to 30), each a little longer than the one before.
-  const [moment, setMoment] = useState<{ from: number; to: number; ms: number; lines: [string, string]; then: ScreenId | null } | null>(null);
+  const [moment, setMoment] = useState<{ from: number; to: number; ms: number; lines: [string, string]; then: ScreenId | null; next?: NextUp } | null>(null);
   function go(next: ScreenId | null) {
     if (!next) return;
     if (next === 'results' && PREFERENCE_SCREENS.includes(screen)) setMapping(true);
+    if (screen === 'vibes') {
+      const r = peakAfterVibes(peak, defaults.peak, vibes, peakNudged);
+      setPeakNudged(r.nudged);
+      if (r.peak !== peak) setPeak(r.peak);
+      const allVibe = BAND_DIMENSIONS.find((d) => d.key === 'vibe')?.bands.map((b) => b.key) ?? [];
+      const vb = vibeBandsAfterVibes(bands.vibe ?? allVibe, allVibe, vibes, vibeNarrowed);
+      setVibeNarrowed(vb.narrowed);
+      if (vb.bands.join() !== (bands.vibe ?? allVibe).join()) setBands({ ...bands, vibe: vb.bands });
+    }
     if ((screen === 'vibes' || next === 'results') && (Object.keys(levels).length === 0 || autoLevels)) {
       const auto = startingLevels();
       if (Object.keys(auto).length) {
@@ -204,8 +224,13 @@ export function OnboardingV2Flow({ data, entry }: { data: FlowData; entry: FlowE
     const next = nextScreen(mode, doors, screen);
     if (mode === 'trip' && next) {
       const n = Object.keys(levels).length;
-      if (screen === 'love') { setMoment({ from: 0, to: 10, ms: 3400, lines: [`Reading your ${n} interest${n === 1 ? '' : 's'}…`, 'Building your interest signature…'], then: next }); return; }
-      if (next === 'when') { setMoment({ from: 10, to: 30, ms: 4800, lines: [`Cross-referencing ${data.destinations.length} destinations…`, 'Lining them up with your interests…'], then: next }); return; }
+      // The first moment pauses and says what comes next (owner, 29 Nov 2026; wording 30 Nov: "NEXT UP / Pick Your TOP Interests", no line under it).
+      // The DNA meter carries on from page to page: intro 0-5%, after the interest picker 5-20%, before "When" 20-35% (owner, 30 Nov 2026).
+      if (screen === 'love') { setMoment({ from: INTRO_DNA_PERCENT, to: 20, ms: 3400, lines: [`Reading your ${n} interest${n === 1 ? '' : 's'}…`, 'Logging your full list of interests…'], then: next, next: { title: next === 'rank' ? 'Pick Your TOP Interests' : TRIP_NEXT } }); return; }
+      // Every animation screen follows one rule (owner, 2 Dec 2026): the dots fill and the meter counts, then a "Next up" card and Continue appear.
+      // Nothing moves on by itself. The meter carries on without gaps: interests 0-5-20-35-50; photo picks 0-35-50.
+      if (screen === 'rank') { setMoment({ from: 20, to: 35, ms: 4800, lines: ['Weighting your top interests more heavily in your Travel DNA…', 'Weighting your top interests more heavily in your Travel DNA…'], then: next, next: { title: TRIP_NEXT } }); return; } // wording: owner, 2 Dec 2026
+      if (screen === 'vibes') { setMoment({ from: 0, to: 35, ms: 4800, lines: ['Reading your photo picks…', 'Mapping them to your Travel DNA…'], then: next, next: { title: TRIP_NEXT } }); return; }
     }
     go(next);
   }
@@ -473,6 +498,79 @@ export function OnboardingV2Flow({ data, entry }: { data: FlowData; entry: FlowE
                       />
   );
 
+  /**
+   * Progress survives a refresh (owner, 29 Nov 2026: a pull-down on a phone refreshed the page and sent a traveler back to the start). On the first
+   * paint the tab's saved snapshot, if any, is put back (before the screen is drawn, so there is no flash of the first screen); after that every
+   * change is written to it. See src/lib/onboarding/resume.ts.
+   */
+  const [resumeChecked, setResumeChecked] = useState(false);
+  useLayoutEffect(() => {
+    try {
+      const nav = (performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined)?.type;
+      const r = shouldResume(nav, entry) ? decodeResume(window.sessionStorage.getItem(RESUME_KEY), data.cards, Date.now()) : null;
+      if (r) {
+        const c = r.choices;
+        // Putting back what this tab saved is a one-time read from outside React (the browser's storage), the case this rule allows for.
+        // eslint-disable-next-line react-hooks/set-state-in-effect
+        setMode(r.mode);
+        setDoors(r.doors);
+        setLevels(c.levels);
+        setSubs(c.subs ?? {});
+        setQa(c.qa ?? {});
+        if (r.group) setGroup(r.group);
+        setSeen(r.seen);
+        setBands(c.bands);
+        setCare(c.care ?? {});
+        setWho(c.who ?? []);
+        setHome(c.home ?? null);
+        setHomeCountry(c.homeCountry ?? null);
+        setHomeSub(c.homeSub ?? null);
+        setVibes(c.vibes ?? []);
+        setSwipes(c.answers);
+        setSharpen(r.sharpen);
+        setSkipped(r.skipped);
+        setMonth(c.month ?? null);
+        setWeek(c.week ?? 0);
+        setLength(c.length ?? null);
+        setContinents(c.continents ?? []);
+        setPlaceTypes(kindsOrAll(c.placeTypes));
+        setMaxHours(c.maxHours ?? 0);
+        setPeak(c.peak ?? DEFAULT_PEAK);
+        setAutoLevels(r.autoLevels);
+        setReturning(r.returning);
+        setKeep(r.keep);
+        setDnaFrom(r.dnaFrom);
+        setTasteCount(r.tasteCount);
+        if (r.screen === 'cards' && r.tasteCount < tasteTotal) {
+          setTasteCard(chooseNextCard(dnaStateFor({ levels: c.levels, who: c.who ?? [], bands: c.bands, vibes: c.vibes ?? [], answers: [...c.answers, ...r.sharpen] }, data.dimensions), data.cards, data.domains));
+        }
+        if (r.screen === 'dnasum') setDorder(orderedByLevel(c.levels));
+        setScreen(r.screen);
+      }
+    } catch {
+      /* storage blocked or unreadable: start as before */
+    }
+    setResumeChecked(true);
+    document.getElementById('ob2-resuming')?.remove();
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  const resumeState = resumeChecked
+    ? encodeResume(
+        { mode, doors, screen: screenToSave(screen, moment?.then), choices: choices(), group, seen, sharpen, skipped, tasteCount, autoLevels, returning, keep, dnaFrom },
+        0,
+      )
+    : '';
+  useEffect(() => {
+    if (!resumeState) return;
+    try {
+      // The time is stamped here, not in the render, so the snapshot only changes when the traveler's choices do.
+      const s = JSON.parse(resumeState);
+      s.at = Date.now();
+      window.sessionStorage.setItem(RESUME_KEY, JSON.stringify(s));
+    } catch {
+      /* storage full or blocked: nothing to keep */
+    }
+  }, [resumeState]);
+
   const fitKeys = Object.keys(levels).filter((k) => data.setups[k]);
   const fitSig = fitKeys.join('|');
   useEffect(() => {
@@ -503,7 +601,7 @@ export function OnboardingV2Flow({ data, entry }: { data: FlowData; entry: FlowE
   return (
     <div className="ob2">
       <div className="ob2-phone">
-        {!moment && screen !== 'results' && screen !== 'dnasum' && screen !== 'welcome' && <TopBar onBack={hasBack ? onBack : undefined} percent={progressPercent(mode, doors, screen)} />}
+        {!moment && screen !== 'results' && screen !== 'dnasum' && screen !== 'welcome' && <TopBar onBack={hasBack ? onBack : undefined} chapters={chapterMarks(mode, doors, screen)} />}
         {mode === 'dna' && <div className="ob2-mb">Building your Travel DNA · no trip needed · about a minute</div>}
         {moment ? (
           <GlobeMoment
@@ -514,10 +612,13 @@ export function OnboardingV2Flow({ data, entry }: { data: FlowData; entry: FlowE
             lines={moment.lines}
             duration={moment.ms}
             ready
+            next={moment.next}
             onDone={() => { const t = moment.then; setMoment(null); go(t); }}
           />
         ) : screen === 'door' ? (
           <DoorScreen doors={doors} onChoose={(k: DoorKey) => setDoors((d) => chooseDoor(d, k))} onContinue={onContinue} onDnaFirst={onDnaFirst} />
+        ) : screen === 'intro' ? (
+          <IntroScreen onContinue={onContinue} />
         ) : screen === 'love' ? (
           <LoveScreen
             levels={levels}
@@ -549,7 +650,7 @@ export function OnboardingV2Flow({ data, entry }: { data: FlowData; entry: FlowE
             onContinue={onContinue}
           />
         ) : screen === 'vibes' ? (
-          <VibesScreen picked={vibes} onToggle={(k) => setVibes((v) => toggleInList(v, k))} onContinue={onContinue} />
+          <VibesScreen picked={vibes} max={MAX_VIBES} onToggle={(k) => setVibes((v) => (v.includes(k) || v.length < MAX_VIBES ? toggleInList(v, k) : v))} onContinue={onContinue} />
         ) : screen === 'cards' ? (
           <CardsScreen card={tasteCard} done={tasteCount >= tasteTotal} index={tasteCount} total={tasteTotal} onAnswer={onTasteAnswer} onContinue={onContinue} />
         ) : showMapping ? (
@@ -557,9 +658,11 @@ export function OnboardingV2Flow({ data, entry }: { data: FlowData; entry: FlowE
             from={DNA_PREFERENCES_PERCENT}
             to={DNA_START_PERCENT}
             label="Mapping your Travel DNA"
-            lines={[`Cross-referencing ${data.destinations.length} destinations…`, 'Compiling your interest signature…']}
+            lines={['Applying your preferences and trip constraints to your Travel DNA…', 'Applying your preferences and trip constraints to your Travel DNA…']}
             duration={5600}
+            sort={{ popShare: 0.33 }}
             ready={!waitingForFits}
+            next={{ title: 'Answer a few more questions to unlock your full list of places' }}
             onDone={() => { setMapping(false); window.scrollTo({ top: 0 }); }}
           />
         ) : screen === 'results' && waitingForFits ? (

@@ -175,6 +175,15 @@ const WILDLIFE_FACTS: FactDef[] = [
   { key: 'drawSourceChecked', label: 'Source-checked', type: 'bool', group: 'draw', hint: 'Whether these entries were checked against a source.' },
 ];
 
+/** Safari folded into Wildlife (owner, 2 Dec 2026): its columns are kept on Wildlife for the 17 safari places. Five share a name with a Wildlife
+ *  column and get a "safari" prefix. safariScore is the old Safari peak score and feeds the Safari chip. */
+export const SAFARI_RENAMED: Record<string, string> = { density: 'safariDensity', closeUp: 'safariCloseUp', spectacle: 'safariSpectacle', draw: 'safariDraw', drawSourceChecked: 'safariSourceChecked' };
+const SAFARI_FACTS_MERGED: FactDef[] = [
+  { key: 'safariScore', label: 'Safari', type: 'rating', group: 'experience', hint: '0-10. The old Safari peak score, kept when Safari folded into Wildlife (2 Dec 2026). Feeds the Safari chip.' },
+  ...SAFARI_FACTS.map((f) => (SAFARI_RENAMED[f.key] ? { ...f, key: SAFARI_RENAMED[f.key], label: `Safari ${f.label.toLowerCase()}` } : f)),
+];
+WILDLIFE_FACTS.push(...SAFARI_FACTS_MERGED);
+
 const whaleCol = (key: string, label: string, hint: string): FactDef => ({ key, label, type: 'text', group: 'species', wide: true, animals: true, hint: `${hint} Format: Name (likelihood, months), for example "Humpback whale (likely, Jun–Sep)". Likelihood is guaranteed, likely, possible or unlikely for a boat trip of a few days at the best time of year. Give the months the animal is there, or "year-round". A place can list a few kinds in one cell.` });
 
 const WHALE_FACTS: FactDef[] = [
@@ -554,6 +563,17 @@ const CYCLING_ROAD_FACTS: FactDef[] = [
   tick('eBikeRental', 'E-bike rental', 'Tick when a visitor can rent an e-bike (a road or gravel e-bike, not only a city bike). Question 2 reads it.'),
   { key: 'touringSupport', label: 'Touring support', type: 'multi', group: 'practical', options: [{ value: 'guided', label: 'Guided tours with a support van' }, { value: 'luggage', label: 'Self-guided with luggage transfer' }, { value: 'selfSupported', label: 'Fully self-supported riding is practical (services every day)' }], hint: 'Which ways of touring are really available. Question 4 reads it.' },
   { key: 'signatureRides', label: 'Signature rides', type: 'text', group: 'experience', wide: true, hint: 'The two to four rides a trip is built around, with the kind of riding in brackets. Reading only; no question uses it.' },
+  // Added when Mountain Biking merged into Cycling (owner, 2 Dec 2026): the two old scores drive the Road riding and Mountain biking chips, and Mountain
+  // Biking's own columns came across with an "mtb" prefix where a name clashed (e-bike rental). The Mountain Biking evidence line is kept as mtbEvidence.
+  rate('roadRiding', 'Road riding', 'The old Road & Gravel Biking peak score, kept when the two cycling interests merged. Feeds the Road riding chip.'),
+  rate('mtbRiding', 'Mountain biking', 'The old Mountain Biking peak score, kept when the two cycling interests merged. Feeds the Mountain biking chip.'),
+  { key: 'trailGrades', label: 'Trail grades', type: 'multi', group: 'trails', options: [{ value: 'green', label: 'Green: easy' }, { value: 'intermediate', label: 'Intermediate: blue and red' }, { value: 'black', label: 'Black: advanced' }, { value: 'expert', label: 'Expert: big features' }], hint: 'Grades with at least 5 km of trail mapped (OpenStreetMap mtb:scale). The riding-level question (q5) and the technical answer of the trails question (q6) read it.' },
+  rate('easyFlowTrails', 'Easy flow trails', 'Kilometres of green trail mapped (from Mountain Biking): under 20 km gives 2, 20-50 gives 4, 50-150 gives 6, 150-400 gives 8, over 400 gives 10. The trails question (q6) reads it.'),
+  rate('liftServedParks', 'Lift-served bike parks', 'Lifts open to bikes (from Mountain Biking): none 0, 1 gives 4, 2-3 give 6, 4-6 give 8, 7-10 give 9, 11 or more 10; Crankworx hosts are 10. The trails question (q6) reads it.'),
+  rate('bikepackingRoutes', 'Bikepacking routes', 'Mountain-bike routes of 150 km or more (from Mountain Biking). Feeds the Multi-day touring chip and the self-supported answer of q4.'),
+  rate('mtbBikeRental', 'Mountain bike rental', 'Bike rental businesses in the area (from Mountain Biking\'s Bike rental). The shared rental question (q2) reads it.'),
+  rate('mtbEBikeRental', 'E-bike rental businesses', 'Rental businesses that list e-bikes (from Mountain Biking\'s E-bike rental rating). The shared rental question (q2) reads it.'),
+  { key: 'mtbEvidence', label: 'Mountain biking evidence', type: 'text', group: 'draw', wide: true, maxLength: 4000, hint: 'Mountain Biking\'s evidence line, kept when the interests merged.' },
   { key: 'drawSourceChecked', label: 'Source-checked', type: 'bool', group: 'draw', hint: 'Whether these entries were checked against a source.' },
 ];
 
@@ -927,6 +947,16 @@ const YOGA_RETREATS_FACTS: FactDef[] = [
   { key: 'drawSourceChecked', label: 'Source-checked', type: 'bool', group: 'draw', hint: 'Set only when the figures have been checked against their sources. The Evidence column is the working, not a check.' },
 ];
 
+/**
+ * Living Cultures & Crafts (key indigenousCultures; renamed and merged with Traditional Arts & Crafts on 30 Nov 2026). The craft columns come last, copied
+ * from Traditional Arts & Crafts; the merged interest asks only "Watch, or make?" of them (its question 4).
+ */
+const CRAFT_FACTS_MERGED: FactDef[] = TRADITIONAL_CRAFTS_FACTS.map((f) =>
+  f.key === 'courseLengths' ? { ...f, hint: (f.hint ?? '').replace('Question 1 reads it.', 'Question 4 reads it.') }
+  : f.key === 'craftSettings' || f.key === 'seriousPieces' ? { ...f, hint: (f.hint ?? '').replace(/Question \d reads it\./, 'No question reads it since the merge (30 Nov 2026).') }
+  : f,
+);
+
 const INDIGENOUS_FACTS: FactDef[] = [
   tick('indigenousLed', 'Indigenous-led tours', 'A tour business owned or governed by an Indigenous community, family or association (owner decision 28 Oct 2026), found on the operator\'s own page or a national Indigenous tourism directory (nativeamerica.travel, Indigenous Tourism Alberta and BC, Tourism NZ, Tourism Australia); operator, test and page in the Evidence column. Tours by non-Indigenous companies about Indigenous culture do not count, however good, and neither do tours that only employ Indigenous guides. Blank where none was verified. Researched by hand for 61 places in one session; many sources are travel pages, so confidence is stated for each. The Indigenous-led tours chip reads it.'),
   tick('communityHomestay', 'Homestays', 'A community-run homestay or village stay open to visitors, operator or community page in the Evidence column. Blank where none was verified. The Homestays chip reads it.'),
@@ -936,6 +966,7 @@ const INDIGENOUS_FACTS: FactDef[] = [
   { key: 'reachDistance', label: 'How far to reach', type: 'choice', group: 'practical', options: [{ value: 'near', label: 'Near a city (under 100 km)' }, { value: 'day', label: 'A day of travel (100 to 400 km)' }, { value: 'remote', label: 'Remote (over 400 km)' }], hint: 'Straight-line distance from the main community found to the nearest city of 100,000 or more (GeoNames), not travel time: islands and places with no 100,000-city nearby read as remote. Blank where no experience was verified. Question 3 reads it.' },
   { key: 'evidence', label: 'Evidence', type: 'text', group: 'draw', wide: true, maxLength: 4000, hint: 'One line per column: the operator, the test it passed, the page and a confidence. Researched by hand from directories and operator pages on 28 Oct 2026; listings change.' },
   { key: 'drawSourceChecked', label: 'Source-checked', type: 'bool', group: 'draw', hint: 'Set only when the figures have been checked against their sources. The Evidence column is the working, not a check.' },
+  ...CRAFT_FACTS_MERGED,
 ];
 
 const GEOLOGY_FACTS: FactDef[] = [

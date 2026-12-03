@@ -109,7 +109,7 @@ function LengthEffect({ length, adjust, names, inScope, home }: { length: TripLe
       <div className="tiers">
         <div className="tier"><i className="b-ok" /><span><b>{tiers.ok.length}</b> fit fine</span></div>
         <div className="tier"><i className="b-st" /><span><b>{tiers.stretch.length}</b> a stretch. Rank a little lower.{tiers.stretch.length ? ` e.g. ${examples(tiers.stretch)}` : ''}</span></div>
-        <div className="tier"><i className="b-far" /><span><b>{tiers.far.length}</b> mostly travel. Rank much lower.{tiers.far.length ? ` e.g. ${examples(tiers.far)}` : ''}</span></div>
+        <div className="tier"><i className="b-far" /><span><b>{tiers.far.length}</b> too far for this trip. Rank much lower.{tiers.far.length ? ` e.g. ${examples(tiers.far)}` : ''}</span></div>
       </div>
     </div>
   );

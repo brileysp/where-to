@@ -33,3 +33,49 @@ describe('interests from photo picks', () => {
     for (const v of VIBES) expect(v.interests.length).toBeGreaterThan(0);
   });
 });
+
+import { peakAfterVibes } from '@/lib/onboarding/vibes';
+
+describe('"Total quiet" nudges Crowds & prices (owner, 2 Dec 2026)', () => {
+  it('moves a setting still at its start one step toward off peak', () => {
+    expect(peakAfterVibes(2, 2, ['quiet'], false)).toEqual({ peak: 3, nudged: true });
+    expect(peakAfterVibes(2, 2, ['beach'], false)).toEqual({ peak: 2, nudged: false });
+  });
+  it('never overrides a step the traveler chose, and takes its step back when the photo is dropped', () => {
+    expect(peakAfterVibes(0, 2, ['quiet'], false)).toEqual({ peak: 0, nudged: false });
+    expect(peakAfterVibes(3, 2, ['beach'], true)).toEqual({ peak: 2, nudged: false });
+    expect(peakAfterVibes(3, 2, ['quiet'], true)).toEqual({ peak: 3, nudged: true });
+  });
+});
+
+import { photoWeights } from '@/lib/onboarding/vibe-interests';
+import { MAX_VIBES, VIBES as ALL_VIBES, vibeBandsAfterVibes } from '@/lib/onboarding/vibes';
+
+describe('photo picks after the audit (owner, 2 Dec 2026)', () => {
+  const like = (ks: string[]) => Object.fromEntries(ks.map((k) => [k, 'like']));
+  const pull = (w: Record<string, number>, ks: string[]) => ks.reduce((s, k) => s + (w[k] / 5) ** 2, 0);
+  it('allows up to four photos', () => expect(MAX_VIBES).toBe(4));
+  it('gives every photo the same pull, whatever its list length or tap order', () => {
+    // Nights (2 interests) + lunches (3 interests): before, lunches had 3 of 5 equal weights.
+    const w = photoWeights(['night', 'food'], like(['nightlife', 'streetFood', 'festivals', 'fineDining', 'wineSpirits']), 5)!;
+    expect(pull(w, ['nightlife', 'festivals'])).toBeCloseTo(pull(w, ['streetFood', 'fineDining', 'wineSpirits']), 2);
+    expect(Math.max(...Object.values(w))).toBe(5);
+    expect(Math.min(...Object.values(w))).toBeGreaterThan(3); // above the ranking's floor, so nothing is dropped
+  });
+  it('keeps one photo at Like for all its interests', () => {
+    expect(photoWeights(['beach'], like(['beachesSwimming', 'sunbathing']), 5)).toEqual({ beachesSwimming: 5, sunbathing: 5 });
+  });
+  it('steps aside when the traveler set the interests themselves', () => {
+    expect(photoWeights(['beach'], { beachesSwimming: 'top', sunbathing: 'like' }, 5)).toBeNull();
+    expect(photoWeights(['beach'], like(['beachesSwimming', 'golf']), 5)).toBeNull();
+  });
+  it('"Wild animals up close" is Wildlife only, since Safari folded into it (2 Dec 2026)', () => {
+    expect(ALL_VIBES.find((v) => v.key === 'wild')!.interests).toEqual(['wildlifeViewing']);
+  });
+  it('"Total quiet" keeps only Secluded & Quiet, unless the traveler narrowed Social Vibe', () => {
+    const all = ['secluded', 'easygoing', 'lively', 'highenergy'];
+    expect(vibeBandsAfterVibes(all, all, ['quiet'], false)).toEqual({ bands: ['secluded'], narrowed: true });
+    expect(vibeBandsAfterVibes(['lively'], all, ['quiet'], false)).toEqual({ bands: ['lively'], narrowed: false });
+    expect(vibeBandsAfterVibes(['secluded'], all, ['beach'], true)).toEqual({ bands: all, narrowed: false });
+  });
+});

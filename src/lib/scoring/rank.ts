@@ -832,6 +832,8 @@ export interface PlaceAdjust {
   bandKeep?: number;
   /** A trip over more than one month: the list scores the search month as the day-weighted average of these (0 = January). */
   shares?: ReadonlyArray<{ month: number; days: number }>;
+  /** Plain reasons the trip itself lowered this place, shown on the place page ("Far for a long weekend"). Owner, 2 Dec 2026. */
+  tripReasons?: string[];
 }
 
 /**

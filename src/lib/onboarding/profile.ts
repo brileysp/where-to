@@ -158,6 +158,8 @@ export function fromTravelProfile(p: TravelProfile, cards: DnaCard[]): FlowChoic
 }
 
 const LEVEL_IDS: InterestLevelId[] = ['cur', 'like', 'love', 'top'];
+/** Interests merged into another: Mountain Biking into Cycling, Safari into Wildlife Viewing (owner, 2 Dec 2026). */
+const FOLDED_INTO: Record<string, string> = { mountainBiking: 'cyclingRoad', safari: 'wildlifeViewing' };
 const SWIPES: SwipeType[] = ['no', 'yes', 'love'];
 const isRecord = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v);
 const strings = (v: unknown, allowed?: Set<string>): string[] => (Array.isArray(v) ? [...new Set(v.filter((x): x is string => typeof x === 'string' && x.length < 80 && (!allowed || allowed.has(x))))] : []);
@@ -167,7 +169,13 @@ export function parseTravelProfile(raw: unknown): TravelProfile | null {
   if (!isRecord(raw) || raw.v !== 1) return null;
   const interestKeys = new Set(pickerInterests().map((i) => i.key));
   const levels: Levels = {};
-  if (isRecord(raw.levels)) for (const [k, l] of Object.entries(raw.levels)) if (interestKeys.has(k) && LEVEL_IDS.includes(l as InterestLevelId)) levels[k] = l as InterestLevelId;
+  if (isRecord(raw.levels)) for (const [k0, l] of Object.entries(raw.levels)) {
+    // A pick saved under an interest that was folded into another carries over to it, keeping the higher level (2 Dec 2026).
+    const k = FOLDED_INTO[k0] ?? k0;
+    if (!interestKeys.has(k) || !LEVEL_IDS.includes(l as InterestLevelId)) continue;
+    const lv = l as InterestLevelId;
+    if (!levels[k] || LEVEL_IDS.indexOf(lv) > LEVEL_IDS.indexOf(levels[k])) levels[k] = lv;
+  }
   // No more Top interests than allowed: extras fall back to Love.
   let tops = 0;
   for (const k of Object.keys(levels)) {

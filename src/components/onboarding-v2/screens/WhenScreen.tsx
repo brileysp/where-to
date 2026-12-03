@@ -18,7 +18,7 @@ export function WhenScreen({ month, week, length, loc, windowMode, onMonth, onWe
     <>
       <div className="ob2-scr">
         <h2>When are you going?</h2>
-        <p className="ob2-sub">{windowMode ? 'Pick the month and how long, then the week you start.' : 'Just pick a month.'}</p>
+        {windowMode && <p className="ob2-sub">Pick the month and how long, then the week you start.</p>}
         <div className="ob2-card2">
           <h3>When?</h3>
           <div className="ob2-mgrid">
@@ -30,19 +30,19 @@ export function WhenScreen({ month, week, length, loc, windowMode, onMonth, onWe
           </div>
         </div>
         <div className="ob2-card2">
-          <h3>How long?</h3>
-          <p className="ob2-sub small">Optional. Places far from home rank lower when the flights would eat most of a short trip.</p>
+          {/* "Optional" as a pill beside the heading, easier to see than the start of the sentence (owner, 30 Nov 2026). */}
+          <h3 className="ob2-hopt">How long? <span className="ob2-opt">Optional</span></h3>
+          <p className="ob2-sub small">Places far from home rank lower when the flights would eat most of a short trip.</p>
           <LengthPicker value={length} onChange={onLength} variant="ob2" />
           <div className="ob2-flyfrom">
-            <h4>Flying from</h4>
-            <p className="ob2-sub small">So we can tell which places are a long flight for the time you have. Optional.</p>
+            <h4 className="ob2-hopt">Flying from <span className="ob2-opt">Optional</span></h4>
+            <p className="ob2-sub small">So we can tell which places are a long flight for the time you have.</p>
             <HomeLocation {...loc} />
           </div>
         </div>
         {month != null && windowMode && (
           <div className="ob2-card2">
             <h3>Which week do you start?</h3>
-            <p className="ob2-sub small">Week 1 is the 1st to the 7th, week 2 the 8th to the 14th, week 3 the 15th to the 21st, week 4 the 22nd to the end.</p>
             <div className="ob2-otp">
               {WEEKS.map((w, j) => (
                 <button key={w} type="button" className={`ob2-opill ${week === j ? 'on' : ''}`} aria-pressed={week === j} onClick={() => onWeek(j)}>

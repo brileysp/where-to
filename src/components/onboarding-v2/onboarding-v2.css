@@ -79,14 +79,14 @@
 .ob2-gtabs { display: flex; gap: 7px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; mask-image: linear-gradient(90deg, #000 90%, transparent); -webkit-mask-image: linear-gradient(90deg, #000 90%, transparent); padding-right: 14px; }
 .ob2-gtabs::-webkit-scrollbar { display: none; }
 .ob2-gt { flex: none; display: flex; align-items: center; gap: 6px; background: var(--bg-card); border: 1.5px solid var(--border); border-radius: 99px; padding: 7px 12px; font-size: 13px; white-space: nowrap; }
-.ob2-gt.on { border-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+.ob2-gt.on { border-color: var(--accent); background: var(--accent-soft); -webkit-text-stroke: 0.45px currentColor; }
 .ob2-gt.col { padding: 7px 10px; gap: 5px; }
 .ob2-gt .gi { font-size: 15px; }
 .ob2-gt i { font-style: normal; background: var(--accent); color: var(--ob-on-accent); border-radius: 99px; font-size: 12.5px; font-weight: 700; min-width: 18px; height: 18px; display: grid; place-items: center; padding: 0 5px; }
 .ob2-gname { font-size: 19px; font-weight: 800; letter-spacing: -0.01em; margin-top: 2px; }
 .ob2-ig { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 58px; gap: 8px; }
 .ob2-ib { display: flex; gap: 8px; align-items: center; background: var(--bg-card); border: 1.5px solid var(--border); border-radius: 12px; height: 58px; padding: 0 12px; text-align: left; font-size: 14px; overflow: hidden; }
-.ob2-ib.on { border-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+.ob2-ib.on { border-color: var(--accent); background: var(--accent-soft); -webkit-text-stroke: 0.45px currentColor; }
 .ob2-ib .ie { flex: none; font-size: 18px; width: 24px; text-align: center; }
 .ob2-ib .lb { flex: 1; min-width: 0; line-height: 1.2; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .ob2-btn.contg { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 8px; padding: 15px 18px; font-size: 15.5px; color: var(--accent); background: var(--accent-soft); border: 1.5px solid var(--accent); box-shadow: 0 2px 8px color-mix(in srgb, var(--accent) 22%, transparent); }
@@ -94,7 +94,7 @@
 .ob2-tray { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px; color: var(--text-dim); }
 .ob2-tray b { color: var(--text); }
 .ob2-tray span { letter-spacing: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.ob2-rows { display: flex; flex-direction: column; gap: 8px; }
+.ob2-rows { display: flex; flex-direction: column; gap: 8px; overflow-anchor: none; } /* no browser scroll anchoring: RankScreen scrolls to a starred row itself */
 .ob2-rk { display: flex; flex-direction: column; align-items: stretch; background: var(--bg-card); border: 1.5px solid var(--border); border-radius: 12px; overflow: hidden; }
 .ob2-rk.on { border-color: var(--accent); background: var(--accent-soft); }
 .ob2-rk.top { min-height: 104px; }
@@ -149,14 +149,14 @@
 .crh .t b { display: block; font-size: 13.5px; line-height: 1.2; }
 .crh .t small { display: block; color: var(--text-faint); font-size: 13px; line-height: 1.25; }
 .crh .sumchip { flex: 0 1 46%; max-width: 46%; font-size: 13px; line-height: 1.2; color: var(--text-dim); background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 99px; padding: 4px 10px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.crh .sumchip.on { color: var(--accent); background: var(--accent-soft); border-color: var(--accent); font-weight: 600; }
+.crh .sumchip.on { color: var(--accent); background: var(--accent-soft); border-color: var(--accent); -webkit-text-stroke: 0.45px currentColor; }
 .crh i { font-style: normal; color: var(--text-faint); font-size: 13px; }
 .crb { display: flex; flex-direction: column; gap: 8px; padding: 2px 12px 12px; border-top: 1px solid var(--border); padding-top: 10px; }
 .ced { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
 .ced .row { display: flex; justify-content: space-between; align-items: center; }
 .ob2-seg2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: var(--bg-card); border-radius: 10px; padding: 3px; }
 .ob2-seg2 button { background: none; border: none; border-radius: 8px; padding: 7px 4px; font-size: 13px; color: var(--text-dim); line-height: 1.2; }
-.ob2-seg2 button.on { background: var(--accent); color: var(--ob-on-accent); font-weight: 700; }
+.ob2-seg2 button.on { background: var(--accent); color: var(--ob-on-accent); -webkit-text-stroke: 0.45px currentColor; }
 .ob2-chip.pk { font-size: 13.5px; padding: 5px 10px; }
 .ob2-chip.pk i { font-style: normal; opacity: 0.7; margin-left: 2px; }
 .ob2-hp { display: flex; flex-direction: column; gap: 6px; }
@@ -313,7 +313,7 @@
 .lq-rd.sq { border-radius: 4px; }
 .lq-row.sel .lq-rd { border-color: var(--accent); background: var(--accent); }
 .lq-row.sel .lq-rd::after { content: ''; position: absolute; left: 4.2px; top: 1.2px; width: 3.6px; height: 7px; border: solid var(--ob-on-accent); border-width: 0 2px 2px 0; transform: rotate(45deg); }
-.lq-row.sel { font-weight: 600; }
+.lq-row.sel { -webkit-text-stroke: 0.45px currentColor; }
 .lq-foot { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 8px; min-height: 20px; margin-top: auto; padding-top: 6px; font-size: 13px; color: var(--text-faint); }
 .lq-foot .fm { text-align: center; font-size: 13px; color: var(--text-faint); line-height: 1.2; }
 .lq-foot .fr { display: flex; gap: 12px; justify-content: flex-end; }
@@ -330,7 +330,7 @@
 .lq-pills { display: flex; flex-wrap: wrap; gap: 5px; }
 .lq-pill { text-align: left; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 999px; padding: 4px 10px; font-size: 13.5px; line-height: 1.25; }
 .lq-pill:hover { border-color: var(--accent); }
-.lq-pill.sel { border-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+.lq-pill.sel { border-color: var(--accent); background: var(--accent-soft); -webkit-text-stroke: 0.45px currentColor; }
 .lq-pill.have { cursor: default; opacity: 0.85; background: var(--lq-sunken); }
 .lq-pill.have.top { border-color: var(--accent); }
 .lq-lh { display: flex; align-items: baseline; justify-content: space-between; padding: 2px 2px 0; }
@@ -446,7 +446,9 @@
 .lq-tripname { display: flex; align-items: center; gap: 6px; min-width: 0; flex: 1; }
 .lq-tnbtn { display: flex; align-items: center; gap: 6px; background: none; border: 0; padding: 2px 0; min-width: 0; flex: 1; text-align: left; color: var(--text); }
 .lq-tnbtn b { font-size: 15px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
-.lq-tnbtn svg { width: 12px; height: 12px; flex: none; color: var(--text-faint); }
+.lq-tnl1 { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.lq-tnedit { flex: none; width: 21px; height: 21px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: var(--accent-soft); color: var(--accent); }
+.lq-tnedit svg { width: 12px; height: 12px; }
 .lq-tname-b { font-size: 15px; }
 .lq-tname-h { margin: 0; font-size: 19px; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .lq-pen { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--border); background: var(--bg-card); display: inline-flex; align-items: center; justify-content: center; flex: none; color: var(--text-dim); padding: 0; }
@@ -538,7 +540,7 @@ html:has(.ob2), body:has(.ob2) { overflow-x: clip; }
 
 /* The emoji line above the Done button: emojis only, as many as fit. */
 
-/* Place-type pills: the same size on or off; only the colour changes. */
+/* Soft selected pills (place types; Budget, Climate and Who’s going on the Basics page to match, owner 30 Nov 2026): the same size on or off; only the colour changes. */
 .ob2-opill.soft.on { background: var(--accent-soft); border-color: var(--accent); color: var(--text); }
 
 /* Selected pills look heavier without growing: the extra weight is drawn as a thin outline on the letters, so the width of the pill never changes. */
@@ -603,7 +605,7 @@ html:has(.ob2), body:has(.ob2) { overflow-x: clip; }
 .ob2-mgrid .ob2-opill { border-radius: 12px; padding: 12px 0; text-align: center; font-size: 14px; }
 .ob2-lseg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; background: color-mix(in srgb, var(--text) 9%, transparent); border-radius: 14px; padding: 3px; }
 .ob2-lsb { border: none; background: none; color: var(--text); border-radius: 11px; padding: 10px 2px; font-size: 13px; line-height: 1.15; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 52px; text-align: center; }
-.ob2-lsb.on { background: var(--bg-card); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18); font-weight: 700; -webkit-text-stroke: 0.4px currentColor; }
+.ob2-lsb.on { background: var(--bg-card); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18); -webkit-text-stroke: 0.4px currentColor; }
 .ob2-lsb .lq-tpsub { display: block; font-size: 12.5px; opacity: 0.7; margin-top: 2px; -webkit-text-stroke: 0; font-weight: 400; }
 
 /* 22 Nov 2026 (owner picks from the screens review): photo picks, taste cards, Travel DNA page, welcome back, trip sheet. */
@@ -644,15 +646,15 @@ html:has(.ob2), body:has(.ob2) { overflow-x: clip; }
 .lq-switch { display: flex; gap: 7px; flex-wrap: nowrap; overflow-x: auto; padding: 2px 0 10px; scrollbar-width: none; flex: none; }
 .lq-switch::-webkit-scrollbar { display: none; }
 .lq-swchip { flex: none; border: 1.5px solid var(--border); background: var(--bg-card); color: var(--text); border-radius: 99px; padding: 6px 12px; font-size: 13px; max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.lq-swchip.on { border-color: var(--accent); background: var(--accent-soft); font-weight: 700; }
+.lq-swchip.on { border-color: var(--accent); background: var(--accent-soft); -webkit-text-stroke: 0.45px currentColor; }
 .lq-swchip.add { color: var(--text-dim); border-style: dashed; }
 .lq-resetrow { display: flex; justify-content: center; gap: 18px; }
 
 /* 23 Nov 2026 (owner picks): The basics as quiet summary rows. */
 .ob2-sr { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 2px 14px 4px; margin-bottom: 11px; }
 .ob2-sr .srh { display: flex; align-items: center; gap: 8px; width: 100%; background: none; border: none; padding: 12px 0; text-align: left; color: var(--text); }
-.ob2-sr .srh b { flex: 1; font-size: 14.5px; }
-.ob2-sr .srh .sv { color: var(--text-dim); font-size: 14px; max-width: 55%; text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ob2-sr .srh b { flex: 1 1 auto; min-width: 0; font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ob2-sr .srh .sv { flex: 0 1 auto; color: var(--text-dim); font-size: 14px; max-width: 45%; text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ob2-sr .srh .sv.set { color: var(--accent); font-weight: 700; }
 .ob2-sr .srh i { color: var(--text-faint); font-style: normal; flex: none; }
 .ob2-sr .srb { padding: 0 0 12px; }
@@ -666,3 +668,100 @@ html:has(.ob2), body:has(.ob2) { overflow-x: clip; }
 .ob2-flyfrom h4 { margin: 0 0 2px; font-size: 14.5px; }
 
 .lq-mkdef { display: block; margin-top: 8px; font-size: 13.5px; color: var(--accent); }
+
+/* The quiz's Continue (owner, 29 Nov 2026: a tap picks, Continue moves on). Greyed until something is picked. */
+.lq-link.lq-next { font-size: 14px; padding: 4px 10px; border-radius: 999px; background: var(--accent); color: var(--ob-on-accent); }
+.lq-link.lq-next:disabled { background: none; color: var(--text-faint); padding: 4px 0; }
+
+/* The "Next up" pause after the first globe moment (owner, 29 Nov 2026). Takes no space until it shows, then fades in under the meter. */
+.gm-next { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 300px; max-width: 100%; max-height: 0; overflow: hidden; opacity: 0; transform: translateY(8px); transition: opacity 0.4s, transform 0.4s, max-height 0.4s; }
+.gm-next.on { max-height: 240px; opacity: 1; transform: none; margin-top: 6px; }
+.gm-next small { font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+.gm-next b { font-size: 18px; color: var(--text); }
+.gm-next .ob2-btn { color: var(--text); } /* same ink as the other big buttons */
+.gm-next span { font-size: 14px; color: var(--text-dim); line-height: 1.35; }
+.gm-next .ob2-btn { margin-top: 12px; }
+.gm-status:has(.gm-one) { height: auto; width: 300px; }
+.gm-status .gm-one { position: static; display: block; opacity: 1; animation: none; line-height: 1.35; }
+
+/* A pull-down on a phone must not refresh the page in the middle of onboarding (owner, 29 Nov 2026). */
+html:has(.ob2), body:has(.ob2) { overscroll-behavior-y: none; }
+
+/* "Optional" pill beside a heading (owner, 30 Nov 2026). */
+.ob2-hopt { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.ob2-opt { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 2px 8px; line-height: 1.5; }
+
+/* The page before the interests (owner, 30 Nov 2026), styled like the globe moments. */
+.ob2-intro { align-items: center; text-align: center; gap: 14px; }
+.ob2-intro-cv { display: block; width: 100%; max-width: 400px; height: 250px; margin: 0 auto -10px; }
+/* On a phone the globe gives way so "First up" is on screen without scrolling (owner, 2 Dec 2026): it takes whatever height the text leaves, between 90 and 250 px. */
+@media (max-height: 860px) {
+  .ob2-intro { gap: 10px; padding-top: 0; }
+  .ob2-intro-cv { margin-bottom: -6px; } /* height set from the real space left, in IntroScreen */
+  .ob2-intro .ob2-steps { gap: 10px; }
+  .ob2-intro .ob2-steps li { font-size: 14px; line-height: 1.35; }
+  .ob2-intro .ob2-steps li b { font-size: 15.5px; }
+  .ob2-intro .ob2-firstup { margin-top: 2px; }
+  .ob2-intro .ob2-firstup b { font-size: 17.5px; }
+}
+.ob2-intro-label { font-size: 12.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); }
+.ob2-steps { list-style: none; counter-reset: s; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 14px; text-align: left; width: 100%; }
+.ob2-steps li { counter-increment: s; display: grid; grid-template-columns: 28px minmax(0, 1fr); column-gap: 12px; font-size: 14.5px; color: var(--text-dim); line-height: 1.4; }
+.ob2-steps li::before { content: counter(s); grid-row: span 2; width: 28px; height: 28px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-weight: 800; display: grid; place-items: center; font-size: 13.5px; }
+.ob2-steps li b { color: var(--text); font-size: 16px; }
+.ob2-firstup { display: flex; flex-direction: column; gap: 4px; align-items: center; margin-top: 6px; }
+.ob2-firstup small { font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+.ob2-firstup b { font-size: 19px; line-height: 1.25; color: var(--text); text-wrap: balance; }
+
+/* Quiz box buttons (owner, 2 Dec 2026): the effect line is gone; Skip and Continue are full-size buttons. */
+.lq-foot:has(.lq-btn) { grid-template-columns: auto 1fr; padding-top: 10px; }
+.lq-foot .fr:has(.lq-btn) { gap: 8px; }
+.ob2 .lq-btn { min-height: 42px; min-width: 96px; padding: 0 18px; border-radius: 12px; border: 1.5px solid var(--accent); background: var(--accent); color: var(--ob-on-accent); font-size: 15px; font-weight: 700; cursor: pointer; }
+.ob2 .lq-btn.ghost { background: var(--bg-card); color: var(--text); border-color: var(--border); }
+.ob2 .lq-btn:disabled { background: var(--bg-card); color: var(--text-faint); border-color: var(--border); cursor: default; }
+
+/* "What do you love to do?": Skip made small and quiet so people do not reach for it (owner, 2 Dec 2026). */
+.ob2 .ob2-lovehd .skip { font-size: 12px; font-weight: 500; color: var(--text-faint); opacity: .75; }
+/* "How long?" number-first tiles (owner, 2 Dec 2026, Option 2): even row like the month grid, chosen one named underneath. */
+.ob2 .ob2-lnum { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.ob2 .ob2-lnt { border: 1.5px solid var(--border); background: var(--bg-card); color: var(--text); border-radius: 12px; padding: 10px 2px 8px; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.ob2 .ob2-lnt b { font-size: 22px; line-height: 1; font-weight: 700; }
+.ob2 .ob2-lnt small { font-size: 11.5px; color: var(--text-faint); }
+.ob2 .ob2-lnt.on { border-color: var(--accent); background: var(--accent-soft); }
+.ob2 .ob2-lnt.on b { color: var(--accent); }
+.ob2 .ob2-lcap { font-size: 12px; color: var(--text-faint); text-align: center; margin: 6px 0 0; min-height: 1.2em; }
+/* Step marker in the back-arrow row, replacing the progress bar (owner, 2 Dec 2026, compact Option A). */
+.ob2 .ob2-back-space { width: 28px; flex: none; }
+.ob2 .ob2-chap { flex: 1; display: flex; align-items: center; justify-content: center; gap: 0; font-size: 12px; font-weight: 600; color: var(--text-faint); white-space: nowrap; min-width: 0; }
+.ob2 .ob2-chap-part { display: inline-flex; align-items: center; }
+.ob2 .ob2-chap-sep { width: 16px; height: 1.5px; margin: 0 8px; background: var(--border); }
+.ob2 .ob2-chap-ch { display: inline-flex; align-items: center; gap: 5px; }
+.ob2 .ob2-chap-ch b { width: 17px; height: 17px; border-radius: 50%; display: inline-grid; place-items: center; font-size: 10px; border: 1.5px solid var(--border); color: var(--text-faint); }
+.ob2 .ob2-chap-ch.on { color: var(--accent); }
+.ob2 .ob2-chap-ch.on b { background: var(--accent); border-color: var(--accent); color: var(--ob-on-accent, #fff); }
+.ob2 .ob2-chap-ch.done { color: #4c8a5a; }
+.ob2 .ob2-chap-ch.done b { background: #4c8a5a; border-color: #4c8a5a; color: #fff; }
+.ob2 .ob2-chap-dots { display: inline-flex; gap: 3px; margin-left: 1px; }
+.ob2 .ob2-chap-dots i { width: 5px; height: 5px; border-radius: 50%; background: var(--border); }
+.ob2 .ob2-chap-ch.on .ob2-chap-dots i.d { background: var(--accent); }
+.ob2 .ob2-chap-ch.done .ob2-chap-dots i { background: #4c8a5a; }
+.ob2 .ob2-vt.full { opacity: .45; }
+/* Intro page: "First up" and Continue fade in when the count ends, like the "Next up" card on every animation screen (owner, 2 Dec 2026). */
+.ob2 .ob2-intro .ob2-firstup, .ob2 .ob2-after { opacity: 0; transform: translateY(8px); transition: opacity 0.4s, transform 0.4s; }
+.ob2 .ob2-intro .ob2-firstup.on, .ob2 .ob2-after.on { opacity: 1; transform: none; }
+/* The blurred list before it unlocks (owner, 2 Dec 2026, "Results reveal" #1): the real cards, same size, blurred whole (edges too), shuffling a little. */
+.ob2 .bp { position: relative; }
+.ob2 .bp .bp-card { position: absolute; left: 0; right: 0; top: 0; margin: 0; filter: blur(6px); pointer-events: none; user-select: none; transition: transform 0.6s cubic-bezier(0.3, 1.2, 0.4, 1), filter 0.9s ease; }
+/* At the unlock the blurred cards fade away (still blurred), leaving a blank list for the real cards to rise into. */
+.ob2 .bp.clear .bp-card { opacity: 0; transition: opacity 0.5s ease; }
+.ob2 .bp .bp-bm { display: inline-block; }
+.ob2 .bp-pill { position: absolute; left: 50%; top: 150px; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 99px; background: var(--bg-card); border: 1.5px solid var(--border); color: var(--text); font-size: 14px; font-weight: 700; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12); white-space: nowrap; z-index: 2; }
+.ob2 .bp-pill small { font-weight: 500; color: var(--text-dim); font-size: 12.5px; }
+@media (prefers-reduced-motion: reduce) { .ob2 .bp .bp-card { transition: filter 0.9s ease; } }
+/* Interest picker breathing room (owner, 2 Dec 2026: the last row sat against the footer on a phone): shorter tiles and less space in the header. */
+.ob2 .ob2-ig { grid-auto-rows: 52px; gap: 8px; }
+.ob2 .ob2-ib { height: 52px; padding: 0 11px; }
+.ob2 .ob2-lovescr { gap: 10px; }
+.ob2 .ob2-pick { margin: -2px 0 -6px; font-size: 13.5px; }
+.ob2 .ob2-gname { font-size: 21px; margin-top: 0; }
+.ob2 .ob2-foot.ob2-float .fl-card { padding: 8px 10px; gap: 6px; }

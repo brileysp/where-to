@@ -9,9 +9,9 @@ export const SETTING_TAGS = [
   { slug: 'island', label: 'Island', emoji: '🏝️', blurb: 'An island or archipelago.' },
   { slug: 'beach-coast', label: 'Beach & coast', emoji: '🏖️', blurb: 'Beaches, coastline and seaside.' },
   { slug: 'mountains', label: 'Mountains', emoji: '🏔️', blurb: 'Peaks, alpine valleys and volcanoes.' },
-  { slug: 'desert', label: 'Desert', emoji: '🏜️', blurb: 'Arid landscapes, dunes, canyons and red rock.' },
-  { slug: 'jungle-forest', label: 'Jungle & forest', emoji: '🌴', blurb: 'Rainforest, jungle and woodland.' },
-  { slug: 'savanna-wetlands', label: 'Savanna & wetlands', emoji: '🦁', blurb: 'Open grassland, plains, deltas and marsh.' },
+  { slug: 'desert', label: 'Desert', emoji: '🌵', blurb: 'Arid landscapes, dunes, canyons and red rock.' },
+  { slug: 'jungle-forest', label: 'Jungle & forest', emoji: '🌿', blurb: 'Rainforest, jungle and woodland.' },
+  { slug: 'savanna-wetlands', label: 'Savanna & wetlands', emoji: '🌾', blurb: 'Open grassland, plains, deltas and marsh.' },
   { slug: 'polar-ice', label: 'Polar & ice', emoji: '🧊', blurb: 'Glaciers, tundra and the polar regions.' },
 ] as const;
 

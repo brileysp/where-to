@@ -76,6 +76,10 @@ export const QUESTION_FIT_RULES: Record<string, QuestionFitRule> = {
   'wildlifeViewing.q1': R(has('howWatch', 'vehicle'), has('howWatch', 'onFoot'), has('howWatch', 'boat'), has('howWatch', 'hide'), has('howWatch', 'water')),
   'wildlifeViewing.q2': R(atLeast(4, 'density'), null, null),
   'wildlifeViewing.q3': R(atLeast(6, 'spectacle'), null, atLeast(6, 'closeUp')),
+  // Safari folded in (owner, 2 Dec 2026): its three questions, opened by the Safari chip, read the safari columns copied onto Wildlife.
+  'wildlifeViewing.q4': R(atLeast(8, 'leopard'), atLeast(8, 'lion'), atLeast(8, 'cheetah'), atLeast(8, 'elephant'), atLeast(8, 'rhino'), atLeast(5, 'wildDog'), atLeast(8, 'tiger')),
+  'wildlifeViewing.q5': R(within('crowding', CROWDING, 'low'), within('crowding', CROWDING, 'medium'), null),
+  'wildlifeViewing.q6': R(has('access', 'road', 'mixed'), null, null),
 
   // ---- Diving ----
   'diving.q1': R(atLeast(5, 'snorkelingRating'), within('certification', CERTIFICATION, 'openWater'), within('certification', CERTIFICATION, 'advanced'), null),
@@ -143,9 +147,12 @@ export const QUESTION_FIT_RULES: Record<string, QuestionFitRule> = {
 
   // ---- Cycling - Road & Gravel ---- (24 Oct 2026; traffic reads the quiet scenic rating, owner approved 23 Oct)
   'cyclingRoad.q1': R(has('rideLevels', 'easy'), has('rideLevels', 'moderate'), has('rideLevels', 'strong'), has('rideLevels', 'racer')),
-  'cyclingRoad.q2': R(within('roadBikeRental', GEAR_RENTAL, 'some'), null, has('eBikeRental', 'true')),
+  // Cycling (Road & Gravel and Mountain Biking merged, owner 2 Dec 2026). q2 is the one shared rental question, opened by every chip.
+  'cyclingRoad.q2': R(within('roadBikeRental', GEAR_RENTAL, 'some'), atLeast(4, 'mtbBikeRental'), any(kHas('eBikeRental', 'true'), kAtLeast(3, 'mtbEBikeRental')), null),
   'cyclingRoad.q3': R(atLeast(7, 'quietScenic'), atLeast(4, 'quietScenic'), null),
-  'cyclingRoad.q4': R(has('touringSupport', 'guided'), has('touringSupport', 'luggage'), has('touringSupport', 'selfSupported')),
+  'cyclingRoad.q4': R(has('touringSupport', 'guided'), has('touringSupport', 'luggage'), any(kHas('touringSupport', 'selfSupported'), kAtLeast(7, 'bikepackingRoutes'))),
+  'cyclingRoad.q5': R(has('trailGrades', 'green'), has('trailGrades', 'intermediate'), has('trailGrades', 'black'), has('trailGrades', 'expert')),
+  'cyclingRoad.q6': R(atLeast(6, 'easyFlowTrails'), has('trailGrades', 'black', 'expert'), atLeast(4, 'liftServedParks')),
 
   // ---- History & Archaeology ---- (25 Oct 2026; plan approved 25 Oct: sites in place read the best of the four site ratings)
   'historyArchaeology.q1': R(null, has('interpretation', 'audio'), has('interpretation', 'local'), has('interpretation', 'expert')),
@@ -248,7 +255,11 @@ export const QUESTION_FIT_RULES: Record<string, QuestionFitRule> = {
   // ---- Indigenous Cultures ---- (28 Oct 2026; q1 and q2 read hand-researched lists, a blank list asks nothing; q3 reads the straight-line distance choice)
   'indigenousCultures.q1': R(has('exchangeDepth', 'watch', 'conversation', 'living'), has('exchangeDepth', 'conversation', 'living'), has('exchangeDepth', 'living')),
   'indigenousCultures.q2': R(has('stayStandard', 'hotel'), has('stayStandard', 'hotel', 'guesthouse'), has('stayStandard', 'hotel', 'guesthouse', 'rustic')),
+  // Moved from Traditional Arts & Crafts when the two merged (30 Nov 2026): "Watch, or make?", reading the craft facts now kept with this interest.
+  'indigenousCultures.q4': R(null, all(kHas('craftWorkshops', 'true'), kHas('courseLengths', 'short', 'multiDay', 'apprenticeship')), all(kHas('craftWorkshops', 'true'), kHas('courseLengths', 'multiDay', 'apprenticeship')), all(kHas('craftWorkshops', 'true'), kHas('courseLengths', 'apprenticeship'))),
   'indigenousCultures.q3': R(within('reachDistance', REACH, 'near'), within('reachDistance', REACH, 'day'), within('reachDistance', REACH, 'remote')),
+  // Moved from Traditional Arts & Crafts with the Craft markets chip (owner, 2 Dec 2026): "Will you buy to take home?", the same rule as before.
+  'indigenousCultures.q5': R(null, null, atLeast(6, 'seriousPieces')),
   // ---- Yoga Retreats ---- (28 Oct 2026; every list column is hand-researched, a blank list is unknown and asks nothing)
   'yogaRetreats.q1': R(has('practiceLevels', 'beginner'), has('practiceLevels', 'regular'), has('practiceLevels', 'teacher')),
   'yogaRetreats.q2': R(has('retreatStructure', 'full'), has('retreatStructure', 'balanced'), has('retreatStructure', 'free')),
@@ -281,6 +292,9 @@ export const PROPOSED_MISS_MESSAGES: Record<string, string> = {
   'wildlifeViewing.q1': 'Not the way you like to watch',
   'wildlifeViewing.q2': 'Less abundant',
   'wildlifeViewing.q3': 'Not the style of encounter you like',
+  'wildlifeViewing.q4': 'Less likely to see your animal',
+  'wildlifeViewing.q5': 'More vehicles around',
+  'wildlifeViewing.q6': 'Different way into camp',
   'diving.q1': 'Needs more certification',
   'diving.q2': 'Stronger current',
   'diving.q3': 'Colder water',
@@ -325,6 +339,8 @@ export const PROPOSED_MISS_MESSAGES: Record<string, string> = {
   'cyclingRoad.q2': 'Hard to rent the bike you want',
   'cyclingRoad.q3': 'Busier roads than you want',
   'cyclingRoad.q4': 'Not the support you want',
+  'cyclingRoad.q5': 'Not suited to your level',
+  'cyclingRoad.q6': 'Not the trails you want',
   'historyArchaeology.q1': 'Not explained the way you want',
   'historyArchaeology.q2': 'Not the kind of history you want',
   'historyArchaeology.q3': 'Rougher ground than you want',
@@ -399,6 +415,8 @@ export const PROPOSED_MISS_MESSAGES: Record<string, string> = {
   'indigenousCultures.q1': 'Not the exchange you want',
   'indigenousCultures.q2': 'Not the stay you want',
   'indigenousCultures.q3': 'Further than you want to go',
+  'indigenousCultures.q4': 'No course that long',
+  'indigenousCultures.q5': 'Hard to ship home',
   'yogaRetreats.q1': 'Not for your level',
   'yogaRetreats.q2': 'Not the structure you want',
   'yogaRetreats.q3': 'Not the style you want',

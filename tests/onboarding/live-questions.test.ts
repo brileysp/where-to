@@ -33,6 +33,11 @@ describe('gateItems', () => {
   it('never includes a question a chip has to open', () => {
     expect(gateItems(['diving', 'safari', 'hiking'], setups).some((x) => x.q.whenChips.length > 0)).toBe(false);
   });
+  it('also asks the questions opened by chips ticked on the Top interests screen (owner, 2 Dec 2026)', () => {
+    const g = gateItems(['diving', 'safari', 'hiking'], setups, { diving: ['wrecks'] });
+    expect(g.some((x) => x.interest === 'diving' && x.q.whenChips.includes('wrecks'))).toBe(true);
+    expect(gateItems(['diving', 'safari', 'hiking'], setups, { diving: ['not-a-chip'] }).some((x) => x.q.whenChips.length > 0)).toBe(false);
+  });
 });
 
 describe('firstUnansweredGate', () => {

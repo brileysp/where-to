@@ -5,9 +5,11 @@ import { getOnboardingSettings } from '@/lib/onboarding/settings';
 import { RELATED_INTERESTS } from '@/lib/onboarding/related-interests';
 
 describe('the interest picker data', () => {
-  it('has the four categories and the 46 real interests (Trail Running is hidden), none from the Value group', () => {
+  it('has the four categories and the 40 real interests (Hot Springs hidden and Safari folded into Wildlife 2 Dec 2026; Trail Running is hidden; Traditional Arts & Crafts merged into Living Cultures & Crafts on 30 Nov 2026; Horseback Riding and Local Culture & City Exploration hidden and Mountain Biking merged into Cycling on 2 Dec 2026), none from the Value group', () => {
     expect(pickerGroups().map((g) => g.name)).toEqual(['Nature & Wildlife', 'Sports & Recreation', 'Culture & Discovery', 'Relaxation & Leisure']);
-    expect(pickerInterests().length).toBe(46);
+    expect(pickerInterests().length).toBe(40);
+    expect(pickerInterests().some((i) => ['horsebackRiding', 'cityExploration', 'mountainBiking'].includes(i.key))).toBe(false);
+    expect(pickerInterests().some((i) => i.key === 'traditionalCrafts')).toBe(false);
     expect(pickerInterests().some((i) => ['deals', 'crowds', 'roadtrip'].includes(i.key))).toBe(false);
   });
   it('every fixed first-eight interest exists in its own category', () => {
@@ -25,11 +27,15 @@ describe('the interest picker data', () => {
     const tier = { iconic: 0, popular: 1, enthusiast: 2, specialist: 3 } as Record<string, number>;
     for (let i = 1; i < rest.length; i++) expect(tier[rest[i - 1].tier]).toBeLessThanOrEqual(tier[rest[i].tier]);
   });
-  it('uses the three shorter labels', () => {
+  it('uses the shorter labels, and the 30 Nov 2026 names', () => {
     const label = (k: string) => pickerInterests().find((i) => i.key === k)?.label;
-    expect(label('yogaRetreats')).toBe('Yoga & Wellness');
+    // Owner, 30 Nov 2026: "change the name of yoga to just yoga"; Wellness stays only in Spa & Wellness.
+    expect(label('yogaRetreats')).toBe('Yoga');
+    expect(label('spaWellness')).toBe('Spa & Wellness');
+    expect(label('indigenousCultures')).toBe('Local Traditions & Crafts');
     expect(label('wildflowerBlooms')).toBe('Blooms & Colors');
     expect(label('mountaineering')).toBe('Climbing & Mountaineering');
+    expect(label('cyclingRoad')).toBe('Cycling');
   });
 });
 

@@ -99,7 +99,7 @@ The picker uses the app's four groups and its real interests (everything in `VIS
 
 ### 4.5 Top interests
 - Headline "Top interests". Sub "Which are most important for picking where you go?".
-- Only the interests picked appear, ordered by level. Tapping a row's header toggles it as a top interest, shown as "★ Top interest". A top interest's card is double height and shows "What kind?" with its specifics as chips with no emoji. All specifics start unselected.
+- Only the interests picked appear, ordered by level. Tapping a row's header toggles it as a top interest, shown as "★ Top interest". A top interest's card is double height and shows "Anything specific?" (was "What kind?" until 29 Nov 2026) with its specifics as chips with no emoji. All specifics start unselected.
 - Up to five top interests. Tapping a sixth opens a popup (section 4.14) and does nothing else.
 - Buttons: Continue; link "Back to add more".
 - When a row changes level, the list animates the move, in the same style the live results page uses.
@@ -230,10 +230,10 @@ Off, Curious, Like, Love, Top. The app stores a 0 to 10 weight for each interest
 
 ### 8.2 First eight in each category
 - Nature & Wildlife: Scenic Landscapes, Wildlife Viewing, Safari, Whale Watching, Camping & Backcountry, Stargazing, Birding, Landscape Photography.
-- Sports & Recreation: Hiking & Trekking, Skiing & Snowboarding, Road & Gravel Cycling, Surfing, Snorkeling & Diving, Golf, Fishing, Sailing & Boating.
+- Sports & Recreation: Hiking & Trekking, Skiing & Snowboarding, Cycling, Surfing, Snorkeling & Diving, Golf, Fishing, Sailing & Boating.
 - Culture & Discovery: History & Archaeology, Architecture, Local Culture & City Exploration, Street Food & Markets, Museums & Art, Fine Dining, Festivals & Live Events, Wine & Spirits.
-- Relaxation & Leisure: Beaches & Swimming, Sunbathing, Luxury Hotels, Nightlife, Shopping, Spa & Wellness, Hot Springs, Yoga & Wellness Retreats.
-The rest of each category follow by the app's audience tier (iconic, popular, enthusiast, specialist), then the app's order. Display names: Yoga & Wellness, Blooms & Colors and Climbing & Mountaineering use the shorter labels.
+- Relaxation & Leisure: Beaches & Swimming, Sunbathing, Luxury Hotels, Nightlife, Shopping, Spa & Wellness, Hot Springs, Yoga (renamed from Yoga & Wellness Retreats on 30 Nov 2026).
+The rest of each category follow by the app's audience tier (iconic, popular, enthusiast, specialist), then the app's order. Display names: Blooms & Colors and Climbing & Mountaineering use the shorter labels (Yoga needs none since 30 Nov 2026). Culture & Discovery has Living Cultures & Crafts, which replaced Indigenous Cultures and Traditional Arts & Crafts on 30 Nov 2026.
 
 ### 8.3 "People who pick these often add"
 For each picked interest, up to five neighbours ranked by the similarity of the app's own Travel DNA attribute weights (`SLIDER_ATTRIBUTE_MAP`). The suggestions are the four highest-scoring neighbours not yet picked. A few hand fixes exist where the weights give no signal (birding, wind sports, golf, spa).
@@ -372,3 +372,8 @@ Decided: every number and list below lives in one settings file with its default
 - **The sixth-top-interest popup is gentler:** a small card in the middle, no dimming of the screen, dismissed by the button or a tap anywhere.
 - **"What else matters" is a list of rows, not a two-column grid.** Each row shows one chip: "No preference" until something is picked, then the picks. Tapping a row opens its choices right under it. Every item reads the same way, including on the Travel DNA page, where "Nothing picked yet" is now "No preference" and the "+ item" chips are gone because every item is always listed.
 - **Removed "Step-free access" and "Avoiding crowds"** (they repeat physical demand and social vibe). Social vibe and physical demand now sit with the other "What matters" items on the Travel DNA page; budget and weather stay under "Open to".
+
+
+## Changes, 30 Nov 2026 (owner)
+- **Intro page** (`intro`, `screens/IntroScreen.tsx`) between the first screen and "What do you love to do?" on the "Something I love to do" path: "Your Travel DNA", two numbered steps (interests first, kept for later trips; then this trip), "First up: Pick everything that interests you in a vacation", Continue. Not on the Travel DNA path.
+- **Interest picker:** the bottom button walks through the categories: "Next: <category>" until all four have been seen, then "Done, N picked". The "Continue to <category>" button in the page is gone; the emoji row stays; the tabs still jump to any category.

@@ -192,7 +192,9 @@ export function peakBadge(d: ScoringDestination, m: number): Badge | null {
 
 export function computeBadges(d: ScoringDestination, m: number): Badge[] {
   const out: Badge[] = [];
-  if (has(d.wet, m)) out.push(severityBadge(d.wetSeverity, 'Rainy season', 'bad'));
+  // Red is kept for extreme months (owner, 2 Dec 2026: "rainy season pills should be yellow, not red. red should be saved for extreme things, like no
+  // access or maybe a monsoon"): ordinary rain is yellow, and only severe rain, heat or cold, closures and hazards are red.
+  if (has(d.wet, m)) out.push(severityBadge(d.wetSeverity, 'Rainy season', 'warn'));
   if (has(d.hot, m)) out.push(severityBadge(d.hotSeverity, 'Very hot', 'warn'));
   if (has(d.cold, m)) out.push(severityBadge(d.coldSeverity, 'Very cold', 'warn'));
   BADGE_RULES.forEach(([field, label, tone]) => {
@@ -204,7 +206,7 @@ export function computeBadges(d: ScoringDestination, m: number): Badge[] {
   const peak = peakBadge(d, m);
   if (peak) out.push(peak);
   if (d.shopClosures && has(d.low, m)) {
-    out.push({ label: 'Some shops, hotels & restaurants closed for the season', tone: 'bad' });
+    out.push({ label: 'Some shops, hotels & restaurants closed for the season', tone: 'warn' });
   }
   return out;
 }

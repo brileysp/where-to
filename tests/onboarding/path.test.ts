@@ -39,14 +39,14 @@ describe('first screen, one question at a time (owner, 22 Nov 2026)', () => {
 
 describe('the screens a person sees', () => {
   it('interests lead: with something I love to do, interests and top interests come before any timing screen', () => {
-    expect(buildPath('trip', doors({ love: true, flex: true }))).toEqual(['door', 'love', 'rank', 'when', 'essentials']);
-    expect(buildPath('trip', doors({ love: true, window: true }))).toEqual(['door', 'love', 'rank', 'when', 'essentials']);
+    expect(buildPath('trip', doors({ love: true, flex: true }))).toEqual(['door', 'intro', 'love', 'rank', 'when', 'essentials']);
+    expect(buildPath('trip', doors({ love: true, window: true }))).toEqual(['door', 'intro', 'love', 'rank', 'when', 'essentials']);
   });
   it('the month picker comes first only for a great trip with a specific window', () => {
-    expect(buildPath('trip', doors({ open: true, window: true }))).toEqual(['door', 'when', 'essentials', 'vibes']);
+    expect(buildPath('trip', doors({ open: true, window: true }))).toEqual(['door', 'vibes', 'when', 'essentials']);
   });
   it('a great trip with flexible timing asks the basics and photo picks first, the month last', () => {
-    expect(buildPath('trip', doors({ open: true, flex: true }))).toEqual(['door', 'essentials', 'vibes', 'when']);
+    expect(buildPath('trip', doors({ open: true, flex: true }))).toEqual(['door', 'vibes', 'essentials', 'when']);
   });
   it('the Travel DNA path has no trip screens', () => {
     expect(buildPath('dna', emptyDoors())).toEqual(['love', 'rank', 'dnabasics', 'cards', 'dnasum']);
@@ -57,7 +57,9 @@ describe('the screens a person sees', () => {
 describe('moving through the path', () => {
   const d = doors({ love: true, window: true });
   it('Continue goes to the next screen and, from the last, to the shortlist', () => {
-    expect(nextScreen('trip', d, 'door')).toBe('love');
+    expect(nextScreen('trip', d, 'door')).toBe('intro');
+    expect(nextScreen('trip', d, 'intro')).toBe('love');
+    expect(backTarget('trip', d, 'love')).toEqual({ kind: 'screen', screen: 'intro' });
     expect(nextScreen('trip', d, 'rank')).toBe('when');
     expect(nextScreen('trip', d, 'when')).toBe('essentials');
     expect(nextScreen('trip', d, 'essentials')).toBe('results');
@@ -76,7 +78,7 @@ describe('moving through the path', () => {
   it("the first screen shows a fixed quarter; later screens show their place in the person's own path", () => {
     expect(progressPercent('trip', emptyDoors(), 'door')).toBe(25);
     const flex = doors({ open: true, flex: true });
-    expect(progressPercent('trip', flex, 'essentials')).toBe(50);
+    expect(progressPercent('trip', flex, 'essentials')).toBe(75);
     expect(progressPercent('trip', flex, 'when')).toBe(100);
     expect(progressPercent('dna', emptyDoors(), 'love')).toBe(20);
   });
@@ -99,6 +101,28 @@ describe('the shortlist teaser lock', () => {
     expect(answerMessage({ answered: 10, locked: false, mover: { name: 'Maui', by: 2 } })).toBe('Your full list is unlocked');
     expect(answerMessage({ answered: 12, locked: false, mover: { name: 'Maui', by: 2 } })).toBe('Maui moved up 2');
     expect(answerMessage({ answered: 12, locked: false, mover: { name: 'Maui', by: -1 } })).toBe('Maui moved down 1');
-    expect(answerMessage({ answered: 12, locked: false, mover: null })).toBe('Saved. The order held.');
+    expect(answerMessage({ answered: 12, locked: false, mover: null })).toBe('');
+  });
+});
+
+import { chapterMarks } from '@/lib/onboarding/path';
+
+describe('chapter marker (owner, 2 Dec 2026: two parts instead of a progress bar)', () => {
+  const love = { ...emptyDoors(), love: true, flex: true };
+  const brief = (m: ReturnType<typeof chapterMarks>) => m.map((c) => `${c.label}:${c.state}:${c.filled}/${c.dots}`).join(' ');
+  it('lights nothing on the first screen and the intro page', () => {
+    expect(brief(chapterMarks('trip', emptyDoors(), 'door'))).toBe('You:todo:0/2 This trip:todo:0/2');
+    expect(brief(chapterMarks('trip', love, 'intro'))).toBe('You:todo:0/2 This trip:todo:0/2');
+  });
+  it('fills a dot per screen and ticks a finished part', () => {
+    expect(brief(chapterMarks('trip', love, 'love'))).toBe('You:on:1/2 This trip:todo:0/2');
+    expect(brief(chapterMarks('trip', love, 'rank'))).toBe('You:on:2/2 This trip:todo:0/2');
+    expect(brief(chapterMarks('trip', love, 'when'))).toBe('You:done:2/2 This trip:on:1/2');
+    expect(brief(chapterMarks('trip', love, 'essentials'))).toBe('You:done:2/2 This trip:on:2/2');
+  });
+  it('counts the photo picks as the You part (owner, 2 Dec 2026)', () => {
+    expect(brief(chapterMarks('trip', { ...emptyDoors(), open: true, window: true }, 'vibes'))).toBe('You:on:1/1 This trip:todo:0/2');
+    expect(brief(chapterMarks('trip', { ...emptyDoors(), open: true, window: true }, 'when'))).toBe('You:done:1/1 This trip:on:1/2');
+    expect(brief(chapterMarks('dna', emptyDoors(), 'rank'))).toBe('You:on:2/4');
   });
 });

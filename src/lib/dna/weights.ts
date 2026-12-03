@@ -36,7 +36,8 @@ export const SLIDER_ATTRIBUTE_MAP: Record<string, Array<[string, number]>> = {
   // Sports & Recreation
   hiking: [['hiking', 1], ['physicalChallenge', 0.2], ['hikingForTheShot', 0.2]],
   mountaineering: [['physicalChallenge', 0.7], ['hiking', 0.4], ['adrenaline', 0.3], ['remoteWilderness', 0.2]],
-  cyclingRoad: [['cycling', 0.6], ['hardClimbing', 0.25], ['scenicRoadCycling', 0.25], ['mountainBiking', 0.15], ['innToInn', 0.15], ['comfortAfterEffort', 0.1]],
+  // Cycling now covers road, gravel and mountain biking (merged 2 Dec 2026), so mountain biking carries more weight than it did for road alone.
+  cyclingRoad: [['cycling', 0.6], ['hardClimbing', 0.25], ['scenicRoadCycling', 0.2], ['mountainBiking', 0.35], ['innToInn', 0.15], ['adrenaline', 0.1], ['comfortAfterEffort', 0.1]],
   mountainBiking: [['mountainBiking', 0.7], ['adrenaline', 0.3], ['physicalChallenge', 0.3], ['rusticAdventure', 0.2]],
   skiingSnowboarding: [['snowsports', 0.6], ['physicalChallenge', 0.2], ['avoidingCrowds', 0.1], ['adrenaline', 0.2]],
   surfing: [['surfing', 0.6], ['oceanSwimming', 0.15], ['reefBreaks', 0.2], ['warmWater', 0.15], ['adrenaline', 0.1]],
@@ -53,7 +54,8 @@ export const SLIDER_ATTRIBUTE_MAP: Record<string, Array<[string, number]>> = {
   museumsArt: [['museums', 0.6], ['culture', 0.3], ['famousLandmarks', 0.2]],
   architecture: [['architecture', 0.6], ['culture', 0.2], ['famousLandmarks', 0.3], ['cities', 0.1]],
   cityExploration: [['cities', 0.7], ['culture', 0.3], ['authenticity', 0.2]],
-  indigenousCultures: [['culture', 0.6], ['authenticity', 0.6], ['uniqueness', 0.2]],
+  // Living Cultures & Crafts since 30 Nov 2026 (Traditional Arts & Crafts merged in): a little shopping for the craft side.
+  indigenousCultures: [['culture', 0.6], ['authenticity', 0.6], ['uniqueness', 0.2], ['shopping', 0.1]],
   religiousSites: [['culture', 0.5], ['famousLandmarks', 0.4], ['authenticity', 0.2]],
   festivals: [['festivals', 0.6], ['culture', 0.3], ['authenticity', 0.2]],
   traditionalCrafts: [['culture', 0.5], ['authenticity', 0.5], ['shopping', 0.2]],

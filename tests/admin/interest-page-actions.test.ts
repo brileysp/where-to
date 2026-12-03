@@ -81,7 +81,7 @@ describe('parseFact', () => {
   });
   it('defines the wildlife columns, with habituated as a tag, and sorts animal cells by best odds', () => {
     const wl = factDefsFor('wildlifeViewing');
-    expect(wl.filter((d) => d.animals).map((d) => d.key)).toEqual(['predators', 'herbivores', 'primates', 'birds', 'herps', 'marineLife', 'otherMammals']);
+    expect(wl.filter((d) => d.animals).map((d) => d.key)).toEqual(['predators', 'herbivores', 'primates', 'birds', 'herps', 'marineLife', 'otherMammals', 'otherMegafauna']); // otherMegafauna came with Safari (2 Dec 2026)
     expect(wl.some((d) => d.key === 'habituated')).toBe(false);
     expect(wl.some((d) => d.key === 'bestMonths')).toBe(false);
     expect(bestOdds('Grizzly bear (possible), Wolf (unlikely)')).toBe(2);

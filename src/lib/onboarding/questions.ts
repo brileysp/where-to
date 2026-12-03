@@ -110,7 +110,7 @@ export interface QuestionContext {
 export function impactOf(card: DnaCard, ctx: QuestionContext, baseProfile: PreferenceProfile, baseTop: string[]): number {
   let total = 0;
   for (const t of TYPES) {
-    const w = weightsFromProfile(applySwipeToProfile(baseProfile, card, t), ctx.input.levels);
+    const w = weightsFromProfile(applySwipeToProfile(baseProfile, card, t), ctx.input.levels, ctx.input.vibes);
     total += changedPositions(baseTop, topIds(rankPlaces(ctx.destinations, w, ctx.month, ctx.input.bands)));
   }
   return total / TYPES.length;
@@ -150,7 +150,7 @@ export function pickQuestion(ctx: QuestionContext): Question | null {
   const open = ctx.cards.filter((c) => c.stage === 'broad' && !seen.has(c.id)).sort((a, b) => a.id.localeCompare(b.id));
   if (!open.length) return null;
   const baseProfile = buildProfile(ctx.input);
-  const baseTop = topIds(rankPlaces(ctx.destinations, weightsFromProfile(baseProfile, ctx.input.levels), ctx.month, ctx.input.bands));
+  const baseTop = topIds(rankPlaces(ctx.destinations, weightsFromProfile(baseProfile, ctx.input.levels, ctx.input.vibes), ctx.month, ctx.input.bands));
   const group = nextGroup(ctx, open);
   if (group) {
     let best: Question | null = null;

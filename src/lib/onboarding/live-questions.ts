@@ -28,9 +28,17 @@ export type Skipped = Readonly<Record<string, boolean>>;
 
 const answered = (qa: InterestAnswers, interest: string, q: OnboardingQuestion): boolean => (qa[interest]?.[q.key]?.length ?? 0) > 0;
 
-/** The first batch, in order: each top interest's always-asked questions, up to that interest's share (see questionPlan). */
-export function gateItems(topInterests: readonly string[], setups: MatchSetups): LiveItem[] {
-  const always = (k: string) => (setups[k]?.questions ?? []).filter((q) => q.whenChips.length === 0);
+/**
+ * The first batch, in order: each top interest's always-asked questions, plus the questions opened by chips already ticked on the Top interests screen
+ * (owner, 2 Dec 2026: "the chip selection drives the questions that come after"), up to that interest's share (see questionPlan).
+ */
+export function gateItems(topInterests: readonly string[], setups: MatchSetups, ticked: Readonly<Record<string, readonly string[]>> = {}): LiveItem[] {
+  // Questions a ticked chip opened come first (they say most about what this traveler chose), then the always-asked ones, each in their own order.
+  const opened = (k: string, q: OnboardingQuestion) => q.whenChips.some((c) => (ticked[k] ?? []).includes(c));
+  const always = (k: string) => {
+    const qs = setups[k]?.questions ?? [];
+    return [...qs.filter((q) => opened(k, q)), ...qs.filter((q) => q.whenChips.length === 0)];
+  };
   const plan = questionPlan(topInterests, Object.fromEntries(topInterests.map((k) => [k, always(k).length])));
   return plan.items.flatMap((it) => always(it.interest).slice(0, it.ask).map((q) => ({ interest: it.interest, q })));
 }

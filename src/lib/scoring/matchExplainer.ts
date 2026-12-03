@@ -1,6 +1,7 @@
 import { BAND_DIMENSIONS, VISIBLE_SLIDERS } from './constants';
 import { isSliderNA } from './destinations';
 import { effectiveWeights, styleAdjustedScore } from './rank';
+import { crowdOffset, seasonOffset } from './seasonCrowds';
 import type { SelectedBands, SelectedStyles } from './rank';
 import type { ScoredDestination } from './types';
 
@@ -200,4 +201,27 @@ export function explainMatch(
     pros,
     cons: [...bandCons, ...interestCons].slice(0, MAX_REASONS),
   };
+}
+
+/** How many points the Crowds & prices leaning must take off before the place page names it. */
+const SEASON_REASON_MIN_DROP = 0.3;
+
+/**
+ * The plain reason the Crowds & prices leaning lowered this month, or null (owner, 2 Dec 2026: "more crowded than you want").
+ * An off-peak traveler in a busy month is told it is more crowded (or, where only prices swing, pricier); a peak traveler in a dead month, quieter.
+ */
+export function seasonReason(dest: ScoredDestination, monthIdx: number, peakGain: number): string | null {
+  if (!peakGain) return null;
+  const drop = -peakGain * seasonOffset(dest, monthIdx);
+  if (drop < SEASON_REASON_MIN_DROP) return null;
+  if (peakGain > 0) return crowdOffset(dest, monthIdx) < 0 ? 'More crowded than you want' : 'Pricier than you want';
+  return 'Quieter than you want';
+}
+
+/** Every plain reason this place scores lower in this month, biggest first-ish, no repeats: the trip, the Open To groups, then crowds and prices. */
+export function lowerReasons(dest: ScoredDestination, monthIdx: number, selectedBands: SelectedBands, peakGain = 0, tripReasons: string[] = []): string[] {
+  const all = [...tripReasons, ...bandMismatchReasons(dest, monthIdx, selectedBands).map((r) => r.label)];
+  const season = seasonReason(dest, monthIdx, peakGain);
+  if (season) all.push(season);
+  return [...new Set(all)];
 }

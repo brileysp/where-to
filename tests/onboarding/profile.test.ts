@@ -146,3 +146,13 @@ describe('where you live, how long, and which continents', () => {
     expect(old.continents).toEqual([]);
   });
 });
+
+describe('picks saved under a folded interest (2 Dec 2026)', () => {
+  it('carry over to the interest they were folded into, keeping the higher level', () => {
+    const base = toTravelProfile(choices, {}, false);
+    const p = parseTravelProfile({ ...base, levels: { safari: 'top', wildlifeViewing: 'like', mountainBiking: 'love' } })!;
+    expect(p.levels.wildlifeViewing).toBe('top');
+    expect(p.levels.cyclingRoad).toBe('love');
+    expect(p.levels.safari).toBeUndefined();
+  });
+});

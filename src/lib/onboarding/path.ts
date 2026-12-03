@@ -7,6 +7,7 @@ import { getOnboardingSettings } from './settings';
 
 export type ScreenId =
   | 'door'
+  | 'intro'
   | 'when'
   | 'love'
   | 'rank'
@@ -55,17 +56,18 @@ export function doorButtonLabel(d: Doors): string {
  * The person's own screens, in order.
  *  - Travel DNA path (the small link on the first screen): interests, top interests, basics, cards, the DNA page.
  *  - Something I love to do: interests and top interests come first, then the timing screen (When), then the basics. Whatever the timing, interests lead.
- *  - A great trip with a specific time window: the timing screens first, because the window decides what can be ranked, then the basics and
- *    the photo picks.
- *  - A great trip with flexible timing: the basics and the photo picks first, then the month last.
+ *  - Just show me ideas: the photo picks first (the "You" part), then the trip: with a specific window the timing then the basics; with
+ *    flexible timing the basics then the month.
  */
 export function buildPath(mode: FlowMode, doors: Doors): ScreenId[] {
   if (mode === 'dna') return ['love', 'rank', 'dnabasics', 'cards', 'dnasum'];
   // "Getting there" is gone: where you fly from is asked on the When screen, under How long (owner, 23 Nov 2026).
   const timing: ScreenId[] = doors.window || doors.flex ? ['when'] : [];
-  if (doors.love) return ['door', 'love', 'rank', ...timing, 'essentials'];
-  if (doors.window) return ['door', ...timing, 'essentials', 'vibes'];
-  return ['door', 'essentials', 'vibes', ...timing];
+  // 'intro' (owner, 30 Nov 2026): a page before the interests that says what is coming (Travel DNA first, then this trip).
+  if (doors.love) return ['door', 'intro', 'love', 'rank', ...timing, 'essentials'];
+  // "Just show me ideas" (owner, 2 Dec 2026): the photo picks are the "You" part, so they come first, as the intro promises (you, then this trip).
+  if (doors.window) return ['door', 'vibes', ...timing, 'essentials'];
+  return ['door', 'vibes', 'essentials', ...timing];
 }
 
 /** Where Continue goes. At the end of a trip path it is the shortlist; the Travel DNA path ends on its own last screen. */
@@ -96,4 +98,38 @@ export function progressPercent(mode: FlowMode, doors: Doors, current: ScreenId)
   const i = p.indexOf(current);
   if (i < 0) return 100;
   return Math.round(((i + 1) / p.length) * 100);
+}
+
+export interface ChapterMark {
+  /** "You" (your interests, the Travel DNA) or "This trip". */
+  label: string;
+  /** 'done' shows a green tick, 'on' is the part you are in, 'todo' is still ahead. */
+  state: 'done' | 'on' | 'todo';
+  /** One dot per screen in the part; `filled` of them are reached. */
+  dots: number;
+  filled: number;
+}
+
+const YOU_SCREENS: ScreenId[] = ['love', 'rank', 'vibes', 'dnabasics', 'cards'];
+const TRIP_SCREENS: ScreenId[] = ['when', 'essentials'];
+
+/**
+ * The step marker that replaces the progress bar (owner, 2 Dec 2026, compact Option A): the two parts the intro page promises, "1 You" then
+ * "2 This trip", with a dot per screen inside each. The first screen and the intro page light nothing yet. A path that has only one of the parts
+ * (a trip started from "Just show me ideas", or the Travel DNA path) shows only that part.
+ */
+export function chapterMarks(mode: FlowMode, doors: Doors, current: ScreenId): ChapterMark[] {
+  // On the first screen the answers are not in yet: show the usual two parts until they are.
+  const guess = current === 'door' ? { ...doors, love: doors.love || !doors.open, flex: doors.flex || !doors.window } : doors;
+  const path = buildPath(mode, guess);
+  const parts = [
+    { label: 'You', screens: path.filter((s) => YOU_SCREENS.includes(s)) },
+    { label: 'This trip', screens: path.filter((s) => TRIP_SCREENS.includes(s)) },
+  ].filter((p) => p.screens.length > 0);
+  const at = path.indexOf(current);
+  return parts.map((p) => {
+    const reached = p.screens.filter((s) => at >= 0 && path.indexOf(s) <= at).length;
+    const state: ChapterMark['state'] = reached === 0 ? 'todo' : reached === p.screens.length && !p.screens.includes(current) ? 'done' : 'on';
+    return { label: p.label, state, dots: p.screens.length, filled: reached };
+  });
 }

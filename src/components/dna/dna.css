@@ -246,9 +246,7 @@
 .dna-companion-btn.active {
   background: var(--accent);
   border-color: var(--accent);
-  color: #1a1108;
-  font-weight: 600;
-}
+  color: #1a1108; -webkit-text-stroke: 0.45px currentColor; }
 
 .band-dim {
   margin-bottom: 10px;
@@ -283,9 +281,7 @@
 .band-btn.active {
   background: var(--accent);
   border-color: var(--accent);
-  color: #1a1108;
-  font-weight: 600;
-}
+  color: #1a1108; -webkit-text-stroke: 0.45px currentColor; }
 
 /* ---- Calibration meter ---- */
 

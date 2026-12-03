@@ -8,9 +8,9 @@ import { ContinentPicker } from '../live/ContinentPicker';
 import { PeakScale } from '../live/PeakScale';
 import { PlaceTypePicker } from '../live/PlaceTypePicker';
 import { DEFAULT_PEAK, PEAK_NAMES, PEAK_TITLE } from '@/lib/onboarding/peak';
-import { allPlaceTypes, placeTypesText } from '@/lib/onboarding/place-types';
+import { ALL_PLACE_TYPES, allPlaceTypes, placeTypesText } from '@/lib/onboarding/place-types';
 import { COMPANIONS, bandDims, bandTitle, isNarrowed, type Bands, type CareItem, type CareState } from '@/lib/onboarding/care';
-import { allRegions, type RegionKey } from '@/lib/onboarding/regions';
+import { REGION_KEYS, allRegions, type RegionKey } from '@/lib/onboarding/regions';
 
 export interface CareHandlers {
   scope: 'trip' | 'dna';
@@ -37,17 +37,18 @@ const WEATHER_HINT = 'Daily highs: Cold under 50°F · Cool 50 to 69 · Warm 70 
  */
 export function EssentialsScreen({ who, bands, continents, placeTypes, peak, last, onBand, onPeak, onWho, onContinents, onPlaceTypes, careProps, onContinue }: { who: string[]; bands: Bands; continents: RegionKey[]; placeTypes: string[]; peak: number; last: boolean; onBand: (dim: string, band: string) => void; onPeak: (step: number) => void; onWho: (k: string) => void; onContinents: (next: RegionKey[]) => void; onPlaceTypes: (next: string[]) => void; careProps: CareHandlers; onContinue: () => void }) {
   const unitText = useUnitText();
-  const [open, setOpen] = useState<string[]>(['budget', 'weather']);
+  // Where in the world and What kind of place also start open (owner, 30 Nov 2026).
+  const [open, setOpen] = useState<string[]>(['budget', 'weather', 'where', 'kind']);
   const toggle = (k: string) => setOpen((o) => (o.includes(k) ? o.filter((x) => x !== k) : [...o, k]));
   const bandRow = (dim: 'budget' | 'weather') => {
     const d = bandDims().find((x) => x.key === dim)!;
     const set = bands[dim] ?? [];
     return (
-      <SummaryRow key={dim} title={bandTitle(d)} value={bandText(bands, dim, 'Any')} set={isNarrowed(bands, dim)} open={open.includes(dim)} onToggle={() => toggle(dim)}>
+      <SummaryRow key={dim} title={bandTitle(d)} value={bandText(bands, dim, 'Any')} short={isNarrowed(bands, dim) ? `${set.length} of ${d.bands.length}` : undefined} set={isNarrowed(bands, dim)} open={open.includes(dim)} onToggle={() => toggle(dim)}>
         {dim === 'weather' && <div className="ob2-fine" style={{ margin: '0 0 6px' }}>{unitText(WEATHER_HINT)}</div>}
         <div className="ob2-otp">
           {d.bands.map((b) => (
-            <button key={b.key} type="button" className={`ob2-opill ${set.includes(b.key) ? 'on' : ''}`} aria-pressed={set.includes(b.key)} onClick={() => onBand(dim, b.key)}>
+            <button key={b.key} type="button" className={`ob2-opill soft ${set.includes(b.key) ? 'on' : ''}`} aria-pressed={set.includes(b.key)} onClick={() => onBand(dim, b.key)}>
               {b.label}
             </button>
           ))}
@@ -61,24 +62,23 @@ export function EssentialsScreen({ who, bands, continents, placeTypes, peak, las
     <>
       <div className="ob2-scr">
         <h2>The basics</h2>
-        <p className="ob2-sub">A few taps. Your shortlist appears right after.</p>
         {bandRow('budget')}
         {bandRow('weather')}
-        <SummaryRow title="Where in the world" value={continentsText(continents)} set={!allRegions(continents)} open={open.includes('where')} onToggle={() => toggle('where')}>
+        <SummaryRow title="Where in the world" value={continentsText(continents)} short={allRegions(continents) ? undefined : `${continents.length} of ${REGION_KEYS.length}`} set={!allRegions(continents)} open={open.includes('where')} onToggle={() => toggle('where')}>
           <p className="ob2-sub small" style={{ margin: '0 0 6px' }}>Everywhere is on. Tap a continent to leave it out.</p>
           <ContinentPicker on={continents} onChange={onContinents} />
         </SummaryRow>
-        <SummaryRow title="What kind of place" value={placeTypesText(placeTypes)} set={typesOn} open={open.includes('kind')} onToggle={() => toggle('kind')}>
+        <SummaryRow title="What kind of place" value={placeTypesText(placeTypes)} short={typesOn ? `${placeTypes.length} of ${ALL_PLACE_TYPES.length}` : undefined} set={typesOn} open={open.includes('kind')} onToggle={() => toggle('kind')}>
           <p className="ob2-sub small" style={{ margin: '0 0 6px' }}>Everything is on. Tap a kind to leave it out.</p>
           <PlaceTypePicker on={placeTypes} onChange={onPlaceTypes} />
         </SummaryRow>
         <SummaryRow title={PEAK_TITLE} value={PEAK_NAMES[peak] ?? PEAK_NAMES[DEFAULT_PEAK]} set={peak !== DEFAULT_PEAK} open={open.includes('peak')} onToggle={() => toggle('peak')}>
           <PeakScale value={peak} onChange={onPeak} />
         </SummaryRow>
-        <SummaryRow title="Who’s going" value={who.length ? who.map((k) => COMPANIONS.find((c) => c.key === k)?.label ?? k).join(', ') : 'Anyone'} set={who.length > 0} open={open.includes('who')} onToggle={() => toggle('who')}>
+        <SummaryRow title="Who’s going" value={who.length ? who.map((k) => COMPANIONS.find((c) => c.key === k)?.label ?? k).join(', ') : 'Anyone'} short={who.length > 1 ? `${who.length} picked` : undefined} set={who.length > 0} open={open.includes('who')} onToggle={() => toggle('who')}>
           <div className="ob2-otp">
             {COMPANIONS.map((c) => (
-              <button key={c.key} type="button" className={`ob2-opill ${who.includes(c.key) ? 'on' : ''}`} aria-pressed={who.includes(c.key)} onClick={() => onWho(c.key)}>
+              <button key={c.key} type="button" className={`ob2-opill soft ${who.includes(c.key) ? 'on' : ''}`} aria-pressed={who.includes(c.key)} onClick={() => onWho(c.key)}>
                 {c.label}
               </button>
             ))}

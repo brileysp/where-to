@@ -1,11 +1,11 @@
 import { getOnboardingSettings } from '@/lib/onboarding/settings';
-import { Fragment, useRef } from 'react';
+import { Fragment, useLayoutEffect, useRef } from 'react';
 import { interestByKey } from '@/lib/onboarding/interests';
 import { orderedByLevel, type Levels } from '@/lib/onboarding/levels';
 import type { OnboardingChip } from '@/lib/db/queries/onboarding-chips';
 import { useFlip } from '../useFlip';
 
-/** "Top interests" (spec 4.5): tap a row to make it a top interest; a top interest opens a "What kind?" row of its specifics. */
+/** "Top interests" (spec 4.5): tap a row to make it a top interest; a top interest opens an "Anything specific?" row of its specifics. */
 export function RankScreen({
   levels,
   chips,
@@ -24,6 +24,22 @@ export function RankScreen({
   onBack: () => void;
 }) {
   const root = useRef<HTMLDivElement>(null);
+  // Starring a row lower down moves it up into the top group; the page glides up with it so it stays in view, instead of leaving the
+  // traveler on a half-scrolled list where the row they just tapped has vanished (owner, 30 Nov 2026).
+  const follow = useRef<string | null>(null);
+  useLayoutEffect(() => {
+    const k = follow.current;
+    follow.current = null;
+    if (!k || levels[k] !== 'top') return;
+    const el = root.current?.querySelector<HTMLElement>(`[data-flip="${CSS.escape(k)}"]`);
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    const room = 70; // keep clear of the progress bar at the top
+    if (r.top >= room && r.bottom <= window.innerHeight - 140) return;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: Math.max(0, r.top + window.scrollY - room), behavior: reduced ? 'auto' : 'smooth' });
+  });
+  // After the scroll above, so the row is measured where it really sits (the slide animation would report its old place).
   useFlip(root);
   const rows = orderedByLevel(levels).filter((k) => interestByKey(k));
   // Headers only once something is starred, so the jump to the top reads as a group (owner, 22 Nov 2026).
@@ -45,14 +61,14 @@ export function RankScreen({
               {hasTop && k === rows[0] && on && <div className="ob2-grp">Top interests</div>}
               {hasTop && k === firstOther && <div className="ob2-grp">Also picked</div>}
               <div className={`ob2-rk ${on ? 'on top' : ''}`} data-flip={k}>
-                <button type="button" className="rkh" aria-pressed={on} onClick={() => onStar(k)}>
+                <button type="button" className="rkh" aria-pressed={on} onClick={() => { follow.current = k; onStar(k); }}>
                   <span className="e" aria-hidden="true">{i.icon}</span>
                   <b>{i.label}</b>
                   <span className="st">{on ? '★ Top interest' : '☆'}</span>
                 </button>
                 {on && ch.length > 0 && (
                   <div className="rks">
-                    <div className="ob2-rkl">What kind?</div>
+                    <div className="ob2-rkl">Anything specific?</div>
                     <div className="ob2-chips">
                       {ch.map((c) => (
                         <button key={c.key} type="button" className={`ob2-chip sc ${pick.includes(c.key) ? 'on' : ''}`} aria-pressed={pick.includes(c.key)} onClick={() => onSpecific(k, c.key)}>

@@ -29,10 +29,13 @@ export interface LiveFlowArgs {
   describeMove: (interest: string, questionKey: string, picks: number[]) => string | null;
 }
 
-/** What the Travel DNA meter shows before any question is answered: the interests and preferences picked on the way in count as 60 of it (the three globe moments play 0 to 10, 10 to 30 and 40 to 60). */
-export const DNA_START_PERCENT = 60;
-/** The last globe moment before the list plays the meter from here to DNA_START_PERCENT; two earlier ones cover 0 to 10 (after the interests) and 10 to 30 (before the dates). */
-export const DNA_PREFERENCES_PERCENT = 40;
+/**
+ * What the Travel DNA meter shows before any question is answered: everything picked on the way in counts as 50 of it. The meter carries on from page to
+ * page (owner, 30 Nov 2026): the intro 0 to 5, after the interests 5 to 20, before the dates 20 to 35, and the last globe moment 35 to 50.
+ */
+export const DNA_START_PERCENT = 50;
+/** Where the last globe moment before the list starts; it plays the meter from here to DNA_START_PERCENT. */
+export const DNA_PREFERENCES_PERCENT = 35;
 
 /** The meter runs from DNA_START_PERCENT to 100 over the questions, chips and extras the bar counts. */
 const onMeter = (share: number): number => DNA_START_PERCENT + ((100 - DNA_START_PERCENT) * share);
@@ -49,7 +52,7 @@ export function useLiveFlow(a: LiveFlowArgs) {
     // The interests starred as top; a traveler who starred none (or whose interests came from their photos) is asked about their first five.
     const starred = ordered.filter((k) => levels[k] === 'top');
     const top = starred.length ? starred : ordered.filter((k) => setups[k]).slice(0, 5);
-    return { all, keys: all.filter((k) => setups[k]), top, gate: gateItems(top, setups) };
+    return { all, keys: all.filter((k) => setups[k]), top, gate: gateItems(top, setups, subs) };
   });
   const gate = initial.gate;
   const applies = gate.length > 0;
@@ -69,7 +72,7 @@ export function useLiveFlow(a: LiveFlowArgs) {
   const [unlocked, setUnlocked] = useState(alreadyOpen);
   const [pulse, setPulse] = useState(false);
   const [listShown, setListShown] = useState(alreadyOpen);
-  const [fill, setFill] = useState<FillState>('none');
+  const [fill] = useState<FillState>('none'); // the old two-stage fill is gone (2 Dec 2026); kept so callers still read 'none'
   const [teaser, setTeaser] = useState<TeaserState>('off');
   // The pop-up keeps its words while it fades out.
   const [pop, setPopState] = useState({ text: '', on: false });
@@ -106,9 +109,10 @@ export function useLiveFlow(a: LiveFlowArgs) {
     later(() => { setPulse(true); setOpenState(false); }, 700); // 1 the box folds into the DNA button
     later(() => { setStep('chips'); setDir(0); setMsg(''); setPop('Full list unlocked'); }, 1350); // 2 a message that goes away
     later(() => setPop(null), 4950);
-    later(() => { setListShown(true); setFill('hold'); }, 1900); // 3 the rest of the list, held invisible
-    later(() => setFill('run'), 2900); // 5 the places fill in
-    later(() => { setFill('none'); setTeaser('on'); busy.current = false; }, 4300); // 6 the teaser shows how to mark places
+    // 3 The blurred cards fade to a blank list (see BlurredPreview), then the real list's cards rise in one smooth run (owner, 2 Dec 2026: the
+    // un-blurred preview followed by a different list was confusing; the first readable cards must be the final list).
+    later(() => setListShown(true), 650);
+    later(() => { setTeaser('on'); busy.current = false; }, 700); // 4 the tips start with the list; the first one waits 2 seconds (PingTips)
   }
 
   function advance() {
@@ -123,7 +127,8 @@ export function useLiveFlow(a: LiveFlowArgs) {
   function answer(it: LiveItem, picks: number[]) {
     const line = a.describeMove(it.interest, it.q.key, picks);
     a.onAnswer(it.interest, it.q.key, picks);
-    setMsg(line ?? 'Saved. The order held.');
+    // No message while the list is still blurred (the cards moving say it), and never a filler line like "The order held" (owner, 2 Dec 2026).
+    setMsg(step === 'q1' ? '' : line ?? '');
     advance();
   }
   function skip(it: LiveItem) {
