@@ -3,6 +3,8 @@
 const NAMES = {
   acadia: 'p0001', // Acadia National Park (old id)
   'acadia-national-park': 'p0001', // Acadia National Park
+  'alaska-s-inside-passage': 'p0172', // Alaska's Inside Passage (old slug)
+  'alaskas-inside-passage': 'p0172', // Alaska's Inside Passage
   algarve: 'p0002', // Algarve
   amalfi: 'p0003', // Amalfi Coast (old id)
   'amalfi-coast': 'p0003', // Amalfi Coast
@@ -28,9 +30,10 @@ const NAMES = {
   bagan: 'p0113', // Myanmar (old id)
   bahamas: 'p0016', // Bahamas
   bali: 'p0017', // Bali
-  banff: 'p0018', // Banff & Jasper National Parks (old id)
-  'banff-and-jasper-national-parks': 'p0018', // Banff & Jasper National Parks
-  'banff-national-park': 'p0018', // Banff & Jasper National Parks (old slug)
+  banff: 'p0018', // Banff & Jasper (old id)
+  'banff-and-jasper': 'p0018', // Banff & Jasper
+  'banff-and-jasper-national-parks': 'p0018', // Banff & Jasper (old slug)
+  'banff-national-park': 'p0018', // Banff & Jasper (old slug)
   bangkok: 'p0019', // Bangkok
   barbados: 'p0020', // Barbados
   barcelona: 'p0021', // Barcelona
@@ -62,13 +65,14 @@ const NAMES = {
   'cape-cod-and-the-islands': 'p0036', // Cape Cod & the Islands
   'cape-cod-islands': 'p0036', // Cape Cod & the Islands (old id)
   'cape-town': 'p0037', // Cape Town
-  chamonix: 'p0038', // Chamonix & the French Alps (old id)
-  'chamonix-and-the-french-alps': 'p0038', // Chamonix & the French Alps
+  chamonix: 'p0038', // Chamonix & French Alps (old id)
+  'chamonix-and-french-alps': 'p0038', // Chamonix & French Alps
+  'chamonix-and-the-french-alps': 'p0038', // Chamonix & French Alps (old slug)
   champagne: 'p0039', // Champagne
   'charleston-and-savannah': 'p0040', // Charleston & Savannah
   'charleston-savannah': 'p0040', // Charleston & Savannah (old id)
-  'chiang-mai': 'p0041', // Chiang Mai & Northern Thailand (old id)
-  'chiang-mai-and-northern-thailand': 'p0041', // Chiang Mai & Northern Thailand
+  'chiang-mai': 'p0041', // Northern Thailand (old id)
+  'chiang-mai-and-northern-thailand': 'p0041', // Northern Thailand (old slug)
   chiapas: 'p0042', // Chiapas
   chicago: 'p0043', // Chicago
   'chilean-lake-district': 'p0044', // Chilean Lake District
@@ -117,8 +121,8 @@ const NAMES = {
   'grand-canyon': 'p0074', // Grand Canyon
   grandcanyon: 'p0074', // Grand Canyon (old id)
   'great-barrier-reef': 'p0075', // Great Barrier Reef
-  'great-smoky-mountains': 'p0076', // Great Smoky Mountains National Park (old id)
-  'great-smoky-mountains-national-park': 'p0076', // Great Smoky Mountains National Park
+  'great-smoky-mountains': 'p0076', // Great Smoky Mountains
+  'great-smoky-mountains-national-park': 'p0076', // Great Smoky Mountains (old slug)
   greenland: 'p0077', // Greenland
   guatemala: 'p0078', // Guatemala
   'guilin-and-yangshuo': 'p0079', // Guilin & Yangshuo
@@ -192,6 +196,7 @@ const NAMES = {
   'north-island': 'p0122', // North Island
   'northern-ireland': 'p0123', // Northern Ireland
   'northern-tanzania': 'p0124', // Northern Tanzania
+  'northern-thailand': 'p0041', // Northern Thailand
   'norwegian-fjords': 'p0125', // Norwegian Fjords
   'nova-scotia': 'p0126', // Nova Scotia
   nyc: 'p0118', // New York City (old id)
@@ -211,7 +216,8 @@ const NAMES = {
   peru: 'p0053', // Cusco & Sacred Valley (old id)
   'peruvian-amazon': 'p0139', // Peruvian Amazon
   'petra-and-wadi-rum': 'p0140', // Petra & Wadi Rum
-  'phuket-and-the-andaman-coast': 'p0141', // Phuket & the Andaman Coast
+  'phuket-and-krabi': 'p0141', // Phuket & Krabi
+  'phuket-and-the-andaman-coast': 'p0141', // Phuket & Krabi (old slug)
   piedmont: 'p0142', // Piedmont
   prague: 'p0143', // Prague
   provence: 'p0144', // Provence
@@ -226,8 +232,9 @@ const NAMES = {
   'rajasthan-and-the-golden-triangle': 'p0150', // Rajasthan & the Golden Triangle
   'rajasthan-golden-triangle': 'p0150', // Rajasthan & the Golden Triangle (old id)
   'red-sea-and-nile': 'p0151', // Red Sea & Nile
-  redwood: 'p0152', // Redwood National and State Parks (old id)
-  'redwood-national-and-state-parks': 'p0152', // Redwood National and State Parks
+  redwood: 'p0152', // Redwood National Park (old id)
+  'redwood-national-and-state-parks': 'p0152', // Redwood National Park (old slug)
+  'redwood-national-park': 'p0152', // Redwood National Park
   rio: 'p0153', // Rio de Janeiro (old id)
   'rio-de-janeiro': 'p0153', // Rio de Janeiro
   rioja: 'p0154', // Rioja
@@ -256,8 +263,8 @@ const NAMES = {
   singapore: 'p0170', // Singapore
   snowdonia: 'p0196', // Wales (old id)
   'south-luangwa': 'p0171', // South Luangwa
-  'southeast-alaska': 'p0172', // Southeast Alaska & the Inside Passage (old id)
-  'southeast-alaska-and-the-inside-passage': 'p0172', // Southeast Alaska & the Inside Passage
+  'southeast-alaska': 'p0172', // Alaska's Inside Passage (old id)
+  'southeast-alaska-and-the-inside-passage': 'p0172', // Alaska's Inside Passage (old slug)
   'sri-lanka': 'p0173', // Sri Lanka
   srilanka: 'p0173', // Sri Lanka (old id)
   'st-andrews-and-fife': 'p0174', // St Andrews & Fife
@@ -271,8 +278,8 @@ const NAMES = {
   'tbilisi-and-the-caucasus': 'p0179', // Tbilisi & the Caucasus
   'tbilisi-caucasus': 'p0179', // Tbilisi & the Caucasus (old id)
   'texas-hill-country': 'p0180', // Texas Hill Country
-  thailand: 'p0141', // Phuket & the Andaman Coast (old id)
-  'thailand-phuket-and-islands': 'p0141', // Phuket & the Andaman Coast (old slug)
+  thailand: 'p0141', // Phuket & Krabi (old id)
+  'thailand-phuket-and-islands': 'p0141', // Phuket & Krabi (old slug)
   'tierra-del-fuego': 'p0181', // Tierra del Fuego
   'tokyo-and-kyoto': 'p0182', // Tokyo & Kyoto
   'tokyo-kyoto': 'p0182', // Tokyo & Kyoto (old id)

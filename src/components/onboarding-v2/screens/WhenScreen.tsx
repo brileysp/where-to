@@ -43,7 +43,6 @@ export function WhenScreen({ month, week, length, loc, windowMode, onMonth, onWe
         {month != null && windowMode && (
           <div className="ob2-card2">
             <h3>Which week do you start?</h3>
-            <p className="ob2-sub small">Week 1 is the 1st to the 7th, week 2 the 8th to the 14th, week 3 the 15th to the 21st, week 4 the 22nd to the end.</p>
             <div className="ob2-otp">
               {WEEKS.map((w, j) => (
                 <button key={w} type="button" className={`ob2-opill ${week === j ? 'on' : ''}`} aria-pressed={week === j} onClick={() => onWeek(j)}>
