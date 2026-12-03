@@ -1,7 +1,7 @@
 import type { InterestFactors } from '@/lib/scoring/rank';
 import type { MatchSettings } from '@/lib/scoring/matchSettings';
 import { matchFromFits, type PlaceMatchFits } from '@/lib/scoring/matchTable';
-import type { MatchReason } from '@/lib/scoring/personalMatch';
+import { bonusKey, type MatchReason } from '@/lib/scoring/personalMatch';
 import type { InterestAnswers } from './profile';
 import type { MatchSetups } from './live-types';
 
@@ -48,8 +48,9 @@ export function liveMatch(args: {
     if (ticked.length === 0 && Object.keys(answers).length === 0) continue;
     for (const [placeId, fits] of Object.entries(perPlace)) {
       const m = matchFromFits({ content: setup.content, fits, ticked, answers, month: args.month, settings: args.settings });
-      const moved = Math.abs(m.factor - 1) > 1e-6;
-      if (moved) (factors[placeId] ??= {})[k] = m.factor;
+      const moved = Math.abs(m.factor - 1) > 1e-6 || m.bonus > 0;
+      if (Math.abs(m.factor - 1) > 1e-6) (factors[placeId] ??= {})[k] = m.factor;
+      if (m.bonus > 0) (factors[placeId] ??= {})[bonusKey(k)] = m.bonus;
       if (moved || m.matches.length) (notes[placeId] ??= {})[k] = { factor: m.factor, reasons: m.reasons, matches: m.matches };
     }
   }

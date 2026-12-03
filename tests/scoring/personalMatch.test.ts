@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { matchInterest, survives } from '@/lib/scoring/personalMatch';
+import { bonusKey, matchInterest, personalScore, survives } from '@/lib/scoring/personalMatch';
 import { DEFAULT_MATCH_SETTINGS, matchSettingsProblem, mergeMatchSettings } from '@/lib/scoring/matchSettings';
 
 const chip = (label: string, rating: number | null) => ({ label, rating });
@@ -46,12 +46,25 @@ describe('matching one interest', () => {
   it('always counts the only defining chip an interest has (Stargazing: southern sky)', () => {
     expect(9 * matchInterest({ ticked: [{ ...def('Southern sky', 0), yesNo: true, missLevel: 1 }], chipsOffered: 4, definesOffered: 1, answers: [], peak: 9 }).factor).toBeCloseTo(1);
   });
-  it('adds up to the bonus points for bonus chips, by share, and never takes anything for a miss', () => {
-    const at = (ticked: ReturnType<typeof chip>[]) => 6 * matchInterest({ ticked, chipsOffered: 4, answers: [], peak: 6 }).factor;
-    expect(at([chip('Reefs', 10)])).toBeCloseTo(7);
-    expect(at([chip('Reefs', 10), chip('Wrecks', 0), chip('Walls', 0)])).toBeCloseTo(6 + 1 / 3);
-    expect(at([chip('Reefs', 3.5)])).toBeCloseTo(6.5);
-    expect(at([chip('Wrecks', 0)])).toBe(6);
+  it('earns up to the bonus points for bonus chips, by share, and never takes anything for a miss', () => {
+    const bonus = (ticked: ReturnType<typeof chip>[]) => matchInterest({ ticked, chipsOffered: 4, answers: [], peak: 6 });
+    expect(bonus([chip('Reefs', 10)]).bonus).toBeCloseTo(1);
+    expect(bonus([chip('Reefs', 10), chip('Wrecks', 0), chip('Walls', 0)]).bonus).toBeCloseTo(1 / 3);
+    expect(bonus([chip('Reefs', 3.5)]).bonus).toBeCloseTo(0.5);
+    expect(bonus([chip('Wrecks', 0)]).bonus).toBe(0);
+    expect(bonus([chip('Wrecks', 0)]).factor).toBe(1);
+  });
+  it('adds bonus points in full in months scoring 6+, half at 4 to 5.9, none below 4 (owner, 3 Dec 2026)', () => {
+    const f = { aurora: 1, [bonusKey('aurora')]: 1 };
+    expect(personalScore(9.6, f, 'aurora')).toBeCloseTo(10);
+    expect(personalScore(6, f, 'aurora')).toBeCloseTo(7);
+    expect(personalScore(5, f, 'aurora')).toBeCloseTo(5.5);
+    expect(personalScore(4, f, 'aurora')).toBeCloseTo(4.5);
+    expect(personalScore(3.9, f, 'aurora')).toBeCloseTo(3.9);
+    // Lofoten in July: no bonus at all.
+    expect(personalScore(1.7, f, 'aurora')).toBeCloseTo(1.7);
+    // The tier reads the month after the chip level and answers have been applied.
+    expect(personalScore(8, { aurora: 0.5, [bonusKey('aurora')]: 1 }, 'aurora')).toBeCloseTo(4.5);
   });
   it('scores a defining yes-or-no chip the place lacks at 3, or at its own miss level, and leaves a place that has it at its own level', () => {
     expect(4.9 * matchInterest({ ticked: [{ ...def('Southern sky', 10), yesNo: true, missLevel: 1 }], chipsOffered: 4, definesOffered: 1, answers: [], peak: 4.9 }).factor).toBeCloseTo(4.9);
@@ -60,7 +73,8 @@ describe('matching one interest', () => {
     expect(9 * matchInterest({ ticked: [{ ...def('Southern sky', 0), yesNo: true, missLevel: 1 }], chipsOffered: 4, definesOffered: 2, answers: [], peak: 9 }).factor).toBeCloseTo(1);
   });
   it('never takes an interest above 10', () => {
-    expect(9.5 * matchInterest({ ticked: [def('Safari', 10), chip('Big cats', 10)], chipsOffered: 6, definesOffered: 3, answers: [], peak: 9.5 }).factor).toBeCloseTo(10);
+    const m = matchInterest({ ticked: [def('Safari', 10), chip('Big cats', 10)], chipsOffered: 6, definesOffered: 3, answers: [], peak: 9.5 });
+    expect(personalScore(9.5, { w: m.factor, [bonusKey('w')]: m.bonus }, 'w')).toBeCloseTo(10);
   });
   it('counts a rating at or above the full-match rating as a full match', () => {
     expect(matchInterest({ ticked: [chip('X', 10)], chipsOffered: 4, answers: [] }).matches).toEqual(['X']);

@@ -9,7 +9,8 @@ import { DEFAULT_MATCH_SETTINGS, type MatchSettings } from './matchSettings';
  *    that chip's rating. It can go up or down. A yes-or-no chip keeps the place's own level when it has it, and counts as `chipYesNoMissLevel`
  *    (3) when it lacks it, or 1 where a "no" means it truly cannot be done there (southern sky). A chip with no data recorded is left out.
  *  - Bonus chips (flavours: colourful reefs, links golf). They only add: up to `chipBonusPoints` on top, in proportion to how much of what was
- *    ticked the place has (one of one = full, one of three = a third). A miss costs nothing.
+ *    ticked the place has (one of one = full, one of three = a third), in full in months the interest scores 6+, half at 4 to 5.9, none
+ *    below 4 (`personalScore`). A miss costs nothing.
  *
  * Each answered question is then a check, a Limit (wall) or a Lean (wish): what survives is 1 - (1 - keep) * (1 - fit). The checks multiply,
  * answers never take it below the floor (a share of the chip-set level), it never goes above 10, and a check with no data counts as a pass.
@@ -62,7 +63,14 @@ export interface InterestMatch {
   reasons: MatchReason[];
   /** The ticked chips this place matches fully, for the green "Matches" chip. These change no numbers. */
   matches: string[];
+  /** Bonus points the place earns from bonus chips (0 to chipBonusPoints). Added per month by `personalScore`: in full where the month scores 6+, half at 4 to 5.9, none below 4. */
+  bonus: number;
 }
+
+/** Bonus chips count in full in a month the interest scores at least this, half from BONUS_HALF_FROM, not at all below (owner, 3 Dec 2026). */
+export const BONUS_FULL_FROM = 6;
+export const BONUS_HALF_FROM = 4;
+export const bonusShareFor = (monthScore: number): number => (monthScore >= BONUS_FULL_FROM ? 1 : monthScore >= BONUS_HALF_FROM ? 0.5 : 0);
 
 export const survives = (keep: number, fit: number): number => 1 - (1 - keep) * (1 - Math.max(0, Math.min(1, fit)));
 
@@ -92,14 +100,11 @@ export function matchInterest(input: InterestMatchInput, s: MatchSettings = DEFA
     }
   }
 
-  // Bonus chips: only add, in proportion to how much of what was ticked the place has.
-  const bonus = input.ticked.filter((c) => c.role !== 'defines');
-  const knownBonus = bonus.filter((c) => c.rating !== null) as Array<TickedChip & { rating: number }>;
-  if (peak && knownBonus.length) {
-    const share = bonus.reduce((sum, c) => sum + (c.rating === null ? 0 : Math.min(1, c.rating / s.chipFullMatchRating)), 0) / bonus.length;
-    const base = peak * factor;
-    if (base > 0 && share > 0) factor = (base + s.chipBonusPoints * share) / peak;
-  }
+  // Bonus chips: only add, in proportion to how much of what was ticked the place has. The points go on per month (personalScore), so a
+  // weak or off-season month gets half or none of them.
+  const bonusChips = input.ticked.filter((c) => c.role !== 'defines');
+  const share = bonusChips.length ? bonusChips.reduce((sum, c) => sum + (c.rating === null ? 0 : Math.min(1, c.rating / s.chipFullMatchRating)), 0) / bonusChips.length : 0;
+  const bonus = s.chipBonusPoints * share;
   for (const c of input.ticked) if (c.rating !== null && c.rating >= s.chipFullMatchRating) matches.push(c.label);
 
   // The floor guards against answers piling up; it applies on top of the chip level, so a defining chip can still bring an interest down to 1.
@@ -114,5 +119,15 @@ export function matchInterest(input: InterestMatchInput, s: MatchSettings = DEFA
   factor = Math.max(s.interestFloor * chipFactor, factor);
   if (peak) factor = Math.min(factor, 10 / peak);
   const reasons = parts.filter((p) => p.cost >= s.reasonThreshold).sort((a, b) => b.cost - a.cost).slice(0, s.maxReasons);
-  return { factor, reasons, matches };
+  return { factor, reasons, matches, bonus };
+}
+
+/** The key under which a place's bonus points for an interest ride along in InterestFactors (next to the interest's own factor). */
+export const bonusKey = (interestKey: string) => `${interestKey}:bonus`;
+
+/** One interest's score for one month after the traveler's chips and answers: scaled by the factor, plus any bonus points the month qualifies for, at most 10. */
+export function personalScore(raw: number, placeFactors: Readonly<Record<string, number>> | undefined, interestKey: string): number {
+  const scaled = raw * (placeFactors?.[interestKey] ?? 1);
+  const bonus = placeFactors?.[bonusKey(interestKey)] ?? 0;
+  return bonus > 0 ? Math.min(10, scaled + bonus * bonusShareFor(scaled)) : scaled;
 }

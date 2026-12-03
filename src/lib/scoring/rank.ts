@@ -1,3 +1,4 @@
+import { personalScore } from './personalMatch';
 import { seasonOffset } from './seasonCrowds';
 import { BAND_DIMENSIONS, NEUTRAL_WEIGHT, SLIDERS, sliderState } from './constants';
 import { deriveWeatherBand, has, isSliderNA, SEASONAL_HAZARDS_CHANGE_SCORES } from './destinations';
@@ -16,8 +17,8 @@ export type SelectedBands = Record<string, string[]>;
 // selectedStyles in db/schema.ts and DOMAIN_CORE_AXES in lib/dna/domains.ts.
 export type SelectedStyles = Record<string, string[]>;
 /**
- * What the traveler's chips and answers keep of each place's score for each interest (0.3 to 1, see personalMatch.ts): place id, then interest
- * key. Missing = 1, nothing changes. Only ever lowers a score, before the blend across interests.
+ * What the traveler's chips and answers do to each place's score for each interest (see personalMatch.ts): place id, then interest key to a
+ * multiplier (missing = 1), and `bonusKey(interest)` to bonus points added per month (personalScore). Applied before the blend across interests.
  */
 export type InterestFactors = Record<string, Record<string, number>>;
 
@@ -346,7 +347,7 @@ export function scoreForMonth(
   // Everything below reads the floored weights, never the raw ones (see effectiveWeights).
   const weights = effectiveWeights(stated);
   const placeFactors = factors?.[dest.id];
-  const scoreFor = (key: string) => styleAdjustedScore(dest, key, monthIdx, selectedStyles) * (placeFactors?.[key] ?? 1);
+  const scoreFor = (key: string) => personalScore(styleAdjustedScore(dest, key, monthIdx, selectedStyles), placeFactors, key);
 
   // N/A sliders (isSliderNA) never count toward the BROAD average, in
   // either direction — that average's job is measuring breadth across

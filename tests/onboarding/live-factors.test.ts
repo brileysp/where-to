@@ -33,7 +33,8 @@ describe('liveMatch', () => {
   });
   it('raises a place for a bonus chip it has and leaves one that lacks it alone', () => {
     const m = liveMatch({ interests: ['diving'], setups, fits, ticked: { diving: ['turtles'] }, qa: {} });
-    expect(m.factors.cozumel.diving).toBeCloseTo(10 / 9);
+    expect(m.factors.cozumel['diving:bonus']).toBeCloseTo(1);
+    expect(m.factors.cozumel.diving).toBeUndefined();
     expect(m.factors.iceland).toBeUndefined();
   });
   it('notes a full chip match without lowering anything', () => {

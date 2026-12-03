@@ -2,7 +2,7 @@ import { factDefsFor } from '@/lib/admin/interest-pages/config';
 import { canDrive, driverProblem, MAX_LIVE_CHIPS } from '@/lib/admin/interest-pages/chips';
 import { interestMatchFor, type MatchChipDef, type MatchQuestionDef } from '@/lib/scoring/interestMatch';
 import { DEFAULT_MATCH_SETTINGS, mergeMatchSettings, matchSettingsProblem } from '@/lib/scoring/matchSettings';
-import { matchInterest, type AnswerCheck, type TickedChip } from '@/lib/scoring/personalMatch';
+import { bonusKey, matchInterest, personalScore, type AnswerCheck, type TickedChip } from '@/lib/scoring/personalMatch';
 import { QUESTION_FIT_RULES } from '@/lib/onboarding/question-fit-rules';
 import { lowestTempF } from '@/lib/onboarding/question-fit';
 import { questionsToAsk, questionsWaitingOnDrafts } from '@/lib/onboarding/question-rules';
@@ -146,11 +146,14 @@ export const TRUTHS: Truth[] = [
     const best = matchInterest({ ticked: [chip('Road', 4, 'defines'), chip('Gravel', 7, 'defines')], chipsOffered: 4, definesOffered: 4, answers: [], peak: 9 }).factor * 9;
     return Math.abs(down - 4) < 1e-9 && Math.abs(up - 9) < 1e-9 && Math.abs(best - 7) < 1e-9 ? pass : fail(`snorkel ${down}, safari ${up}, best of two ${best}`);
   } },
-  { id: 'M14', area: 'Matching', says: 'Bonus chips only add: up to the bonus points when the place has everything ticked, a share for part of it (one of three = a third).', check: () => {
+  { id: 'M14', area: 'Matching', says: 'Bonus chips only add: up to the bonus points when the place has everything ticked, a share for part of it (one of three = a third); in full in months scoring 6+, half at 4 to 5.9, none below 4.', check: () => {
     const s = DEFAULT_MATCH_SETTINGS;
-    const full = matchInterest({ ticked: [chip('Reefs', 10)], chipsOffered: 4, answers: [], peak: 6 }).factor * 6;
-    const third = matchInterest({ ticked: [chip('Reefs', 10), chip('Wrecks', 0), chip('Walls', 0)], chipsOffered: 4, answers: [], peak: 6 }).factor * 6;
-    return Math.abs(full - (6 + s.chipBonusPoints)) < 1e-9 && Math.abs(third - (6 + s.chipBonusPoints / 3)) < 1e-9 ? pass : fail(`full ${full}, one of three ${third}`);
+    const full = matchInterest({ ticked: [chip('Reefs', 10)], chipsOffered: 4, answers: [], peak: 6 });
+    const third = matchInterest({ ticked: [chip('Reefs', 10), chip('Wrecks', 0), chip('Walls', 0)], chipsOffered: 4, answers: [], peak: 6 });
+    const f = { d: full.factor, [bonusKey('d')]: full.bonus };
+    const at = [7, 5, 3].map((m) => personalScore(m, f, 'd'));
+    const ok = Math.abs(full.bonus - s.chipBonusPoints) < 1e-9 && Math.abs(third.bonus - s.chipBonusPoints / 3) < 1e-9 && Math.abs(at[0] - (7 + s.chipBonusPoints)) < 1e-9 && Math.abs(at[1] - (5 + s.chipBonusPoints / 2)) < 1e-9 && at[2] === 3;
+    return ok ? pass : fail(`full ${full.bonus}, one of three ${third.bonus}, months 7/5/3 -> ${at.join('/')}`);
   } },
   { id: 'M15', area: 'Matching', says: 'A defining yes-or-no chip the place lacks scores the interest at the yes-or-no miss level (3), or 1 where that is set (southern sky, southern lights).', check: () => {
     const s = DEFAULT_MATCH_SETTINGS;
@@ -158,8 +161,9 @@ export const TRUTHS: Truth[] = [
     const hard = matchInterest({ ticked: [{ ...chip('Southern sky', 0, 'defines', true), missLevel: 1 }], chipsOffered: 4, definesOffered: 2, answers: [], peak: 9 }).factor * 9;
     return Math.abs(miss - s.chipYesNoMissLevel) < 1e-9 && Math.abs(hard - 1) < 1e-9 ? pass : fail(`miss ${miss}, southern sky ${hard}`);
   } },
-  { id: 'M16', area: 'Matching', says: 'Chips never push an interest above 10, and without a known peak they change nothing.', check: () => {
-    const top = matchInterest({ ticked: [chip('Safari', 10, 'defines'), chip('Big cats', 10)], chipsOffered: 6, definesOffered: 3, answers: [], peak: 9.5 }).factor * 9.5;
+  { id: 'M16', area: 'Matching', says: 'Chips never push an interest above 10, and without a known peak a defining chip changes nothing.', check: () => {
+    const t = matchInterest({ ticked: [chip('Safari', 10, 'defines'), chip('Big cats', 10)], chipsOffered: 6, definesOffered: 3, answers: [], peak: 9.5 });
+    const top = personalScore(9.5, { w: t.factor, [bonusKey('w')]: t.bonus }, 'w');
     const noPeak = matchInterest({ ticked: [chip('Safari', 2, 'defines'), chip('Big cats', 10)], chipsOffered: 6, definesOffered: 3, answers: [] }).factor;
     return top <= 10 + 1e-9 && noPeak === 1 ? pass : fail(`top ${top}, no peak ${noPeak}`);
   } },

@@ -7,6 +7,7 @@ import { CARE_NOTE_KEY } from '@/lib/onboarding/care-match';
 import type { PlaceNote } from '@/lib/onboarding/live-factors';
 import { topInterestChips } from '@/lib/scoring/breakdown';
 import { lowerReasons } from '@/lib/scoring/matchExplainer';
+import { personalScore } from '@/lib/scoring/personalMatch';
 import { isSliderNA } from '@/lib/scoring/destinations';
 import type { ScoredDestination } from '@/lib/scoring/types';
 import { InterestChip, shortInterestLabel } from './InterestChip';
@@ -116,13 +117,12 @@ export function ForYouTab({
   }
 
   const score = adjustedScoreForMonth(dest, weights, previewIdx, bands, selectedStyles, factors, adjust, searchIdx);
-  const placeFactor = (key: string) => factors?.[dest.id]?.[key] ?? 1;
 
   const chipSliders = interestKeys ? interestKeys.flatMap((k) => SLIDERS.filter((x) => x.key === k)) : topInterestChips(weights);
   const chips = chipSliders.map((slider) => ({
     slider,
     isNA: isSliderNA(dest, slider.key),
-    score: styleAdjustedScore(dest, slider.key, previewIdx, selectedStyles) * placeFactor(slider.key),
+    score: personalScore(styleAdjustedScore(dest, slider.key, previewIdx, selectedStyles), factors?.[dest.id], slider.key),
   }));
   const isDnaSelected = selectedCategory === null;
   const selectedChip = isDnaSelected ? null : (chips.find((c) => c.slider.key === selectedCategory) ?? null);
@@ -354,7 +354,7 @@ function MatchRows({ dest, weights, selectedStyles, factors, notes, emojiOverrid
     const na = isSliderNA(dest, s.key);
     const orig = na ? 0 : styleAdjustedScore(dest, s.key, previewIdx, selectedStyles);
     const f = factors?.[dest.id]?.[s.key] ?? 1;
-    const pct = Math.round(orig * f * 10);
+    const pct = Math.round(personalScore(orig, factors?.[dest.id], s.key) * 10);
     const origPct = Math.round(orig * 10);
     return { s, na, pct, origPct, cut: !na && f < 0.999 && origPct - pct >= 1, top: (weights[s.key] || 0) >= TOP_WEIGHT };
   });
