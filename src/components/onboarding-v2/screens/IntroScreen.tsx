@@ -33,6 +33,8 @@ export function IntroScreen({ onContinue }: { onContinue: () => void }) {
   }, []);
   // The Travel DNA starts here: the meter counts from 0% to 5% while the first dots fill in, and the next animation picks up at 5% (owner, 30 Nov 2026).
   const [pct, setPct] = useState(0);
+  // Like every animation screen, "First up" and Continue appear once the count ends (owner, 2 Dec 2026).
+  const counted = pct >= INTRO_DNA_PERCENT;
   // The same dot globe as the animations, almost empty: the first handful of dots fills in from the bottom, the way the later animations fill it
   // (owner, 30 Nov 2026; an earlier version scattered them over the whole globe).
   useEffect(() => {
@@ -68,20 +70,20 @@ export function IntroScreen({ onContinue }: { onContinue: () => void }) {
         <ol className="ob2-steps">
           <li>
             <b>First, we&apos;ll get to know you</b>
-            <span>by learning about your interests. This builds your Travel DNA, which we keep for every trip you plan later.</span>
+            <span>Log your interests to map your Travel DNA. We&apos;ll store it for the future.</span>
           </li>
           <li>
             <b>Then, this trip</b>
-            <span>We&apos;ll ask about the specific trip you&apos;re thinking about now.</span>
+            <span>Share what you&apos;re thinking for your upcoming trip.</span>
           </li>
         </ol>
-        <div className="ob2-firstup" ref={firstUp}>
+        <div className={`ob2-firstup${counted ? ' on' : ''}`} ref={firstUp} aria-hidden={!counted}>
           <small>First up</small>
           <b>Pick everything that interests you in a vacation</b>
         </div>
       </div>
       <div className="ob2-foot" ref={foot}>
-        <button type="button" className="ob2-btn" onClick={onContinue}>
+        <button type="button" className={`ob2-btn ob2-after${counted ? ' on' : ''}`} disabled={!counted} tabIndex={counted ? 0 : -1} onClick={onContinue}>
           Continue
         </button>
       </div>

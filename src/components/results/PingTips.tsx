@@ -20,7 +20,7 @@ const MISSING_MS = 4000;
 
 /**
  * Helper tips, style B "Ping" (owner, 2 Dec 2026): nothing is covered or dimmed. The one real button for each tip sends out soft rings, with a small
- * dark label saying what it does. Tapping that button does what it always does, a green check pops, and the next tip starts. "Skip tips" ends it.
+ * dark label, docked at the bottom of the screen so it never covers what is around the button, saying what it does. Tapping that button does what it always does, a green check pops, and the next tip starts. "Skip tips" ends it.
  * Two separate flows use it: the results list (sort, search, save or mark), and the first place card opened (an interest, a month), so the list
  * tips never lead into a card.
  */
@@ -54,7 +54,7 @@ export function PingTips({ steps, scope, onDone }: { steps: PingStep[]; scope?: 
       if (el && !scrolled) {
         scrolled = true;
         const q = el.getBoundingClientRect();
-        if (q.top < 130 || q.bottom > window.innerHeight - 80) el.scrollIntoView({ block: 'center', behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+        if (q.top < 130 || q.bottom > window.innerHeight * 0.6) el.scrollIntoView({ block: 'center', behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
       }
       const r = el?.getBoundingClientRect();
       const visible = !!r && r.width > 0 && r.height > 0;
@@ -98,8 +98,6 @@ export function PingTips({ steps, scope, onDone }: { steps: PingStep[]; scope?: 
 
   if (typeof document === 'undefined' || i >= steps.length) return null;
   const pad = 6;
-  const below = box ? box.bottom + 70 < window.innerHeight : true;
-  const labelLeft = box ? Math.min(Math.max(12, box.left + box.width / 2 - 130), window.innerWidth - 272) : 0;
   return createPortal(
     <div className="ping-layer" aria-live="polite">
       {box && !check && (
@@ -107,7 +105,8 @@ export function PingTips({ steps, scope, onDone }: { steps: PingStep[]; scope?: 
           <span className={`ping-ring${calm || reduced ? ' calm' : ''}`} style={{ left: box.left - pad, top: box.top - pad, width: box.width + pad * 2, height: box.height + pad * 2 }} aria-hidden="true">
             <i /><i />
           </span>
-          <div className={`ping-label${below ? '' : ' up'}`} style={{ left: labelLeft, top: below ? box.bottom + 12 : undefined, bottom: below ? undefined : window.innerHeight - box.top + 12 }}>
+          {/* Docked at the bottom of the screen, never beside the button, so it cannot cover the headers and text around it (owner, 2 Dec 2026). */}
+          <div className="ping-label">
             <small>Tip {i + 1} of {steps.length}</small>
             <span>{step.text}</span>
             <button type="button" onClick={() => setI(steps.length)}>Skip tips</button>

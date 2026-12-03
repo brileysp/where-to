@@ -79,14 +79,14 @@
 .ob2-gtabs { display: flex; gap: 7px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; mask-image: linear-gradient(90deg, #000 90%, transparent); -webkit-mask-image: linear-gradient(90deg, #000 90%, transparent); padding-right: 14px; }
 .ob2-gtabs::-webkit-scrollbar { display: none; }
 .ob2-gt { flex: none; display: flex; align-items: center; gap: 6px; background: var(--bg-card); border: 1.5px solid var(--border); border-radius: 99px; padding: 7px 12px; font-size: 13px; white-space: nowrap; }
-.ob2-gt.on { border-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+.ob2-gt.on { border-color: var(--accent); background: var(--accent-soft); -webkit-text-stroke: 0.45px currentColor; }
 .ob2-gt.col { padding: 7px 10px; gap: 5px; }
 .ob2-gt .gi { font-size: 15px; }
 .ob2-gt i { font-style: normal; background: var(--accent); color: var(--ob-on-accent); border-radius: 99px; font-size: 12.5px; font-weight: 700; min-width: 18px; height: 18px; display: grid; place-items: center; padding: 0 5px; }
 .ob2-gname { font-size: 19px; font-weight: 800; letter-spacing: -0.01em; margin-top: 2px; }
 .ob2-ig { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 58px; gap: 8px; }
 .ob2-ib { display: flex; gap: 8px; align-items: center; background: var(--bg-card); border: 1.5px solid var(--border); border-radius: 12px; height: 58px; padding: 0 12px; text-align: left; font-size: 14px; overflow: hidden; }
-.ob2-ib.on { border-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+.ob2-ib.on { border-color: var(--accent); background: var(--accent-soft); -webkit-text-stroke: 0.45px currentColor; }
 .ob2-ib .ie { flex: none; font-size: 18px; width: 24px; text-align: center; }
 .ob2-ib .lb { flex: 1; min-width: 0; line-height: 1.2; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .ob2-btn.contg { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 8px; padding: 15px 18px; font-size: 15.5px; color: var(--accent); background: var(--accent-soft); border: 1.5px solid var(--accent); box-shadow: 0 2px 8px color-mix(in srgb, var(--accent) 22%, transparent); }
@@ -149,14 +149,14 @@
 .crh .t b { display: block; font-size: 13.5px; line-height: 1.2; }
 .crh .t small { display: block; color: var(--text-faint); font-size: 13px; line-height: 1.25; }
 .crh .sumchip { flex: 0 1 46%; max-width: 46%; font-size: 13px; line-height: 1.2; color: var(--text-dim); background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 99px; padding: 4px 10px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.crh .sumchip.on { color: var(--accent); background: var(--accent-soft); border-color: var(--accent); font-weight: 600; }
+.crh .sumchip.on { color: var(--accent); background: var(--accent-soft); border-color: var(--accent); -webkit-text-stroke: 0.45px currentColor; }
 .crh i { font-style: normal; color: var(--text-faint); font-size: 13px; }
 .crb { display: flex; flex-direction: column; gap: 8px; padding: 2px 12px 12px; border-top: 1px solid var(--border); padding-top: 10px; }
 .ced { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
 .ced .row { display: flex; justify-content: space-between; align-items: center; }
 .ob2-seg2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: var(--bg-card); border-radius: 10px; padding: 3px; }
 .ob2-seg2 button { background: none; border: none; border-radius: 8px; padding: 7px 4px; font-size: 13px; color: var(--text-dim); line-height: 1.2; }
-.ob2-seg2 button.on { background: var(--accent); color: var(--ob-on-accent); font-weight: 700; }
+.ob2-seg2 button.on { background: var(--accent); color: var(--ob-on-accent); -webkit-text-stroke: 0.45px currentColor; }
 .ob2-chip.pk { font-size: 13.5px; padding: 5px 10px; }
 .ob2-chip.pk i { font-style: normal; opacity: 0.7; margin-left: 2px; }
 .ob2-hp { display: flex; flex-direction: column; gap: 6px; }
@@ -313,7 +313,7 @@
 .lq-rd.sq { border-radius: 4px; }
 .lq-row.sel .lq-rd { border-color: var(--accent); background: var(--accent); }
 .lq-row.sel .lq-rd::after { content: ''; position: absolute; left: 4.2px; top: 1.2px; width: 3.6px; height: 7px; border: solid var(--ob-on-accent); border-width: 0 2px 2px 0; transform: rotate(45deg); }
-.lq-row.sel { font-weight: 600; }
+.lq-row.sel { -webkit-text-stroke: 0.45px currentColor; }
 .lq-foot { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 8px; min-height: 20px; margin-top: auto; padding-top: 6px; font-size: 13px; color: var(--text-faint); }
 .lq-foot .fm { text-align: center; font-size: 13px; color: var(--text-faint); line-height: 1.2; }
 .lq-foot .fr { display: flex; gap: 12px; justify-content: flex-end; }
@@ -330,7 +330,7 @@
 .lq-pills { display: flex; flex-wrap: wrap; gap: 5px; }
 .lq-pill { text-align: left; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 999px; padding: 4px 10px; font-size: 13.5px; line-height: 1.25; }
 .lq-pill:hover { border-color: var(--accent); }
-.lq-pill.sel { border-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+.lq-pill.sel { border-color: var(--accent); background: var(--accent-soft); -webkit-text-stroke: 0.45px currentColor; }
 .lq-pill.have { cursor: default; opacity: 0.85; background: var(--lq-sunken); }
 .lq-pill.have.top { border-color: var(--accent); }
 .lq-lh { display: flex; align-items: baseline; justify-content: space-between; padding: 2px 2px 0; }
@@ -605,7 +605,7 @@ html:has(.ob2), body:has(.ob2) { overflow-x: clip; }
 .ob2-mgrid .ob2-opill { border-radius: 12px; padding: 12px 0; text-align: center; font-size: 14px; }
 .ob2-lseg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; background: color-mix(in srgb, var(--text) 9%, transparent); border-radius: 14px; padding: 3px; }
 .ob2-lsb { border: none; background: none; color: var(--text); border-radius: 11px; padding: 10px 2px; font-size: 13px; line-height: 1.15; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 52px; text-align: center; }
-.ob2-lsb.on { background: var(--bg-card); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18); font-weight: 700; -webkit-text-stroke: 0.4px currentColor; }
+.ob2-lsb.on { background: var(--bg-card); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18); -webkit-text-stroke: 0.4px currentColor; }
 .ob2-lsb .lq-tpsub { display: block; font-size: 12.5px; opacity: 0.7; margin-top: 2px; -webkit-text-stroke: 0; font-weight: 400; }
 
 /* 22 Nov 2026 (owner picks from the screens review): photo picks, taste cards, Travel DNA page, welcome back, trip sheet. */
@@ -646,7 +646,7 @@ html:has(.ob2), body:has(.ob2) { overflow-x: clip; }
 .lq-switch { display: flex; gap: 7px; flex-wrap: nowrap; overflow-x: auto; padding: 2px 0 10px; scrollbar-width: none; flex: none; }
 .lq-switch::-webkit-scrollbar { display: none; }
 .lq-swchip { flex: none; border: 1.5px solid var(--border); background: var(--bg-card); color: var(--text); border-radius: 99px; padding: 6px 12px; font-size: 13px; max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.lq-swchip.on { border-color: var(--accent); background: var(--accent-soft); font-weight: 700; }
+.lq-swchip.on { border-color: var(--accent); background: var(--accent-soft); -webkit-text-stroke: 0.45px currentColor; }
 .lq-swchip.add { color: var(--text-dim); border-style: dashed; }
 .lq-resetrow { display: flex; justify-content: center; gap: 18px; }
 
@@ -746,3 +746,6 @@ html:has(.ob2), body:has(.ob2) { overscroll-behavior-y: none; }
 .ob2 .ob2-chap-ch.on .ob2-chap-dots i.d { background: var(--accent); }
 .ob2 .ob2-chap-ch.done .ob2-chap-dots i { background: #4c8a5a; }
 .ob2 .ob2-vt.full { opacity: .45; }
+/* Intro page: "First up" and Continue fade in when the count ends, like the "Next up" card on every animation screen (owner, 2 Dec 2026). */
+.ob2 .ob2-intro .ob2-firstup, .ob2 .ob2-after { opacity: 0; transform: translateY(8px); transition: opacity 0.4s, transform 0.4s; }
+.ob2 .ob2-intro .ob2-firstup.on, .ob2 .ob2-after.on { opacity: 1; transform: none; }

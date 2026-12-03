@@ -121,10 +121,9 @@ export interface ShortlistProps {
   toast: (msg: string) => void;
 }
 
-/** The list's helper tips (owner, 2 Dec 2026: Ping style, and the list tips stop at the list; the place card has its own). */
+/** The list's helper tips (owner, 2 Dec 2026: Ping style, the list tips stop at the list, the place card has its own; no search tip). */
 const LIST_TIPS: PingStep[] = [
   { key: 'sort', selector: '.lq-chipstick .quick-chip-row .ichip:nth-child(2)', text: 'Tap an interest to sort your list by it' },
-  { key: 'search', selector: '.lq-lh .results-icon-btn', text: 'Search for any place by name' },
   { key: 'mark', selector: '.card-bookmark-btn', text: 'Save a place, or mark where you’ve been' },
 ];
 

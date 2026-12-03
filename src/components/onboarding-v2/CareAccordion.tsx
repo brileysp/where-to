@@ -53,7 +53,7 @@ export function CareAccordion({
         {!bare && (
           <button type="button" className="carehd" aria-expanded={open} onClick={onOpen}>
             <span>
-              <b>What else matters when you choose?</b>
+              <b>What else matters for your trip?</b>
               {!open && <small>{n ? `${n} of ${items.length} selected` : 'Optional: kids, food needs, language, travel modes and more.'}</small>}
             </span>
             <i aria-hidden="true">{open ? '▾' : '▸'}</i>
@@ -123,7 +123,6 @@ export function CareAccordion({
                 );
               })}
             </div>
-            <div className="ob2-fine">Budget, dates and who’s coming are asked separately. Only what you pick here is used.</div>
           </>
         )}
       </div>

@@ -76,6 +76,9 @@ export interface FlowEntry {
 }
 
 /** The screens where the traveler picks preferences: finishing the last of them is what plays the globe moment before the list. */
+/** The "Next up" line on the animation before the trip questions (owner, 2 Dec 2026). */
+const TRIP_NEXT = 'Tell us about the trip you’re thinking about';
+
 const PREFERENCE_SCREENS: ScreenId[] = ['door', 'intro', 'when', 'love', 'rank', 'essentials', 'vibes'];
 
 export function OnboardingV2Flow({ data, entry }: { data: FlowData; entry: FlowEntry }) {
@@ -223,8 +226,11 @@ export function OnboardingV2Flow({ data, entry }: { data: FlowData; entry: FlowE
       const n = Object.keys(levels).length;
       // The first moment pauses and says what comes next (owner, 29 Nov 2026; wording 30 Nov: "NEXT UP / Pick Your TOP Interests", no line under it).
       // The DNA meter carries on from page to page: intro 0-5%, after the interest picker 5-20%, before "When" 20-35% (owner, 30 Nov 2026).
-      if (screen === 'love') { setMoment({ from: INTRO_DNA_PERCENT, to: 20, ms: 3400, lines: [`Reading your ${n} interest${n === 1 ? '' : 's'}…`, 'Logging your full list of interests…'], then: next, next: next === 'rank' ? { title: 'Pick Your TOP Interests' } : undefined }); return; }
-      if (screen === 'rank' && next === 'when') { setMoment({ from: 20, to: 35, ms: 4800, lines: ['Weighting your top interests more heavily in your Travel DNA…', 'Weighting your top interests more heavily in your Travel DNA…'], then: next }); return; } // wording: owner, 2 Dec 2026
+      if (screen === 'love') { setMoment({ from: INTRO_DNA_PERCENT, to: 20, ms: 3400, lines: [`Reading your ${n} interest${n === 1 ? '' : 's'}…`, 'Logging your full list of interests…'], then: next, next: { title: next === 'rank' ? 'Pick Your TOP Interests' : TRIP_NEXT } }); return; }
+      // Every animation screen follows one rule (owner, 2 Dec 2026): the dots fill and the meter counts, then a "Next up" card and Continue appear.
+      // Nothing moves on by itself. The meter carries on without gaps: interests 0-5-20-35-50; photo picks 0-35-50.
+      if (screen === 'rank') { setMoment({ from: 20, to: 35, ms: 4800, lines: ['Weighting your top interests more heavily in your Travel DNA…', 'Weighting your top interests more heavily in your Travel DNA…'], then: next, next: { title: TRIP_NEXT } }); return; } // wording: owner, 2 Dec 2026
+      if (screen === 'vibes') { setMoment({ from: 0, to: 35, ms: 4800, lines: ['Reading your photo picks…', 'Mapping them to your Travel DNA…'], then: next, next: { title: TRIP_NEXT } }); return; }
     }
     go(next);
   }
@@ -656,6 +662,7 @@ export function OnboardingV2Flow({ data, entry }: { data: FlowData; entry: FlowE
             duration={5600}
             sort={{ popShare: 0.33 }}
             ready={!waitingForFits}
+            next={{ title: 'See your top places' }}
             onDone={() => { setMapping(false); window.scrollTo({ top: 0 }); }}
           />
         ) : screen === 'results' && waitingForFits ? (

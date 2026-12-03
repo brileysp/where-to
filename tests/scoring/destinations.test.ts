@@ -679,10 +679,11 @@ describe('deriveDestinationScores — wet/hot/cold badge severity', () => {
     expect(badges[6]).toContainEqual({ label: 'Very hot', tone: 'warn' });
   });
 
-  it('keeps the existing tone for an unclassified (moderate-default) month', () => {
+  it('shows ordinary rain in yellow; red only for a severe (monsoon-strength) month (owner, 2 Dec 2026)', () => {
     const dest = makeDestination({ wet: [11], hot: [7], cold: [1] });
     const { badges } = deriveDestinationScores(dest);
-    expect(badges[10]).toContainEqual({ label: 'Rainy season', tone: 'bad' });
+    expect(badges[10]).toContainEqual({ label: 'Rainy season', tone: 'warn' });
+    expect(deriveDestinationScores(makeDestination({ wet: [8], wetSeverity: 'severe' })).badges[7]).toContainEqual({ label: 'Rainy season', tone: 'bad' });
     expect(badges[6]).toContainEqual({ label: 'Very hot', tone: 'warn' });
     expect(badges[0]).toContainEqual({ label: 'Very cold', tone: 'warn' });
   });
