@@ -35,6 +35,7 @@ import { liveMatch, type MatchFitsByInterest } from '@/lib/onboarding/live-facto
 import { useLiveFlow } from '../live/useLiveFlow';
 import { OPEN_LOCK, QuestionBox } from '../live/QuestionBox';
 import { PingTips, type PingStep } from '@/components/results/PingTips';
+import { BlurredPreview } from '../live/BlurredPreview';
 import { peakGain } from '@/lib/onboarding/peak';
 import { careMatch } from '@/lib/onboarding/care-match';
 import { TripSheet, monthShort, originOf, tripSetCount } from '../live/TripSheet';
@@ -120,6 +121,9 @@ export interface ShortlistProps {
   onCloseDna?: () => void;
   toast: (msg: string) => void;
 }
+
+/** How many places the blurred list shows before it unlocks. */
+const PREVIEW_PLACES = 10;
 
 /** The list's helper tips (owner, 2 Dec 2026: Ping style, the list tips stop at the list, the place card has its own; no search tip). */
 const LIST_TIPS: PingStep[] = [
@@ -345,16 +349,7 @@ export function ShortlistScreen(p: ShortlistProps) {
     const t = setTimeout(() => setHighlightedId(null), 1700);
     return () => clearTimeout(t);
   }, [highlightedId]);
-  // The unlock sequence scrolls the page: down to the new places, then to the teaser.
-  useEffect(() => {
-    if (live.fill !== 'hold') return;
-    const t = setTimeout(() => {
-      const id = shownBase[3]?.d.id;
-      const el = id ? cardRefs.current.get(id) : null;
-      if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 90, behavior: 'smooth' });
-    }, 100);
-    return () => clearTimeout(t);
-  }, [live.fill]); // eslint-disable-line react-hooks/exhaustive-deps
+  // No scroll at the unlock any more: the blurred top ten were already in view, and they clear where they are (owner, 2 Dec 2026).
   const question = useMemo(
     () => pickQuestion({ input, cards: data.cards, seenCardIds: p.seenCardIds, askedCardIds: [...p.sharpenCardIds, ...p.seenCardIds], destinations: data.destinations, month: p.month }),
     [input, data.cards, p.seenCardIds, p.sharpenCardIds, data.destinations, p.month],
@@ -479,8 +474,8 @@ export function ShortlistScreen(p: ShortlistProps) {
             <QuestionBox ctx={boxCtx} />
             <div className="lq-listhead res-scope">
             <div className="lq-lh">
-              <b>{live.listShown ? 'Your places' : 'Your top 5'}</b>
-              <span>{monthShort(p.month)} · {live.listShown ? `${limited.kept.length} places` : 'ranked for you'}</span>
+              <b>Your places</b>
+              <span>{monthShort(p.month)} · {live.listShown ? `${limited.kept.length} places` : 'sharpening your list'}</span>
               {toolsOn && (
                 <button type="button" className={`results-icon-btn${searchOpen ? ' on' : ''}`} aria-label={searchOpen ? 'Close search' : 'Search destinations'} aria-expanded={searchOpen} onClick={() => setSearchOpen((o) => !o)}>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><line x1="21" y1="21" x2="16.3" y2="16.3" /></svg>
@@ -554,6 +549,15 @@ export function ShortlistScreen(p: ShortlistProps) {
         <div ref={listWrapRef} style={{ position: 'relative' }} className={`ob2-tz res-scope ${!liveOn && locked ? 'lock' : ''}${liveOn && live.fill === 'hold' ? ' lq-hold-new' : ''}`}>
           {!listReady ? (
             <div className="lq-wait" role="status">Ranking places for you…</div>
+          ) : liveOn && !live.listShown ? (
+            // Before the unlock: the top ten, blurred, shuffling with each answer (owner, 2 Dec 2026, "Results reveal" #1).
+            <BlurredPreview
+              rows={limited.kept.slice(0, PREVIEW_PLACES).map((r) => ({ id: r.d.id, name: r.d.name, emoji: r.d.emoji ?? '', score: r.s, region: r.d.region ?? '' }))}
+              answers={live.j}
+              clearing={live.unlocked}
+              gatePct={live.gatePct}
+              remaining={live.remaining}
+            />
           ) : (
           <ResultsList
             ranked={shown}
@@ -571,12 +575,6 @@ export function ShortlistScreen(p: ShortlistProps) {
           />
           )}
         </div>
-        {liveOn && !live.unlocked && (
-          <div className="lq-lockrow">
-            {OPEN_LOCK}
-            <span>The rest of your {limited.kept.length} places unlock after {live.remaining} more question{live.remaining === 1 ? '' : 's'}</span>
-          </div>
-        )}
         {lockedNow ? (
           liveOn ? null : <button type="button" className="ob2-seeall off" disabled>
             <span className="tx">
