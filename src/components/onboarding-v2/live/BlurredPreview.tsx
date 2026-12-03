@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { prefersReducedMotion } from '@/components/results/useResortDemo';
+import { matchLabel } from '@/lib/scoring/rank';
 
 export interface PreviewRow {
   id: string;
@@ -11,7 +12,9 @@ export interface PreviewRow {
   region: string;
 }
 
-const ROW_H = 72;
+/** A real list card's height plus the 12px gap between cards; measured from the first card once it is drawn. */
+const DEFAULT_ROW_H = 118;
+const CARD_GAP = 12;
 /** How long the shuffle shows before the rows settle into the real new order. */
 const SHUFFLE_MS = 1100;
 
@@ -24,6 +27,17 @@ const SHUFFLE_MS = 1100;
 export function BlurredPreview({ rows, answers, clearing, gatePct, remaining }: { rows: PreviewRow[]; answers: number; clearing: boolean; gatePct: number; remaining: number }) {
   const real = rows.map((r) => r.id);
   const [order, setOrder] = useState<string[]>(real);
+  const firstRef = useRef<HTMLElement | null>(null);
+  const [rowH, setRowH] = useState(DEFAULT_ROW_H);
+  useEffect(() => {
+    const el = firstRef.current;
+    if (!el) return;
+    const read = () => { const h = el.offsetHeight; if (h) setRowH(h + CARD_GAP); };
+    read();
+    const ro = new ResizeObserver(read);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
   const lastAnswers = useRef(answers);
   const answeredAt = useRef(0);
   const byId = new Map(rows.map((r) => [r.id, r]));
@@ -59,18 +73,25 @@ export function BlurredPreview({ rows, answers, clearing, gatePct, remaining }: 
   const shown = order.filter((id) => byId.has(id));
   for (const id of real) if (!shown.includes(id)) shown.push(id);
   return (
-    <div className={`bp${clearing ? ' clear' : ''}`} style={{ height: shown.length * ROW_H }} aria-label={clearing ? 'Your list is unlocking' : `Your list unlocks at ${Math.round(gatePct)} percent`}>
+    <div className={`bp${clearing ? ' clear' : ''}`} style={{ height: shown.length * rowH - CARD_GAP }} aria-label={clearing ? 'Your list is unlocking' : `Your list unlocks at ${Math.round(gatePct)} percent`}>
+      {/* The same card the real list draws (same classes, so the same size), blurred whole, edges and all, as in the mockup. */}
       {shown.map((id, i) => {
         const r = byId.get(id)!;
         return (
-          <div key={id} className="bp-row" style={{ transform: `translateY(${i * ROW_H}px)` }} aria-hidden="true">
-            <span className="bp-rk">#{i + 1}</span>
-            <span className="bp-mid">
-              <b className="bp-nm">{r.name}</b>
-              <span className="bp-sb"><span className="bp-em">{r.emoji}</span><span className="bp-rg">{r.region}</span></span>
-            </span>
-            <span className="bp-sc">{r.score.toFixed(1)}</span>
-          </div>
+          <article key={id} ref={i === 0 ? (el) => { firstRef.current = el; } : undefined} className="card card-row bp-card" style={{ transform: `translateY(${i * rowH}px)` }} aria-hidden="true">
+            <div className="card-top-row">
+              <span className="card-rank">#{i + 1}</span>
+              <div className="card-name">{r.name}</div>
+              <div className={`card-score score-${matchLabel(r.score).cls}`}>{r.score.toFixed(1)}</div>
+            </div>
+            <div className="card-bottom-row">
+              <div className="card-bottom-left">
+                <span className="card-row-emoji">{r.emoji}</span>
+                <span className="card-region">{r.region}</span>
+              </div>
+              <div className="card-bottom-right"><span className="card-bookmark-btn bp-bm" /></div>
+            </div>
+          </article>
         );
       })}
       {!clearing && (

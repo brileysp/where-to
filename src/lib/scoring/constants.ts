@@ -110,7 +110,7 @@ export const SLIDERS: Slider[] = [
   { key: 'luxuryHotels', label: 'Luxury Hotels', icon: '✨', group: 'Relaxation & Leisure', formula: 'luxury', audienceTier: 'popular' },
   { key: 'allInclusive', label: 'All-inclusive Resorts', icon: '🍹', group: 'Relaxation & Leisure', formula: 'luxury', audienceTier: 'popular' },
   { key: 'spaWellness', label: 'Spa & Wellness', icon: '💆', group: 'Relaxation & Leisure', formula: 'food', audienceTier: 'enthusiast' },
-  { key: 'hotSprings', label: 'Hot Springs', icon: '♨️', group: 'Relaxation & Leisure', formula: 'swim', audienceTier: 'enthusiast' },
+  { key: 'hotSprings', label: 'Hot Springs', icon: '♨️', group: 'Relaxation & Leisure', formula: 'swim', audienceTier: 'enthusiast', hidden: true }, // hidden from the picker, data kept; Spa & Wellness covers thermal baths (owner, 2 Dec 2026)
   // Renamed 30 Nov 2026 (owner: "change the name of yoga to just yoga"), so "Wellness" is only in Spa & Wellness.
   { key: 'yogaRetreats', label: 'Yoga', icon: '🧘', group: 'Relaxation & Leisure', formula: 'food', audienceTier: 'specialist' },
   { key: 'themeParks', label: 'Theme Parks & Attractions', icon: '🎢', group: 'Relaxation & Leisure', formula: 'luxury', audienceTier: 'popular' },

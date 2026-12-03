@@ -51,31 +51,14 @@ export function PingTips({ steps, scope, onDone }: { steps: PingStep[]; scope?: 
     return root.querySelector<HTMLElement>(s.selector);
   };
 
-  /** A button inside a sticky or fixed bar is always on screen; scrolling "to" it would only shove the page (the list's chip bar). */
-  const pinned = (el: Element): boolean => {
-    for (let n: Element | null = el; n && n !== document.body; n = n.parentElement) {
-      const p = getComputedStyle(n).position;
-      if (p === 'sticky' || p === 'fixed') return true;
-    }
-    return false;
-  };
-
   // Follow the target as the page scrolls or the layout shifts.
   useEffect(() => {
     if (!step) return;
     let raf = 0;
     let missingSince = performance.now();
-    const t0 = performance.now();
-    let lastScroll = 0;
     const tick = () => {
       const el = find(step);
-      // A button out of comfortable view is brought back to the middle. The list may still be re-sorting when a step starts, so this keeps
-      // re-aiming for the first 2.5 seconds, then stops, so it never fights someone scrolling on their own.
-      const now = performance.now();
-      if (el && !pinned(el) && now - t0 < 2500 && now - lastScroll > 700) {
-        const q = el.getBoundingClientRect();
-        if (q.top < 150 || q.bottom > window.innerHeight * 0.65) { lastScroll = now; el.scrollIntoView({ block: 'center', behavior: prefersReducedMotion() ? 'auto' : 'smooth' }); }
-      }
+      // The tips never scroll the page (owner, 2 Dec 2026: "no scrolling at all should be involved"); a tip whose button is out of view waits, hidden.
       const r = el?.getBoundingClientRect();
       const exists = !!r && r.width > 0 && r.height > 0;
       if (exists) missingSince = performance.now();

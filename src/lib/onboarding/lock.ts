@@ -17,5 +17,5 @@ export function answerMessage({ answered, locked, mover }: { answered: number; l
   if (answered === getOnboardingSettings().unlockQuestions) return 'Your full list is unlocked';
   if (locked) return `Saved. ${questionsToUnlock(answered)} more to unlock your list`;
   if (mover && mover.by !== 0) return `${mover.name} moved ${mover.by > 0 ? 'up' : 'down'} ${Math.abs(mover.by)}`;
-  return 'Saved. The order held.';
+  return ''; // no filler line when nothing moved (owner, 2 Dec 2026)
 }

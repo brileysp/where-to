@@ -101,7 +101,7 @@ describe('the shortlist teaser lock', () => {
     expect(answerMessage({ answered: 10, locked: false, mover: { name: 'Maui', by: 2 } })).toBe('Your full list is unlocked');
     expect(answerMessage({ answered: 12, locked: false, mover: { name: 'Maui', by: 2 } })).toBe('Maui moved up 2');
     expect(answerMessage({ answered: 12, locked: false, mover: { name: 'Maui', by: -1 } })).toBe('Maui moved down 1');
-    expect(answerMessage({ answered: 12, locked: false, mover: null })).toBe('Saved. The order held.');
+    expect(answerMessage({ answered: 12, locked: false, mover: null })).toBe('');
   });
 });
 

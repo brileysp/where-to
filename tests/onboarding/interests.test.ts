@@ -5,9 +5,9 @@ import { getOnboardingSettings } from '@/lib/onboarding/settings';
 import { RELATED_INTERESTS } from '@/lib/onboarding/related-interests';
 
 describe('the interest picker data', () => {
-  it('has the four categories and the 42 real interests (Trail Running is hidden; Traditional Arts & Crafts merged into Living Cultures & Crafts on 30 Nov 2026; Horseback Riding and Local Culture & City Exploration hidden and Mountain Biking merged into Cycling on 2 Dec 2026), none from the Value group', () => {
+  it('has the four categories and the 41 real interests (Hot Springs hidden 2 Dec 2026; Trail Running is hidden; Traditional Arts & Crafts merged into Living Cultures & Crafts on 30 Nov 2026; Horseback Riding and Local Culture & City Exploration hidden and Mountain Biking merged into Cycling on 2 Dec 2026), none from the Value group', () => {
     expect(pickerGroups().map((g) => g.name)).toEqual(['Nature & Wildlife', 'Sports & Recreation', 'Culture & Discovery', 'Relaxation & Leisure']);
-    expect(pickerInterests().length).toBe(42);
+    expect(pickerInterests().length).toBe(41);
     expect(pickerInterests().some((i) => ['horsebackRiding', 'cityExploration', 'mountainBiking'].includes(i.key))).toBe(false);
     expect(pickerInterests().some((i) => i.key === 'traditionalCrafts')).toBe(false);
     expect(pickerInterests().some((i) => ['deals', 'crowds', 'roadtrip'].includes(i.key))).toBe(false);

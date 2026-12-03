@@ -52,7 +52,7 @@ export const DEFAULT_ONBOARDING_SETTINGS: OnboardingSettings = {
     'Nature & Wildlife': ['scenicLandscapes', 'wildlifeViewing', 'safari', 'whaleWatching', 'campingBackcountry', 'stargazing', 'birding', 'auroraChasing'],
     'Sports & Recreation': ['hiking', 'skiingSnowboarding', 'cyclingRoad', 'surfing', 'diving', 'golf', 'fishing', 'sailing'],
     'Culture & Discovery': ['historyArchaeology', 'architecture', 'streetFood', 'museumsArt', 'fineDining', 'festivals', 'wineSpirits', 'religiousSites'], // cityExploration hidden 2 Dec 2026
-    'Relaxation & Leisure': ['beachesSwimming', 'sunbathing', 'luxuryHotels', 'nightlife', 'shopping', 'spaWellness', 'hotSprings', 'yogaRetreats'],
+    'Relaxation & Leisure': ['beachesSwimming', 'sunbathing', 'luxuryHotels', 'nightlife', 'shopping', 'spaWellness', 'yogaRetreats', 'allInclusive'], // hotSprings hidden 2 Dec 2026
   },
   flightHourLimits: [0, 4, 8, 12],
   doorProgressPercent: 25,

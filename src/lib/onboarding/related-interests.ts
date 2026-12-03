@@ -7,7 +7,7 @@
  */
 export const RELATED_INTERESTS: Record<string, string[]> = {
   adventureSports: ['cyclingRoad', 'kayakingRafting', 'mountaineering', 'campingBackcountry'],
-  allInclusive: ['luxuryHotels', 'sunbathing', 'hotSprings', 'golf', 'yogaRetreats'],
+  allInclusive: ['luxuryHotels', 'sunbathing', 'spaWellness', 'golf', 'yogaRetreats'],
   architecture: ['religiousSites', 'historyArchaeology', 'museumsArt', 'indigenousCultures'],
   auroraChasing: ['stargazing', 'geologyVolcanoes', 'scenicLandscapes', 'wildflowerBlooms', 'campingBackcountry'],
   beachesSwimming: ['kayakingRafting', 'sailing', 'surfing'],
@@ -23,7 +23,6 @@ export const RELATED_INTERESTS: Record<string, string[]> = {
   golf: ['luxuryHotels', 'allInclusive', 'fineDining', 'spaWellness'],
   hiking: ['mountaineering', 'campingBackcountry', 'wildflowerBlooms', 'geologyVolcanoes'],
   historyArchaeology: ['museumsArt', 'religiousSites', 'indigenousCultures', 'festivals'],
-  hotSprings: ['yogaRetreats', 'spaWellness', 'allInclusive', 'golf'],
   indigenousCultures: ['religiousSites', 'historyArchaeology', 'festivals', 'coffeeTea'],
   kayakingRafting: ['adventureSports', 'campingBackcountry', 'cyclingRoad'],
   luxuryHotels: ['allInclusive', 'fineDining', 'golf', 'spaWellness', 'sailing'],
@@ -36,10 +35,10 @@ export const RELATED_INTERESTS: Record<string, string[]> = {
   scenicLandscapes: ['geologyVolcanoes', 'wildflowerBlooms', 'stargazing', 'hiking'],
   shopping: ['indigenousCultures'],
   skiingSnowboarding: ['adventureSports', 'mountaineering', 'cyclingRoad', 'kayakingRafting'],
-  spaWellness: ['yogaRetreats', 'hotSprings', 'luxuryHotels', 'beachesSwimming'],
+  spaWellness: ['yogaRetreats', 'luxuryHotels', 'beachesSwimming', 'allInclusive'],
   stargazing: ['auroraChasing', 'geologyVolcanoes', 'wildflowerBlooms', 'scenicLandscapes', 'campingBackcountry'],
   streetFood: ['coffeeTea', 'fineDining', 'indigenousCultures', 'historyArchaeology'],
-  sunbathing: ['allInclusive', 'hotSprings', 'yogaRetreats'],
+  sunbathing: ['allInclusive', 'beachesSwimming', 'yogaRetreats'],
   surfing: ['beachesSwimming', 'kayakingRafting'],
   themeParks: ['allInclusive', 'kayakingRafting', 'adventureSports'],
   whaleWatching: ['safari', 'wildlifeViewing', 'wildflowerBlooms', 'geologyVolcanoes', 'scenicLandscapes'],
@@ -47,5 +46,5 @@ export const RELATED_INTERESTS: Record<string, string[]> = {
   wildlifeViewing: ['whaleWatching', 'safari', 'wildflowerBlooms', 'birding'],
   windSports: ['surfing', 'sailing', 'kayakingRafting', 'beachesSwimming'],
   wineSpirits: [],
-  yogaRetreats: ['hotSprings', 'spaWellness', 'allInclusive', 'golf'],
+  yogaRetreats: ['spaWellness', 'allInclusive', 'scenicLandscapes', 'golf'],
 };

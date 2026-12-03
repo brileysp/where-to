@@ -378,7 +378,8 @@ export function ShortlistScreen(p: ShortlistProps) {
     const answered = p.sharpenAnswered + 1;
     const mover = moverFor(card, type);
     p.onSharpenAnswer(card, type);
-    p.toast(answerMessage({ answered, locked: isShortlistLocked({ answered, hasQuestion: true, returning: p.returning }), mover }));
+    const said = answerMessage({ answered, locked: isShortlistLocked({ answered, hasQuestion: true, returning: p.returning }), mover });
+    if (said) p.toast(said);
   }
 
   function openSwipes() {

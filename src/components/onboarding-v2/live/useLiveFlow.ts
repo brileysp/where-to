@@ -126,7 +126,8 @@ export function useLiveFlow(a: LiveFlowArgs) {
   function answer(it: LiveItem, picks: number[]) {
     const line = a.describeMove(it.interest, it.q.key, picks);
     a.onAnswer(it.interest, it.q.key, picks);
-    setMsg(line ?? 'Saved. The order held.');
+    // No message while the list is still blurred (the cards moving say it), and never a filler line like "The order held" (owner, 2 Dec 2026).
+    setMsg(step === 'q1' ? '' : line ?? '');
     advance();
   }
   function skip(it: LiveItem) {

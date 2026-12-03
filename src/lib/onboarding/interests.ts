@@ -24,7 +24,7 @@ const GROUP_SHORT: Record<string, string> = {
   'Nature & Wildlife': 'Nature',
   'Sports & Recreation': 'Recreation',
   'Culture & Discovery': 'Culture',
-  'Relaxation & Leisure': 'Relaxation',
+  'Relaxation & Leisure': 'Leisure', // owner, 2 Dec 2026: nightlife is not relaxing
 };
 export const shortGroupName = (name: string): string => GROUP_SHORT[name] ?? name;
 
