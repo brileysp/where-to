@@ -20,6 +20,8 @@ export interface PingStep {
   clear?: string[];
 }
 
+/** Each tip waits this long before it shows, the first and every next one (owner, 2 Dec 2026: "wait 2 seconds before the first helper text"). */
+const TIP_DELAY_MS = 2000;
 /** Rings stop pulsing after this long without a tap, so the tip calms down (owner pick B "Ping", 2 Dec 2026). */
 const CALM_MS = 6000;
 /** How long the soft confirmation shows before the next tip starts. */
@@ -33,7 +35,7 @@ const MISSING_MS = 4000;
  * Two separate flows use it: the results list (sort, search, save or mark), and the first place card opened (an interest, a month), so the list
  * tips never lead into a card.
  */
-export function PingTips({ steps, scope, onDone }: { steps: PingStep[]; scope?: React.RefObject<HTMLElement | null>; onDone: () => void }) {
+export function PingTips({ steps, scope, onDone, delayMs = TIP_DELAY_MS }: { steps: PingStep[]; scope?: React.RefObject<HTMLElement | null>; onDone: () => void; delayMs?: number }) {
   const [i, setI] = useState(0);
   const [box, setBox] = useState<DOMRect | null>(null);
   // The area the tip must keep clear: the button plus anything in `clear`.
@@ -45,6 +47,12 @@ export function PingTips({ steps, scope, onDone }: { steps: PingStep[]; scope?: 
   const doneRef = useRef(onDone);
   useEffect(() => { doneRef.current = onDone; });
   const step = steps[i];
+  // The step whose pause is over (-1: none yet). A tap during the pause still counts; the next tip then waits its own pause.
+  const [readyFor, setReadyFor] = useState(-1);
+  useEffect(() => {
+    const t = setTimeout(() => setReadyFor(i), delayMs);
+    return () => clearTimeout(t);
+  }, [i, delayMs]);
   const reduced = typeof window !== 'undefined' && prefersReducedMotion();
 
   const find = (s: PingStep | undefined): HTMLElement | null => {
@@ -123,7 +131,7 @@ export function PingTips({ steps, scope, onDone }: { steps: PingStep[]; scope?: 
   const pad = 6;
   return createPortal(
     <div className="ping-layer" aria-live="polite">
-      {box && !check && (
+      {box && !check && readyFor === i && (
         <>
           <span className={`ping-ring${calm || reduced ? ' calm' : ''}`} style={{ left: box.left - pad, top: box.top - pad, width: box.width + pad * 2, height: box.height + pad * 2 }} aria-hidden="true">
             <i /><i />

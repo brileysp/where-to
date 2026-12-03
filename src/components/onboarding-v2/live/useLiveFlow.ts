@@ -112,7 +112,7 @@ export function useLiveFlow(a: LiveFlowArgs) {
     // 3 The blurred cards fade to a blank list (see BlurredPreview), then the real list's cards rise in one smooth run (owner, 2 Dec 2026: the
     // un-blurred preview followed by a different list was confusing; the first readable cards must be the final list).
     later(() => setListShown(true), 650);
-    later(() => { setTeaser('on'); busy.current = false; }, 2400); // 4 the tips, once the cards have landed
+    later(() => { setTeaser('on'); busy.current = false; }, 700); // 4 the tips start with the list; the first one waits 2 seconds (PingTips)
   }
 
   function advance() {

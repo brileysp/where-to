@@ -123,7 +123,7 @@ export function DestinationDetailSheet({
   const [tipsReady, setTipsReady] = useState(false);
   useEffect(() => {
     if (!tipsOpen) return;
-    const t = setTimeout(() => setTipsReady(true), 900);
+    const t = setTimeout(() => setTipsReady(true), 0); // the tips wait their own 2 seconds (PingTips)
     return () => clearTimeout(t);
   }, [tipsOpen]);
   function closeTips() {

@@ -173,7 +173,8 @@ export function QuestionPanel({ ctx, item, measure }: { ctx: BoxContext; item: L
   const nm = ctx.nameOf(interest);
   const chipLabel = item.because ? ctx.chips[interest]?.find((c) => c.key === item.because)?.label ?? item.because : '';
   const label = item.because ? `Because you picked ${chipLabel}` : `${nm.icon} ${nm.label}`;
-  const tail = measure ? ' · 10 of 10 · 10 more to unlock' : ` · ${f.j + 1} of ${f.total}${f.step === 'q1' ? ` · ${f.remaining} more to unlock` : item.optional ? ' · optional' : ''}`;
+  // "N more to unlock" lives on the list heading now, not in the box (owner, 2 Dec 2026).
+  const tail = measure ? ' · 10 of 10 · optional' : ` · ${f.j + 1} of ${f.total}${f.step !== 'q1' && item.optional ? ' · optional' : ''}`;
   const short = q.options.length >= 5 && q.options.every((o) => o.length <= 34);
 
   // A tap only picks; nothing moves on until Continue (owner, 29 Nov 2026: stop moving people forward automatically in the quiz).

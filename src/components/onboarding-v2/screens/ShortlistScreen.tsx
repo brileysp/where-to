@@ -122,13 +122,17 @@ export interface ShortlistProps {
   toast: (msg: string) => void;
 }
 
+/** The second real card in the list (ghost cards from a re-sort are skipped). */
+const secondCard = (): HTMLElement | null => document.querySelectorAll<HTMLElement>('.results-list > .card-reveal article.card')[1] ?? null;
+
 /** How many places the blurred list shows before it unlocks. */
 const PREVIEW_PLACES = 10;
 
 /** The list's helper tips (owner, 2 Dec 2026: Ping style, the list tips stop at the list, the place card has its own; no search tip). */
 const LIST_TIPS: PingStep[] = [
   { key: 'sort', selector: '.lq-chipstick .quick-chip-row .ichip:nth-child(2)', accept: '.lq-chipstick .quick-chip-row .ichip', text: 'Tap an interest to sort your list by it', place: 'below' },
-  { key: 'mark', selector: '.card-bookmark-btn', accept: '.card-bookmark-btn', text: 'Save a place, or mark where you’ve been', place: 'above', clear: ['.results-list article.card'] },
+  // On the second place, so the tip sits over the first card and never over the chip row (owner, 2 Dec 2026).
+  { key: 'mark', selector: '.card-bookmark-btn', pick: () => secondCard()?.querySelector<HTMLElement>('.card-bookmark-btn') ?? null, accept: '.card-bookmark-btn', text: 'Save a place, or mark where you’ve been', place: 'above', clear: ['.results-list > .card-reveal:nth-of-type(2) article.card'] },
 ];
 
 export function ShortlistScreen(p: ShortlistProps) {
@@ -476,7 +480,7 @@ export function ShortlistScreen(p: ShortlistProps) {
             <div className="lq-listhead res-scope">
             <div className="lq-lh">
               <b>Your places</b>
-              <span>{monthShort(p.month)} · {live.listShown ? `${limited.kept.length} places` : 'sharpening your list'}</span>
+              <span>{live.listShown ? `${monthShort(p.month)} · ${limited.kept.length} places` : `Sharpening your list · ${live.remaining} more to unlock`}</span>
               {toolsOn && (
                 <button type="button" className={`results-icon-btn${searchOpen ? ' on' : ''}`} aria-label={searchOpen ? 'Close search' : 'Search destinations'} aria-expanded={searchOpen} onClick={() => setSearchOpen((o) => !o)}>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><line x1="21" y1="21" x2="16.3" y2="16.3" /></svg>
