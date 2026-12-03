@@ -43,10 +43,10 @@ describe('the screens a person sees', () => {
     expect(buildPath('trip', doors({ love: true, window: true }))).toEqual(['door', 'intro', 'love', 'rank', 'when', 'essentials']);
   });
   it('the month picker comes first only for a great trip with a specific window', () => {
-    expect(buildPath('trip', doors({ open: true, window: true }))).toEqual(['door', 'when', 'essentials', 'vibes']);
+    expect(buildPath('trip', doors({ open: true, window: true }))).toEqual(['door', 'vibes', 'when', 'essentials']);
   });
   it('a great trip with flexible timing asks the basics and photo picks first, the month last', () => {
-    expect(buildPath('trip', doors({ open: true, flex: true }))).toEqual(['door', 'essentials', 'vibes', 'when']);
+    expect(buildPath('trip', doors({ open: true, flex: true }))).toEqual(['door', 'vibes', 'essentials', 'when']);
   });
   it('the Travel DNA path has no trip screens', () => {
     expect(buildPath('dna', emptyDoors())).toEqual(['love', 'rank', 'dnabasics', 'cards', 'dnasum']);
@@ -78,7 +78,7 @@ describe('moving through the path', () => {
   it("the first screen shows a fixed quarter; later screens show their place in the person's own path", () => {
     expect(progressPercent('trip', emptyDoors(), 'door')).toBe(25);
     const flex = doors({ open: true, flex: true });
-    expect(progressPercent('trip', flex, 'essentials')).toBe(50);
+    expect(progressPercent('trip', flex, 'essentials')).toBe(75);
     expect(progressPercent('trip', flex, 'when')).toBe(100);
     expect(progressPercent('dna', emptyDoors(), 'love')).toBe(20);
   });
@@ -120,8 +120,9 @@ describe('chapter marker (owner, 2 Dec 2026: two parts instead of a progress bar
     expect(brief(chapterMarks('trip', love, 'when'))).toBe('You:done:2/2 This trip:on:1/2');
     expect(brief(chapterMarks('trip', love, 'essentials'))).toBe('You:done:2/2 This trip:on:2/2');
   });
-  it('shows only the part a path has', () => {
-    expect(brief(chapterMarks('trip', { ...emptyDoors(), open: true, window: true }, 'when'))).toBe('This trip:on:1/3');
+  it('counts the photo picks as the You part (owner, 2 Dec 2026)', () => {
+    expect(brief(chapterMarks('trip', { ...emptyDoors(), open: true, window: true }, 'vibes'))).toBe('You:on:1/1 This trip:todo:0/2');
+    expect(brief(chapterMarks('trip', { ...emptyDoors(), open: true, window: true }, 'when'))).toBe('You:done:1/1 This trip:on:1/2');
     expect(brief(chapterMarks('dna', emptyDoors(), 'rank'))).toBe('You:on:2/4');
   });
 });
