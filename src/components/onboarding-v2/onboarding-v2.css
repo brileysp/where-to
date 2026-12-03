@@ -745,3 +745,4 @@ html:has(.ob2), body:has(.ob2) { overscroll-behavior-y: none; }
 .ob2 .ob2-chap-dots i { width: 5px; height: 5px; border-radius: 50%; background: var(--border); }
 .ob2 .ob2-chap-ch.on .ob2-chap-dots i.d { background: var(--accent); }
 .ob2 .ob2-chap-ch.done .ob2-chap-dots i { background: #4c8a5a; }
+.ob2 .ob2-vt.full { opacity: .45; }

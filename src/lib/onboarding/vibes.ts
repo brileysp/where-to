@@ -16,6 +16,8 @@ export interface Vibe {
   interests: string[];
   /** Steps this photo moves the Crowds & prices setting toward off peak (positive) when it is still at its starting point. */
   peakNudge?: number;
+  /** Social Vibe bands this photo keeps, when the traveler has not narrowed that setting themselves (owner, 2 Dec 2026: "Total quiet"). */
+  vibeBands?: string[];
 }
 
 export const VIBES: Vibe[] = [
@@ -25,11 +27,14 @@ export const VIBES: Vibe[] = [
   { key: 'trail', label: 'Trail dust and big views', emoji: '🏔️', gradient: 'linear-gradient(135deg,#2f5d44,#8aa6b8)', signals: { hiking: 1.5, remoteWilderness: 1, physicalChallenge: 0.5 }, interests: ['hiking', 'scenicLandscapes', 'campingBackcountry'] },
   { key: 'old', label: 'Old streets and big museums', emoji: '🏛️', gradient: 'linear-gradient(135deg,#6b4a2f,#c9a77a)', signals: { culture: 1.5, museums: 0.5, architecture: 0.5 }, interests: ['historyArchaeology', 'museumsArt', 'architecture'] },
   { key: 'night', label: 'Rooftops and late nights', emoji: '🍸', gradient: 'linear-gradient(135deg,#271a4d,#c0407a)', signals: { nightlife: 1.5 }, interests: ['nightlife', 'festivals'] },
-  { key: 'wild', label: 'Wild animals up close', emoji: '🐆', gradient: 'linear-gradient(135deg,#3d5a24,#c9a23a)', signals: { wildlife: 1.5, remoteWilderness: 0.5 }, interests: ['wildlifeViewing', 'safari', 'whaleWatching'] },
-  { key: 'quiet', label: 'Total quiet', emoji: '🌿', gradient: 'linear-gradient(135deg,#1f4a4a,#7fb59a)', signals: { relaxation: 1, remoteWilderness: 0.5 }, interests: ['scenicLandscapes', 'hotSprings', 'spaWellness'], peakNudge: 1 },
+  { key: 'wild', label: 'Wild animals up close', emoji: '🐆', gradient: 'linear-gradient(135deg,#3d5a24,#c9a23a)', signals: { wildlife: 1.5, remoteWilderness: 0.5 }, interests: ['wildlifeViewing', 'safari'] },
+  { key: 'quiet', label: 'Total quiet', emoji: '🌿', gradient: 'linear-gradient(135deg,#1f4a4a,#7fb59a)', signals: { relaxation: 1, remoteWilderness: 0.5 }, interests: ['scenicLandscapes', 'hotSprings', 'spaWellness'], peakNudge: 1, vibeBands: ['secluded'] },
 ];
 
 const VIBE_STRENGTH = 2;
+
+/** Most photos a traveler can pick (owner, 2 Dec 2026: "let them pick up to 4"). */
+export const MAX_VIBES = 4;
 
 /**
  * The Crowds & prices step after the photo picks (owner, 2 Dec 2026): "Total quiet" moves it one step toward off peak, because its avoid-crowds
@@ -47,4 +52,18 @@ export function peakAfterVibes(peak: number, start: number, vibes: readonly stri
 export function applyVibe(profile: PreferenceProfile, vibe: Vibe): PreferenceProfile {
   const scaled = Object.fromEntries(Object.entries(vibe.signals).map(([k, v]) => [k, v * VIBE_STRENGTH]));
   return applySwipeToProfile(profile, { preferenceSignals: scaled } as unknown as DnaCard, 'yes');
+}
+
+/**
+ * The Social Vibe bands after the photo picks (owner, 2 Dec 2026): "Total quiet" keeps only "Secluded & Quiet" (two bands let Budapest through,
+ * tagged easygoing and lively), so busy cities drop the way they
+ * do when someone leaves out the lively bands in the Basics. Only a setting still fully open changes; dropping the photo opens it again.
+ * `all` is every band of the setting; `narrowed` is whether a photo narrowed it last time.
+ */
+export function vibeBandsAfterVibes(current: string[], all: readonly string[], vibes: readonly string[], narrowed: boolean): { bands: string[]; narrowed: boolean } {
+  const want = VIBES.filter((v) => vibes.includes(v.key) && v.vibeBands).flatMap((v) => v.vibeBands!);
+  const open = all.every((b) => current.includes(b));
+  if (want.length && open) return { bands: all.filter((b) => want.includes(b)), narrowed: true };
+  if (!want.length && narrowed) return { bands: [...all], narrowed: false };
+  return { bands: current, narrowed: narrowed && want.length > 0 };
 }

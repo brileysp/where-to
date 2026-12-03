@@ -7,6 +7,7 @@ import type { DimensionDef, DnaBands, DnaCard, DnaState, PreferenceProfile, Swip
 import { weightOf, type Levels } from './levels';
 import { applyVibe, VIBES } from './vibes';
 import type { Bands } from './care';
+import { photoWeights } from './vibe-interests';
 
 /**
  * Joins the new flow to the app's existing Travel DNA engine (docs/onboarding-v2/SPEC.md 10, items 2 and 4): the same profile seeds, the
@@ -73,7 +74,7 @@ export const SINGLE_PICK_INFERRED_CAP = 4;
  *  - Exactly one picked: it counts at its level, and the profile's suggestions count a little (capped at SINGLE_PICK_INFERRED_CAP).
  *  - None picked (photos, swipes, "surprise me"): the profile decides everything, as before.
  */
-export function weightsFromProfile(profile: PreferenceProfile, levels: Levels): Record<string, number> {
+export function weightsFromProfile(profile: PreferenceProfile, levels: Levels, vibes: readonly string[] = []): Record<string, number> {
   const derived = convertTravelDNAToRecommendationWeights(profile);
   const picked = Object.keys(levels).filter((k) => weightOf(levels[k]) > 0);
   const out: Record<string, number> = {};
@@ -82,12 +83,15 @@ export function weightsFromProfile(profile: PreferenceProfile, levels: Levels): 
     out[s.key] = picked.length >= 2 ? 0 : picked.length === 1 ? Math.min(inferred, SINGLE_PICK_INFERRED_CAP) : inferred;
   }
   for (const [k, level] of Object.entries(levels)) out[k] = weightOf(level);
+  // Interests that came from photo picks: every photo gets the same say (see photoWeights).
+  const fromPhotos = photoWeights(vibes, levels, weightOf('like'));
+  if (fromPhotos) Object.assign(out, fromPhotos);
   return out;
 }
 
 /** Same, from the traveler's choices (a person with no picks is ranked entirely from the profile). */
 export function weightsFor(input: ProfileInput): Record<string, number> {
-  return weightsFromProfile(buildProfile(input), input.levels);
+  return weightsFromProfile(buildProfile(input), input.levels, input.vibes);
 }
 
 /** A Travel DNA state for the engine's card chooser and calibration, built from this flow's choices. */

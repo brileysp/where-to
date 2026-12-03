@@ -43,7 +43,8 @@ import { WhenScreen } from './screens/WhenScreen';
 import { EssentialsScreen, type CareHandlers } from './screens/EssentialsScreen';
 import { DnaBasicsScreen } from './screens/DnaBasicsScreen';
 import { VibesScreen } from './screens/VibesScreen';
-import { peakAfterVibes } from '@/lib/onboarding/vibes';
+import { MAX_VIBES, peakAfterVibes, vibeBandsAfterVibes } from '@/lib/onboarding/vibes';
+import { BAND_DIMENSIONS } from '@/lib/scoring/constants';
 import { CardsScreen } from './screens/CardsScreen';
 import { ShortlistScreen } from './screens/ShortlistScreen';
 import { GlobeMoment, type NextUp } from './GlobeMoment';
@@ -127,6 +128,8 @@ export function OnboardingV2Flow({ data, entry }: { data: FlowData; entry: FlowE
   const [peak, setPeak] = useState(openEff ? openEff.peak : (start?.peak ?? DEFAULT_PEAK));
   /** Whether the "Total quiet" photo moved Crowds & prices (so dropping the photo can take the step back). */
   const [peakNudged, setPeakNudged] = useState(false);
+  /** Whether "Total quiet" narrowed the Social Vibe bands (so dropping the photo opens them again). */
+  const [vibeNarrowed, setVibeNarrowed] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const [vibes, setVibes] = useState<string[]>(start?.vibes ?? []);
   /** Taste-card swipes, and sharpen-question answers (kept apart: only sharpen answers count toward the unlock). */
@@ -190,6 +193,10 @@ export function OnboardingV2Flow({ data, entry }: { data: FlowData; entry: FlowE
       const r = peakAfterVibes(peak, defaults.peak, vibes, peakNudged);
       setPeakNudged(r.nudged);
       if (r.peak !== peak) setPeak(r.peak);
+      const allVibe = BAND_DIMENSIONS.find((d) => d.key === 'vibe')?.bands.map((b) => b.key) ?? [];
+      const vb = vibeBandsAfterVibes(bands.vibe ?? allVibe, allVibe, vibes, vibeNarrowed);
+      setVibeNarrowed(vb.narrowed);
+      if (vb.bands.join() !== (bands.vibe ?? allVibe).join()) setBands({ ...bands, vibe: vb.bands });
     }
     if ((screen === 'vibes' || next === 'results') && (Object.keys(levels).length === 0 || autoLevels)) {
       const auto = startingLevels();
@@ -637,7 +644,7 @@ export function OnboardingV2Flow({ data, entry }: { data: FlowData; entry: FlowE
             onContinue={onContinue}
           />
         ) : screen === 'vibes' ? (
-          <VibesScreen picked={vibes} onToggle={(k) => setVibes((v) => toggleInList(v, k))} onContinue={onContinue} />
+          <VibesScreen picked={vibes} max={MAX_VIBES} onToggle={(k) => setVibes((v) => (v.includes(k) || v.length < MAX_VIBES ? toggleInList(v, k) : v))} onContinue={onContinue} />
         ) : screen === 'cards' ? (
           <CardsScreen card={tasteCard} done={tasteCount >= tasteTotal} index={tasteCount} total={tasteTotal} onAnswer={onTasteAnswer} onContinue={onContinue} />
         ) : showMapping ? (
