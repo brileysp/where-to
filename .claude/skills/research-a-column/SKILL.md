@@ -5,6 +5,8 @@ description: Research and score the data columns of a "Where To?" interest (golf
 
 # Research a column
 
+**Exception (owner, 4 Dec 2026): quality-score columns** ("how good a trip is this place for X", such as Wildlife primates) are not formulas. Counts from published data miss what makes a trip good. Research each place, then make an informed judgement call: a 0 to 10 score per place (no source per place; a one-sentence reason goes on the review page only), against a plain rubric with anchor places written first. Data such as GBIF species lists is research input, never the score.
+
 The owner is non-technical and has rejected made-up numbers more than once. Everything below follows from one rule: **a cell is a formula on published data, a quoted fact with a source, or blank. Never memory, never judgment.**
 
 Read `docs/matching-model.md` once if you have not seen how columns feed chips and questions. The FactDef shapes are in `src/lib/admin/interest-pages/config.ts` (see THEME_PARKS_FACTS and GOLF_FACTS as models).
