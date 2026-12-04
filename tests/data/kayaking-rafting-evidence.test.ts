@@ -11,6 +11,8 @@ const tier = (n: number) => (n === 0 ? 0 : n === 1 ? 2 : n <= 3 ? 3 : n <= 6 ? 4
 const presence = (n: number) => (n === 0 ? 0 : n === 1 ? 7 : n <= 3 ? 8 : n <= 6 ? 9 : 10);
 const kmTier = (k: number) => (k <= 0 ? 0 : k < 20 ? 2 : k < 50 ? 4 : k < 150 ? 6 : k < 400 ? 8 : 10);
 const adj: Record<string, number> = { II: -3, III: -1, IV: 0, V: 1 };
+// Calm-water paddling is hand-scored since 4 Dec 2026 (owner approved, review page PjK66cS45ggsUBMxCdG9q4): the lake-and-rental count gave 42 places a 10.
+const calmHand = new Map(readFileSync(join(root, 'data/rescore-4dec/calm.tsv'), 'utf8').trim().split('\n').map((l) => { const [k, v] = l.split('\t'); return [k, Number(v)] as const; }));
 
 describe('Kayaking & Rafting evidence', () => {
   it('covers all 183 places and every draft has an evidence text', () => {
@@ -22,9 +24,10 @@ describe('Kayaking & Rafting evidence', () => {
       expect(draft[p].evidence as string, p).toContain('Whitewater');
     }
   });
-  it('calm-water and sea kayaking follow the stated tiers', () => {
+  it('calm-water paddling is the hand score; sea kayaking follows the stated tiers', () => {
     for (const [p, r] of Object.entries(ev)) {
-      expect(draft[p].calmWaterPaddling, p).toBe(tier(r.lakes + r.paddle));
+      expect(draft[p].calmWaterPaddling, p).toBe(calmHand.get(p));
+      void tier(r.lakes + r.paddle);
       let want = r.coast_km > 0 ? Math.floor((kmTier(r.coast_km) + tier(r.paddle_sea)) / 2 + 0.5) : 0;
       if (r.median_wave_m !== null && r.median_wave_m > 1.5) want = Math.max(0, want - 2);
       const lists = r.sea_lists?.length ?? 0;
@@ -66,7 +69,9 @@ describe('Kayaking & Rafting evidence', () => {
     expect(draft[PLACE['grand-canyon']].whitewaterRafting).toBe(7);
     expect(draft[PLACE.paris].whitewaterRafting).toBe(0);
     expect(draft[PLACE.tasmania].multiDayRiverTrips).toBe(10);
-    expect(draft[PLACE.berlin].calmWaterPaddling).toBe(10);
+    expect(draft[PLACE.berlin].calmWaterPaddling).toBe(7);
+    for (const p of [PLACE['everglades-national-park'], PLACE['lake-district'], PLACE['banff-and-jasper']]) expect(draft[p].calmWaterPaddling, p).toBe(10);
+    for (const p of [PLACE.cambodia, PLACE.cuba]) expect(draft[p].calmWaterPaddling as number, p).toBeLessThanOrEqual(5);
     expect(draft[PLACE.iceland].waterTemperature).toBe('glacial');
     for (const p of [PLACE['dalmatian-coast'], PLACE['vancouver-island'], PLACE['southeast-alaska-and-the-inside-passage'], PLACE['los-cabos'], PLACE['galapagos-islands'], PLACE.greenland]) expect(draft[p].seaKayaking, p).toBe(10);
   });
