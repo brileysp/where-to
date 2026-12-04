@@ -345,11 +345,15 @@ export const OTHER_INTEREST_GOOD_SCORE = 7;
  * The traveler's top interests and the rest, when they have both: the score is built from the top ones alone and the rest can only add, up to
  * OTHER_INTERESTS_MAX_BONUS (owner, 3 Dec 2026). Null when there are no top interests, or nothing else counts (then the usual blend applies).
  */
+/** How much one other interest counts toward that bonus: its weight against a top interest's (9.5), squared. Love .54, Like .28, Curious .10. */
+export const otherInterestSay = (weight: number): number => (weight > NEUTRAL_WEIGHT ? (Math.min(weight, 9.5) / 9.5) ** 2 : 0);
+
 export function topInterestSplit(stated: Record<string, number>): { top: Record<string, number>; others: string[] } | null {
   const eff = effectiveWeights(stated);
   const top = Object.fromEntries(Object.entries(stated).filter(([k, w]) => w >= TOP_INTEREST_WEIGHT && (eff[k] || 0) > 0));
   if (!Object.keys(top).length) return null;
-  const others = Object.keys(eff).filter((k) => (eff[k] || 0) > 0 && !(k in top));
+  // Curious (3) is too light for the usual blend but still counts a little here, since it can only add.
+  const others = Object.keys(stated).filter((k) => !(k in top) && !hiddenSliderKeys().has(k) && otherInterestSay(stated[k] || 0) > 0);
   return others.length ? { top, others } : null;
 }
 
@@ -375,8 +379,12 @@ export function scoreForMonth(
     // A place where every top interest is not applicable scores nothing from them (not the general appeal score an empty profile gets).
     const anyTopApplies = Object.keys(split.top).some((k) => !isSliderNA(dest, k));
     const core = anyTopApplies ? scoreForMonth(dest, split.top, monthIdx, selectedBands, selectedStyles, factors, bandKeep) : 0;
+    // Each other interest's say grows with how much the traveler cares (owner, 4 Dec 2026: "love is higher than the others"): a Love (7)
+    // counts about twice a Like (5) and five times a Curious (3).
     const others = split.others.filter((k) => !isSliderNA(dest, k));
-    const share = others.length ? others.filter((k) => scoreFor(k) >= OTHER_INTEREST_GOOD_SCORE).length / others.length : 0;
+    const say = (k: string) => otherInterestSay(stated[k] || 0);
+    const total = others.reduce((n, k) => n + say(k), 0);
+    const share = total > 0 ? others.reduce((n, k) => n + (scoreFor(k) >= OTHER_INTEREST_GOOD_SCORE ? say(k) : 0), 0) / total : 0;
     return Math.min(10, core + OTHER_INTERESTS_MAX_BONUS * share * bandPenalty(dest, monthIdx, selectedBands, bandKeep));
   }
 

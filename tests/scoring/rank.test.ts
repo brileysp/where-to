@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { styleAdjustedScore, scoreForMonth, timingScoreForMonth, scoreLabel, smoothedMonthlyDisplay, effectiveWeights, topInterestSplit } from '@/lib/scoring/rank';
+import { styleAdjustedScore, scoreForMonth, timingScoreForMonth, scoreLabel, smoothedMonthlyDisplay, effectiveWeights, topInterestSplit, otherInterestSay } from '@/lib/scoring/rank';
 import type { ScoredDestination } from '@/lib/scoring/types';
 import { SLIDERS, allBandsSelected } from '@/lib/scoring/constants';
 
@@ -274,8 +274,9 @@ describe('scoreForMonth — rank-decayed specialist read', () => {
     // is what the stated preference asks for. The read still leans above a
     // pure weighted average of the same numbers (7.275).
     // 3 Dec 2026 (owner: other interests help but never hurt): fishing (10) and scenery (9) are top interests and decide (9); of the other
-    // three only adventure scores 7+, so they add a third of a point. Before, diving and sailing at 4 dragged it to 7.3-7.6.
-    expect(score).toBeCloseTo(9 + 1 / 3, 5);
+    // three only adventure (weighted 6) scores 7+, so they add its share of the say (4 Dec 2026: weighted by level). Before, diving and
+    // sailing at 4 dragged it to 7.3-7.6.
+    expect(score).toBeCloseTo(9 + otherInterestSay(6) / (otherInterestSay(8) + otherInterestSay(7) + otherInterestSay(6)), 5);
   });
 
   it('leans hard toward the top interest when the traveller\'s priorities are genuinely steep', () => {
@@ -915,5 +916,18 @@ describe('scoreForMonth — top interests decide, the others only add (owner, 3 
     expect(score).toBeCloseTo(7.5, 9);
     expect(topInterestSplit({ hiking: 9.5, nightlife: 5 })?.others).toEqual(['nightlife']);
     expect(topInterestSplit({ hiking: 7, nightlife: 5 })).toBeNull();
+  });
+  it('counts a Love more than a Like, and a Like more than a Curious (owner, 4 Dec 2026)', () => {
+    const monthly = flat(8);
+    monthly.nightlife = new Array(12).fill(2);
+    const dest = makeDestination({ monthly });
+    // hiking 8 is the top score; the place does well on whichever other interest is not nightlife.
+    const withLove = scoreForMonth(dest, { hiking: 9.5, golf: 7, nightlife: 5 }, 0, allBandsSelected());
+    const withLike = scoreForMonth(dest, { hiking: 9.5, golf: 5, nightlife: 7 }, 0, allBandsSelected());
+    const withCurious = scoreForMonth(dest, { hiking: 9.5, golf: 3, nightlife: 5 }, 0, allBandsSelected());
+    expect(withLove).toBeCloseTo(8 + otherInterestSay(7) / (otherInterestSay(7) + otherInterestSay(5)), 9);
+    expect(withLove).toBeGreaterThan(withLike);
+    expect(withLike).toBeGreaterThan(withCurious);
+    expect(withCurious).toBeGreaterThan(8);
   });
 });
