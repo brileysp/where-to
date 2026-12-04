@@ -1,7 +1,7 @@
 import type { InterestFactors } from '@/lib/scoring/rank';
 import type { MatchSettings } from '@/lib/scoring/matchSettings';
 import { matchFromFits, type PlaceMatchFits } from '@/lib/scoring/matchTable';
-import { bonusKey, type MatchReason } from '@/lib/scoring/personalMatch';
+import { bonusKey, type ChipLevel, type MatchReason } from '@/lib/scoring/personalMatch';
 import type { InterestAnswers } from './profile';
 import type { MatchSetups } from './live-types';
 
@@ -19,8 +19,8 @@ export interface PlaceNote {
   matches: string[];
   /** The ticked bonus chips the place has some of, so the place sheet can say where bonus points came from. */
   bonusFrom?: string[];
-  /** The defining chip that raised this interest above the place's own level, or null. */
-  raisedBy?: string | null;
+  /** The ticked defining chips and the level they set, for the short line inside the interest's bar. */
+  chip?: ChipLevel | null;
 }
 
 export interface LiveMatch {
@@ -55,7 +55,7 @@ export function liveMatch(args: {
       const moved = Math.abs(m.factor - 1) > 1e-6 || m.bonus > 0;
       if (Math.abs(m.factor - 1) > 1e-6) (factors[placeId] ??= {})[k] = m.factor;
       if (m.bonus > 0) (factors[placeId] ??= {})[bonusKey(k)] = m.bonus;
-      if (moved || m.matches.length) (notes[placeId] ??= {})[k] = { factor: m.factor, reasons: m.reasons, matches: m.matches, bonusFrom: m.bonusFrom, raisedBy: m.raisedBy };
+      if (moved || m.matches.length) (notes[placeId] ??= {})[k] = { factor: m.factor, reasons: m.reasons, matches: m.matches, bonusFrom: m.bonusFrom, chip: m.chip };
     }
   }
   return { factors, notes };

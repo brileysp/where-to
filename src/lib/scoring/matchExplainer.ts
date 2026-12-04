@@ -225,3 +225,51 @@ export function lowerReasons(dest: ScoredDestination, monthIdx: number, selected
   if (season) all.push(season);
   return [...new Set(all)];
 }
+
+export interface TripPill {
+  label: string;
+  /** 'bad' pulled the score down, 'good' pushed it up. */
+  tone: 'good' | 'bad';
+}
+
+/** The most pills shown under the score (owner, 4 Dec 2026: a rough "why is this score the way it is", not a breakdown). */
+export const MAX_TRIP_PILLS = 2;
+
+/**
+ * The short pills under a place's score: what the traveler's picks for this trip (Basics and What else matters) did to it, biggest first.
+ * A missed Basic halves the score, so those come first; then the needs (kids, food, language, access) that cost the most; then trip length
+ * and crowds. Good news (budget-friendly, a quiet month for an off-peak traveler) only fills a spare place. Chips are not here: they show
+ * inside their own interest's bar.
+ */
+export function tripPills(args: {
+  dest: ScoredDestination;
+  monthIdx: number;
+  monthName: string;
+  bands: SelectedBands;
+  peakGain?: number;
+  tripReasons?: string[];
+  /** The What else matters reasons for this place, with what each costs. */
+  careReasons?: Array<{ message: string; cost: number }>;
+}): TripPill[] {
+  const bad: string[] = [
+    ...bandMismatchReasons(args.dest, args.monthIdx, args.bands).map((r) => r.label),
+    ...[...(args.careReasons ?? [])].sort((a, b) => b.cost - a.cost).map((r) => r.message),
+    ...(args.tripReasons ?? []),
+  ];
+  const season = seasonReason(args.dest, args.monthIdx, args.peakGain ?? 0);
+  if (season) bad.push(season);
+  const good: string[] = [];
+  if (budgetPillReason(args.dest, args.bands)) good.push(BUDGET_PILL_LABEL);
+  const gain = args.peakGain ?? 0;
+  if (gain && gain * seasonOffset(args.dest, args.monthIdx) >= SEASON_REASON_MIN_DROP) {
+    good.push(gain > 0 ? (crowdOffset(args.dest, args.monthIdx) > 0 ? `Quiet in ${args.monthName}` : `Cheaper in ${args.monthName}`) : `Lively in ${args.monthName}`);
+  }
+  const seen = new Set<string>();
+  const out: TripPill[] = [];
+  for (const [label, tone] of [...bad.map((l) => [l, 'bad'] as const), ...good.map((l) => [l, 'good'] as const)]) {
+    if (seen.has(label) || out.length >= MAX_TRIP_PILLS) continue;
+    seen.add(label);
+    out.push({ label, tone });
+  }
+  return out;
+}

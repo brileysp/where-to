@@ -1,3 +1,4 @@
+import { HIDDEN_WHY } from './hidden-why';
 import { getMatchFits, getMatchSetups } from '@/lib/db/queries/match-data';
 import { loadMatchSettings } from '@/lib/scoring/matchSettingsServer';
 import { liveMatch, type LiveMatch } from './live-factors';
@@ -51,8 +52,10 @@ const CARE_KEYS = ['kids', 'food', 'lang', 'access', 'how'];
 export interface TripEffect {
   /** What each place keeps of its score for the trip length. */
   placeFactors: Record<string, number>;
-  /** Places left out: in a continent turned off, or further than the longest flight. */
+  /** Places left out: in a continent turned off, not a kind of place picked, further than the longest flight, or failing a firm need. */
   hidden: string[];
+  /** Why each hidden place is hidden, for the one line under the list. */
+  hiddenWhy: Record<string, string>;
   /** Crowds & prices: points a score moves per point of season difference (0 = neutral). */
   peakGain: number;
 }
@@ -82,12 +85,19 @@ export async function tripEffectForProfile(saved: TravelProfile | null, activeTr
   const regions = regionsForPlaces(coords);
   const adj = tripAdjust({ coords, regions, origin, length: profile.length, continents: profile.continents ?? [], settingTags: hasKinds ? await getPlaceSettingTags() : undefined, placeTypes: kinds, settings });
   const hidden = new Set(adj.leftOut);
-  if (hasLimit && origin) for (const [id, at] of Object.entries(coords)) if (estimateFlightHours(milesBetween(origin, at)) > profile.maxHours) hidden.add(id);
+  const hiddenWhy: Record<string, string> = {};
+  for (const id of adj.leftOut) hiddenWhy[id] = adj.leftOutKinds.has(id) ? HIDDEN_WHY.kind : HIDDEN_WHY.region;
+  if (hasLimit && origin) {
+    for (const [id, at] of Object.entries(coords)) {
+      const hours = estimateFlightHours(milesBetween(origin, at));
+      if (hours > profile.maxHours && !hidden.has(id)) { hidden.add(id); hiddenWhy[id] = HIDDEN_WHY.flight; }
+    }
+  }
   const placeFactors: Record<string, number> = { ...adj.factors };
   if (hasCare) {
     const care = careMatch({ care: careIn, facts: await getTravelFacts(), settings });
     for (const [id, f] of Object.entries(care.factors)) placeFactors[id] = (placeFactors[id] ?? 1) * f;
-    for (const id of Object.keys(care.hidden)) hidden.add(id);
+    for (const [id, why] of Object.entries(care.hidden)) if (!hidden.has(id)) { hidden.add(id); hiddenWhy[id] = why; }
   }
-  return { placeFactors, hidden: [...hidden], peakGain: gain };
+  return { placeFactors, hidden: [...hidden], hiddenWhy, peakGain: gain };
 }

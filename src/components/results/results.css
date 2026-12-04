@@ -1320,6 +1320,7 @@
 .dna-lower { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 8px 0 12px; }
 .dna-lower-hd { font-size: 13px; color: var(--text-faint); }
 .dna-lower-chip { font-size: 13px; padding: 3px 10px; border-radius: 99px; background: color-mix(in srgb, #c0392b 10%, transparent); color: color-mix(in srgb, #c0392b 80%, var(--text)); }
+.dna-lower-chip.good { background: color-mix(in srgb, var(--good) 14%, transparent); color: color-mix(in srgb, var(--good) 85%, var(--text)); }
 
 .dna-hint {
   font-size: 13px;
@@ -2657,22 +2658,20 @@
 .match-ok { color: var(--good); background: color-mix(in srgb, var(--good) 14%, transparent); }
 
 
-/* My Interests: one shaded row per interest, filled to its percent. A lowered one has a hatched ghost to its old level and an "i" that opens the reason. */
+/* My Interests: one shaded row per interest, filled to its percent. A row the traveler's chips or answers changed has one short line under its name; a drop keeps a hatched ghost to its old level. */
 .mi-rows { margin: 4px 0 10px; }
 .mi-legend { font-size: 13.5px; color: var(--text-dim); margin: 0 0 8px; }
 .mi-row { position: relative; display: flex; align-items: center; gap: 10px; width: 100%; height: 38px; padding: 0 12px; margin-bottom: 6px; border: 0; border-radius: 10px; overflow: hidden; background: color-mix(in srgb, var(--text) 8%, var(--bg-card)); color: var(--text); font: inherit; text-align: left; }
-.mi-row.tap { cursor: pointer; }
+.mi-row.two { height: auto; min-height: 50px; padding-top: 7px; padding-bottom: 7px; }
+.mi-row.two .mi-nm { white-space: normal; }
+.mi-nm small { display: block; font-size: 12.5px; font-weight: 500; line-height: 1.3; color: var(--text-dim); }
 .mi-fill { position: absolute; left: 0; top: 0; bottom: 0; opacity: 0.34; }
 .mi-ghost { position: absolute; top: 0; bottom: 0; background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--poor) 18%, transparent) 0 4px, transparent 4px 8px); border-right: 1.5px dashed var(--poor); }
 .mi-row > :not(.mi-fill):not(.mi-ghost) { position: relative; }
 .mi-e { font-size: 16px; }
 .mi-nm { flex: 1; min-width: 0; font-weight: 600; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .mi-pc { font-weight: 800; font-size: 14px; font-variant-numeric: tabular-nums; }
-.mi-i { width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid var(--poor); color: var(--poor); font-size: 11.5px; font-weight: 800; display: grid; place-items: center; }
-.mi-why { margin: -2px 2px 8px; padding: 9px 12px; border-radius: 10px; font-size: 13.5px; background: color-mix(in srgb, var(--poor) 12%, transparent); }
-.mi-why b { color: var(--poor); }
 .mi-sep { font-size: 12.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-faint); margin: 12px 0 6px; }
-.mi-care { font-size: 13.5px; color: var(--text-dim); margin: 6px 2px 0; }
 
 .mi-sep.first { margin-top: 4px; }
 /* An interest the place does not offer: name and emoji greyed out too. */
@@ -2751,3 +2750,8 @@
 .ping-done { position: fixed; border-radius: 12px; box-shadow: 0 0 0 2px #4c9a68; animation: ping-done .6s ease-out both; }
 @keyframes ping-done { 0% { opacity: 0; } 25% { opacity: 1; } 100% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .ping-ring i, .ping-label, .ping-done { animation: none; } }
+
+/* The one "N places hidden based on your parameters for this trip" line under a list, opening to each hidden place and why (4 Dec 2026). */
+.hidden-places { background: var(--bg-elevated, var(--bg-card)); border: 1px dashed var(--border); border-radius: 14px; padding: 10px 12px; font-size: 13.5px; color: var(--text-dim); margin: 10px 0; }
+.hidden-places-btn { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; text-align: left; min-height: 28px; }
+.hidden-places ul { margin: 6px 0 0; padding-left: 18px; max-height: 320px; overflow-y: auto; }

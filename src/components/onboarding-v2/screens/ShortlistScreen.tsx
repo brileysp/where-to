@@ -21,7 +21,9 @@ import { COMPANIONS, careCount, isNarrowed, type Bands } from '@/lib/onboarding/
 import { answerMessage, isShortlistLocked, questionsToUnlock } from '@/lib/onboarding/lock';
 import { pickQuestion } from '@/lib/onboarding/questions';
 import { applyFlightLimitFrom, rankPlaces, rankingMonth } from '@/lib/onboarding/shortlist';
-import { tripAdjust, leftOutText } from '@/lib/onboarding/trip-adjust';
+import { tripAdjust } from '@/lib/onboarding/trip-adjust';
+import { HiddenPlaces } from '@/components/results/HiddenPlaces';
+import { HIDDEN_WHY } from '@/lib/onboarding/hidden-why';
 import { tripMonthShares } from '@/lib/onboarding/trip-span';
 import type { TripLength } from '@/lib/onboarding/trip-length';
 import type { RegionKey } from '@/lib/onboarding/regions';
@@ -139,7 +141,6 @@ export function ShortlistScreen(p: ShortlistProps) {
   const { data, input } = p;
   const settings = getOnboardingSettings();
   const [sheet, setSheet] = useState<SheetId>(null);
-  const [showAside, setShowAside] = useState(false);
   const [tripOpen, setTripOpen] = useState(false);
   const [openId, setOpenId] = useState<string | null>(null);
   const [visited, setVisited] = useState<Record<string, boolean>>({});
@@ -198,9 +199,16 @@ export function ShortlistScreen(p: ShortlistProps) {
   const rankedAll = useMemo(() => rankPlaces(data.destinations, weights, p.month, p.bands, match.factors, placeFactors, seasonGain, shares, data.matchSettings.keepIfBandMissed), [data.destinations, weights, p.month, p.bands, match.factors, placeFactors, seasonGain, shares, data.matchSettings.keepIfBandMissed]);
   const inView = useMemo(() => rankedAll.filter((r) => !isOut(r.d.id)), [rankedAll, isOut]);
   const limited = useMemo(() => applyFlightLimitFrom(inView, origin, p.maxHours, data.coords), [inView, origin, p.maxHours, data.coords]);
-  // Where in the world and What kind of place hide places outright; say how many, so a short list is never a mystery (owner, 4 Dec 2026).
-  const leftOutLine = useMemo(() => leftOutText(rankedAll.map((r) => r.d.id), adjust.leftOut, adjust.leftOutKinds), [rankedAll, adjust.leftOut, adjust.leftOutKinds]);
   const asideAll = useMemo(() => [...limited.aside, ...rankedAll.filter((r) => careFx.hidden[r.d.id] && !adjust.leftOut.has(r.d.id)).map((r) => ({ d: r.d, why: careFx.hidden[r.d.id] }))], [limited.aside, rankedAll, careFx, adjust.leftOut]);
+  // Every place this trip hides, as one list: part of the world and kind of place, then the longest flight and firm needs (owner, 4 Dec 2026).
+  const hiddenItems = useMemo(
+    () => [
+      ...rankedAll.filter((r) => adjust.leftOut.has(r.d.id)).map((r) => ({ id: r.d.id, name: r.d.name, why: adjust.leftOutKinds.has(r.d.id) ? HIDDEN_WHY.kind : HIDDEN_WHY.region })),
+      ...limited.aside.map((a) => ({ id: a.d.id, name: a.d.name, why: HIDDEN_WHY.flight })),
+      ...asideAll.filter((a) => !limited.aside.includes(a)).map((a) => ({ id: a.d.id, name: a.d.name, why: a.why })),
+    ],
+    [rankedAll, adjust.leftOut, adjust.leftOutKinds, asideAll, limited.aside],
+  );
 
   /** The places that would be kept (best first) if the traveler's answers were these. */
   const keptWith = useCallback(
@@ -594,29 +602,13 @@ export function ShortlistScreen(p: ShortlistProps) {
             <span className="tx">
               <b>See {limited.kept.length} places that fit your criteria</b>
               <span>
-                {asideAll.length ? `${asideAll.length} set aside by your limits · ` : ''}the full results page
+                the full results page
               </span>
             </span>
             <i aria-hidden="true">›</i>
           </button>
         )}
-        {leftOutLine && <div className="ob2-hid"><span className="ob2-link plain" style={{ cursor: 'default' }}>{leftOutLine}</span></div>}
-        {asideAll.length > 0 && (
-          <div className="ob2-hid">
-            <button type="button" className="ob2-link plain" onClick={() => setShowAside((s) => !s)}>
-              {showAside ? '▾' : '▸'} {asideAll.length} place{asideAll.length > 1 ? 's' : ''} set aside by your limits
-            </button>
-            {showAside && (
-              <ul>
-                {asideAll.map((a) => (
-                  <li key={a.d.id}>
-                    <b>{a.d.name}</b>: {a.why}
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-        )}
+        <HiddenPlaces items={hiddenItems} />
       </div>
       <div className="ob2-foot lq-foot">
         {/* "Teach us your taste" swipes are off for now (owner, 30 Nov 2026); set SHOW_TASTE_SWIPES to bring the button back. */}
