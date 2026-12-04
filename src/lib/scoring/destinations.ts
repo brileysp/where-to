@@ -127,6 +127,21 @@ export function isSliderNA(d: ScoringDestination, key: string): boolean {
   return Array.isArray(d.naSliders) && d.naSliders.includes(key);
 }
 
+/** Afternoon-high cut-offs (degrees F) for the Basics climate picks: Cold under 50, Cool 50 to 69, Warm 70 to 84, Hot 85 and up (the hint on the Basics screen). */
+export const WEATHER_BAND_FROM_F = { cool: 50, warm: 70, hot: 85 } as const;
+export const bandFromHighF = (f: number): string => (f >= WEATHER_BAND_FROM_F.hot ? 'hot' : f >= WEATHER_BAND_FROM_F.warm ? 'warm' : f >= WEATHER_BAND_FROM_F.cool ? 'cool' : 'cold');
+
+/**
+ * The climate group a traveler's Basics pick is checked against for month m (1-12): from the place's real afternoon high (owner, 4 Dec 2026:
+ * December was Hot almost nowhere because the old rule guessed from the climate type, calling Bangkok Warm and Venice Warm). Falls back to the
+ * climate-type guess only when a place has no highs on file.
+ */
+export function tripWeatherBand(d: ScoringDestination, m: number): string {
+  const h = d.highsF?.length === 12 ? d.highsF[m - 1] : undefined;
+  return typeof h === 'number' && Number.isFinite(h) ? bandFromHighF(h) : deriveWeatherBand(d, m);
+}
+
+/** The old climate-type guess. Still feeds the month comfort score and the generated weather phrase; the Basics climate picks use tripWeatherBand. */
 export function deriveWeatherBand(d: ScoringDestination, m: number): string {
   const hot = (d.hot || []).includes(m);
   const cold = (d.cold || []).includes(m);
@@ -265,7 +280,7 @@ export function deriveDestinationScores(d: ScoringDestination, opts?: { skipHaza
 
   for (let m = 1; m <= 12; m++) {
     const idx = m - 1;
-    weatherBand[idx] = deriveWeatherBand(d, m);
+    weatherBand[idx] = tripWeatherBand(d, m);
 
     if (has(d.inaccessible, m)) {
       SLIDERS.forEach((s) => {

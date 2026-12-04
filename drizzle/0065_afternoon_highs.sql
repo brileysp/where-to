@@ -1,0 +1,1 @@
+ALTER TABLE "places" ADD COLUMN "afternoon_highs_f" smallint[] DEFAULT '{}' NOT NULL;

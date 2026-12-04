@@ -124,6 +124,8 @@ export const places = pgTable(
     wetMonths: smallint('wet_months').array().notNull().default([]),
     hotMonths: smallint('hot_months').array().notNull().default([]),
     coldMonths: smallint('cold_months').array().notNull().default([]),
+    /** Twelve typical afternoon highs in whole degrees F, January first, from climate tables (moved from the Sunbathing data, 4 Dec 2026). The weather band (Cold, Cool, Warm, Hot) comes from these. Empty = not known; the old climate-type guess is used. */
+    afternoonHighsF: smallint('afternoon_highs_f').array().notNull().default([]),
     peakMonths: smallint('peak_months').array().notNull().default([]),
     lowMonths: smallint('low_months').array().notNull().default([]),
     wildlifePeakMonths: smallint('wildlife_peak_months').array().notNull().default([]),

@@ -56,6 +56,7 @@ export function toScoringPlace(row: ScoringRow): ScoringDestination {
     wet: row.wetMonths,
     hot: row.hotMonths,
     cold: row.coldMonths,
+    highsF: row.afternoonHighsF,
     peak: row.peakMonths,
     low: row.lowMonths,
     peakIntensity: row.peakIntensity,
