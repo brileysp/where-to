@@ -126,8 +126,10 @@ export function matchInterest(input: InterestMatchInput, s: MatchSettings = DEFA
 export const bonusKey = (interestKey: string) => `${interestKey}:bonus`;
 
 /** One interest's score for one month after the traveler's chips and answers: scaled by the factor, plus any bonus points the month qualifies for, at most 10. */
-export function personalScore(raw: number, placeFactors: Readonly<Record<string, number>> | undefined, interestKey: string): number {
+export function personalScore(raw: number, placeFactors: Readonly<Record<string, number>> | undefined, interestKey: string, cap = true, withBonus = true): number {
   const scaled = raw * (placeFactors?.[interestKey] ?? 1);
-  const bonus = placeFactors?.[bonusKey(interestKey)] ?? 0;
-  return bonus > 0 ? Math.min(10, scaled + bonus * bonusShareFor(scaled)) : scaled;
+  const bonus = withBonus ? (placeFactors?.[bonusKey(interestKey)] ?? 0) : 0;
+  if (bonus <= 0) return scaled;
+  const total = scaled + bonus * bonusShareFor(scaled);
+  return cap ? Math.min(10, total) : total;
 }

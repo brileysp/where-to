@@ -22,6 +22,9 @@ export type SelectedStyles = Record<string, string[]>;
  */
 export type InterestFactors = Record<string, Record<string, number>>;
 
+/** Which score to work out: the one shown, or for breaking ties at 10 the one without bonus points ('core') or without the 10 caps ('full'). */
+export type ScoreMode = 'shown' | 'core' | 'full';
+
 // How much a destination's slider score counts when scoped to a
 // selected style: 'signature' is a full match, 'none' is a destination
 // we've explicitly researched and confirmed is a poor fit for that
@@ -366,11 +369,14 @@ export function scoreForMonth(
   factors?: InterestFactors,
   /** What a place keeps for each band group it misses (the Matching tab's keepIfBandMissed). */
   bandKeep = DEFAULT_BAND_KEEP,
+  /** 'shown' (default) is the score the traveler sees. For breaking ties at 10 only: 'core' leaves out all bonus points, 'full' skips the 10 caps. */
+  mode: ScoreMode = 'shown',
 ): number {
+  const uncapped = mode !== 'shown';
   // Everything below reads the floored weights, never the raw ones (see effectiveWeights).
   const weights = effectiveWeights(stated);
   const placeFactors = factors?.[dest.id];
-  const scoreFor = (key: string) => personalScore(styleAdjustedScore(dest, key, monthIdx, selectedStyles), placeFactors, key);
+  const scoreFor = (key: string) => personalScore(styleAdjustedScore(dest, key, monthIdx, selectedStyles), placeFactors, key, !uncapped, mode !== 'core');
 
   // Top interests decide; the others can only add (owner, 3 Dec 2026: "other interests can help but not hurt"). Measured before: three top
   // interests plus ten unrelated likes took Northern Tanzania from 9.3 (#1) to 6.5 and Glacier & Waterton from #3 to #57.
@@ -378,14 +384,16 @@ export function scoreForMonth(
   if (split) {
     // A place where every top interest is not applicable scores nothing from them (not the general appeal score an empty profile gets).
     const anyTopApplies = Object.keys(split.top).some((k) => !isSliderNA(dest, k));
-    const core = anyTopApplies ? scoreForMonth(dest, split.top, monthIdx, selectedBands, selectedStyles, factors, bandKeep) : 0;
+    const core = anyTopApplies ? scoreForMonth(dest, split.top, monthIdx, selectedBands, selectedStyles, factors, bandKeep, mode) : 0;
+    if (mode === 'core') return core;
     // Each other interest's say grows with how much the traveler cares (owner, 4 Dec 2026: "love is higher than the others"): a Love (7)
     // counts about twice a Like (5) and five times a Curious (3).
     const others = split.others.filter((k) => !isSliderNA(dest, k));
     const say = (k: string) => otherInterestSay(stated[k] || 0);
     const total = others.reduce((n, k) => n + say(k), 0);
     const share = total > 0 ? others.reduce((n, k) => n + (scoreFor(k) >= OTHER_INTEREST_GOOD_SCORE ? say(k) : 0), 0) / total : 0;
-    return Math.min(10, core + OTHER_INTERESTS_MAX_BONUS * share * bandPenalty(dest, monthIdx, selectedBands, bandKeep));
+    const withBonus = core + OTHER_INTERESTS_MAX_BONUS * share * bandPenalty(dest, monthIdx, selectedBands, bandKeep);
+    return uncapped ? withBonus : Math.min(10, withBonus);
   }
 
   // N/A sliders (isSliderNA) never count toward the BROAD average, in
@@ -399,6 +407,9 @@ export function scoreForMonth(
 
   const tw = eligible.reduce((s, c) => s + (weights[c.key] || 0), 0);
   if (tw === 0) {
+    // Interests were weighted but none applies here (northern lights in Tokyo): nothing to offer, not the general appeal score an empty
+    // profile gets (owner, 4 Dec 2026; before, Tokyo & Kyoto ranked #10 for northern lights in February).
+    if (SLIDERS.some((c) => (weights[c.key] || 0) > 0)) return 0;
     return defaultAppealScore(dest, monthIdx, selectedStyles) * bandPenalty(dest, monthIdx, selectedBands, bandKeep);
   }
 
@@ -842,10 +853,16 @@ export function computeRankedDestinations(
   const monthIdx = month - 1;
   const shares = monthShares && monthShares.length > 1 ? monthShares : null;
   const totalDays = shares ? shares.reduce((n, m) => n + m.days, 0) : 0;
-  const scoreIn = (d: ScoredDestination, idx: number) => seasonScoreForMonth(d, weights, idx, selectedBands, selectedStyles, factors, peakGain, bandKeep);
+  const scoreIn = (d: ScoredDestination, idx: number, mode: ScoreMode = 'shown') => seasonScoreForMonth(d, weights, idx, selectedBands, selectedStyles, factors, peakGain, bandKeep, mode);
+  const placeScore = (d: ScoredDestination, mode: ScoreMode = 'shown') => (shares ? shares.reduce((sum, m) => sum + scoreIn(d, m.month, mode) * m.days, 0) / totalDays : scoreIn(d, monthIdx, mode)) * (placeFactors?.[d.id] ?? 1);
+  // Bonus points can push many places to the 10 cap. Ties are broken by the top-interest score without any bonus, then by the full score
+  // (owner, 4 Dec 2026: St Andrews above Tokyo & Kyoto for a golfer; before, ties fell back to alphabetical order). Worked out only for ties.
+  const memo = new Map<string, number>();
+  const keyOf = (d: ScoredDestination, mode: ScoreMode) => { const k = `${mode}:${d.id}`; let v = memo.get(k); if (v === undefined) { v = placeScore(d, mode); memo.set(k, v); } return v; };
+  const tie = (a: ScoredDestination, b: ScoredDestination) => keyOf(b, 'core') - keyOf(a, 'core') || keyOf(b, 'full') - keyOf(a, 'full');
   return [...destinations]
-    .map((d) => ({ d, s: (shares ? shares.reduce((sum, m) => sum + scoreIn(d, m.month) * m.days, 0) / totalDays : scoreIn(d, monthIdx)) * (placeFactors?.[d.id] ?? 1) }))
-    .sort((a, b) => b.s - a.s);
+    .map((d) => ({ d, s: placeScore(d) }))
+    .sort((a, b) => b.s - a.s || (a.s > 0 ? tie(a.d, b.d) : 0));
 }
 
 /** A place's score for one month as the list ranks it: the month's score moved for the traveler's Crowds & prices leaning (before any whole-place factor). */
@@ -858,8 +875,10 @@ export function seasonScoreForMonth(
   factors?: InterestFactors,
   peakGain = 0,
   bandKeep = DEFAULT_BAND_KEEP,
+  /** See scoreForMonth: 'core' and 'full' are only for breaking ties at 10. */
+  mode: ScoreMode = 'shown',
 ): number {
-  return shiftForSeason(scoreForMonth(dest, weights, monthIdx, selectedBands, selectedStyles, factors, bandKeep), seasonOffset(dest, monthIdx), peakGain);
+  return shiftForSeason(scoreForMonth(dest, weights, monthIdx, selectedBands, selectedStyles, factors, bandKeep, mode), seasonOffset(dest, monthIdx), peakGain, mode === 'shown');
 }
 
 /** What the list does to one place beyond the month's own score, so the place card can show the same number the list does. */
@@ -903,7 +922,7 @@ export function adjustedScoreForMonth(
  * A score moved for the traveler's Crowds & prices leaning. `offset` is how far the month is from a typical one for this place (see seasonCrowds.ts):
  * zero for a place whose season makes no real difference, so those places are left alone. A neutral leaning (gain 0) never changes anything.
  */
-export function shiftForSeason(score: number, offset: number, gain: number): number {
+export function shiftForSeason(score: number, offset: number, gain: number, cap = true): number {
   if (!gain || !offset || !Number.isFinite(offset)) return score;
-  return Math.max(0, Math.min(10, score + gain * offset));
+  return Math.max(0, cap ? Math.min(10, score + gain * offset) : score + gain * offset);
 }

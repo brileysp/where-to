@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { styleAdjustedScore, scoreForMonth, timingScoreForMonth, scoreLabel, smoothedMonthlyDisplay, effectiveWeights, topInterestSplit, otherInterestSay } from '@/lib/scoring/rank';
+import { computeRankedDestinations, styleAdjustedScore, scoreForMonth, timingScoreForMonth, scoreLabel, smoothedMonthlyDisplay, effectiveWeights, topInterestSplit, otherInterestSay } from '@/lib/scoring/rank';
 import type { ScoredDestination } from '@/lib/scoring/types';
 import { SLIDERS, allBandsSelected } from '@/lib/scoring/constants';
 
@@ -929,5 +929,24 @@ describe('scoreForMonth — top interests decide, the others only add (owner, 3 
     expect(withLove).toBeGreaterThan(withLike);
     expect(withLike).toBeGreaterThan(withCurious);
     expect(withCurious).toBeGreaterThan(8);
+  });
+});
+
+describe('fixes from the interest combo test (owner, 4 Dec 2026)', () => {
+  const flat = (v: number) => { const m: Record<string, number[]> = {}; SLIDERS.forEach((x) => (m[x.key] = new Array(12).fill(v))); return m; };
+  it('a place where none of your interests applies scores 0, not its general appeal', () => {
+    const city = makeDestination({ monthly: flat(8), naSliders: ['auroraChasing'] });
+    expect(scoreForMonth(city, { auroraChasing: 9.5 }, 1, allBandsSelected())).toBe(0);
+    // An empty profile still gets the general appeal score.
+    expect(scoreForMonth(city, {}, 1, allBandsSelected())).toBeGreaterThan(0);
+  });
+  it('places tied at 10 keep the order of their full score, not the alphabet', () => {
+    const m1 = flat(5); m1.golf = new Array(12).fill(9.2); m1.nightlife = new Array(12).fill(9);
+    const m2 = flat(5); m2.golf = new Array(12).fill(10); m2.nightlife = new Array(12).fill(9);
+    const tokyo = makeDestination({ id: 'a-tokyo', name: 'A Tokyo', monthly: m1 });
+    const standrews = makeDestination({ id: 'z-standrews', name: 'Z St Andrews', monthly: m2 });
+    const ranked = computeRankedDestinations([tokyo, standrews], { golf: 9.5, nightlife: 7 }, 1, allBandsSelected());
+    expect(ranked.map((r) => r.s)).toEqual([10, 10]);
+    expect(ranked[0].d.id).toBe('z-standrews');
   });
 });

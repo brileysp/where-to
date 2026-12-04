@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { PERSONAS, SLIDERS, allBandsSelected } from '@/lib/scoring/constants';
 import { computeRankedDestinations, type InterestFactors } from '@/lib/scoring/rank';
+import { personalScore } from '@/lib/scoring/personalMatch';
 import type { PlaceNote } from '@/lib/onboarding/live-factors';
 import { isVisibleForWeights } from '@/lib/scoring/gating';
 import { topInterestChips } from '@/lib/scoring/breakdown';
@@ -204,7 +205,7 @@ export function ResultsApp({ destinations, initialPreferences, initialSavedProfi
     if (pinnedChip && month) {
       const monthIdx = month - 1;
       list = list
-        .map((r) => ({ d: r.d, s: (r.d.monthly[pinnedChip]?.[monthIdx] ?? 0) * (matchFactors?.[r.d.id]?.[pinnedChip] ?? 1), overall: r.s }))
+        .map((r) => ({ d: r.d, s: personalScore(r.d.monthly[pinnedChip]?.[monthIdx] ?? 0, matchFactors?.[r.d.id], pinnedChip), overall: r.s }))
         .sort((a, b) => b.s - a.s || b.overall - a.overall)
         .map(({ d, s }) => ({ d, s }));
     }
