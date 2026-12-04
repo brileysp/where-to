@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 // usage: PLACE_ROWS_FRESH=1 npx tsx --env-file=.env.local scripts/apply-ski-seasons-4dec.ts [--apply]
+// SUPERSEDED for the places in data/rescore-4dec/ski-months.tsv by apply-ski-months-4dec.ts (same day, after the cross-country correction); do not re-run it.
 // Owner decision rs-sk-1 (review page PjK66cS45ggsUBMxCdG9q4, approved 4 Dec 2026): skiing scores showed lift skiing in months with
 // no snow (Vermont 7.9 all year, Beijing 3.3 in July, Bariloche 6.2 in January). Months with no lift skiing go to 0; Tierra del Fuego
 // drops to about 5 and Piedmont rises to about 8 to match their new downhill ratings. Norwegian Fjords keeps June and July for the

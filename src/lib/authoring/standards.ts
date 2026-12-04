@@ -65,6 +65,10 @@ export const STANDARDS: Standard[] = [
   { id: 'S09', title: 'Retired interests never appear in any list, count or report; the active list comes from getActiveInterests()', level: 'process',
     words: '"I will keep adding or removing interests from the list, so a note about these 6 in particular will go stale" (13 Nov 2026).',
     checks: [{ file: 'src/lib/scoring/active-interests.ts', symbol: 'getActiveInterests' }, { file: 'tests/scripts/no-raw-interest-list.test.ts' }], memory: 'feedback_retired_interests' },
+  { id: 'S12', title: 'An interest\'s month is 0 only when none of its kinds can be done; one kind stopping (lifts closing) is not enough', level: 'cell',
+    words: '"what about cross country skiing? that doesnt feel like a zero!" (4 Dec 2026). Skiing months follow every kind of skiing: lifts, cross-country and touring, including spring touring and summer glacier skiing.',
+    checks: [{ file: 'scripts/check-ski-months.ts', symbol: 'SUMMER_GLACIER' }, { file: 'tests/data/ski-months.test.ts' }],
+    judgement: 'For any month set to 0, name the kinds of the interest and say why none can be done that month.', memory: 'feedback_zero_means_no_kind' },
 
   // ---- Writing ----
   { id: 'W01', title: 'No filler about the year being even ("year-round", "all year", "every season")', level: 'cell',
