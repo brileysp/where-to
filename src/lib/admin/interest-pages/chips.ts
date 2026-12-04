@@ -94,6 +94,14 @@ export function chipIsYesNo(drivers: InterestChipDriver[], defs: FactDef[]): boo
 /** Defining yes-or-no chips whose "no" means it truly cannot be done there, so a miss counts as 1 instead of the usual level (owner, 3 Dec 2026). */
 export const HARD_MISS_CHIPS: Record<string, number> = { 'stargazing/southern-sky': 1, 'auroraChasing/southern-lights': 1 };
 
+/**
+ * Chips rated month by month from another interest's own scores (owner, 4 Dec 2026: the Birds chip follows Birding month by month). One flat
+ * number stretched over the host interest's seasons was wrong wherever the two seasons differ: Kruger's birds peak in the wet summer, its big
+ * animals in the dry winter, so Birds showed 5.1 in January (Birding 8.1). Ticked, the chip makes each month's score that interest's score for
+ * the month; a place where that interest is N/A falls back to the chip's own column.
+ */
+export const MONTHLY_CHIP_SOURCES: Record<string, string> = { 'wildlifeViewing/birds': 'birding' };
+
 /** The best driver wins; null when no driver has data. */
 export function chipFit(drivers: InterestChipDriver[], defs: FactDef[], facts: Record<string, InterestFactValue>): number | null {
   const fits = drivers.map((d) => driverFit(d, defs, facts)).filter((x): x is number => x !== null);

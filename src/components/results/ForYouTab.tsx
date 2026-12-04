@@ -122,7 +122,7 @@ export function ForYouTab({
   const chips = chipSliders.map((slider) => ({
     slider,
     isNA: isSliderNA(dest, slider.key),
-    score: personalScore(styleAdjustedScore(dest, slider.key, previewIdx, selectedStyles), factors?.[dest.id], slider.key),
+    score: personalScore(styleAdjustedScore(dest, slider.key, previewIdx, selectedStyles), factors?.[dest.id], slider.key, true, true, previewIdx),
   }));
   const isDnaSelected = selectedCategory === null;
   const selectedChip = isDnaSelected ? null : (chips.find((c) => c.slider.key === selectedCategory) ?? null);
@@ -306,7 +306,7 @@ function InterestDetail({
       <div className="detail-section-title interest-detail-months-title">{shortName} by month</div>
       <div className="months-chart">
         {dest.monthly[slider.key].map((_, i) => {
-          const v = personalScore(smoothedMonthlyDisplay(dest, slider.key, i), placeFactors, slider.key);
+          const v = personalScore(smoothedMonthlyDisplay(dest, slider.key, i), placeFactors, slider.key, true, true, i);
           return (
             <button
               type="button"
@@ -378,10 +378,10 @@ function MatchRows({ dest, weights, selectedStyles, factors, notes, emojiOverrid
   const rows = SLIDERS.filter((s) => (eff[s.key] || 0) > 0).map((s) => {
     const na = isSliderNA(dest, s.key);
     const orig = na ? 0 : styleAdjustedScore(dest, s.key, previewIdx, selectedStyles);
-    const pct = Math.round(personalScore(orig, factors?.[dest.id], s.key) * 10);
+    const pct = Math.round(personalScore(orig, factors?.[dest.id], s.key, true, true, previewIdx) * 10);
     const origPct = Math.round(orig * 10);
     // Points the bonus chips add in this month (none in a weak month).
-    const bonusPts = na ? 0 : pct - Math.round(personalScore(orig, factors?.[dest.id], s.key, true, false) * 10);
+    const bonusPts = na ? 0 : pct - Math.round(personalScore(orig, factors?.[dest.id], s.key, true, false, previewIdx) * 10);
     // A line only when the bar visibly moved: a change that rounds to the same % says nothing.
     const line = na || pct === origPct ? null : barLine(notes?.[s.key], bonusPts);
     return { s, na, pct, origPct, cut: !na && origPct - pct >= 1, line, top: (weights[s.key] || 0) >= TOP_WEIGHT };

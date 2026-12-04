@@ -1,7 +1,7 @@
 import type { InterestFactors } from '@/lib/scoring/rank';
 import type { MatchSettings } from '@/lib/scoring/matchSettings';
-import { matchFromFits, type PlaceMatchFits } from '@/lib/scoring/matchTable';
-import { bonusKey, type ChipMark, type MatchReason } from '@/lib/scoring/personalMatch';
+import { hasMonthlyChip, matchFromFits, type PlaceMatchFits } from '@/lib/scoring/matchTable';
+import { bonusKey, monthKey, type ChipMark, type MatchReason } from '@/lib/scoring/personalMatch';
 import type { InterestAnswers } from './profile';
 import type { MatchSetups } from './live-types';
 
@@ -54,6 +54,13 @@ export function liveMatch(args: {
       if (Math.abs(m.factor - 1) > 1e-6) (factors[placeId] ??= {})[k] = m.factor;
       if (m.bonus > 0) (factors[placeId] ??= {})[bonusKey(k)] = m.bonus;
       if (moved || m.matches.length) (notes[placeId] ??= {})[k] = { factor: m.factor, reasons: m.reasons, matches: m.matches, marks: m.marks };
+      // A month-by-month chip (Birds follows Birding) gives each month its own factor, so the month chart and every month's ranking follow it.
+      if (hasMonthlyChip(fits, ticked)) {
+        for (let mo = 0; mo < 12; mo++) {
+          const f = matchFromFits({ content: setup.content, fits, ticked, answers, month: mo, settings: args.settings }).factor;
+          (factors[placeId] ??= {})[monthKey(k, mo)] = f;
+        }
+      }
     }
   }
   return { factors, notes };

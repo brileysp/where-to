@@ -376,7 +376,7 @@ export function scoreForMonth(
   // Everything below reads the floored weights, never the raw ones (see effectiveWeights).
   const weights = effectiveWeights(stated);
   const placeFactors = factors?.[dest.id];
-  const scoreFor = (key: string) => personalScore(styleAdjustedScore(dest, key, monthIdx, selectedStyles), placeFactors, key, !uncapped, mode !== 'core');
+  const scoreFor = (key: string) => personalScore(styleAdjustedScore(dest, key, monthIdx, selectedStyles), placeFactors, key, !uncapped, mode !== 'core', monthIdx);
 
   // Top interests decide; the others can only add (owner, 3 Dec 2026: "other interests can help but not hurt"). Measured before: three top
   // interests plus ten unrelated likes took Northern Tanzania from 9.3 (#1) to 6.5 and Glacier & Waterton from #3 to #57.

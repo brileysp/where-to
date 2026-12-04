@@ -2,7 +2,7 @@ import { eq, isNotNull } from 'drizzle-orm';
 import { db } from '../client';
 import { interestChips, interestQuestionChips, interestQuestions, placeInterestFacts, places } from '../schema';
 import { factDefsFor } from '@/lib/admin/interest-pages/config';
-import { chipIsYesNo, HARD_MISS_CHIPS } from '@/lib/admin/interest-pages/chips';
+import { chipIsYesNo, HARD_MISS_CHIPS, MONTHLY_CHIP_SOURCES } from '@/lib/admin/interest-pages/chips';
 import { getListScoredPlaces } from './places';
 import { isSliderNA } from '@/lib/scoring/destinations';
 import { buildPlaceFits, type PlaceMatchFits } from '@/lib/scoring/matchTable';
@@ -60,6 +60,8 @@ export async function getMatchSetups(): Promise<MatchSetups> {
   return out;
 }
 
+const round1 = (n: number) => Math.round(n * 10) / 10;
+
 export type MatchFits = Record<string, Record<string, PlaceMatchFits>>;
 
 let cache: { at: number; value: Map<string, Record<string, PlaceMatchFits>> } | null = null;
@@ -89,7 +91,18 @@ export async function getMatchFits(interestKeys: string[]): Promise<MatchFits> {
         if (f.interestKey !== key) continue;
         // Dry and wet months come from the place itself (Sunbathing's sun-certainty question), as month keys like the multi columns use.
         const monthLists = key === 'sunbathing' ? placeMonths.get(f.placeId) : undefined;
-        perPlace[f.placeId] = buildPlaceFits(chips, questions, monthLists ? { ...f.facts, ...monthLists } : f.facts, defs, peakOf(f.placeId, key));
+        const fit = buildPlaceFits(chips, questions, monthLists ? { ...f.facts, ...monthLists } : f.facts, defs, peakOf(f.placeId, key));
+        // Month-by-month chips (the Birds chip follows Birding): 12 ratings plus this interest's own months, so the browser can score each month.
+        const d = byId.get(f.placeId);
+        for (const c of chips) {
+          const src = MONTHLY_CHIP_SOURCES[`${key}/${c.key}`];
+          const own = d?.monthly[key];
+          const from = d?.monthly[src];
+          if (!src || !d || !own || !from || isSliderNA(d, src) || isSliderNA(d, key)) continue;
+          fit.chips[c.key] = from.map(round1);
+          fit.monthly = own.map(round1);
+        }
+        perPlace[f.placeId] = fit;
       }
       cache.value.set(key, perPlace);
     }

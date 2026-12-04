@@ -26,6 +26,8 @@ export interface TickedChip {
   yesNo?: boolean;
   /** For a yes-or-no chip whose "no" means it truly cannot be done there (southern sky): the level a miss counts as instead. */
   missLevel?: number;
+  /** A chip rated month by month (MONTHLY_CHIP_SOURCES): `rating` is that month's score and this is the interest's own score in the same month. */
+  monthRaw?: number;
 }
 
 export interface AnswerCheck {
@@ -95,6 +97,8 @@ export function matchInterest(input: InterestMatchInput, s: MatchSettings = DEFA
   const marks: ChipMark[] = [];
   const has = (c: TickedChip) => (c.yesNo ? (c.rating ?? 0) > 0 : (c.rating ?? 0) >= s.chipFullMatchRating);
   const peak = input.peak && input.peak > 0 ? input.peak : null;
+  // The score this month may reach 10 and no more: against the best month normally, against this month for a month-by-month chip.
+  let capAt = peak;
   // A yes-or-no chip cannot say how good a place is: a "yes" keeps the place's own level, a "no" brings it down to the miss level.
   const level = (c: TickedChip): number | null => {
     if (c.rating === null) return null;
@@ -107,14 +111,21 @@ export function matchInterest(input: InterestMatchInput, s: MatchSettings = DEFA
   const defining = input.ticked.filter((c) => c.role === 'defines');
   const definesOffered = input.definesOffered ?? defining.length;
   if (peak && defining.length > 0 && (defining.length < definesOffered || definesOffered === 1)) {
-    const known = defining.map((c) => ({ c, v: level(c) })).filter((x): x is { c: TickedChip; v: number } => x.v !== null);
+    // A month-by-month chip is compared in the same terms as the others: the level that would put this month's score on its own rating.
+    const levelFor = (c: TickedChip): number | null => {
+      if (c.monthRaw === undefined || c.rating === null) return level(c);
+      return c.monthRaw > 0 ? (Math.min(10, c.rating) * peak) / c.monthRaw : null;
+    };
+    const known = defining.map((c) => ({ c, v: levelFor(c) })).filter((x): x is { c: TickedChip; v: number } => x.v !== null);
     if (known.length) {
       const best = known.reduce((a, b) => (b.v > a.v ? b : a));
-      factor = Math.min(10, best.v) / peak;
+      const monthly = best.c.monthRaw !== undefined;
+      factor = monthly ? Math.min(10, best.c.rating ?? 0) / best.c.monthRaw! : Math.min(10, best.v) / peak;
+      if (monthly) capAt = best.c.monthRaw!;
       const names = defining.map((c) => c.label);
       const shown = defining.filter((c) => c.rating !== null).map((c) => ({ label: c.label, ok: has(c), role: 'defines' as const }));
       marks.push(...shown.filter((m) => m.ok), ...shown.filter((m) => !m.ok));
-      if (factor < 1 && best.v < CHIP_WEAK_BELOW) parts.push({ source: 'chip', message: names.length === 1 ? `Not much for: ${names[0]}` : 'Not much of what you picked', cost: 1 - factor });
+      if (factor < 1 && (monthly ? best.c.rating ?? 0 : best.v) < CHIP_WEAK_BELOW) parts.push({ source: 'chip', message: names.length === 1 ? `Not much for: ${names[0]}` : 'Not much of what you picked', cost: 1 - factor });
     }
   }
 
@@ -136,7 +147,7 @@ export function matchInterest(input: InterestMatchInput, s: MatchSettings = DEFA
   }
 
   factor = Math.max(s.interestFloor * chipFactor, factor);
-  if (peak) factor = Math.min(factor, 10 / peak);
+  if (capAt) factor = Math.min(factor, 10 / capAt);
   const reasons = parts.filter((p) => p.cost >= s.reasonThreshold).sort((a, b) => b.cost - a.cost).slice(0, s.maxReasons);
   return { factor, reasons, matches, bonus, marks };
 }
@@ -144,9 +155,13 @@ export function matchInterest(input: InterestMatchInput, s: MatchSettings = DEFA
 /** The key under which a place's bonus points for an interest ride along in InterestFactors (next to the interest's own factor). */
 export const bonusKey = (interestKey: string) => `${interestKey}:bonus`;
 
-/** One interest's score for one month after the traveler's chips and answers: scaled by the factor, plus any bonus points the month qualifies for, at most 10. */
-export function personalScore(raw: number, placeFactors: Readonly<Record<string, number>> | undefined, interestKey: string, cap = true, withBonus = true): number {
-  const scaled = raw * (placeFactors?.[interestKey] ?? 1);
+/** The key under which a month's own factor rides along, for interests with a month-by-month chip (0 = January). */
+export const monthKey = (interestKey: string, monthIdx: number) => `${interestKey}@${monthIdx}`;
+
+/** One interest's score for one month after the traveler's chips and answers: scaled by the factor, plus any bonus points the month qualifies for, at most 10. Pass the month so a month-by-month chip's own factor is used. */
+export function personalScore(raw: number, placeFactors: Readonly<Record<string, number>> | undefined, interestKey: string, cap = true, withBonus = true, monthIdx?: number): number {
+  const own = monthIdx === undefined ? undefined : placeFactors?.[monthKey(interestKey, monthIdx)];
+  const scaled = raw * (own ?? placeFactors?.[interestKey] ?? 1);
   const bonus = withBonus ? (placeFactors?.[bonusKey(interestKey)] ?? 0) : 0;
   if (bonus <= 0) return scaled;
   const total = scaled + bonus * bonusShareFor(scaled);

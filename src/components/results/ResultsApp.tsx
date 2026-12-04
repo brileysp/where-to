@@ -210,7 +210,7 @@ export function ResultsApp({ destinations, initialPreferences, initialSavedProfi
     if (pinnedChip && month) {
       const monthIdx = month - 1;
       list = list
-        .map((r) => ({ d: r.d, s: personalScore(r.d.monthly[pinnedChip]?.[monthIdx] ?? 0, matchFactors?.[r.d.id], pinnedChip), overall: r.s }))
+        .map((r) => ({ d: r.d, s: personalScore(r.d.monthly[pinnedChip]?.[monthIdx] ?? 0, matchFactors?.[r.d.id], pinnedChip, true, true, monthIdx), overall: r.s }))
         .sort((a, b) => b.s - a.s || b.overall - a.overall)
         .map(({ d, s }) => ({ d, s }));
     }
