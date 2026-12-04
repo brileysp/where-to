@@ -168,6 +168,7 @@ export function ForYouTab({
                   icon={emojiOverrides[selectedChip.slider.key] ?? selectedChip.slider.icon}
                   shortName={shortInterestLabel(selectedChip.slider.label, shortNames[selectedChip.slider.key])}
                   previewIdx={previewIdx}
+                  placeFactors={factors?.[dest.id]}
                   onChangeMonth={handleChangeMonth}
                 />
               )
@@ -263,6 +264,7 @@ function InterestDetail({
   icon,
   shortName,
   previewIdx,
+  placeFactors,
   onChangeMonth,
 }: {
   dest: ScoredDestination;
@@ -272,6 +274,8 @@ function InterestDetail({
   /** The pill name for this interest (admin-set or automatic). */
   shortName: string;
   previewIdx: number;
+  /** The traveler's chip and answer factors for this place, so the month chart agrees with the score beside it (4 Dec 2026: the chart showed the plain score). */
+  placeFactors?: Readonly<Record<string, number>>;
   onChangeMonth: (monthIdx: number) => void;
 }) {
   const { slider, isNA, score } = row;
@@ -302,7 +306,7 @@ function InterestDetail({
       <div className="detail-section-title interest-detail-months-title">{shortName} by month</div>
       <div className="months-chart">
         {dest.monthly[slider.key].map((_, i) => {
-          const v = smoothedMonthlyDisplay(dest, slider.key, i);
+          const v = personalScore(smoothedMonthlyDisplay(dest, slider.key, i), placeFactors, slider.key);
           return (
             <button
               type="button"
@@ -347,6 +351,19 @@ function InterestDetail({
  * traveler's picks and answers lowered keeps a hatched ghost to where it was and an "i": tap the row to see why. Top interests first, then the rest.
  */
 const TOP_WEIGHT = 9;
+
+/**
+ * The note under an interest row: what lowered it, what raised it, and how many points the bonus chips added this month. Exported for tests.
+ * Bonus points were added but never shown before 4 Dec 2026 (owner: "fix those bugs and add the things that were missing").
+ */
+export function rowWhy(note: PlaceNote | undefined, bonusPts: number): string {
+  const parts = (note?.reasons ?? []).map((x) => x.message);
+  if (note?.raisedBy) parts.push(`Strong for: ${note.raisedBy}`);
+  const from = note?.bonusFrom ?? [];
+  if (bonusPts >= 1 && from.length) parts.push(`+${bonusPts} for ${joinAnd(from)}`);
+  return parts.join('. ');
+}
+const joinAnd = (xs: string[]) => (xs.length <= 1 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
 function MatchRows({ dest, weights, selectedStyles, factors, notes, emojiOverrides, previewIdx }: { dest: ScoredDestination; weights: Record<string, number>; selectedStyles?: SelectedStyles; factors?: InterestFactors; notes?: Record<string, PlaceNote>; emojiOverrides: Record<string, string>; previewIdx: number }) {
   const [open, setOpen] = useState<string | null>(null);
   const eff = effectiveWeights(weights);
@@ -356,7 +373,10 @@ function MatchRows({ dest, weights, selectedStyles, factors, notes, emojiOverrid
     const f = factors?.[dest.id]?.[s.key] ?? 1;
     const pct = Math.round(personalScore(orig, factors?.[dest.id], s.key) * 10);
     const origPct = Math.round(orig * 10);
-    return { s, na, pct, origPct, cut: !na && f < 0.999 && origPct - pct >= 1, top: (weights[s.key] || 0) >= TOP_WEIGHT };
+    // Points the bonus chips add in this month (none in a weak month), so the note can say where they came from.
+    const bonusPts = na ? 0 : pct - Math.round(personalScore(orig, factors?.[dest.id], s.key, true, false) * 10);
+    const cut = !na && f < 0.999 && origPct - pct >= 1;
+    return { s, na, pct, origPct, cut, moved: !na && Math.abs(pct - origPct) >= 1, bonusPts, top: (weights[s.key] || 0) >= TOP_WEIGHT };
   });
   rows.sort((a, b) => Number(b.top) - Number(a.top) || Number(a.na) - Number(b.na) || b.pct - a.pct);
   if (!rows.length) return null;
@@ -368,14 +388,14 @@ function MatchRows({ dest, weights, selectedStyles, factors, notes, emojiOverrid
       {rows.map((r, i) => {
         const key = r.s.key;
         const icon = emojiOverrides[key] ?? r.s.icon;
-        const why = notes?.[key]?.reasons.map((x) => x.message).join('. ');
+        const why = rowWhy(notes?.[key], r.bonusPts);
         const inner = (
           <>
             {!r.na && r.cut && <span className="mi-ghost" style={{ left: `${r.pct}%`, width: `${r.origPct - r.pct}%` }} />}
             {!r.na && <span className="mi-fill" style={{ width: `${r.pct}%`, background: tone(r.pct) }} />}
             <span className="mi-e" aria-hidden="true">{icon}</span>
             <span className="mi-nm">{r.s.label}</span>
-            {r.cut && <span className="mi-i" aria-hidden="true">i</span>}
+            {r.moved && <span className="mi-i" aria-hidden="true">i</span>}
             <span className="mi-pc" style={r.na ? { color: 'var(--text-faint)' } : { color: tone(r.pct) }}>{r.na ? 'Not here' : `${r.pct}%`}</span>
           </>
         );
@@ -383,13 +403,13 @@ function MatchRows({ dest, weights, selectedStyles, factors, notes, emojiOverrid
           <div key={key}>
             {hasLikes && i === 0 && <div className="mi-sep first">Top interests</div>}
             {hasLikes && !r.top && (i === 0 || rows[i - 1].top) && <div className="mi-sep">Also liked</div>}
-            {r.cut ? (
+            {r.moved ? (
               <button type="button" className="mi-row tap" aria-expanded={open === key} onClick={() => setOpen(open === key ? null : key)}>{inner}</button>
             ) : (
               <div className={`mi-row${r.na ? ' na' : ''}`}>{inner}</div>
             )}
-            {r.cut && open === key && (
-              <div className="mi-why"><b>Was {r.origPct}%.</b> {why || 'Your picks and answers lower this a little.'}</div>
+            {r.moved && open === key && (
+              <div className="mi-why"><b>Was {r.origPct}%.</b> {why || (r.cut ? 'Your picks and answers lower this a little.' : 'Your picks raise this a little.')}</div>
             )}
           </div>
         );

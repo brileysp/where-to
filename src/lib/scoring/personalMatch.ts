@@ -65,6 +65,25 @@ export interface InterestMatch {
   matches: string[];
   /** Bonus points the place earns from bonus chips (0 to chipBonusPoints). Added per month by `personalScore`: in full where the month scores 6+, half at 4 to 5.9, none below 4. */
   bonus: number;
+  /** The ticked bonus chips this place has at least some of: the ones the bonus points come from. */
+  bonusFrom: string[];
+  /** The defining chip that raised the interest above the place's own level (the place is stronger at it), or null. */
+  raisedBy: string | null;
+}
+
+/** The chip level under which a place is "not much for" what was ticked, and the level from which it is good at it (owner's 0-10 scale). */
+export const CHIP_WEAK_BELOW = 5;
+export const CHIP_GOOD_FROM = 7;
+
+/**
+ * Why a defining chip lowered an interest, worded by how good the place is at what was ticked. A place that is good at it (7+) but better at
+ * something else must never read "Not much for" (Palau: snorkeling 8, diving 10; owner, 4 Dec 2026).
+ */
+export function chipDropMessage(names: string[], level: number): string {
+  const what = names.length === 1 ? names[0] : null;
+  if (level < CHIP_WEAK_BELOW) return what ? `Not much for: ${what}` : 'Not much of what you picked';
+  if (level < CHIP_GOOD_FROM) return what ? `Only fair for: ${what}` : 'Only fair for what you picked';
+  return what ? `Good for ${what}, but not its very best` : 'Good for what you picked, but not its very best';
 }
 
 /** Bonus chips count in full in a month the interest scores at least this, half from BONUS_HALF_FROM, not at all below (owner, 3 Dec 2026). */
@@ -78,6 +97,7 @@ export function matchInterest(input: InterestMatchInput, s: MatchSettings = DEFA
   const parts: MatchReason[] = [];
   const matches: string[] = [];
   let factor = 1;
+  let raisedBy: string | null = null;
   const peak = input.peak && input.peak > 0 ? input.peak : null;
   // A yes-or-no chip cannot say how good a place is: a "yes" keeps the place's own level, a "no" brings it down to the miss level.
   const level = (c: TickedChip): number | null => {
@@ -96,7 +116,8 @@ export function matchInterest(input: InterestMatchInput, s: MatchSettings = DEFA
       const best = known.reduce((a, b) => (b.v > a.v ? b : a));
       factor = Math.min(10, best.v) / peak;
       const names = defining.map((c) => c.label);
-      if (factor < 1) parts.push({ source: 'chip', message: names.length === 1 ? `Not much for: ${names[0]}` : 'Not much of what you picked', cost: 1 - factor });
+      if (factor < 1) parts.push({ source: 'chip', message: chipDropMessage(names, best.v), cost: 1 - factor });
+      else if (factor > 1) raisedBy = best.c.label;
     }
   }
 
@@ -106,6 +127,7 @@ export function matchInterest(input: InterestMatchInput, s: MatchSettings = DEFA
   const share = bonusChips.length ? bonusChips.reduce((sum, c) => sum + (c.rating === null ? 0 : Math.min(1, c.rating / s.chipFullMatchRating)), 0) / bonusChips.length : 0;
   const bonus = s.chipBonusPoints * share;
   for (const c of input.ticked) if (c.rating !== null && c.rating >= s.chipFullMatchRating) matches.push(c.label);
+  const bonusFrom = bonusChips.filter((c) => c.rating !== null && c.rating > 0).map((c) => c.label);
 
   // The floor guards against answers piling up; it applies on top of the chip level, so a defining chip can still bring an interest down to 1.
   const chipFactor = factor;
@@ -119,7 +141,7 @@ export function matchInterest(input: InterestMatchInput, s: MatchSettings = DEFA
   factor = Math.max(s.interestFloor * chipFactor, factor);
   if (peak) factor = Math.min(factor, 10 / peak);
   const reasons = parts.filter((p) => p.cost >= s.reasonThreshold).sort((a, b) => b.cost - a.cost).slice(0, s.maxReasons);
-  return { factor, reasons, matches, bonus };
+  return { factor, reasons, matches, bonus, bonusFrom, raisedBy };
 }
 
 /** The key under which a place's bonus points for an interest ride along in InterestFactors (next to the interest's own factor). */

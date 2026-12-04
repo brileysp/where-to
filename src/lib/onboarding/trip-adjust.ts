@@ -68,3 +68,16 @@ export function tripAdjust(a: TripAdjustInput): TripAdjust {
   if (a.settingTags) for (const [id, tags] of Object.entries(a.settingTags)) if (!placeTypeAllows(a.placeTypes, tags)) { out.leftOut.add(id); out.leftOutKinds.add(id); }
   return out;
 }
+
+/**
+ * The line under the list that says how many places Where in the world and What kind of place left out, or null when they left out none.
+ * `ids` are the places that could be on the list; `leftOut` holds both kinds of miss and `leftOutKinds` only the kind-of-place ones.
+ */
+export function leftOutText(ids: readonly string[], leftOut: ReadonlySet<string>, leftOutKinds: ReadonlySet<string>): string | null {
+  const out = ids.filter((id) => leftOut.has(id));
+  if (!out.length) return null;
+  const byKind = out.some((id) => leftOutKinds.has(id));
+  const byWhere = out.some((id) => !leftOutKinds.has(id));
+  const what = byKind && byWhere ? 'Where in the world and What kind of place' : byKind ? 'What kind of place' : 'Where in the world';
+  return `${out.length} place${out.length === 1 ? '' : 's'} left out by ${what}`;
+}

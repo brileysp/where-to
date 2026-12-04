@@ -21,7 +21,7 @@ import { COMPANIONS, careCount, isNarrowed, type Bands } from '@/lib/onboarding/
 import { answerMessage, isShortlistLocked, questionsToUnlock } from '@/lib/onboarding/lock';
 import { pickQuestion } from '@/lib/onboarding/questions';
 import { applyFlightLimitFrom, rankPlaces, rankingMonth } from '@/lib/onboarding/shortlist';
-import { tripAdjust } from '@/lib/onboarding/trip-adjust';
+import { tripAdjust, leftOutText } from '@/lib/onboarding/trip-adjust';
 import { tripMonthShares } from '@/lib/onboarding/trip-span';
 import type { TripLength } from '@/lib/onboarding/trip-length';
 import type { RegionKey } from '@/lib/onboarding/regions';
@@ -198,6 +198,8 @@ export function ShortlistScreen(p: ShortlistProps) {
   const rankedAll = useMemo(() => rankPlaces(data.destinations, weights, p.month, p.bands, match.factors, placeFactors, seasonGain, shares, data.matchSettings.keepIfBandMissed), [data.destinations, weights, p.month, p.bands, match.factors, placeFactors, seasonGain, shares, data.matchSettings.keepIfBandMissed]);
   const inView = useMemo(() => rankedAll.filter((r) => !isOut(r.d.id)), [rankedAll, isOut]);
   const limited = useMemo(() => applyFlightLimitFrom(inView, origin, p.maxHours, data.coords), [inView, origin, p.maxHours, data.coords]);
+  // Where in the world and What kind of place hide places outright; say how many, so a short list is never a mystery (owner, 4 Dec 2026).
+  const leftOutLine = useMemo(() => leftOutText(rankedAll.map((r) => r.d.id), adjust.leftOut, adjust.leftOutKinds), [rankedAll, adjust.leftOut, adjust.leftOutKinds]);
   const asideAll = useMemo(() => [...limited.aside, ...rankedAll.filter((r) => careFx.hidden[r.d.id] && !adjust.leftOut.has(r.d.id)).map((r) => ({ d: r.d, why: careFx.hidden[r.d.id] }))], [limited.aside, rankedAll, careFx, adjust.leftOut]);
 
   /** The places that would be kept (best first) if the traveler's answers were these. */
@@ -598,6 +600,7 @@ export function ShortlistScreen(p: ShortlistProps) {
             <i aria-hidden="true">›</i>
           </button>
         )}
+        {leftOutLine && <div className="ob2-hid"><span className="ob2-link plain" style={{ cursor: 'default' }}>{leftOutLine}</span></div>}
         {asideAll.length > 0 && (
           <div className="ob2-hid">
             <button type="button" className="ob2-link plain" onClick={() => setShowAside((s) => !s)}>
