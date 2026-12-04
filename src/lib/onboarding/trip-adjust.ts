@@ -68,3 +68,4 @@ export function tripAdjust(a: TripAdjustInput): TripAdjust {
   if (a.settingTags) for (const [id, tags] of Object.entries(a.settingTags)) if (!placeTypeAllows(a.placeTypes, tags)) { out.leftOut.add(id); out.leftOutKinds.add(id); }
   return out;
 }
+

@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { PERSONAS, SLIDERS, allBandsSelected } from '@/lib/scoring/constants';
 import { computeRankedDestinations, type InterestFactors } from '@/lib/scoring/rank';
+import { personalScore } from '@/lib/scoring/personalMatch';
 import type { PlaceNote } from '@/lib/onboarding/live-factors';
 import { isVisibleForWeights } from '@/lib/scoring/gating';
 import { topInterestChips } from '@/lib/scoring/breakdown';
@@ -39,6 +40,7 @@ import { StampsSheet } from './StampsSheet';
 import { VisitedCounterStamp } from './VisitedCounterStamp';
 import { BookmarkIcon } from './BookmarkIcon';
 import './results.css';
+import { HiddenPlaces } from './HiddenPlaces';
 
 const DEFAULT_HINT = 'Swipe through experiences to teach Where To? your travel style.';
 const RESET_CONFIRM = "Reset sliders and Open To bands to the current persona's defaults?";
@@ -79,11 +81,13 @@ interface Props {
   /** From the new onboarding's trip settings: what each place keeps for the trip length, and the places left out (a continent turned off, or past the longest flight). */
   tripPlaceFactors?: Record<string, number>;
   tripHidden?: string[];
+  /** Why each hidden place is hidden (part of the world, kind of place, flight, firm need), for the one line under the list. */
+  tripHiddenWhy?: Record<string, string>;
   /** Crowds & prices: points a score moves per point of season difference (only once a month is chosen; 0 = neutral). */
   tripPeakGain?: number;
 }
 
-export function ResultsApp({ destinations, initialPreferences, initialSavedProfiles, initialDnaHint, initialHasDnaSignal, userFirstName, emojiOverrides, shortNames, matchFactors, matchNotes, tripPlaceFactors, tripHidden, tripPeakGain }: Props) {
+export function ResultsApp({ destinations, initialPreferences, initialSavedProfiles, initialDnaHint, initialHasDnaSignal, userFirstName, emojiOverrides, shortNames, matchFactors, matchNotes, tripPlaceFactors, tripHidden, tripHiddenWhy, tripPeakGain }: Props) {
   const router = useRouter();
 
   // No default persona/weights for a brand-new visitor — recommendations
@@ -184,6 +188,8 @@ export function ResultsApp({ destinations, initialPreferences, initialSavedProfi
 
   // The list itself leaves out specialist places the traveller has not unlocked (see lib/scoring/gating.ts).
   const hiddenSet = useMemo(() => new Set(tripHidden ?? []), [tripHidden]);
+  // The same one line the shortlist shows: every place this trip hides, and why (owner, 4 Dec 2026).
+  const hiddenItems = useMemo(() => destinations.filter((d) => hiddenSet.has(d.id)).map((d) => ({ id: d.id, name: d.name, why: tripHiddenWhy?.[d.id] ?? 'Hidden by your picks for this trip' })), [destinations, hiddenSet, tripHiddenWhy]);
   const ranked = useMemo(() => rankedAll.filter((r) => isVisibleForWeights(r.d, weights) && !hiddenSet.has(r.d.id)), [rankedAll, weights, hiddenSet]);
 
   // Overall + your top interests — the exact same topInterestChips list the
@@ -204,7 +210,7 @@ export function ResultsApp({ destinations, initialPreferences, initialSavedProfi
     if (pinnedChip && month) {
       const monthIdx = month - 1;
       list = list
-        .map((r) => ({ d: r.d, s: (r.d.monthly[pinnedChip]?.[monthIdx] ?? 0) * (matchFactors?.[r.d.id]?.[pinnedChip] ?? 1), overall: r.s }))
+        .map((r) => ({ d: r.d, s: personalScore(r.d.monthly[pinnedChip]?.[monthIdx] ?? 0, matchFactors?.[r.d.id], pinnedChip, true, true, monthIdx), overall: r.s }))
         .sort((a, b) => b.s - a.s || b.overall - a.overall)
         .map(({ d, s }) => ({ d, s }));
     }
@@ -634,6 +640,7 @@ export function ResultsApp({ destinations, initialPreferences, initialSavedProfi
               cardsRevealed={revealStage >= 2}
             />
           )}
+          {hasStarted && monthChosen && month && !isFetchingResults && <HiddenPlaces items={hiddenItems} />}
         </section>
       </div>
 

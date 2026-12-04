@@ -13,6 +13,7 @@ export interface TruthChip {
   needsColumn: string;
   approvedBy: string;
   approvedAt: Date | string | null;
+  role?: 'bonus' | 'defines';
 }
 
 export interface TruthQuestion {

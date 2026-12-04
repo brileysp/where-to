@@ -70,6 +70,16 @@ Judgement: List any cell where an N/A conflicted with applicable data and say I 
 
 Story and reasons: memory note `feedback_na_conflict_keep_applicable`.
 
+### S12. An interest's month is 0 only when none of its kinds can be done; one kind stopping (lifts closing) is not enough
+
+Owner: "what about cross country skiing? that doesnt feel like a zero!" (4 Dec 2026). Skiing months follow every kind of skiing: lifts, cross-country and touring, including spring touring and summer glacier skiing.
+
+Enforced by checks: `scripts/check-ski-months.ts::SUMMER_GLACIER`, `tests/data/ski-months.test.ts`.
+
+Judgement: For any month set to 0, name the kinds of the interest and say why none can be done that month.
+
+Story and reasons: memory note `feedback_zero_means_no_kind`.
+
 ### W01. No filler about the year being even ("year-round", "all year", "every season")
 
 Owner: (31 Oct 2026) Readers assume it; say only what is closed, seasonal or reduced.

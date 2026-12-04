@@ -132,6 +132,8 @@ export interface ScoringDestination {
   wet: number[];
   hot: number[];
   cold: number[];
+  /** Twelve typical afternoon highs in degrees F, January first; empty when not known. The Basics climate picks read them (tripWeatherBand). */
+  highsF?: number[];
   peak: number[];
   low: number[];
   peakIntensity: PeakIntensity | null;

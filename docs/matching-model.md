@@ -4,24 +4,38 @@ Decided with the owner on 21 Oct 2026. Proposal page with the worked examples: c
 
 ## The rule
 
-A place keeps its original score. The chips and answers a traveler picks can only keep it or lower it, never raise it (the original score is the ceiling).
-Whatever lowers it gets a reason chip, two at most per card, biggest first. Matches get a green "Matches" chip that changes no numbers.
+**Chips (changed 3 Dec 2026, owner: "if i only road bike, dont show me moab high"; roles page claude.ai/artifact/KYSFAgHCiZsWQWwS1ShXoo).** Every chip has a role, stored in `interest_chips.role` and switched on the interest's Chips tab, which also explains all of this:
 
-For every check, what survives is `1 - (1 - keep) * (1 - fit)`: `keep` is what a complete miss leaves (a setting), `fit` is how well the place matches, 0 to 1.
+- **Defines the activity** (`defines`): a different way of doing the interest (road riding, snorkeling, safari). When a traveler ticks some but not all of an interest's defining chips, or the only one it has, the interest is scored at the place's rating for the best one ticked: the monthly curve is scaled so its peak equals that rating, up or down. Only snorkeling at a place rated 8 for snorkeling & diving and 4 for snorkeling scores 4; only safari at a place rated 6 for wildlife and 9 for safari scores 9. Ticking every one of several asks for nothing.
+- **Yes-or-no defining chips** (every column a tick, choice or list): a "yes" keeps the place's own level (a tick cannot say how good); a "no" is scored at `chipYesNoMissLevel` (3), except southern sky and southern lights, which use 1 (`HARD_MISS_CHIPS` in `chips.ts`).
+- **Adds points** (`bonus`): a flavour (colourful reefs, wrecks). Adds up to `chipBonusPoints` (1) to the interest, times the share of ticked bonus chips the place has (each counts `min(1, rating / 7)`), added month by month (`personalScore`): in full where the month scores 6+, half at 4 to 5.9, none below 4 (owner, 3 Dec 2026). A miss costs nothing.
+- **Empty cells** (`FactDef.blank`, `blankMeaning`): animal text and tick columns mean "none found" (0); ratings, numbers and choices mean "not researched" (left alone). A place with no facts for the interest is never changed. To do: rating columns with unresearched blanks.
+- The peak comes from the place's scored monthly curve (`getMatchFits`, `PlaceMatchFits.peak`); an interest is never pushed above 10.
 
-- **Chips** are one check: the best 0 to 10 rating among the chips the traveler ticked (`fit = rating / 7`, capped at 1). Ticking no chips, or every chip, changes nothing. A chip is a wall: you came for it.
+**Answers** still only lower a place. Whatever lowers it gets a reason chip, two at most per card, biggest first. Matches get a green "Matches" chip.
+
+For every answer check, what survives is `1 - (1 - keep) * (1 - fit)`: `keep` is what a complete miss leaves (a setting), `fit` is how well the place matches, 0 to 1.
+
+- ~~**Chips** are one check: the best 0 to 10 rating among the chips the traveler ticked (`fit = rating / 7`, capped at 1).~~ Replaced 3 Dec 2026 by the roles above.
 - **Questions**: each answered question that is currently asked is one check, a **Limit** (wall) or a **Lean** (wish).
   Limit = a miss would make the trip unsafe, impossible or against the rules (skill, health, rules, weather you cannot stand). Everything else is Lean.
 - **No data is a pass.** A place with nothing recorded for a chip or question is never marked down for it.
-- The checks multiply, and the interest never keeps less than the floor.
+- The checks multiply, and answers never take the interest below the floor (a share of the level the chips set).
 - The result replaces that interest's score **before** the existing blend across interests, so an interest the traveler cares little about barely moves the match. The weather, budget and other bands apply afterwards, unchanged.
+
+## Top interests decide, the others only add (3 Dec 2026)
+
+Owner: "other interests can help but not hurt". When a traveler has top interests (weight 9 or more; a starred interest is 9.5, a Love 7, a Like 5) and other interests too, the place's score is built from the top interests alone (the usual blend, over them only). The other interests then add up to `OTHER_INTERESTS_MAX_BONUS` (1 point), in proportion to how many of them the place scores 7 or more on that month; they never subtract. Each counts by how much the traveler cares (4 Dec 2026, owner: "love is higher than the others"): its weight against 9.5, squared, so a Love counts .54, a Like .28 and a Curious .10 (about twice and five times). Curious counts here even though it is too light for the usual blend, since it can only add. A place where every top interest is not applicable scores 0 from them, plus that bonus. Travelers with no top interests keep the usual blend. (4 Dec 2026, from the interest combo test, claude.ai/artifact/E2wBqBtNhQTxKU33arTRGE:) A place where none of the traveler's weighted interests applies scores 0, not the general appeal score an empty profile gets; before, Tokyo & Kyoto ranked #10 for northern lights in February. Places tied at the 10 cap are ordered by the top-interest score without bonus points, then by the score before the cap (`ScoreMode` in rank.ts), not alphabetically. Code: `topInterestSplit` and the top of `scoreForMonth` in `src/lib/scoring/rank.ts`.
+
+Measured before the change (hiking, wildlife and scenery starred, ten unrelated likes, July): Northern Tanzania fell from 9.3 (#1) to 6.5, Glacier & Waterton from #3 to #57, and Bali (#59 on the top interests) became #1. After it: the top seven are the same as the top interests alone, a few nudged up by the likes they also do well.
 
 ## The numbers (admin: Matching tab, saved in `app_settings`, code in `src/lib/scoring/matchSettings.ts`)
 
 | Setting | Default |
 |---|---|
-| A place has none of the chips you ticked keeps | 85% (was 50% until 21 Nov 2026: a tick is a wish, not a wall. Any ticked chip the place offers still keeps the full score) |
-| A chip rating that counts as a full match | 7 of 10 |
+| Bonus chips: most points added | 1 (new 3 Dec 2026; replaces "a place with none of the chips you ticked keeps 85%") |
+| Defining yes-or-no chip the place lacks: score it at | 3 (southern sky and southern lights: 1) |
+| A chip rating that counts as a full match (full bonus) | 7 of 10 |
 | A missed Limit answer keeps | 65% (weakened from 50% on 22 Oct 2026: the first shadow run showed stacked Limits pushing most places to the floor) |
 | A missed Lean answer keeps | 85% |
 | An interest never keeps less than | 30% |

@@ -1,5 +1,5 @@
 import { SLIDERS } from './constants';
-import { clamp10, computeBadges, deriveWeatherBand, HAZARD_SLIDER_MULTIPLIER, has, SEASONAL_HAZARDS_CHANGE_SCORES } from './destinations';
+import { clamp10, computeBadges, tripWeatherBand, HAZARD_SLIDER_MULTIPLIER, has, SEASONAL_HAZARDS_CHANGE_SCORES } from './destinations';
 import { crowdsScore, curveValue, dealsScore, parseSliderCurve, type SliderCurve } from './curve';
 import type { Badge, DerivedScores, ScoringDestination } from './types';
 
@@ -132,7 +132,7 @@ export function deriveDestinationScoresFromCurves(d: ScoringDestination): Derive
   const weatherBand: string[] = new Array(12);
   for (let m = 1; m <= 12; m++) {
     const idx = m - 1;
-    weatherBand[idx] = deriveWeatherBand(d, m);
+    weatherBand[idx] = tripWeatherBand(d, m);
     badges[idx] = computeBadges(d, m);
   }
 

@@ -16,7 +16,7 @@ export async function loadTruthContext(): Promise<TruthContext> {
     db.select({ key: interestMeta.key, seasonalVariance: interestMeta.seasonalVariance, evergreen: interestMeta.evergreen, stakes: interestMeta.stakes, refreshEffort: interestMeta.refreshEffort }).from(interestMeta),
   ]);
   return {
-    chips: chips.map((c) => ({ interestKey: c.interestKey, chipKey: c.chipKey, label: c.label, status: c.status, drivers: c.drivers, needsColumn: c.needsColumn, approvedBy: c.approvedBy, approvedAt: c.approvedAt })),
+    chips: chips.map((c) => ({ interestKey: c.interestKey, chipKey: c.chipKey, label: c.label, status: c.status, drivers: c.drivers, needsColumn: c.needsColumn, approvedBy: c.approvedBy, approvedAt: c.approvedAt, role: c.role })),
     questions: questions.map((q) => ({ interestKey: q.interestKey, questionKey: q.questionKey, text: q.text, options: q.options, maxPicks: q.maxPicks, missMessage: q.missMessage, fitRule: (q.fitRule as never) ?? null, approvedBy: q.approvedBy, approvedAt: q.approvedAt })),
     links: links.map((l) => ({ interestKey: l.interestKey, questionKey: l.questionKey, chipKey: l.chipKey, suggested: l.suggested })),
     facts: facts.map((f) => ({ placeId: f.placeId, interestKey: f.interestKey, facts: f.facts })),

@@ -28,6 +28,11 @@ export interface CareHandlers {
   onClear: (key: string) => void;
 }
 
+/** The helper line under a Basics row. It said "Everything is on" even when some were off (owner saw it with Budget narrowed, 4 Dec 2026). */
+export function basicsHint(narrowed: boolean, what: string, all = 'Everything'): string {
+  return narrowed ? `Tap ${what} to turn it on or off.` : `${all} is on. Tap ${what} to leave it out.`;
+}
+
 const WEATHER_HINT = 'Daily highs: Cold under 50°F · Cool 50 to 69 · Warm 70 to 84 · Hot 85 and up';
 
 /**
@@ -53,7 +58,7 @@ export function EssentialsScreen({ who, bands, continents, placeTypes, peak, las
             </button>
           ))}
         </div>
-        <div className="ob2-fine" style={{ margin: '6px 0 0' }}>Everything is on. Tap one to leave it out.</div>
+        <div className="ob2-fine" style={{ margin: '6px 0 0' }}>{basicsHint(isNarrowed(bands, dim), 'one')}</div>
       </SummaryRow>
     );
   };
@@ -65,11 +70,11 @@ export function EssentialsScreen({ who, bands, continents, placeTypes, peak, las
         {bandRow('budget')}
         {bandRow('weather')}
         <SummaryRow title="Where in the world" value={continentsText(continents)} short={allRegions(continents) ? undefined : `${continents.length} of ${REGION_KEYS.length}`} set={!allRegions(continents)} open={open.includes('where')} onToggle={() => toggle('where')}>
-          <p className="ob2-sub small" style={{ margin: '0 0 6px' }}>Everywhere is on. Tap a continent to leave it out.</p>
+          <p className="ob2-sub small" style={{ margin: '0 0 6px' }}>{basicsHint(!allRegions(continents), 'a continent', 'Everywhere')}</p>
           <ContinentPicker on={continents} onChange={onContinents} />
         </SummaryRow>
         <SummaryRow title="What kind of place" value={placeTypesText(placeTypes)} short={typesOn ? `${placeTypes.length} of ${ALL_PLACE_TYPES.length}` : undefined} set={typesOn} open={open.includes('kind')} onToggle={() => toggle('kind')}>
-          <p className="ob2-sub small" style={{ margin: '0 0 6px' }}>Everything is on. Tap a kind to leave it out.</p>
+          <p className="ob2-sub small" style={{ margin: '0 0 6px' }}>{basicsHint(typesOn, 'a kind')}</p>
           <PlaceTypePicker on={placeTypes} onChange={onPlaceTypes} />
         </SummaryRow>
         <SummaryRow title={PEAK_TITLE} value={PEAK_NAMES[peak] ?? PEAK_NAMES[DEFAULT_PEAK]} set={peak !== DEFAULT_PEAK} open={open.includes('peak')} onToggle={() => toggle('peak')}>

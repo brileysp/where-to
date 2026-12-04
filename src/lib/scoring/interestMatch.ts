@@ -17,6 +17,12 @@ export interface MatchChipDef {
   label: string;
   live: boolean;
   drivers: InterestChipDriver[];
+  /** 'defines' sets the interest's level; 'bonus' (default) only adds. */
+  role?: 'bonus' | 'defines';
+  /** A yes-or-no chip (worked out from its columns by the caller, see chipIsYesNo). */
+  yesNo?: boolean;
+  /** The level a "no" counts as for this chip, when it differs from the setting (southern sky: 1). */
+  missLevel?: number;
 }
 
 export interface MatchQuestionDef {
@@ -43,6 +49,8 @@ export interface InterestMatchArgs {
   defs: FactDef[];
   /** The month the traveler is going, 0 = January; null when none is chosen. */
   month?: number | null;
+  /** The place's peak score for this interest; without it chips change nothing. */
+  peak?: number | null;
   settings?: MatchSettings;
 }
 
@@ -55,7 +63,7 @@ export function interestMatchFor(a: InterestMatchArgs): InterestMatchDetail {
   const live = a.chips.filter((c) => c.live);
   const liveKeys = live.map((c) => c.key);
   const tickedLive = live.filter((c) => a.ticked.includes(c.key));
-  const ticked: TickedChip[] = tickedLive.map((c) => ({ label: c.label, rating: c.drivers.length ? chipFit(c.drivers, a.defs, a.facts) : null }));
+  const ticked: TickedChip[] = tickedLive.map((c) => ({ label: c.label, rating: c.drivers.length ? chipFit(c.drivers, a.defs, a.facts) : null, role: c.role, yesNo: c.yesNo, missLevel: c.missLevel }));
 
   const asked = questionsToAsk(a.questions.map((q) => ({ ...q })), tickedLive.map((c) => c.key), liveKeys);
   const answers: AnswerCheck[] = [];
@@ -64,6 +72,6 @@ export function interestMatchFor(a: InterestMatchArgs): InterestMatchDetail {
     if (!q.approved || !q.fitRule || !picked || picked.length === 0) continue;
     answers.push({ kind: q.kind, fit: questionFit(q.fitRule, picked, a.defs, a.facts, a.month), message: q.missMessage });
   }
-  const m = matchInterest({ ticked, chipsOffered: live.length, answers }, a.settings ?? DEFAULT_MATCH_SETTINGS);
+  const m = matchInterest({ ticked, chipsOffered: live.length, definesOffered: live.filter((c) => c.role === 'defines').length, peak: a.peak, answers }, a.settings ?? DEFAULT_MATCH_SETTINGS);
   return { ...m, checked: answers.length };
 }

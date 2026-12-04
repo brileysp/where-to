@@ -6,7 +6,8 @@ import type { InterestFactors, PlaceAdjust, SelectedBands, SelectedStyles } from
 import { CARE_NOTE_KEY } from '@/lib/onboarding/care-match';
 import type { PlaceNote } from '@/lib/onboarding/live-factors';
 import { topInterestChips } from '@/lib/scoring/breakdown';
-import { lowerReasons } from '@/lib/scoring/matchExplainer';
+import { tripPills } from '@/lib/scoring/matchExplainer';
+import { personalScore } from '@/lib/scoring/personalMatch';
 import { isSliderNA } from '@/lib/scoring/destinations';
 import type { ScoredDestination } from '@/lib/scoring/types';
 import { InterestChip, shortInterestLabel } from './InterestChip';
@@ -116,13 +117,12 @@ export function ForYouTab({
   }
 
   const score = adjustedScoreForMonth(dest, weights, previewIdx, bands, selectedStyles, factors, adjust, searchIdx);
-  const placeFactor = (key: string) => factors?.[dest.id]?.[key] ?? 1;
 
   const chipSliders = interestKeys ? interestKeys.flatMap((k) => SLIDERS.filter((x) => x.key === k)) : topInterestChips(weights);
   const chips = chipSliders.map((slider) => ({
     slider,
     isNA: isSliderNA(dest, slider.key),
-    score: styleAdjustedScore(dest, slider.key, previewIdx, selectedStyles) * placeFactor(slider.key),
+    score: personalScore(styleAdjustedScore(dest, slider.key, previewIdx, selectedStyles), factors?.[dest.id], slider.key, true, true, previewIdx),
   }));
   const isDnaSelected = selectedCategory === null;
   const selectedChip = isDnaSelected ? null : (chips.find((c) => c.slider.key === selectedCategory) ?? null);
@@ -168,6 +168,7 @@ export function ForYouTab({
                   icon={emojiOverrides[selectedChip.slider.key] ?? selectedChip.slider.icon}
                   shortName={shortInterestLabel(selectedChip.slider.label, shortNames[selectedChip.slider.key])}
                   previewIdx={previewIdx}
+                  placeFactors={factors?.[dest.id]}
                   onChangeMonth={handleChangeMonth}
                 />
               )
@@ -213,8 +214,9 @@ function DnaDetail({
   const months = Array.from({ length: 12 }, (_, i) => adjustedScoreForMonth(dest, weights, i, bands, selectedStyles, factors, adjust, searchIdx));
   const score = months[previewIdx];
   const quality = matchLabel(score);
-  // Said only when something lowered the score (owner pick, 22 Nov 2026). Plain short reasons, here on the place page only, never on list cards (owner, 2 Dec 2026).
-  const reasons = lowerReasons(dest, previewIdx, bands, adjust?.peakGain ?? 0, adjust?.tripReasons);
+  // What this trip's picks did to the score: at most two short pills, biggest first, red down and green up, no heading (owner, 4 Dec 2026).
+  // Here on the place page only, never on list cards (owner, 2 Dec 2026). Chips are not here: they show in their interest's bar.
+  const pills = tripPills({ dest, monthIdx: previewIdx, monthName: MONTH_NAMES[previewIdx], bands, peakGain: adjust?.peakGain ?? 0, tripReasons: adjust?.tripReasons, careReasons: notes?.[CARE_NOTE_KEY]?.reasons });
 
   return (
     <div className="interest-detail">
@@ -244,11 +246,10 @@ function DnaDetail({
         <b className={`score-${quality.cls}`}>{quality.text}</b>
         <span className="dna-summary-month">{MONTH_NAMES[previewIdx]}</span>
       </div>
-      {reasons.length > 0 && (
+      {pills.length > 0 && (
         <div className="dna-lower">
-          <span className="dna-lower-hd">Scored lower:</span>
-          {reasons.map((r) => (
-            <span key={r} className="dna-lower-chip">{r}</span>
+          {pills.map((p) => (
+            <span key={p.label} className={`dna-lower-chip${p.tone === 'good' ? ' good' : ''}`}>{p.label}</span>
           ))}
         </div>
       )}
@@ -263,6 +264,7 @@ function InterestDetail({
   icon,
   shortName,
   previewIdx,
+  placeFactors,
   onChangeMonth,
 }: {
   dest: ScoredDestination;
@@ -272,6 +274,8 @@ function InterestDetail({
   /** The pill name for this interest (admin-set or automatic). */
   shortName: string;
   previewIdx: number;
+  /** The traveler's chip and answer factors for this place, so the month chart agrees with the score beside it (4 Dec 2026: the chart showed the plain score). */
+  placeFactors?: Readonly<Record<string, number>>;
   onChangeMonth: (monthIdx: number) => void;
 }) {
   const { slider, isNA, score } = row;
@@ -302,7 +306,7 @@ function InterestDetail({
       <div className="detail-section-title interest-detail-months-title">{shortName} by month</div>
       <div className="months-chart">
         {dest.monthly[slider.key].map((_, i) => {
-          const v = smoothedMonthlyDisplay(dest, slider.key, i);
+          const v = personalScore(smoothedMonthlyDisplay(dest, slider.key, i), placeFactors, slider.key, true, true, i);
           return (
             <button
               type="button"
@@ -343,58 +347,82 @@ function InterestDetail({
 }
 
 /**
- * "My Interests": every interest the traveler has, one shaded row each, filled to how well this place suits it in the month shown. An interest that the
- * traveler's picks and answers lowered keeps a hatched ghost to where it was and an "i": tap the row to see why. Top interests first, then the rest.
+ * "My Interests": every interest the traveler has, one shaded row each, filled to how well this place suits it in the month shown. When the
+ * traveler's chips or answers changed an interest, its row carries one short line under the name (owner, 4 Dec 2026: chips stay with their
+ * interest; no numbers, nothing to tap), and a drop keeps the hatched end to where it was. Top interests first, then the rest.
  */
 const TOP_WEIGHT = 9;
+
+export interface BarLine {
+  marks: { label: string; ok: boolean }[];
+  text: string;
+}
+
+/**
+ * What goes inside an interest's bar under its name (owner, 4 Dec 2026): the ticked chips as marks with their own names, "✓ Snorkeling
+ * ✓ Wrecks" or "✗ Orcas". Defining chips get ✓ at 7+ (or "yes") and ✗ below; a bonus chip shows only when the place fully has it and it
+ * added points this month. With no marks, the first answer that lowered the interest. The caller shows it only when the bar moved.
+ * Exported for tests.
+ */
+export function barLine(note: PlaceNote | undefined, bonusPts: number): BarLine {
+  if (!note) return { marks: [], text: '' };
+  const marks = (note.marks ?? []).filter((m) => m.role === 'defines' || bonusPts >= 1).map(({ label, ok }) => ({ label, ok }));
+  return { marks, text: marks.length ? '' : (note.reasons.find((r) => r.source !== 'chip')?.message ?? '') };
+}
+
+/** The same line as plain text, for tests and screen readers. */
+export const barLineText = (l: BarLine) => l.marks.map((m) => `${m.ok ? '✓' : '✗'} ${m.label}`).join(' ') || l.text;
+
 function MatchRows({ dest, weights, selectedStyles, factors, notes, emojiOverrides, previewIdx }: { dest: ScoredDestination; weights: Record<string, number>; selectedStyles?: SelectedStyles; factors?: InterestFactors; notes?: Record<string, PlaceNote>; emojiOverrides: Record<string, string>; previewIdx: number }) {
-  const [open, setOpen] = useState<string | null>(null);
   const eff = effectiveWeights(weights);
   const rows = SLIDERS.filter((s) => (eff[s.key] || 0) > 0).map((s) => {
     const na = isSliderNA(dest, s.key);
     const orig = na ? 0 : styleAdjustedScore(dest, s.key, previewIdx, selectedStyles);
-    const f = factors?.[dest.id]?.[s.key] ?? 1;
-    const pct = Math.round(orig * f * 10);
+    const pct = Math.round(personalScore(orig, factors?.[dest.id], s.key, true, true, previewIdx) * 10);
     const origPct = Math.round(orig * 10);
-    return { s, na, pct, origPct, cut: !na && f < 0.999 && origPct - pct >= 1, top: (weights[s.key] || 0) >= TOP_WEIGHT };
+    // Points the bonus chips add in this month (none in a weak month).
+    const bonusPts = na ? 0 : pct - Math.round(personalScore(orig, factors?.[dest.id], s.key, true, false, previewIdx) * 10);
+    // A line only when the bar visibly moved: a change that rounds to the same % says nothing.
+    const line = na || pct === origPct ? null : barLine(notes?.[s.key], bonusPts);
+    return { s, na, pct, origPct, cut: !na && origPct - pct >= 1, line, top: (weights[s.key] || 0) >= TOP_WEIGHT };
   });
+  const has = (l: BarLine | null) => !!l && (l.marks.length > 0 || !!l.text);
   rows.sort((a, b) => Number(b.top) - Number(a.top) || Number(a.na) - Number(b.na) || b.pct - a.pct);
   if (!rows.length) return null;
   const hasLikes = rows.some((r) => !r.top) && rows.some((r) => r.top);
   const tone = (p: number) => (p >= 80 ? 'var(--good)' : p >= 50 ? 'var(--okay)' : 'var(--poor)');
-  const care = notes?.[CARE_NOTE_KEY]?.reasons ?? [];
   return (
     <div className="mi-rows">
       {rows.map((r, i) => {
         const key = r.s.key;
         const icon = emojiOverrides[key] ?? r.s.icon;
-        const why = notes?.[key]?.reasons.map((x) => x.message).join('. ');
-        const inner = (
-          <>
-            {!r.na && r.cut && <span className="mi-ghost" style={{ left: `${r.pct}%`, width: `${r.origPct - r.pct}%` }} />}
-            {!r.na && <span className="mi-fill" style={{ width: `${r.pct}%`, background: tone(r.pct) }} />}
-            <span className="mi-e" aria-hidden="true">{icon}</span>
-            <span className="mi-nm">{r.s.label}</span>
-            {r.cut && <span className="mi-i" aria-hidden="true">i</span>}
-            <span className="mi-pc" style={r.na ? { color: 'var(--text-faint)' } : { color: tone(r.pct) }}>{r.na ? 'Not here' : `${r.pct}%`}</span>
-          </>
-        );
         return (
           <div key={key}>
             {hasLikes && i === 0 && <div className="mi-sep first">Top interests</div>}
             {hasLikes && !r.top && (i === 0 || rows[i - 1].top) && <div className="mi-sep">Also liked</div>}
-            {r.cut ? (
-              <button type="button" className="mi-row tap" aria-expanded={open === key} onClick={() => setOpen(open === key ? null : key)}>{inner}</button>
-            ) : (
-              <div className={`mi-row${r.na ? ' na' : ''}`}>{inner}</div>
-            )}
-            {r.cut && open === key && (
-              <div className="mi-why"><b>Was {r.origPct}%.</b> {why || 'Your picks and answers lower this a little.'}</div>
-            )}
+            <div className={`mi-row${r.na ? ' na' : ''}${has(r.line) ? ' two' : ''}`}>
+              {r.cut && <span className="mi-ghost" style={{ left: `${r.pct}%`, width: `${r.origPct - r.pct}%` }} />}
+              {!r.na && <span className="mi-fill" style={{ width: `${r.pct}%`, background: tone(r.pct) }} />}
+              <span className="mi-e" aria-hidden="true">{icon}</span>
+              <span className="mi-nm">
+                {r.s.label}
+                {r.line && has(r.line) && (
+                  <small aria-label={barLineText(r.line)}>
+                    {r.line.marks.length
+                      ? r.line.marks.map((m) => (
+                          <span key={m.label} className={`mi-mark ${m.ok ? 'ok' : 'no'}`}>
+                            {m.ok ? '✓' : '✗'} {m.label}
+                          </span>
+                        ))
+                      : r.line.text}
+                  </small>
+                )}
+              </span>
+              <span className="mi-pc" style={r.na ? { color: 'var(--text-faint)' } : { color: tone(r.pct) }}>{r.na ? 'Not here' : `${r.pct}%`}</span>
+            </div>
           </div>
         );
       })}
-      {care.length > 0 && <p className="mi-care">🧳 {care.map((x) => x.message).join('. ')}</p>}
     </div>
   );
 }

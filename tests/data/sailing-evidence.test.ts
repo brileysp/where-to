@@ -9,6 +9,8 @@ const ev = JSON.parse(readFileSync(join(root, 'docs/evidence/sailing-evidence.js
 const draft = JSON.parse(readFileSync(join(root, 'scripts/data/sailing-facts-draft.json'), 'utf8')) as Record<string, Record<string, unknown>>;
 const tier = (n: number) => (n === 0 ? 0 : n === 1 ? 2 : n <= 3 ? 3 : n <= 6 ? 4 : n <= 10 ? 6 : n <= 20 ? 8 : 10);
 const presence = (n: number) => (n === 0 ? 0 : n === 1 ? 6 : n === 2 ? 8 : 10);
+// Sheltered island hopping is hand-scored since 4 Dec 2026 (owner approved, review page PjK66cS45ggsUBMxCdG9q4): the marina count gave Northern Ireland and Greenland 10 and Seychelles 1.
+const islandsHand = new Map(readFileSync(join(root, 'data/rescore-4dec/islands.tsv'), 'utf8').trim().split('\n').map((l) => { const [k, v] = l.split('\t'); return [k, Number(v)] as const; }));
 
 describe('Sailing evidence', () => {
   it('covers all 146 places and every draft has an evidence line per rating', () => {
@@ -20,15 +22,9 @@ describe('Sailing evidence', () => {
       expect(e, p).toContain('Expedition sailing:');
     }
   });
-  it('the sheltered rating follows the marina tier, the island limit and the wave rule', () => {
-    for (const [p, r] of Object.entries(ev)) {
-      const cap = r.islands >= 10 ? 10 : r.islands >= 3 ? 5 : 2;
-      let want = Math.min(tier(r.marinas), cap);
-      if (r.median_wave_m === null) want = Math.min(want, 2);
-      else if (r.calm_share !== null && r.calm_share < 0.6) want = Math.max(0, want - 2);
-      expect(draft[p].shelteredIslandHopping, p).toBe(want);
-      expect(r.sheltered, p).toBe(want);
-    }
+  it('the sheltered rating is the hand score for every place', () => {
+    void tier;
+    for (const p of Object.keys(ev)) expect(draft[p].shelteredIslandHopping, p).toBe(islandsHand.get(p));
   });
   it('regattas follow the presence-led scale and name their events', () => {
     for (const [p, r] of Object.entries(ev)) {
@@ -54,6 +50,10 @@ describe('Sailing evidence', () => {
   it('keeps the checked anchors', () => {
     expect(draft[PLACE['dalmatian-coast']].shelteredIslandHopping).toBe(10);
     expect(draft[PLACE['marrakech-and-atlas']].shelteredIslandHopping).toBe(0);
+    expect(draft[PLACE.seychelles].shelteredIslandHopping).toBe(10);
+    expect(draft[PLACE.palawan].shelteredIslandHopping).toBe(10);
+    expect(draft[PLACE['northern-ireland']].shelteredIslandHopping).toBe(3);
+    expect(draft[PLACE.greenland].shelteredIslandHopping).toBe(2);
     expect(draft[PLACE.sydney].racingRegattas).toBe(10);
     expect(draft[PLACE.barcelona].racingRegattas).toBe(10);
     expect(draft[PLACE['nice-and-the-french-riviera']].racingRegattas).toBe(10);

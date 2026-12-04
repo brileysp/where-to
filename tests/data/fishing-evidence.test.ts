@@ -3,53 +3,45 @@ import { readFileSync } from 'fs';
 import { join } from 'path';
 import { PLACE } from '@/lib/places/keys.generated';
 
-type Ev = Record<string, { rated: Record<string, number | null>; nSpecies: Record<string, number>; charters: number; fishingBusinesses: number; overallFishing: number; judged: Record<string, number>; values: Record<string, unknown> }>;
+type Ev = Record<string, { values: Record<string, unknown> }>;
 const root = join(__dirname, '..', '..');
 const ev = JSON.parse(readFileSync(join(root, 'docs/evidence/fishing-evidence.json'), 'utf8')) as Ev;
 const draft = JSON.parse(readFileSync(join(root, 'scripts/data/fishing-facts-draft.json'), 'utf8')) as Record<string, Record<string, unknown>>;
 const KEY: Record<string, string> = { big: 'bigGameFish', flats: 'flatsFish', trout: 'troutChar', salmon: 'salmonSteelhead', pred: 'freshwaterPredators' };
-const tier = (n: number) => (n === 0 ? 0 : n === 1 ? 3 : n === 2 ? 5 : n === 3 ? 7 : 9);
 
 describe('Fishing evidence', () => {
   it('covers all 198 places with an evidence line per column', () => {
     expect(Object.keys(ev)).toHaveLength(198);
     for (const p of Object.keys(ev)) for (const l of ['Big ocean game fish:', 'Flats fish:', 'Trout and char:', 'Salmon and steelhead:', 'Freshwater predators:']) expect(draft[p].evidence as string, p).toContain(l);
   });
-  it('values match the saved file', () => {
+  it('the evidence file matches the saved file', () => {
     for (const [p, r] of Object.entries(ev)) for (const [k, v] of Object.entries(r.values)) expect(draft[p][k], `${p} ${k}`).toEqual(v);
   });
-  it('no rating is above the species tier plus the business bonus, or above the overall Fishing score plus 3, unless judged', () => {
-    for (const [p, r] of Object.entries(ev)) {
-      for (const [g, k] of Object.entries(KEY)) {
-        const v = draft[p][k] as number | undefined;
-        if (v === undefined || r.judged[g] !== undefined) continue;
-        const n = r.nSpecies[g];
-        const biz = g === 'big' || g === 'flats' ? r.charters : r.fishingBusinesses;
-        const ceiling = Math.min(9, tier(n) + (n >= 1 && biz >= 5 ? 1 : 0));
-        expect(v, `${p} ${k}`).toBeLessThanOrEqual(ceiling);
-        expect(v, `${p} ${k}`).toBeLessThanOrEqual(r.overallFishing + 3);
-      }
-    }
-  });
-  it('judged cells carry their reason in the evidence and are the only 10s', () => {
-    for (const [p, r] of Object.entries(ev)) {
-      for (const [g, k] of Object.entries(KEY)) {
-        const v = draft[p][k] as number | undefined;
-        if (v === 10) expect(r.judged[g], `${p} ${k}`).toBe(10);
-        if (r.judged[g] !== undefined) expect(draft[p].evidence as string, p).toContain('Judged:');
-      }
-    }
+  it('the five columns are the owner-approved hand scores (4 Dec 2026, review page PjK66cS45ggsUBMxCdG9q4)', () => {
+    const rows = readFileSync(join(root, 'data/rescore-4dec/fishing.tsv'), 'utf8').trim().split('\n').map((l) => l.split('\t'));
+    expect(rows).toHaveLength(198);
+    const order = ['salmonSteelhead', 'bigGameFish', 'flatsFish', 'troutChar', 'freshwaterPredators'];
+    for (const r of rows) order.forEach((k, i) => expect(draft[r[0]][k], `${r[0]} ${k}`).toBe(Number(r[i + 1])));
+    for (const p of Object.keys(draft)) for (const l of ['Big ocean game fish:', 'Flats fish:', 'Trout and char:', 'Salmon and steelhead:', 'Freshwater predators:']) expect(draft[p].evidence as string, p).toContain(`${l} hand-scored 4 Dec 2026`);
   });
   it('keeps the checked anchors', () => {
     expect(draft[PLACE['los-cabos']].bigGameFish).toBe(10);
     expect(draft[PLACE['great-barrier-reef']].bigGameFish).toBe(10);
+    expect(draft[PLACE.azores].bigGameFish).toBe(10);
     expect(draft[PLACE.belize].flatsFish).toBe(10);
     expect(draft[PLACE.bahamas].flatsFish).toBe(10);
+    expect(draft[PLACE.seychelles].flatsFish).toBe(10);
+    expect(draft[PLACE.cuba].flatsFish).toBe(10);
     expect(draft[PLACE.tasmania].troutChar).toBe(10);
+    expect(draft[PLACE['tierra-del-fuego']].troutChar).toBe(10);
     expect(draft[PLACE['southeast-alaska-and-the-inside-passage']].salmonSteelhead).toBe(10);
+    expect(draft[PLACE.iceland].salmonSteelhead).toBe(10);
     expect(draft[PLACE.mongolia].freshwaterPredators).toBe(10);
+    expect(draft[PLACE.pantanal].freshwaterPredators).toBe(10);
     expect(draft[PLACE.hokkaido].salmonSteelhead).toBe(4);
     expect(draft[PLACE['galapagos-islands']].flatsFish).toBe(0);
+    // Market and fish-farm records no longer count (owner review, 4 Dec 2026).
+    for (const p of [PLACE.barcelona, PLACE.paris, PLACE.london]) expect(draft[p].salmonSteelhead, p).toBe(0);
   });
   it('landlocked places get no ocean fishing', () => {
     for (const p of [PLACE['bavaria-and-munich'], PLACE.prague, PLACE.vienna, PLACE.nepal, PLACE['zermatt-and-the-swiss-alps']]) if (draft[p]) expect(draft[p].bigGameFish, p).toBe(0);
