@@ -20,6 +20,20 @@ const MONTHS: Record<string, Record<number, number>> = {
   'north-cascades': { 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0 },
   'norwegian-fjords': { 7: 0, 8: 0, 9: 0 },
   piedmont: { 0: 8.0, 1: 8.0, 2: 7.0, 3: 3.0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0, 10: 0, 11: 7.0 },
+  // Same rule, found by the flow re-check the same day: 19 more places still showed lift skiing in summer. Northern places go to 0 for
+  // June to September (Vancouver Island May to November, Tokyo & Kyoto May to September); southern ones for their summer. Spring ski
+  // touring months in Svalbard and Greenland are kept.
+  ...Object.fromEntries(['bavaria-and-munich', 'budapest', 'churchill', 'denali-and-the-interior', 'great-smoky-mountains', 'greenland', 'hudson-valley',
+    'nice-and-the-french-riviera', 'prague', 'provence', 'vienna'].map((k) => [k, { 5: 0, 6: 0, 7: 0, 8: 0 }])),
+  // A save refits curves the formula still owns; for these two it moved October, so October is held at its old value.
+  'scottish-highlands-and-isle-of-skye': { 5: 0, 6: 0, 7: 0, 8: 0, 9: 2.0 },
+  wales: { 5: 0, 6: 0, 7: 0, 8: 0, 9: 1.0 },
+  svalbard: { 6: 0, 7: 0, 8: 0 },
+  'tokyo-and-kyoto': { 4: 0, 5: 0, 6: 0, 7: 0, 8: 0 },
+  'vancouver-island': { 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0, 10: 0 },
+  'chilean-lake-district': { 0: 0, 1: 0, 2: 0, 3: 0, 10: 0, 11: 0 },
+  'atacama-desert': { 0: 0, 1: 0, 11: 0 },
+  'north-island': { 0: 0, 1: 0, 2: 0, 10: 0, 11: 0 },
 };
 const r1 = (x: number) => Math.round(x * 10) / 10;
 (async () => {
