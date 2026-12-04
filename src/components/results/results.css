@@ -2665,6 +2665,9 @@
 .mi-row.two { height: auto; min-height: 50px; padding-top: 7px; padding-bottom: 7px; }
 .mi-row.two .mi-nm { white-space: normal; }
 .mi-nm small { display: block; font-size: 12.5px; font-weight: 500; line-height: 1.3; color: var(--text-dim); }
+.mi-mark { display: inline-block; margin-right: 10px; white-space: nowrap; }
+.mi-mark.ok { color: var(--good); }
+.mi-mark.no { color: var(--poor); }
 .mi-fill { position: absolute; left: 0; top: 0; bottom: 0; opacity: 0.34; }
 .mi-ghost { position: absolute; top: 0; bottom: 0; background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--poor) 18%, transparent) 0 4px, transparent 4px 8px); border-right: 1.5px dashed var(--poor); }
 .mi-row > :not(.mi-fill):not(.mi-ghost) { position: relative; }

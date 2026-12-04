@@ -7,7 +7,7 @@ import { CARE_NOTE_KEY } from '@/lib/onboarding/care-match';
 import type { PlaceNote } from '@/lib/onboarding/live-factors';
 import { topInterestChips } from '@/lib/scoring/breakdown';
 import { tripPills } from '@/lib/scoring/matchExplainer';
-import { CHIP_WEAK_BELOW, personalScore } from '@/lib/scoring/personalMatch';
+import { personalScore } from '@/lib/scoring/personalMatch';
 import { isSliderNA } from '@/lib/scoring/destinations';
 import type { ScoredDestination } from '@/lib/scoring/types';
 import { InterestChip, shortInterestLabel } from './InterestChip';
@@ -353,26 +353,25 @@ function InterestDetail({
  */
 const TOP_WEIGHT = 9;
 
-/** A chip label inside a sentence: first letter lower case unless the label is a name ("Milky Way core" stays as it is). */
-const inSentence = (label: string) => (/\s[A-Z]/.test(label) ? label : label.charAt(0).toLowerCase() + label.slice(1));
-const joinAnd = (xs: string[]) => (xs.length <= 1 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
+export interface BarLine {
+  marks: { label: string; ok: boolean }[];
+  text: string;
+}
 
 /**
- * The short line inside an interest's bar, or '' for none. Two wordings for the ticked chips ("Not much for snorkeling" under 5 of 10,
- * "Good for snorkeling" from 5), plus any bonus chips that added points this month ("plus colorful reefs and wrecks"). With no chip change,
- * the first answer that lowered it. Exported for tests.
+ * What goes inside an interest's bar under its name (owner, 4 Dec 2026): the ticked chips as marks with their own names, "✓ Snorkeling
+ * ✓ Wrecks" or "✗ Orcas". Defining chips get ✓ at 7+ (or "yes") and ✗ below; a bonus chip shows only when the place fully has it and it
+ * added points this month. With no marks, the first answer that lowered the interest. The caller shows it only when the bar moved.
+ * Exported for tests.
  */
-export function chipLine(note: PlaceNote | undefined, bonusPts: number): string {
-  if (!note) return '';
-  const moved = Math.abs(note.factor - 1) > 0.001;
-  const c = note.chip;
-  const base = c && moved ? (c.level < CHIP_WEAK_BELOW ? `Not much for ${joinAnd(c.names.map(inSentence))}` : `Good for ${inSentence(c.best)}`) : '';
-  const bonus = bonusPts >= 1 && note.bonusFrom?.length ? joinAnd(note.bonusFrom.map(inSentence)) : '';
-  if (base && bonus) return `${base}, plus ${bonus}`;
-  if (bonus) return `Has ${bonus}`;
-  if (base) return base;
-  return note.reasons.find((r) => r.source !== 'chip')?.message ?? '';
+export function barLine(note: PlaceNote | undefined, bonusPts: number): BarLine {
+  if (!note) return { marks: [], text: '' };
+  const marks = (note.marks ?? []).filter((m) => m.role === 'defines' || bonusPts >= 1).map(({ label, ok }) => ({ label, ok }));
+  return { marks, text: marks.length ? '' : (note.reasons.find((r) => r.source !== 'chip')?.message ?? '') };
 }
+
+/** The same line as plain text, for tests and screen readers. */
+export const barLineText = (l: BarLine) => l.marks.map((m) => `${m.ok ? '✓' : '✗'} ${m.label}`).join(' ') || l.text;
 
 function MatchRows({ dest, weights, selectedStyles, factors, notes, emojiOverrides, previewIdx }: { dest: ScoredDestination; weights: Record<string, number>; selectedStyles?: SelectedStyles; factors?: InterestFactors; notes?: Record<string, PlaceNote>; emojiOverrides: Record<string, string>; previewIdx: number }) {
   const eff = effectiveWeights(weights);
@@ -383,9 +382,11 @@ function MatchRows({ dest, weights, selectedStyles, factors, notes, emojiOverrid
     const origPct = Math.round(orig * 10);
     // Points the bonus chips add in this month (none in a weak month).
     const bonusPts = na ? 0 : pct - Math.round(personalScore(orig, factors?.[dest.id], s.key, true, false) * 10);
-    const line = na ? '' : chipLine(notes?.[s.key], bonusPts);
+    // A line only when the bar visibly moved: a change that rounds to the same % says nothing.
+    const line = na || pct === origPct ? null : barLine(notes?.[s.key], bonusPts);
     return { s, na, pct, origPct, cut: !na && origPct - pct >= 1, line, top: (weights[s.key] || 0) >= TOP_WEIGHT };
   });
+  const has = (l: BarLine | null) => !!l && (l.marks.length > 0 || !!l.text);
   rows.sort((a, b) => Number(b.top) - Number(a.top) || Number(a.na) - Number(b.na) || b.pct - a.pct);
   if (!rows.length) return null;
   const hasLikes = rows.some((r) => !r.top) && rows.some((r) => r.top);
@@ -399,13 +400,23 @@ function MatchRows({ dest, weights, selectedStyles, factors, notes, emojiOverrid
           <div key={key}>
             {hasLikes && i === 0 && <div className="mi-sep first">Top interests</div>}
             {hasLikes && !r.top && (i === 0 || rows[i - 1].top) && <div className="mi-sep">Also liked</div>}
-            <div className={`mi-row${r.na ? ' na' : ''}${r.line ? ' two' : ''}`}>
+            <div className={`mi-row${r.na ? ' na' : ''}${has(r.line) ? ' two' : ''}`}>
               {r.cut && <span className="mi-ghost" style={{ left: `${r.pct}%`, width: `${r.origPct - r.pct}%` }} />}
               {!r.na && <span className="mi-fill" style={{ width: `${r.pct}%`, background: tone(r.pct) }} />}
               <span className="mi-e" aria-hidden="true">{icon}</span>
               <span className="mi-nm">
                 {r.s.label}
-                {r.line && <small>{r.line}</small>}
+                {r.line && has(r.line) && (
+                  <small aria-label={barLineText(r.line)}>
+                    {r.line.marks.length
+                      ? r.line.marks.map((m) => (
+                          <span key={m.label} className={`mi-mark ${m.ok ? 'ok' : 'no'}`}>
+                            {m.ok ? '✓' : '✗'} {m.label}
+                          </span>
+                        ))
+                      : r.line.text}
+                  </small>
+                )}
               </span>
               <span className="mi-pc" style={r.na ? { color: 'var(--text-faint)' } : { color: tone(r.pct) }}>{r.na ? 'Not here' : `${r.pct}%`}</span>
             </div>

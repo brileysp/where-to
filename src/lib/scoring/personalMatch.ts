@@ -65,20 +65,21 @@ export interface InterestMatch {
   matches: string[];
   /** Bonus points the place earns from bonus chips (0 to chipBonusPoints). Added per month by `personalScore`: in full where the month scores 6+, half at 4 to 5.9, none below 4. */
   bonus: number;
-  /** The ticked bonus chips this place has at least some of: the ones the bonus points come from. */
-  bonusFrom: string[];
-  /** The ticked defining chips and the level the interest was set to, or null when they set nothing. */
-  chip: ChipLevel | null;
+  /**
+   * The ticked chips to show as marks inside the interest's bar (owner, 4 Dec 2026): every defining chip that set the level, ✓ when the
+   * place has it (7+ of 10, or "yes") and ✗ when not; bonus chips only when the place fully has them (7+), as ✓.
+   */
+  marks: ChipMark[];
 }
 
 /** Under this chip level (0 to 10) a place is "not much for" what was ticked; from it, "good for" it (owner, 4 Dec 2026: two wordings only). */
 export const CHIP_WEAK_BELOW = 5;
 
-/** What the ticked defining chips came to for this place: every ticked name, the best one, and its level. */
-export interface ChipLevel {
-  names: string[];
-  best: string;
-  level: number;
+/** One ticked chip shown as a mark: its own name, whether the place has it, and whether it defines the interest or is a bonus. */
+export interface ChipMark {
+  label: string;
+  ok: boolean;
+  role: 'defines' | 'bonus';
 }
 
 export const BONUS_FULL_FROM = 6;
@@ -91,7 +92,8 @@ export function matchInterest(input: InterestMatchInput, s: MatchSettings = DEFA
   const parts: MatchReason[] = [];
   const matches: string[] = [];
   let factor = 1;
-  let chip: ChipLevel | null = null;
+  const marks: ChipMark[] = [];
+  const has = (c: TickedChip) => (c.yesNo ? (c.rating ?? 0) > 0 : (c.rating ?? 0) >= s.chipFullMatchRating);
   const peak = input.peak && input.peak > 0 ? input.peak : null;
   // A yes-or-no chip cannot say how good a place is: a "yes" keeps the place's own level, a "no" brings it down to the miss level.
   const level = (c: TickedChip): number | null => {
@@ -110,7 +112,8 @@ export function matchInterest(input: InterestMatchInput, s: MatchSettings = DEFA
       const best = known.reduce((a, b) => (b.v > a.v ? b : a));
       factor = Math.min(10, best.v) / peak;
       const names = defining.map((c) => c.label);
-      chip = { names, best: best.c.label, level: best.v };
+      const shown = defining.filter((c) => c.rating !== null).map((c) => ({ label: c.label, ok: has(c), role: 'defines' as const }));
+      marks.push(...shown.filter((m) => m.ok), ...shown.filter((m) => !m.ok));
       if (factor < 1 && best.v < CHIP_WEAK_BELOW) parts.push({ source: 'chip', message: names.length === 1 ? `Not much for: ${names[0]}` : 'Not much of what you picked', cost: 1 - factor });
     }
   }
@@ -121,7 +124,7 @@ export function matchInterest(input: InterestMatchInput, s: MatchSettings = DEFA
   const share = bonusChips.length ? bonusChips.reduce((sum, c) => sum + (c.rating === null ? 0 : Math.min(1, c.rating / s.chipFullMatchRating)), 0) / bonusChips.length : 0;
   const bonus = s.chipBonusPoints * share;
   for (const c of input.ticked) if (c.rating !== null && c.rating >= s.chipFullMatchRating) matches.push(c.label);
-  const bonusFrom = bonusChips.filter((c) => c.rating !== null && c.rating > 0).map((c) => c.label);
+  for (const c of bonusChips) if (c.rating !== null && c.rating >= s.chipFullMatchRating) marks.push({ label: c.label, ok: true, role: 'bonus' });
 
   // The floor guards against answers piling up; it applies on top of the chip level, so a defining chip can still bring an interest down to 1.
   const chipFactor = factor;
@@ -135,7 +138,7 @@ export function matchInterest(input: InterestMatchInput, s: MatchSettings = DEFA
   factor = Math.max(s.interestFloor * chipFactor, factor);
   if (peak) factor = Math.min(factor, 10 / peak);
   const reasons = parts.filter((p) => p.cost >= s.reasonThreshold).sort((a, b) => b.cost - a.cost).slice(0, s.maxReasons);
-  return { factor, reasons, matches, bonus, bonusFrom, chip };
+  return { factor, reasons, matches, bonus, marks };
 }
 
 /** The key under which a place's bonus points for an interest ride along in InterestFactors (next to the interest's own factor). */
