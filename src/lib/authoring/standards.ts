@@ -208,6 +208,9 @@ export const STANDARDS: Standard[] = [
     words: '(10 Nov 2026) Algarve is not first a "seabird coast".', judgement: 'Use places.settingTags (first = primary).', memory: 'feedback_place_grouping_setting_tags' },
   { id: 'P07', title: 'Before proposing future places, check the old wishlist and every other list; duplicates share one name and an "Also on" note', level: 'process',
     words: '(9 Oct 2026)', judgement: 'Say which lists I checked before proposing places.', memory: 'feedback_future_places_cross_lists' },
+  { id: 'P11', title: 'An interest bar shows only the chips a place matches; a miss shows only when none of the ticked chips match', level: 'page',
+    words: '"When the subinterest chips partially match, just show the matches in the outside card, do not show the ones that don\'t match. Nobody expects one place to be beaches AND desert AND forest AND city. Only show a "miss" if none of the selected chips match." (4 Dec 2026, Uganda: Scenic Landscapes showed ✓ Mountains ✗ Deserts ✗ Coasts.)',
+    checks: [{ file: 'src/components/results/ForYouTab.tsx', symbol: 'barLine' }, { file: 'tests/scoring/score-explanations.test.ts', symbol: 'Uganda' }], memory: 'feedback_chip_marks_matches_only' },
 
   // ---- How we work ----
   { id: 'H01', title: 'Every Gemini call caps hidden thinking', level: 'process',

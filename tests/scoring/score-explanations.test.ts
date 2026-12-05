@@ -37,9 +37,20 @@ describe('the marks inside an interest bar (owner, 4 Dec 2026: chips by their ow
     expect(at(6.9)).toBe('✗ Snorkeling');
     expect(at(7)).toBe('✓ Snorkeling');
   });
-  it('places that have a chip come first; names keep their own spelling', () => {
+  it('names keep their own spelling; a partial match shows only what matches', () => {
     const m = matchInterest({ ticked: [{ label: 'Primates', rating: 3, role: 'defines' }, { label: 'Michelin-starred restaurants', rating: 9, role: 'defines' }], chipsOffered: 6, definesOffered: 5, peak: 8, answers: [] });
-    expect(line(m, 0)).toBe('✓ Michelin-starred restaurants ✗ Primates');
+    expect(line(m, 0)).toBe('✓ Michelin-starred restaurants');
+  });
+  it('P11 Uganda: Scenic Landscapes shows ✓ Mountains only, never ✗ Deserts ✗ Coasts (owner, 4 Dec 2026)', () => {
+    const d = (label: string, rating: number) => ({ label, rating, role: 'defines' as const });
+    const scenic = matchInterest({ ticked: [d('Mountains', 9), d('Deserts', 0), d('Coasts', 0)], chipsOffered: 6, definesOffered: 6, peak: 8, answers: [] });
+    expect(line(scenic, 0)).toBe('✓ Mountains');
+    const wildlife = matchInterest({ ticked: [d('Safari', 8), d('Primates', 10), d('Birds', 9), d('Predators', 5)], chipsOffered: 6, definesOffered: 6, peak: 9, answers: [] });
+    expect(line(wildlife, 0)).toBe('✓ Safari ✓ Primates ✓ Birds');
+  });
+  it('P11: when none of the ticked chips match, the misses show', () => {
+    const d = (label: string, rating: number) => ({ label, rating, role: 'defines' as const });
+    expect(line(matchInterest({ ticked: [d('Deserts', 0), d('Coasts', 2)], chipsOffered: 6, definesOffered: 6, peak: 8, answers: [] }), 0)).toBe('✗ Deserts ✗ Coasts');
   });
   it('a yes-or-no chip: yes is ✓, no is ✗', () => {
     const yn = (rating: number) => ({ label: 'Longboard-friendly', rating, role: 'defines' as const, yesNo: true });

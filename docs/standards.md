@@ -460,6 +460,14 @@ Judgement: Use places.settingTags (first = primary).
 
 Story and reasons: memory note `feedback_place_grouping_setting_tags`.
 
+### P11. An interest bar shows only the chips a place matches; a miss shows only when none of the ticked chips match
+
+Owner: "When the subinterest chips partially match, just show the matches in the outside card, do not show the ones that don't match. Nobody expects one place to be beaches AND desert AND forest AND city. Only show a "miss" if none of the selected chips match." (4 Dec 2026, Uganda: Scenic Landscapes showed ✓ Mountains ✗ Deserts ✗ Coasts.)
+
+Enforced by checks: `src/components/results/ForYouTab.tsx::barLine`, `tests/scoring/score-explanations.test.ts::Uganda`.
+
+Story and reasons: memory note `feedback_chip_marks_matches_only`.
+
 ## How we work
 
 Not about any one cell: the habits that stop the same mistakes coming back.
