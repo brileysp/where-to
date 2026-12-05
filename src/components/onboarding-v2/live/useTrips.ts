@@ -5,7 +5,7 @@ import { deleteTrip, saveTrip } from '@/app/onboarding-v2/trip-actions';
 import type { Bands, CareState } from '@/lib/onboarding/care';
 import type { RegionKey } from '@/lib/onboarding/regions';
 import type { TripLength } from '@/lib/onboarding/trip-length';
-import { effectiveTrip, makeTripId, newTrip, overridesFor, withMonth, withName, withYear, type EffectiveTrip, type Trip } from '@/lib/onboarding/trips';
+import { effectiveTrip, makeTripId, newTrip, overridesFor, uniqueTripName, withMonth, withName, withYear, type EffectiveTrip, type Trip } from '@/lib/onboarding/trips';
 
 /** The working copy of the active trip: what the screens read and change. */
 export interface TripWork {
@@ -57,15 +57,17 @@ export function useTrips(a: TripsArgs) {
   /** The active trip as it stands now: its saved details with the working copy laid over them (the name and year follow the month until set by hand). */
   const current: Trip = useMemo(() => {
     const base = stored.month === a.work.month ? stored : withMonth(stored, a.work.month, a.first);
+    const otherNames = trips.filter((t) => t.id !== stored.id).map((t) => t.name);
     return {
       ...base,
+      name: base.nameAuto ? uniqueTripName(base.name, otherNames) : base.name,
       month: a.work.month,
       week: a.work.week,
       length: a.work.length,
       continents: a.work.continents,
       overrides: overridesFor(a.defaults, { who: a.work.who, bands: a.work.bands, care: a.work.care, peak: a.work.peak, placeTypes: a.work.placeTypes }),
     };
-  }, [stored, a.first, a.work, a.defaults]);
+  }, [stored, trips, a.first, a.work, a.defaults]);
 
   const all = useMemo(() => trips.map((t) => (t.id === activeId ? current : t)), [trips, activeId, current]);
 

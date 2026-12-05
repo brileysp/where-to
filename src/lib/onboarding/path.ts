@@ -70,6 +70,15 @@ export function buildPath(mode: FlowMode, doors: Doors): ScreenId[] {
   return ['door', 'vibes', 'essentials', ...timing];
 }
 
+/**
+ * Where Skip on the interests screen goes: the screen after Top interests on this route, so nothing else on the route is skipped. It used to be
+ * the basics always, which dropped the When screen once When moved before the basics (bug found 4 Dec 2026: flexible timing, Skip, and the month
+ * was never asked) and sent the Travel DNA route to the trip basics.
+ */
+export function afterSkippedInterests(mode: FlowMode, doors: Doors): ScreenId {
+  return nextScreen(mode, doors, 'rank') ?? 'essentials';
+}
+
 /** Where Continue goes. At the end of a trip path it is the shortlist; the Travel DNA path ends on its own last screen. */
 export function nextScreen(mode: FlowMode, doors: Doors, current: ScreenId): ScreenId | null {
   const p = buildPath(mode, doors);

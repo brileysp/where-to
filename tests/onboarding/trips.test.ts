@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { allBands, toggleBandChoice } from '@/lib/onboarding/care';
-import { defaultTripName, effectiveTrip, newTrip, nextYearFor, overridesFor, parseTrip, tripSummary, withMonth, withName, withYear } from '@/lib/onboarding/trips';
+import { defaultTripName, effectiveTrip, newTrip, nextYearFor, overridesFor, parseTrip, tripSummary, uniqueTripName, withMonth, withName, withYear } from '@/lib/onboarding/trips';
 
 const OCT_2026 = new Date(2026, 9, 21);
 const id = '3f6c0b6e-1c2d-4a5b-8c7d-9e0f1a2b3c4d';
@@ -113,5 +113,16 @@ describe('tripSummary', () => {
     const t = newTrip({ id, first: 'B', month: 8, now: OCT_2026, length: '1w', continents: ['eu'] });
     expect(tripSummary(t, () => '1 week', () => 'Europe')).toBe('Sep 2027 · 1 week · Europe');
     expect(tripSummary({ month: null, year: null, length: null, continents: [] }, () => '', () => '')).toBe('Any time, anywhere');
+  });
+});
+
+describe('automatic trip names are never repeated (bug found 4 Dec 2026)', () => {
+  it('two trips without a month: "My trip" and "My trip 2"', () => {
+    expect(uniqueTripName('My trip', [])).toBe('My trip');
+    expect(uniqueTripName('My trip', ['My trip'])).toBe('My trip 2');
+    expect(uniqueTripName('My trip', ['My trip', 'My trip 2', 'My July 2027 trip'])).toBe('My trip 3');
+  });
+  it('ignores case and spacing when comparing', () => {
+    expect(uniqueTripName('My March 2027 trip', [' my march 2027 trip '])).toBe('My March 2027 trip 2');
   });
 });

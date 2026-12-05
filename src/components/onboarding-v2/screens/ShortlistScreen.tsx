@@ -92,6 +92,8 @@ export interface ShortlistProps {
   qa: InterestAnswers;
   onAnswer: (interest: string, questionKey: string, picks: number[]) => void;
   onTick: (interest: string, chip: string) => void;
+  /** The bar's Travel DNA percent, so the Travel DNA page shows the same number. */
+  onMeter?: (percent: number) => void;
   onAddInterest: (interest: string) => void;
   onRemoveInterest: (interest: string) => void;
   onSharpenAnswer: (card: DnaCard, type: SwipeType) => void;
@@ -115,7 +117,6 @@ export interface ShortlistProps {
   peak: number;
   onPeak: (step: number) => void;
   onNeedHome: () => void;
-  onSeeAll: (weights: Record<string, number>) => void;
   onSave: () => void;
   onDna: () => void;
   /** The Travel DNA page as a sheet over the results, or null when closed; and the way to close it. */
@@ -251,6 +252,7 @@ export function ShortlistScreen(p: ShortlistProps) {
     describeMove,
   });
   const liveOn = live.applies;
+  useEffect(() => { p.onMeter?.(live.percent); }, [live.percent]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // "Reshuffles ~2 of your top 5": how many of the top five positions an answer would change, averaged over its options. Kept per state.
   const impactCache = useRef<{ sig: string; map: Map<string, string> }>({ sig: '', map: new Map() });
@@ -597,17 +599,16 @@ export function ShortlistScreen(p: ShortlistProps) {
               <span>Answer {liveOn ? live.remaining : questionsToUnlock(p.sharpenAnswered)} more question{(liveOn ? live.remaining : questionsToUnlock(p.sharpenAnswered)) === 1 ? '' : 's'} to unlock</span>
             </span>
           </button>
-        ) : (
-          <button type="button" className="ob2-seeall" onClick={() => p.onSeeAll(weights)}>
+        ) : liveOn && live.listShown && visibleCount < shown.length ? (
+          // The old results page is retired (owner, 22 Nov 2026) and the home address sends travelers back here, so this button used to save the
+          // Travel DNA and return to this same list (bug found 4 Dec 2026). It now opens the rest of this list, and saves nothing.
+          <button type="button" className="ob2-seeall" onClick={() => setVisibleCount(shown.length)}>
             <span className="tx">
-              <b>See {limited.kept.length} places that fit your criteria</b>
-              <span>
-                the full results page
-              </span>
+              <b>See all {shown.length} places that fit your criteria</b>
             </span>
             <i aria-hidden="true">›</i>
           </button>
-        )}
+        ) : null}
         <HiddenPlaces items={hiddenItems} />
       </div>
       <div className="ob2-foot lq-foot">

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { barPoints, barTotal, BAR_CAPS, deeperItems, dnaPercent, firstUnansweredGate, gateItems, gatePercent, newItems, qid, toUnlock, type BarInput } from '@/lib/onboarding/live-questions';
+import { barPoints, barTotal, BAR_CAPS, deeperItems, dnaPercent, firstUnansweredGate, gateItems, gatePercent, newItems, qid, shownDnaPercent, toUnlock, type BarInput } from '@/lib/onboarding/live-questions';
 import type { MatchSetups, OnboardingQuestion } from '@/lib/onboarding/live-types';
 
 const q = (key: string, whenChips: string[] = []): OnboardingQuestion => ({ key, text: `Question ${key}`, options: ['A', 'B', 'C'], maxPicks: 1, kind: 'lean', whenChips, order: 0, mapped: true });
@@ -113,5 +113,15 @@ describe('the DNA bar', () => {
     expect(toUnlock(7, 0)).toBe(7);
     expect(toUnlock(7, 4)).toBe(3);
     expect(toUnlock(7, 9)).toBe(0);
+  });
+});
+
+describe('one Travel DNA number everywhere (bug found 4 Dec 2026: bar 50%, Travel DNA page 0%)', () => {
+  it('the Travel DNA page shows the bar over the list', () => {
+    expect(shownDnaPercent(61.4, 50)).toBe(61);
+  });
+  it('before any list has been shown, it is where the bar starts', () => {
+    expect(shownDnaPercent(null, 50)).toBe(50);
+    expect(shownDnaPercent(undefined, 50)).toBe(50);
   });
 });

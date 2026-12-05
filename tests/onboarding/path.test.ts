@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { backTarget, buildPath, canContinueFromDoor, chooseDoor, doorButtonLabel, doorSecondShown, emptyDoors, nextScreen, progressPercent } from '@/lib/onboarding/path';
+import { afterSkippedInterests, backTarget, buildPath, canContinueFromDoor, chooseDoor, doorButtonLabel, doorSecondShown, emptyDoors, nextScreen, progressPercent } from '@/lib/onboarding/path';
 
 const doors = (over: Partial<ReturnType<typeof emptyDoors>>) => ({ ...emptyDoors(), ...over });
 
@@ -124,5 +124,18 @@ describe('chapter marker (owner, 2 Dec 2026: two parts instead of a progress bar
     expect(brief(chapterMarks('trip', { ...emptyDoors(), open: true, window: true }, 'vibes'))).toBe('You:on:1/1 This trip:todo:0/2');
     expect(brief(chapterMarks('trip', { ...emptyDoors(), open: true, window: true }, 'when'))).toBe('You:done:1/1 This trip:on:1/2');
     expect(brief(chapterMarks('dna', emptyDoors(), 'rank'))).toBe('You:on:2/4');
+  });
+});
+
+describe('Skip on the interests screen (bug found 4 Dec 2026)', () => {
+  const love = (timing: 'window' | 'flex') => chooseDoor(chooseDoor(emptyDoors(), 'love'), timing);
+  it('flexible timing: Skip still asks the month (When), then the basics', () => {
+    expect(afterSkippedInterests('trip', love('flex'))).toBe('when');
+  });
+  it('a specific window: Skip goes to When too', () => {
+    expect(afterSkippedInterests('trip', love('window'))).toBe('when');
+  });
+  it('the Travel DNA route: Skip goes to its own basics, not the trip basics', () => {
+    expect(afterSkippedInterests('dna', emptyDoors())).toBe('dnabasics');
   });
 });

@@ -24,7 +24,7 @@ export const dynamic = 'force-dynamic';
  * The new onboarding flow (docs/onboarding-v2/SPEC.md). Off unless the database switch is on (lib/features.ts), so nothing changes for anyone
  * until the owner approves it. When it is on, the old flow's address (/dna) sends visitors here. While it is off, ?preview=CODE (the owner's code)
  * opens it for trying.
- *   ?fresh=1   ignores what the traveler saved, to see the first-time flow again.
+ *   ?fresh=1   ignores what the traveler saved, to see the first-time flow again. A preview: it saves no trips (only an explicit "Save my Travel DNA" saves).
  *   ?review=1  opens the Travel DNA page directly (the "Review Travel DNA" link).
  *   ?list=1    a returning traveler goes straight to their list instead of the welcome questions (where the home address sends them).
  */

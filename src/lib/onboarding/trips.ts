@@ -52,6 +52,19 @@ export function defaultTripName(first: string | null | undefined, month: number 
   return `${who} ${MONTH_FULL[month]}${year != null ? ` ${year}` : ''} trip`;
 }
 
+/**
+ * An automatic name no other trip already has: "My trip", then "My trip 2", "My trip 3" (bug found 4 Dec 2026: two trips without a month were
+ * both "My trip" in the trip menu and could not be told apart). Names set by hand are left alone.
+ */
+export function uniqueTripName(name: string, others: readonly string[]): string {
+  const taken = new Set(others.map((n) => n.trim().toLowerCase()));
+  if (!taken.has(name.trim().toLowerCase())) return name;
+  for (let i = 2; ; i++) {
+    const candidate = `${name} ${i}`;
+    if (!taken.has(candidate.toLowerCase())) return candidate;
+  }
+}
+
 export const MAX_TRIPS = 20;
 export const MAX_TRIP_NAME = 60;
 

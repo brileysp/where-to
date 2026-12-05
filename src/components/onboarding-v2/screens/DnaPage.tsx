@@ -1,6 +1,5 @@
-import { useMemo, useRef, useState, type ReactNode } from 'react';
-import { computeDisplayCalibrationPercent } from '@/lib/dna/calibration-feedback';
-import { dnaStateFor, type ProfileInput } from '@/lib/onboarding/bridge';
+import { useRef, useState, type ReactNode } from 'react';
+import type { ProfileInput } from '@/lib/onboarding/bridge';
 import { CARE_ITEMS, COMPANIONS, bandDims, isNarrowed, type Bands, type CareItem, type CareState } from '@/lib/onboarding/care';
 import { dnaRows, rowHasChoices, type DnaRow, type RowContext } from '@/lib/onboarding/dna-rows';
 import { interestByKey, pickerGroups, pickerInterests } from '@/lib/onboarding/interests';
@@ -21,6 +20,8 @@ const DOT_LEVELS: InterestLevelId[] = LEVEL_ORDER.filter((l) => l !== 'off');
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
 export interface DnaPageProps {
+  /** The Travel DNA percent the bar over the list shows (shownDnaPercent). */
+  meter: number;
   data: FlowData;
   dnaMode: boolean;
   input: ProfileInput;
@@ -75,7 +76,7 @@ export function DnaPage(p: DnaPageProps) {
   const settings = getOnboardingSettings();
   const ctx: RowContext = { dnaMode: p.dnaMode, bands: p.bands, care: p.care, who: p.who, home: p.home, vibes: p.vibes, answerCount: p.input.answers.length, month: p.month, week: p.week, maxHours: p.maxHours, peak: p.peak };
   const rows = dnaRows(ctx);
-  const calibration = Math.round(useMemo(() => computeDisplayCalibrationPercent(dnaStateFor(p.input, p.data.dimensions), p.data.cards), [p.input, p.data]));
+  const calibration = p.meter;
   const isOpen = (key: string) => (p.open[key] !== undefined ? p.open[key] : rowHasChoices(key, { ...ctx, subs: p.subs }));
   const nTop = topCount(p.levels);
   const selected = Object.keys(p.levels).length;
