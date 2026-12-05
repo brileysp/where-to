@@ -31,6 +31,8 @@ export interface DnaPageProps {
   care: CareState;
   who: string[];
   home: string | null;
+  homeCountry: string | null;
+  homeSub: string | null;
   vibes: string[];
   month: number | null;
   week: number;
@@ -74,7 +76,7 @@ export function DnaPage(p: DnaPageProps) {
   const [addOpen, setAddOpen] = useState(false);
   useFlip(root);
   const settings = getOnboardingSettings();
-  const ctx: RowContext = { dnaMode: p.dnaMode, bands: p.bands, care: p.care, who: p.who, home: p.home, vibes: p.vibes, answerCount: p.input.answers.length, month: p.month, week: p.week, maxHours: p.maxHours, peak: p.peak };
+  const ctx: RowContext = { dnaMode: p.dnaMode, bands: p.bands, care: p.care, who: p.who, home: p.home, homeCountry: p.homeCountry, homeSub: p.homeSub, vibes: p.vibes, answerCount: p.input.answers.length, month: p.month, week: p.week, length: p.length, continents: p.continents, maxHours: p.maxHours, peak: p.peak };
   const rows = dnaRows(ctx);
   const calibration = p.meter;
   const isOpen = (key: string) => (p.open[key] !== undefined ? p.open[key] : rowHasChoices(key, { ...ctx, subs: p.subs }));

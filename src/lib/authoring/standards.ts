@@ -70,6 +70,11 @@ export const STANDARDS: Standard[] = [
     checks: [{ file: 'scripts/check-ski-months.ts', symbol: 'SUMMER_GLACIER' }, { file: 'tests/data/ski-months.test.ts' }],
     judgement: 'For any month set to 0, name the kinds of the interest and say why none can be done that month.', memory: 'feedback_zero_means_no_kind' },
 
+  { id: 'S13', title: 'Walking safaris are not hiking: a place whose walking is guided game walks scores Hiking 6.6 or less', level: 'cell',
+    words: '"yes, rescore south luangwa" (5 Dec 2026). South Luangwa scored Hiking 8 from June to September for its walking safaris and came 8th when sorting by Hiking for July; now 6, in line with Kruger & Sabi Sands (5.8) and Victoria Falls & Hwange (6.6).',
+    checks: [{ file: 'src/lib/authoring/walking-safari.ts', symbol: 'walkingSafariHits' }, { file: 'scripts/check-walking-safari-hiking.ts' }, { file: 'tests/data/walking-safari-hiking.test.ts' }],
+    judgement: 'For a new place whose Hiking texts mention walking safaris, say whether it has real trekking too and put it on one of the two lists.', memory: 'feedback_walking_safari_not_hiking' },
+
   // ---- Writing ----
   { id: 'W01', title: 'No filler about the year being even ("year-round", "all year", "every season")', level: 'cell',
     words: '(31 Oct 2026) Readers assume it; say only what is closed, seasonal or reduced.', ruleIds: ['filler'] },

@@ -462,6 +462,8 @@ export function OnboardingV2Flow({ data, entry }: { data: FlowData; entry: FlowE
         care={care}
         who={who}
         home={home}
+        homeCountry={rowCtx.homeCountry}
+        homeSub={homeSub}
         vibes={vibes}
         month={month}
         week={week}
@@ -594,12 +596,14 @@ export function OnboardingV2Flow({ data, entry }: { data: FlowData; entry: FlowE
   const showMapping = screen === 'results' && mapping;
 
   const hasBack = backTarget(mode, doors, screen).kind !== 'none';
+  const inFlow = !moment && screen !== 'results' && screen !== 'dnasum' && screen !== 'welcome';
 
   return (
     <div className="ob2">
       <div className="ob2-phone">
-        {!moment && screen !== 'results' && screen !== 'dnasum' && screen !== 'welcome' && <TopBar onBack={hasBack ? onBack : undefined} chapters={chapterMarks(mode, doors, screen)} />}
-        {mode === 'dna' && <div className="ob2-mb">Building your Travel DNA · no trip needed · about a minute</div>}
+        {inFlow && <TopBar onBack={hasBack ? onBack : undefined} chapters={chapterMarks(mode, doors, screen)} />}
+        {/* Only while the questions are on screen (owner, 5 Dec 2026: it stayed at the top of the places list). */}
+        {inFlow && mode === 'dna' && <div className="ob2-mb">Building your Travel DNA · no trip needed · about a minute</div>}
         {moment ? (
           <GlobeMoment
             key={`${moment.from}-${moment.to}`}

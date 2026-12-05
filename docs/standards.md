@@ -80,6 +80,16 @@ Judgement: For any month set to 0, name the kinds of the interest and say why no
 
 Story and reasons: memory note `feedback_zero_means_no_kind`.
 
+### S13. Walking safaris are not hiking: a place whose walking is guided game walks scores Hiking 6.6 or less
+
+Owner: "yes, rescore south luangwa" (5 Dec 2026). South Luangwa scored Hiking 8 from June to September for its walking safaris and came 8th when sorting by Hiking for July; now 6, in line with Kruger & Sabi Sands (5.8) and Victoria Falls & Hwange (6.6).
+
+Enforced by checks: `src/lib/authoring/walking-safari.ts::walkingSafariHits`, `scripts/check-walking-safari-hiking.ts`, `tests/data/walking-safari-hiking.test.ts`.
+
+Judgement: For a new place whose Hiking texts mention walking safaris, say whether it has real trekking too and put it on one of the two lists.
+
+Story and reasons: memory note `feedback_walking_safari_not_hiking`.
+
 ### W01. No filler about the year being even ("year-round", "all year", "every season")
 
 Owner: (31 Oct 2026) Readers assume it; say only what is closed, seasonal or reduced.

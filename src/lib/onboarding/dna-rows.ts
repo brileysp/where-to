@@ -30,15 +30,16 @@ export interface RowContext {
   care: CareState;
   who: string[];
   home: string | null;
-  homeCountry?: string | null;
-  homeSub?: string | null;
+  /** Required (5 Dec 2026): the Travel DNA page once left these out and said "Where you live: Not set" for someone flying from Denver. */
+  homeCountry: string | null;
+  homeSub: string | null;
   vibes: string[];
   /** Taste-card swipes plus sharpen answers. */
   answerCount: number;
   month: number | null;
   week: number;
-  length?: TripLength | null;
-  continents?: readonly RegionKey[];
+  length: TripLength | null;
+  continents: readonly RegionKey[];
   maxHours: number;
   /** Crowds & prices, a step from 0 to 4 (peak.ts); missing = the middle. */
   peak?: number;
