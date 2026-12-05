@@ -468,6 +468,22 @@ Enforced by checks: `src/components/results/ForYouTab.tsx::barLine`, `tests/scor
 
 Story and reasons: memory note `feedback_chip_marks_matches_only`.
 
+### P12. Each photo pick makes its own main interest a Top interest; "Total quiet" adds no interests
+
+Owner: "yes, let's go with your recs" (5 Dec 2026), on photo picks: Toes in the sand → Beaches & Swimming, Long lunches → Street Food & Markets, A hotel → Luxury Hotels, Trail dust → Hiking & Trekking, Old streets → History & Archaeology, Rooftops → Nightlife, Wild animals → Wildlife Viewing; Total quiet → none, acting only through Crowds & prices and Social Vibe. Before, all photo interests were Like and a February beach list had Tuscany 5th.
+
+Enforced by checks: `tests/onboarding/vibe-interests.test.ts::photo picks give Top interests`, `src/lib/onboarding/vibes.ts::top`.
+
+Story and reasons: memory note `feedback_photo_picks_top`.
+
+### P13. With no month picked, every label names the month the list is ranked for; never "Any month"
+
+Owner: "we can't really rank across the whole year, so yes, let's just label it honestly ... just needs to be transparent about what month it has picked." (5 Dec 2026)
+
+Enforced by checks: `src/lib/onboarding/trips.ts::rankedForLabel`, `tests/onboarding/trips.test.ts::no month picked`.
+
+Story and reasons: memory note `feedback_photo_picks_top`.
+
 ## How we work
 
 Not about any one cell: the habits that stop the same mistakes coming back.

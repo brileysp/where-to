@@ -25,6 +25,11 @@ export function interestsFromVibes(vibes: readonly string[], allowed: (interest:
   return out;
 }
 
+/** The Top interests the photos give (owner, 5 Dec 2026): each picked photo's own Top, when it made it into the starting interests. */
+export function topsFromVibes(vibes: readonly string[], chosen: readonly string[]): string[] {
+  return vibes.map((v) => VIBES.find((x) => x.key === v)?.top).filter((k): k is string => !!k && chosen.includes(k));
+}
+
 /** When there are no photo picks either ("surprise me"), the questions are about the interests most travelers share. */
 export const DEFAULT_START_INTERESTS = ['scenicLandscapes', 'beachesSwimming', 'cityExploration', 'historyArchaeology', 'streetFood'];
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { allBands, toggleBandChoice } from '@/lib/onboarding/care';
-import { defaultTripName, effectiveTrip, newTrip, nextYearFor, overridesFor, parseTrip, tripSummary, uniqueTripName, withMonth, withName, withYear } from '@/lib/onboarding/trips';
+import { defaultTripName, effectiveTrip, newTrip, nextYearFor, overridesFor, parseTrip, noMonthLabel, rankedForLabel, tripSummary, uniqueTripName, withMonth, withName, withYear } from '@/lib/onboarding/trips';
 
 const OCT_2026 = new Date(2026, 9, 21);
 const id = '3f6c0b6e-1c2d-4a5b-8c7d-9e0f1a2b3c4d';
@@ -112,7 +112,8 @@ describe('tripSummary', () => {
   it('reads like a short line', () => {
     const t = newTrip({ id, first: 'B', month: 8, now: OCT_2026, length: '1w', continents: ['eu'] });
     expect(tripSummary(t, () => '1 week', () => 'Europe')).toBe('Sep 2027 · 1 week · Europe');
-    expect(tripSummary({ month: null, year: null, length: null, continents: [] }, () => '', () => '')).toBe('Any time, anywhere');
+    // Owner, 5 Dec 2026: with no month picked, say which month the list is ranked for (it used to say "Any time, anywhere").
+    expect(tripSummary({ month: null, year: null, length: null, continents: [] }, () => '', () => '', new Date(2026, 11, 5))).toBe('No month picked · ranked for December');
   });
 });
 
@@ -124,5 +125,15 @@ describe('automatic trip names are never repeated (bug found 4 Dec 2026)', () =>
   });
   it('ignores case and spacing when comparing', () => {
     expect(uniqueTripName('My March 2027 trip', [' my march 2027 trip '])).toBe('My March 2027 trip 2');
+  });
+});
+
+describe('no month picked: every label names the month the list is ranked for (owner, 5 Dec 2026)', () => {
+  const DEC = new Date(2026, 11, 5);
+  it('the list heading and When chip', () => expect(rankedForLabel(DEC)).toBe('Ranked for December'));
+  it('the line under the trip name and the When row', () => expect(noMonthLabel(DEC)).toBe('No month picked · ranked for December'));
+  it('never "Any month"', () => {
+    expect(rankedForLabel(new Date(2027, 2, 1))).not.toMatch(/any month/i);
+    expect(noMonthLabel(new Date(2027, 2, 1))).toBe('No month picked · ranked for March');
   });
 });

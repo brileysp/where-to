@@ -7,7 +7,7 @@ import { fromTravelProfile, toTravelProfile, type FlowChoices, type InterestAnsw
 import { chooseNextCard } from '@/lib/dna/selection';
 import type { DnaCard, SwipeType } from '@/lib/dna/types';
 import { dnaStateFor, type Answer, type ProfileInput } from '@/lib/onboarding/bridge';
-import { startingInterests } from '@/lib/onboarding/vibe-interests';
+import { startingInterests, topsFromVibes } from '@/lib/onboarding/vibe-interests';
 import { DEFAULT_PEAK } from '@/lib/onboarding/peak';
 import type { FlowData } from './FlowData';
 import './onboarding-v2.css';
@@ -183,7 +183,9 @@ export function OnboardingV2Flow({ data, entry }: { data: FlowData; entry: FlowE
   const [listMeter, setListMeter] = useState<number | null>(null);
   function startingLevels(): Levels {
     const ok = (k: string) => (interestByKey(k)?.tier ?? 'specialist') !== 'specialist' && (data.setups[k]?.questions.length ?? 0) > 0;
-    return Object.fromEntries(startingInterests(vibes, ok).map((k) => [k, 'like' as const]));
+    const chosen = startingInterests(vibes, ok);
+    const tops = topsFromVibes(vibes, chosen);
+    return Object.fromEntries(chosen.map((k) => [k, tops.includes(k) ? ('top' as const) : ('like' as const)]));
   }
   // The globe moment between the preferences and the first list: on only while arriving at the list from another screen.
   const [mapping, setMapping] = useState(false);

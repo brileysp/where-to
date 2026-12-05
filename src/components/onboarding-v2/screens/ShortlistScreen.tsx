@@ -41,7 +41,7 @@ import { BlurredPreview } from '../live/BlurredPreview';
 import { peakGain } from '@/lib/onboarding/peak';
 import { careMatch } from '@/lib/onboarding/care-match';
 import { TripSheet, monthShort, originOf, tripSetCount } from '../live/TripSheet';
-import { tripSummary } from '@/lib/onboarding/trips';
+import { rankedForLabel, tripSummary } from '@/lib/onboarding/trips';
 import { TRIP_LENGTHS, farForLabel } from '@/lib/onboarding/trip-length';
 import { REGION_LABELS } from '@/lib/onboarding/regions';
 import type { TripsApi } from '../live/useTrips';
@@ -420,7 +420,7 @@ export function ShortlistScreen(p: ShortlistProps) {
     }
   }
 
-  const whenLabel = p.month == null ? 'Any month' : MONTHS[p.month] + (p.week ? ` · week ${p.week}` : '');
+  const whenLabel = p.month == null ? rankedForLabel() : MONTHS[p.month] + (p.week ? ` · week ${p.week}` : '');
   const whoLabel = p.who.length ? p.who.map((k) => COMPANIONS.find((c) => c.key === k)?.label ?? k).join(' + ') : 'Who?';
   const bandLabel = (dim: string, any: string) => (isNarrowed(p.bands, dim) ? p.bands[dim].map((b) => BAND_DIMENSIONS.find((d) => d.key === dim)!.bands.find((x) => x.key === b)!.label).join(' / ') : any);
   const home = airportByCode(p.home);
