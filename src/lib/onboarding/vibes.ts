@@ -35,7 +35,7 @@ export const VIBES: Vibe[] = [
   { key: 'wild', label: 'Wild animals up close', emoji: '🐆', gradient: 'linear-gradient(135deg,#3d5a24,#c9a23a)', signals: { wildlife: 1.5, remoteWilderness: 0.5 }, interests: ['wildlifeViewing'], top: 'wildlifeViewing' }, // Safari folded into Wildlife (2 Dec 2026)
   // "Total quiet" is a feeling, not an activity (owner, 5 Dec 2026): no interests, so it acts only through Crowds & prices and Social Vibe. Its
   // Scenic Landscapes interest had lifted Tuscany, Provence and Atacama into a February beach list.
-  { key: 'quiet', label: 'Total quiet', emoji: '🌿', gradient: 'linear-gradient(135deg,#1f4a4a,#7fb59a)', signals: { relaxation: 1, remoteWilderness: 0.5 }, interests: [], peakNudge: 1, vibeBands: ['secluded'] },
+  { key: 'quiet', label: 'Total quiet', emoji: '🌿', gradient: 'linear-gradient(135deg,#1f4a4a,#7fb59a)', signals: { relaxation: 1, remoteWilderness: 0.5 }, interests: [], peakNudge: 1, vibeBands: ['secluded', 'easygoing'] },
 ];
 
 const VIBE_STRENGTH = 2;
@@ -62,9 +62,9 @@ export function applyVibe(profile: PreferenceProfile, vibe: Vibe): PreferencePro
 }
 
 /**
- * The Social Vibe bands after the photo picks (owner, 2 Dec 2026): "Total quiet" keeps only "Secluded & Quiet" (two bands let Budapest through,
- * tagged easygoing and lively), so busy cities drop the way they
- * do when someone leaves out the lively bands in the Basics. Only a setting still fully open changes; dropping the photo opens it again.
+ * The Social Vibe bands after the photo picks: "Total quiet" keeps "Secluded & Quiet" and "Easygoing & Low-Key" (owner, 5 Dec 2026), so busy
+ * places drop the way they do when someone leaves out the lively bands in the Basics. On 2 Dec it kept Secluded only, to keep Budapest out while
+ * every photo interest was Like; once photo picks gave Top interests that rule halved Barbados, Maui and the Bahamas on a February beach trip. Only a setting still fully open changes; dropping the photo opens it again.
  * `all` is every band of the setting; `narrowed` is whether a photo narrowed it last time.
  */
 export function vibeBandsAfterVibes(current: string[], all: readonly string[], vibes: readonly string[], narrowed: boolean): { bands: string[]; narrowed: boolean } {
