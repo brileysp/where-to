@@ -1,0 +1,15 @@
+{
+  "_about": "Afternoon highs (degrees F, January first) for the weather band (Cold, Cool, Warm, Hot) where the Sunbathing climate-table station is not where most visitors are (owner, 5 Dec 2026: 'do your rec'). The Sunbathing highs themselves are unchanged (they stay with the beach town). fill-afternoon-highs-4dec.ts applies these instead of the Sunbathing highs.",
+  "p0140": {
+    "place": "Petra & Wadi Rum",
+    "highs": [52, 56, 62, 70, 77, 83, 86, 86, 83, 76, 65, 56],
+    "source": "wikipedia:Wadi Musa (climate box, from Climate-Data.org, modelled)",
+    "why": "The Sunbathing highs are Aqaba's, on the Red Sea about 3,000 ft below Petra: July 106 F against Wadi Musa's 86 F. Petra and Wadi Rum are where most visitors are; Aqaba stays for Sunbathing."
+  },
+  "p0089": {
+    "place": "Kruger & Sabi Sands",
+    "highs": [87, 88, 87, 84, 81, 78, 78, 82, 85, 86, 88, 90],
+    "source": "Open-Meteo ERA5 reanalysis 2015-2024, mean daily maximum at Skukuza (-24.99, 31.59)",
+    "why": "The Sunbathing highs are Mbombela's, a city outside the park about 1,300 ft higher: 3 to 9 F cooler than Skukuza, the main camp inside the park. No climate table for Skukuza was found; reanalysis runs a degree or two cool."
+  }
+}

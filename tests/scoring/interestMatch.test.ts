@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { interestMatchFor, type MatchChipDef, type MatchQuestionDef } from '@/lib/scoring/interestMatch';
 import { QUESTION_FIT_RULES } from '@/lib/onboarding/question-fit-rules';
 import { factDefsFor } from '@/lib/admin/interest-pages/config';
+import { bookingMonths } from '@/lib/onboarding/booking-months';
 
 const defs = factDefsFor('hiking');
 const chips: MatchChipDef[] = [
@@ -12,7 +13,7 @@ const chips: MatchChipDef[] = [
 ];
 const altitude: MatchQuestionDef = { key: 'q3', kind: 'limit', whenChips: ['day-hikes', 'multi-day-treks', 'hut-to-hut'], fitRule: QUESTION_FIT_RULES['hiking.q3'], missMessage: 'Higher than you like', approved: true };
 const booking: MatchQuestionDef = { key: 'q4', kind: 'limit', whenChips: [], fitRule: QUESTION_FIT_RULES['hiking.q4'], missMessage: 'Needs booking ahead', approved: true };
-const high = { dayHikeRating: 8, trekRating: 9, ways: ['dayHikes', 'hutTreks'], altitude: 'high', bookingAhead: 'months' };
+const high = { dayHikeRating: 8, trekRating: 9, ways: ['dayHikes', 'hutTreks'], altitude: 'high', bookingAhead: 'months', bookingMonths: ['jun', 'jul', 'aug'] };
 
 describe('interestMatchFor', () => {
   it('changes nothing when nothing is ticked or answered', () => {
@@ -26,7 +27,7 @@ describe('interestMatchFor', () => {
     expect(m.matches).toEqual(['Day hikes']);
   });
   it('a limit answer the place misses lowers the score and gives a reason', () => {
-    const m = interestMatchFor({ chips, questions: [booking], ticked: [], answers: { q4: [0] }, facts: high, defs });
+    const m = interestMatchFor({ chips, questions: [booking], ticked: [], answers: { q4: [0] }, facts: high, defs, month: 6 });
     expect(m.factor).toBeCloseTo(0.65, 5);
     expect(m.reasons[0].message).toBe('Needs booking ahead');
     expect(m.checked).toBe(1);
@@ -74,9 +75,9 @@ describe('matchFromFits agrees with interestMatchFor', () => {
     const { buildPlaceFits, matchFromFits } = await import('@/lib/scoring/matchTable');
     for (const facts of places) {
       const fits = buildPlaceFits(chips, [altitude, booking], facts as never, defs);
-      for (const c of cases) {
-        const direct = interestMatchFor({ chips, questions: [altitude, booking], ticked: c.ticked, answers: c.answers, facts: facts as never, defs });
-        const viaTable = matchFromFits({ content, fits, ticked: c.ticked, answers: c.answers });
+      for (const c of cases) for (const month of [null, 0, 6, 11]) {
+        const direct = interestMatchFor({ chips, questions: [altitude, booking], ticked: c.ticked, answers: c.answers, facts: facts as never, defs, month });
+        const viaTable = matchFromFits({ content, fits, ticked: c.ticked, answers: c.answers, month });
         expect(viaTable).toEqual(direct);
       }
     }
@@ -104,5 +105,25 @@ describe('matchFromFits agrees with interestMatchFor', () => {
     expect(matchFromFits({ content: hsContent, fits, ticked: [], answers: { q2: [0] }, month: 0 }).factor).toBe(1);
     expect(matchFromFits({ content: hsContent, fits, ticked: [], answers: { q2: [0] }, month: 6 }).factor).toBeLessThan(1);
     expect(matchFromFits({ content: hsContent, fits, ticked: [], answers: { q2: [0] }, month: null }).factor).toBe(1);
+  });
+});
+
+describe('booking ahead counts only in the busy months (owner, 5 Dec 2026: Glacier said "Needs booking ahead" in December)', () => {
+  // Glacier & Waterton Lakes' Hiking by month and its booking, as saved.
+  const glacierHiking = [0.6, 0.6, 0.6, 1.2, 3, 6.2, 9, 10, 9.1, 5.5, 1.8, 0.6];
+  const glacier = { bookingAhead: 'weeks', bookingMonths: bookingMonths(glacierHiking) };
+  it('the busy months are July to September', () => {
+    expect(glacier.bookingMonths).toEqual(['jul', 'aug', 'sep']);
+  });
+  it('"I don\'t want to book" lowers Glacier in July but not in December', () => {
+    const at = (month: number) => interestMatchFor({ chips, questions: [booking], ticked: [], answers: { q4: [0] }, facts: glacier, defs, month });
+    expect(at(6).reasons[0]?.message).toBe('Needs booking ahead');
+    expect(at(6).factor).toBeLessThan(1);
+    expect(at(11).factor).toBe(1);
+    expect(at(11).reasons).toEqual([]);
+  });
+  it('a place with nothing to book is never marked down', () => {
+    const m = interestMatchFor({ chips, questions: [booking], ticked: [], answers: { q4: [0] }, facts: { bookingAhead: 'none', bookingMonths: [] }, defs, month: 6 });
+    expect(m.factor).toBe(1);
   });
 });

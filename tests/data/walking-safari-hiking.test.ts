@@ -13,7 +13,7 @@ describe('walking safaris are not hiking (S13)', () => {
     expect(walkingSafariHits([luangwa([2.1, 2.1, 2.33, 3.3, 4.8, 5.77, 6, 6, 6, 5.61, 4.05, 2.49])])).toEqual([]);
   });
   it('a place not yet judged that talks about walking safaris and scores high is flagged for a decision', () => {
-    const r = { id: 'p9999', label: 'Somewhere', monthly: [8], texts: ['The walking safari season opens.'] };
+    const r = { id: 'not-yet-judged', label: 'Somewhere', monthly: [8], texts: ['The walking safari season opens.'] };
     expect(walkingSafariHits([r])[0].why).toMatch(/judge it/);
   });
   it('real trekking places keep their scores: Northern Tanzania (Kilimanjaro) at 9.4', () => {

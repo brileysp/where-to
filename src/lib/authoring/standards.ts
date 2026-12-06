@@ -75,6 +75,15 @@ export const STANDARDS: Standard[] = [
     checks: [{ file: 'src/lib/authoring/walking-safari.ts', symbol: 'walkingSafariHits' }, { file: 'scripts/check-walking-safari-hiking.ts' }, { file: 'tests/data/walking-safari-hiking.test.ts' }],
     judgement: 'For a new place whose Hiking texts mention walking safaris, say whether it has real trekking too and put it on one of the two lists.', memory: 'feedback_walking_safari_not_hiking' },
 
+  { id: 'S14', title: 'A booking-ahead warning counts only in the months booking matters: the busy months of the interest', level: 'cell',
+    words: '"do your rec" (5 Dec 2026), on Glacier showing "Needs booking ahead" in December. Busy months are the months whose Hiking score is at least 70% of the best month, stored per place as Months booking matters.',
+    checks: [{ file: 'src/lib/onboarding/booking-months.ts', symbol: 'bookingMonths' }, { file: 'scripts/apply-booking-months-dec05.ts' }, { file: 'tests/scoring/interestMatch.test.ts' }],
+    judgement: 'For a place whose permits sell out outside its busy months, say so and set its months by hand.', memory: 'feedback_booking_and_station_highs' },
+  { id: 'S15', title: 'The weather band reads afternoon highs from where most visitors are, not a station far below or outside the place', level: 'cell',
+    words: '"do your rec" (5 Dec 2026). Petra & Wadi Rum used Aqaba (July 106 F against Wadi Musa\'s 86 F); Kruger & Sabi Sands used Mbombela, 3 to 9 F cooler than Skukuza, so January showed "Colder than you want" to someone who wanted Hot.',
+    checks: [{ file: 'src/lib/places/climate-highs.ts', symbol: 'bandHighs' }, { file: 'scripts/data/climate-highs-overrides.json' }, { file: 'tests/data/climate-highs.test.ts' }],
+    judgement: 'For a new place, name the station its highs come from and say whether most visitors stay near it.', memory: 'feedback_booking_and_station_highs' },
+
   // ---- Writing ----
   { id: 'W01', title: 'No filler about the year being even ("year-round", "all year", "every season")', level: 'cell',
     words: '(31 Oct 2026) Readers assume it; say only what is closed, seasonal or reduced.', ruleIds: ['filler'] },

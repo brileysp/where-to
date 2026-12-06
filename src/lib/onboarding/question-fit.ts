@@ -162,6 +162,8 @@ export function monthlySeries(text: unknown): number[] | null {
 
 /** The fit of a place for one answer: every check (weakest) or any check (best); null when none of them has data. */
 export function answerRuleFit(a: AnswerRule, defs: FactDef[], facts: Record<string, InterestFactValue>, month?: number | null): number | null {
+  // A rule that reads the trip month asks for nothing when no month is chosen, the same as the stored match table (matchTable.ts).
+  if ((month === null || month === undefined) && rulesUseMonth(a)) return null;
   const fits = a.checks.map((c) => checkFit(c, defs, facts, month)).filter((x): x is number => x !== null);
   if (!fits.length) return null;
   return (a.mode ?? 'all') === 'any' ? Math.max(...fits) : Math.min(...fits);

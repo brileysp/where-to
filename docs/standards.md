@@ -90,6 +90,26 @@ Judgement: For a new place whose Hiking texts mention walking safaris, say wheth
 
 Story and reasons: memory note `feedback_walking_safari_not_hiking`.
 
+### S14. A booking-ahead warning counts only in the months booking matters: the busy months of the interest
+
+Owner: "do your rec" (5 Dec 2026), on Glacier showing "Needs booking ahead" in December. Busy months are the months whose Hiking score is at least 70% of the best month, stored per place as Months booking matters.
+
+Enforced by checks: `src/lib/onboarding/booking-months.ts::bookingMonths`, `scripts/apply-booking-months-dec05.ts`, `tests/scoring/interestMatch.test.ts`.
+
+Judgement: For a place whose permits sell out outside its busy months, say so and set its months by hand.
+
+Story and reasons: memory note `feedback_booking_and_station_highs`.
+
+### S15. The weather band reads afternoon highs from where most visitors are, not a station far below or outside the place
+
+Owner: "do your rec" (5 Dec 2026). Petra & Wadi Rum used Aqaba (July 106 F against Wadi Musa's 86 F); Kruger & Sabi Sands used Mbombela, 3 to 9 F cooler than Skukuza, so January showed "Colder than you want" to someone who wanted Hot.
+
+Enforced by checks: `src/lib/places/climate-highs.ts::bandHighs`, `scripts/data/climate-highs-overrides.json`, `tests/data/climate-highs.test.ts`.
+
+Judgement: For a new place, name the station its highs come from and say whether most visitors stay near it.
+
+Story and reasons: memory note `feedback_booking_and_station_highs`.
+
 ### W01. No filler about the year being even ("year-round", "all year", "every season")
 
 Owner: (31 Oct 2026) Readers assume it; say only what is closed, seasonal or reduced.
