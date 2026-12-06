@@ -52,6 +52,19 @@ export function defaultTripName(first: string | null | undefined, month: number 
   return `${who} ${MONTH_FULL[month]}${year != null ? ` ${year}` : ''} trip`;
 }
 
+/**
+ * An automatic name no other trip already has: "My trip", then "My trip 2", "My trip 3" (bug found 4 Dec 2026: two trips without a month were
+ * both "My trip" in the trip menu and could not be told apart). Names set by hand are left alone.
+ */
+export function uniqueTripName(name: string, others: readonly string[]): string {
+  const taken = new Set(others.map((n) => n.trim().toLowerCase()));
+  if (!taken.has(name.trim().toLowerCase())) return name;
+  for (let i = 2; ; i++) {
+    const candidate = `${name} ${i}`;
+    if (!taken.has(candidate.toLowerCase())) return candidate;
+  }
+}
+
 export const MAX_TRIPS = 20;
 export const MAX_TRIP_NAME = 60;
 
@@ -176,10 +189,20 @@ export function parseTrip(raw: unknown): Trip | null {
   };
 }
 
+/**
+ * With no month picked the list is ranked for the current month (lib/onboarding/shortlist.ts rankingMonth), so every label says which month it
+ * used (owner, 5 Dec 2026: "just needs to be transparent about what month it has picked"). It used to say "Any month" while ranking for this month.
+ */
+export const unpickedMonthName = (now: Date = new Date()): string => MONTH_FULL[now.getMonth()];
+/** "Ranked for December": the list heading and the When chip. */
+export const rankedForLabel = (now: Date = new Date()): string => `Ranked for ${unpickedMonthName(now)}`;
+/** "No month picked · ranked for December": the line under the trip name and the trip settings' When row. */
+export const noMonthLabel = (now: Date = new Date()): string => `No month picked · ranked for ${unpickedMonthName(now)}`;
+
 /** A line for the trips list: "Sep 2027 · 1 week · Europe, Africa". */
-export function tripSummary(t: Pick<Trip, 'month' | 'year' | 'length' | 'continents'>, lengthLabel: (l: TripLength) => string, regionLabel: (k: RegionKey) => string): string {
+export function tripSummary(t: Pick<Trip, 'month' | 'year' | 'length' | 'continents'>, lengthLabel: (l: TripLength) => string, regionLabel: (k: RegionKey) => string, now: Date = new Date()): string {
   const parts: string[] = [];
-  if (t.month != null) parts.push(`${MONTH_FULL[t.month].slice(0, 3)}${t.year != null ? ` ${t.year}` : ''}`);
+  parts.push(t.month != null ? `${MONTH_FULL[t.month].slice(0, 3)}${t.year != null ? ` ${t.year}` : ''}` : noMonthLabel(now));
   if (t.length) parts.push(lengthLabel(t.length).toLowerCase());
   if (!allRegions(t.continents)) parts.push(REGION_KEYS.filter((k) => t.continents.includes(k)).map(regionLabel).join(', '));
   return parts.join(' · ') || 'Any time, anywhere';

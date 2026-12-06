@@ -128,6 +128,12 @@ export function barPoints(i: BarInput): number {
   return first + chipPts + Math.min(BAR_CAPS.interests, i.added.length) + Math.min(BAR_CAPS.marks, i.marks) + Math.min(BAR_CAPS.newChips, i.newChipped.length) + Math.min(BAR_CAPS.newQuestions, newAnswered);
 }
 
+/**
+ * The one Travel DNA number every screen shows (bug found 4 Dec 2026: the bar over the list said 50% while the Travel DNA page, which used the
+ * older swipe-card measure, said 0%). The list's bar is the source; before any list has been shown it is where that bar starts.
+ */
+export const shownDnaPercent = (listPercent: number | null | undefined, start: number): number => Math.round(listPercent ?? start);
+
 /** 0 to 100, whole numbers. */
 export const dnaPercent = (i: BarInput): number => Math.round((barPoints(i) / barTotal(i)) * 100);
 

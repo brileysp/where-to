@@ -3,7 +3,7 @@ import { dnaRows, keepOn, rowHasChoices, type RowContext } from '@/lib/onboardin
 import { LEVEL_ORDER, setLevel } from '@/lib/onboarding/levels';
 import { allBands, toggleBandChoice } from '@/lib/onboarding/care';
 
-const base: RowContext = { dnaMode: false, bands: allBands(), care: {}, who: [], home: null, vibes: [], answerCount: 0, month: null, week: 0, maxHours: 0 };
+const base: RowContext = { dnaMode: false, bands: allBands(), care: {}, who: [], home: null, homeCountry: null, homeSub: null, vibes: [], answerCount: 0, month: null, week: 0, length: null, continents: [], maxHours: 0 };
 
 describe('Travel DNA page rows', () => {
   it('lists the four bands, every "what else matters" item, who and the home airport; weather stays with the trip unless it is the Travel DNA path', () => {
@@ -103,5 +103,13 @@ describe('the tags on the saved screen', () => {
     expect(dnaTags({ ...ctx, bands: allBands(), care: {}, vibes: [], interestOrder: [], levels: {}, subs: {} })).toEqual(['Open to anything so far']);
     const many = Array.from({ length: 9 }, (_, i) => `k${i}`);
     expect(dnaTags({ ...ctx, bands: allBands(), care: {}, vibes: [], interestOrder: many, levels: {}, interestName: () => ({ icon: '•', label: 'x' }) }).slice(-1)).toEqual(['+2 more interests']);
+  });
+});
+
+describe('Where you live reads the country and state too (5 Dec 2026)', () => {
+  it('a home set as Colorado, US is not "Not set"', () => {
+    const r = dnaRows({ ...base, homeCountry: 'US', homeSub: 'CO' }).find((x) => x.key === 'origin')!;
+    expect(r.summary).not.toBe('Not set');
+    expect(r.summary).toMatch(/Colorado|Denver/);
   });
 });

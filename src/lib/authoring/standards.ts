@@ -70,6 +70,20 @@ export const STANDARDS: Standard[] = [
     checks: [{ file: 'scripts/check-ski-months.ts', symbol: 'SUMMER_GLACIER' }, { file: 'tests/data/ski-months.test.ts' }],
     judgement: 'For any month set to 0, name the kinds of the interest and say why none can be done that month.', memory: 'feedback_zero_means_no_kind' },
 
+  { id: 'S13', title: 'Walking safaris are not hiking: a place whose walking is guided game walks scores Hiking 6.6 or less', level: 'cell',
+    words: '"yes, rescore south luangwa" (5 Dec 2026). South Luangwa scored Hiking 8 from June to September for its walking safaris and came 8th when sorting by Hiking for July; now 6, in line with Kruger & Sabi Sands (5.8) and Victoria Falls & Hwange (6.6).',
+    checks: [{ file: 'src/lib/authoring/walking-safari.ts', symbol: 'walkingSafariHits' }, { file: 'scripts/check-walking-safari-hiking.ts' }, { file: 'tests/data/walking-safari-hiking.test.ts' }],
+    judgement: 'For a new place whose Hiking texts mention walking safaris, say whether it has real trekking too and put it on one of the two lists.', memory: 'feedback_walking_safari_not_hiking' },
+
+  { id: 'S14', title: 'A booking-ahead warning counts only in the months booking matters: the busy months of the interest', level: 'cell',
+    words: '"do your rec" (5 Dec 2026), on Glacier showing "Needs booking ahead" in December. Busy months are the months whose Hiking score is at least 70% of the best month, stored per place as Months booking matters.',
+    checks: [{ file: 'src/lib/onboarding/booking-months.ts', symbol: 'bookingMonths' }, { file: 'scripts/apply-booking-months-dec05.ts' }, { file: 'tests/scoring/interestMatch.test.ts' }],
+    judgement: 'For a place whose permits sell out outside its busy months, say so and set its months by hand.', memory: 'feedback_booking_and_station_highs' },
+  { id: 'S15', title: 'The weather band reads afternoon highs from where most visitors are, not a station far below or outside the place', level: 'cell',
+    words: '"do your rec" (5 Dec 2026). Petra & Wadi Rum used Aqaba (July 106 F against Wadi Musa\'s 86 F); Kruger & Sabi Sands used Mbombela, 3 to 9 F cooler than Skukuza, so January showed "Colder than you want" to someone who wanted Hot.',
+    checks: [{ file: 'src/lib/places/climate-highs.ts', symbol: 'bandHighs' }, { file: 'scripts/data/climate-highs-overrides.json' }, { file: 'tests/data/climate-highs.test.ts' }],
+    judgement: 'For a new place, name the station its highs come from and say whether most visitors stay near it.', memory: 'feedback_booking_and_station_highs' },
+
   // ---- Writing ----
   { id: 'W01', title: 'No filler about the year being even ("year-round", "all year", "every season")', level: 'cell',
     words: '(31 Oct 2026) Readers assume it; say only what is closed, seasonal or reduced.', ruleIds: ['filler'] },
@@ -208,6 +222,15 @@ export const STANDARDS: Standard[] = [
     words: '(10 Nov 2026) Algarve is not first a "seabird coast".', judgement: 'Use places.settingTags (first = primary).', memory: 'feedback_place_grouping_setting_tags' },
   { id: 'P07', title: 'Before proposing future places, check the old wishlist and every other list; duplicates share one name and an "Also on" note', level: 'process',
     words: '(9 Oct 2026)', judgement: 'Say which lists I checked before proposing places.', memory: 'feedback_future_places_cross_lists' },
+  { id: 'P11', title: 'An interest bar shows only the chips a place matches; a miss shows only when none of the ticked chips match', level: 'page',
+    words: '"When the subinterest chips partially match, just show the matches in the outside card, do not show the ones that don\'t match. Nobody expects one place to be beaches AND desert AND forest AND city. Only show a "miss" if none of the selected chips match." (4 Dec 2026, Uganda: Scenic Landscapes showed ✓ Mountains ✗ Deserts ✗ Coasts.)',
+    checks: [{ file: 'src/components/results/ForYouTab.tsx', symbol: 'barLine' }, { file: 'tests/scoring/score-explanations.test.ts', symbol: 'Uganda' }], memory: 'feedback_chip_marks_matches_only' },
+  { id: 'P12', title: 'Each photo pick makes its own main interest a Top interest; "Total quiet" adds no interests and keeps Secluded and Easygoing places', level: 'page',
+    words: '"yes, let\'s go with your recs" (5 Dec 2026), on photo picks: Toes in the sand → Beaches & Swimming, Long lunches → Street Food & Markets, A hotel → Luxury Hotels, Trail dust → Hiking & Trekking, Old streets → History & Archaeology, Rooftops → Nightlife, Wild animals → Wildlife Viewing; Total quiet → none, acting only through Crowds & prices and Social Vibe; "Secluded + Easygoing" (5 Dec 2026): Total quiet keeps Secluded & Quiet and Easygoing & Low-Key, not Secluded only. Before, all photo interests were Like and a February beach list had Tuscany 5th.',
+    checks: [{ file: 'tests/onboarding/vibe-interests.test.ts', symbol: 'photo picks give Top interests' }, { file: 'src/lib/onboarding/vibes.ts', symbol: 'top' }], memory: 'feedback_photo_picks_top' },
+  { id: 'P13', title: 'With no month picked, every label names the month the list is ranked for; never "Any month"', level: 'page',
+    words: '"we can\'t really rank across the whole year, so yes, let\'s just label it honestly ... just needs to be transparent about what month it has picked." (5 Dec 2026)',
+    checks: [{ file: 'src/lib/onboarding/trips.ts', symbol: 'rankedForLabel' }, { file: 'tests/onboarding/trips.test.ts', symbol: 'no month picked' }], memory: 'feedback_photo_picks_top' },
 
   // ---- How we work ----
   { id: 'H01', title: 'Every Gemini call caps hidden thinking', level: 'process',

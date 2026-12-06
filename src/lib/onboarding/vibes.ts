@@ -14,6 +14,11 @@ export interface Vibe {
   signals: Record<string, number>;
   /** The interests this photo points to, most likely first. They decide which questions the shortlist asks (see vibe-interests.ts). */
   interests: string[];
+  /**
+   * The interest this photo makes a Top interest (owner, 5 Dec 2026). Before, every photo interest came in at Like, so all counted the same and a
+   * February beach list had Tuscany 5th on its hotels, scenery and food (beaches 1.2, sunbathing 0). Its other interests stay at Like.
+   */
+  top?: string;
   /** Steps this photo moves the Crowds & prices setting toward off peak (positive) when it is still at its starting point. */
   peakNudge?: number;
   /** Social Vibe bands this photo keeps, when the traveler has not narrowed that setting themselves (owner, 2 Dec 2026: "Total quiet"). */
@@ -21,14 +26,16 @@ export interface Vibe {
 }
 
 export const VIBES: Vibe[] = [
-  { key: 'beach', label: 'Toes in the sand', emoji: '🏖️', gradient: 'linear-gradient(135deg,#1c7c8a,#e9a95b)', signals: { beach: 1.5, relaxation: 0.5 }, interests: ['beachesSwimming', 'sunbathing'] },
-  { key: 'food', label: 'Long lunches and market crawls', emoji: '🍜', gradient: 'linear-gradient(135deg,#a8452c,#e0a24a)', signals: { food: 1.5, streetFood: 0.5 }, interests: ['streetFood', 'fineDining', 'wineSpirits'] },
-  { key: 'hotel', label: 'A hotel you never want to leave', emoji: '🛎️', gradient: 'linear-gradient(135deg,#3b3f6e,#b58fc4)', signals: { luxury: 1.5, relaxation: 0.5 }, interests: ['luxuryHotels', 'spaWellness', 'allInclusive'] },
-  { key: 'trail', label: 'Trail dust and big views', emoji: '🏔️', gradient: 'linear-gradient(135deg,#2f5d44,#8aa6b8)', signals: { hiking: 1.5, remoteWilderness: 1, physicalChallenge: 0.5 }, interests: ['hiking', 'scenicLandscapes', 'campingBackcountry'] },
-  { key: 'old', label: 'Old streets and big museums', emoji: '🏛️', gradient: 'linear-gradient(135deg,#6b4a2f,#c9a77a)', signals: { culture: 1.5, museums: 0.5, architecture: 0.5 }, interests: ['historyArchaeology', 'museumsArt', 'architecture'] },
-  { key: 'night', label: 'Rooftops and late nights', emoji: '🍸', gradient: 'linear-gradient(135deg,#271a4d,#c0407a)', signals: { nightlife: 1.5 }, interests: ['nightlife', 'festivals'] },
-  { key: 'wild', label: 'Wild animals up close', emoji: '🐆', gradient: 'linear-gradient(135deg,#3d5a24,#c9a23a)', signals: { wildlife: 1.5, remoteWilderness: 0.5 }, interests: ['wildlifeViewing'] }, // Safari folded into Wildlife (2 Dec 2026)
-  { key: 'quiet', label: 'Total quiet', emoji: '🌿', gradient: 'linear-gradient(135deg,#1f4a4a,#7fb59a)', signals: { relaxation: 1, remoteWilderness: 0.5 }, interests: ['scenicLandscapes', 'hotSprings', 'spaWellness'], peakNudge: 1, vibeBands: ['secluded'] },
+  { key: 'beach', label: 'Toes in the sand', emoji: '🏖️', gradient: 'linear-gradient(135deg,#1c7c8a,#e9a95b)', signals: { beach: 1.5, relaxation: 0.5 }, interests: ['beachesSwimming', 'sunbathing'], top: 'beachesSwimming' },
+  { key: 'food', label: 'Long lunches and market crawls', emoji: '🍜', gradient: 'linear-gradient(135deg,#a8452c,#e0a24a)', signals: { food: 1.5, streetFood: 0.5 }, interests: ['streetFood', 'fineDining', 'wineSpirits'], top: 'streetFood' },
+  { key: 'hotel', label: 'A hotel you never want to leave', emoji: '🛎️', gradient: 'linear-gradient(135deg,#3b3f6e,#b58fc4)', signals: { luxury: 1.5, relaxation: 0.5 }, interests: ['luxuryHotels', 'spaWellness', 'allInclusive'], top: 'luxuryHotels' },
+  { key: 'trail', label: 'Trail dust and big views', emoji: '🏔️', gradient: 'linear-gradient(135deg,#2f5d44,#8aa6b8)', signals: { hiking: 1.5, remoteWilderness: 1, physicalChallenge: 0.5 }, interests: ['hiking', 'scenicLandscapes', 'campingBackcountry'], top: 'hiking' },
+  { key: 'old', label: 'Old streets and big museums', emoji: '🏛️', gradient: 'linear-gradient(135deg,#6b4a2f,#c9a77a)', signals: { culture: 1.5, museums: 0.5, architecture: 0.5 }, interests: ['historyArchaeology', 'museumsArt', 'architecture'], top: 'historyArchaeology' },
+  { key: 'night', label: 'Rooftops and late nights', emoji: '🍸', gradient: 'linear-gradient(135deg,#271a4d,#c0407a)', signals: { nightlife: 1.5 }, interests: ['nightlife', 'festivals'], top: 'nightlife' },
+  { key: 'wild', label: 'Wild animals up close', emoji: '🐆', gradient: 'linear-gradient(135deg,#3d5a24,#c9a23a)', signals: { wildlife: 1.5, remoteWilderness: 0.5 }, interests: ['wildlifeViewing'], top: 'wildlifeViewing' }, // Safari folded into Wildlife (2 Dec 2026)
+  // "Total quiet" is a feeling, not an activity (owner, 5 Dec 2026): no interests, so it acts only through Crowds & prices and Social Vibe. Its
+  // Scenic Landscapes interest had lifted Tuscany, Provence and Atacama into a February beach list.
+  { key: 'quiet', label: 'Total quiet', emoji: '🌿', gradient: 'linear-gradient(135deg,#1f4a4a,#7fb59a)', signals: { relaxation: 1, remoteWilderness: 0.5 }, interests: [], peakNudge: 1, vibeBands: ['secluded', 'easygoing'] },
 ];
 
 const VIBE_STRENGTH = 2;
@@ -55,9 +62,9 @@ export function applyVibe(profile: PreferenceProfile, vibe: Vibe): PreferencePro
 }
 
 /**
- * The Social Vibe bands after the photo picks (owner, 2 Dec 2026): "Total quiet" keeps only "Secluded & Quiet" (two bands let Budapest through,
- * tagged easygoing and lively), so busy cities drop the way they
- * do when someone leaves out the lively bands in the Basics. Only a setting still fully open changes; dropping the photo opens it again.
+ * The Social Vibe bands after the photo picks: "Total quiet" keeps "Secluded & Quiet" and "Easygoing & Low-Key" (owner, 5 Dec 2026), so busy
+ * places drop the way they do when someone leaves out the lively bands in the Basics. On 2 Dec it kept Secluded only, to keep Budapest out while
+ * every photo interest was Like; once photo picks gave Top interests that rule halved Barbados, Maui and the Bahamas on a February beach trip. Only a setting still fully open changes; dropping the photo opens it again.
  * `all` is every band of the setting; `narrowed` is whether a photo narrowed it last time.
  */
 export function vibeBandsAfterVibes(current: string[], all: readonly string[], vibes: readonly string[], narrowed: boolean): { bands: string[]; narrowed: boolean } {

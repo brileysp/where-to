@@ -21,6 +21,9 @@ const atMost = (value: number, column: string): AnswerRule => all({ type: 'atMos
 /** The same checks as a bare FitCheck, for rules that combine them with all() or any(). */
 const kHas = (column: string, ...options: string[]): FitCheck => ({ type: 'has', column, options });
 const kAtLeast = (value: number, ...columns: string[]): FitCheck => ({ type: 'atLeast', columns, value });
+const kWithin = (column: string, order: string[], allowed: string): FitCheck => ({ type: 'within', column, order, allowed });
+/** Fits when the traveler's month is not on the list in `column`; no month chosen asks for nothing. */
+const kOffMonth = (column: string): FitCheck => ({ type: 'month', column, on: false });
 
 const ALTITUDE = ['low', 'moderate', 'high', 'veryHigh'];
 const BOOKING = ['none', 'weeks', 'months'];
@@ -57,7 +60,9 @@ export const QUESTION_FIT_RULES: Record<string, QuestionFitRule> = {
   // ---- Hiking ----
   'hiking.q2': R(all({ type: 'count', column: 'crowdIndicators', atMost: 1 }), all({ type: 'count', column: 'crowdIndicators', atMost: 3 }), null, null),
   'hiking.q3': R(within('altitude', ALTITUDE, 'low'), within('altitude', ALTITUDE, 'moderate'), within('altitude', ALTITUDE, 'high'), null),
-  'hiking.q4': R(within('bookingAhead', BOOKING, 'none'), within('bookingAhead', BOOKING, 'weeks'), null),
+  // Booking counts only in the months it matters (owner, 5 Dec 2026: Glacier said "Needs booking ahead" in December). Like every rule that
+  // reads the month, no month chosen asks for nothing (the list always ranks for a month: the one picked, else the current one).
+  'hiking.q4': R(any(kOffMonth('bookingMonths'), kWithin('bookingAhead', BOOKING, 'none')), any(kOffMonth('bookingMonths'), kWithin('bookingAhead', BOOKING, 'weeks')), null),
 
   // ---- Birding ----
   'birding.q2': R(within('guide', GUIDE, 'Helpful'), within('guide', GUIDE, 'Recommended'), null),

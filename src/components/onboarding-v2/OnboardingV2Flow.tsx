@@ -2,25 +2,22 @@
 
 import { useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { saveUserPreferences } from '@/app/actions';
-import { allBandsSelected } from '@/lib/scoring/constants';
 import { saveTravelProfile } from '@/app/onboarding-v2/actions';
 import { fromTravelProfile, toTravelProfile, type FlowChoices, type InterestAnswers, type TravelProfile } from '@/lib/onboarding/profile';
 import { chooseNextCard } from '@/lib/dna/selection';
 import type { DnaCard, SwipeType } from '@/lib/dna/types';
 import { dnaStateFor, type Answer, type ProfileInput } from '@/lib/onboarding/bridge';
-import { rankingMonth } from '@/lib/onboarding/shortlist';
-import { startingInterests } from '@/lib/onboarding/vibe-interests';
+import { startingInterests, topsFromVibes } from '@/lib/onboarding/vibe-interests';
 import { DEFAULT_PEAK } from '@/lib/onboarding/peak';
 import type { FlowData } from './FlowData';
 import './onboarding-v2.css';
-import { backTarget, buildPath, chapterMarks, chooseDoor, emptyDoors, nextScreen, type DoorKey, type Doors, type FlowMode, type ScreenId } from '@/lib/onboarding/path';
+import { afterSkippedInterests, backTarget, buildPath, chapterMarks, chooseDoor, emptyDoors, nextScreen, type DoorKey, type Doors, type FlowMode, type ScreenId } from '@/lib/onboarding/path';
 import { getOnboardingSettings } from '@/lib/onboarding/settings';
 import { pickerGroups, setInterestEmojiOverrides } from '@/lib/onboarding/interests';
 import { orderedByLevel, setLevel, togglePick, toggleSpecific, toggleTop, type Levels } from '@/lib/onboarding/levels';
 import { dnaRows, dnaTags } from '@/lib/onboarding/dna-rows';
 import { interestByKey } from '@/lib/onboarding/interests';
-import { computeDisplayCalibrationPercent } from '@/lib/dna/calibration-feedback';
+import { shownDnaPercent } from '@/lib/onboarding/live-questions';
 import { allBands, clearCare, setCareFirm, toggleBandChoice, toggleBandPill, toggleCareOption, toggleInList, resetBand, type Bands, type CareItem, type CareState } from '@/lib/onboarding/care';
 import { useUnits } from '@/components/UnitsProvider';
 import { loadMatchFits } from '@/app/onboarding-v2/actions';
@@ -158,7 +155,8 @@ export function OnboardingV2Flow({ data, entry }: { data: FlowData; entry: FlowE
   const trips = useTrips({
     initial: entry.trips,
     first: entry.name,
-    enabled: screen === 'results',
+    // ?fresh=1 is a preview of the first-time flow: it starts with no trips, so saving would add a new trip on every visit (bug found 4 Dec 2026).
+    enabled: screen === 'results' && !entry.fresh,
     work: tripWork,
     defaults,
     apply: (t, eff) => {
@@ -181,9 +179,13 @@ export function OnboardingV2Flow({ data, entry }: { data: FlowData; entry: FlowE
    * the photos are left and again on the way to the results, until the traveler changes interests themselves.
    */
   const [autoLevels, setAutoLevels] = useState(false);
+  // The bar over the list reports its Travel DNA percent here, so the Travel DNA page shows the same number (shownDnaPercent).
+  const [listMeter, setListMeter] = useState<number | null>(null);
   function startingLevels(): Levels {
     const ok = (k: string) => (interestByKey(k)?.tier ?? 'specialist') !== 'specialist' && (data.setups[k]?.questions.length ?? 0) > 0;
-    return Object.fromEntries(startingInterests(vibes, ok).map((k) => [k, 'like' as const]));
+    const chosen = startingInterests(vibes, ok);
+    const tops = topsFromVibes(vibes, chosen);
+    return Object.fromEntries(chosen.map((k) => [k, tops.includes(k) ? ('top' as const) : ('like' as const)]));
   }
   // The globe moment between the preferences and the first list: on only while arriving at the list from another screen.
   const [mapping, setMapping] = useState(false);
@@ -434,13 +436,6 @@ export function OnboardingV2Flow({ data, entry }: { data: FlowData; entry: FlowE
     onPickAirport: setHome,
     onClearAirport: () => setHome(null),
   };
-  async function onSeeAll(weights: Record<string, number>) {
-    // The full results page reads what is saved, so the whole profile goes first (it also records the Travel DNA the page shows), then the
-    // exact weights and month this shortlist was ranked with, so the list there opens the same way.
-    if (!(await persist())) return;
-    await saveUserPreferences({ personaId: null, weights, bands: { ...allBandsSelected(), ...bands }, month: rankingMonth(month), monthChosen: true, showAllSliders: true });
-    router.push('/');
-  }
   function openGroup(g: string, scrollTop?: boolean) {
     setGroup(g);
     setSeen((s) => ({ ...s, [g]: true }));
@@ -454,8 +449,10 @@ export function OnboardingV2Flow({ data, entry }: { data: FlowData; entry: FlowE
   }
 
   /** The Travel DNA page as an element: the full screen, or the sheet over the results. */
+  const dnaMeter = shownDnaPercent(listMeter, DNA_START_PERCENT);
   const renderDna = (h: { onSave: () => void; onSecondary: () => void; onBack: () => void }) => (
       <DnaPage
+        meter={dnaMeter}
         data={data}
         dnaMode={mode === 'dna'}
         input={input}
@@ -465,6 +462,8 @@ export function OnboardingV2Flow({ data, entry }: { data: FlowData; entry: FlowE
         care={care}
         who={who}
         home={home}
+        homeCountry={rowCtx.homeCountry}
+        homeSub={homeSub}
         vibes={vibes}
         month={month}
         week={week}
@@ -597,12 +596,14 @@ export function OnboardingV2Flow({ data, entry }: { data: FlowData; entry: FlowE
   const showMapping = screen === 'results' && mapping;
 
   const hasBack = backTarget(mode, doors, screen).kind !== 'none';
+  const inFlow = !moment && screen !== 'results' && screen !== 'dnasum' && screen !== 'welcome';
 
   return (
     <div className="ob2">
       <div className="ob2-phone">
-        {!moment && screen !== 'results' && screen !== 'dnasum' && screen !== 'welcome' && <TopBar onBack={hasBack ? onBack : undefined} chapters={chapterMarks(mode, doors, screen)} />}
-        {mode === 'dna' && <div className="ob2-mb">Building your Travel DNA · no trip needed · about a minute</div>}
+        {inFlow && <TopBar onBack={hasBack ? onBack : undefined} chapters={chapterMarks(mode, doors, screen)} />}
+        {/* Only while the questions are on screen (owner, 5 Dec 2026: it stayed at the top of the places list). */}
+        {inFlow && mode === 'dna' && <div className="ob2-mb">Building your Travel DNA · no trip needed · about a minute</div>}
         {moment ? (
           <GlobeMoment
             key={`${moment.from}-${moment.to}`}
@@ -629,7 +630,7 @@ export function OnboardingV2Flow({ data, entry }: { data: FlowData; entry: FlowE
             onGroup={openGroup}
             onSkip={() => {
               setLevels({});
-              go('essentials');
+              go(afterSkippedInterests(mode, doors));
             }}
             onContinue={onContinue}
           />
@@ -694,6 +695,7 @@ export function OnboardingV2Flow({ data, entry }: { data: FlowData; entry: FlowE
             qa={qa}
             onAnswer={(interest, qkey, picks) => setQa((a) => ({ ...a, [interest]: { ...(a[interest] ?? {}), [qkey]: picks } }))}
             onTick={(interest, chip) => setSubs((x) => toggleSpecific(x, interest, chip))}
+            onMeter={setListMeter}
             onAddInterest={(k) => { setAutoLevels(false); setLevels((l) => (l[k] ? l : { ...l, [k]: 'like' })); }}
             onRemoveInterest={(k) => { setAutoLevels(false); setLevels((l) => { const n = { ...l }; delete n[k]; return n; }); }}
             onSharpenAnswer={(card, type) => setSharpen((a) => [...a, { card, type }])}
@@ -712,7 +714,6 @@ export function OnboardingV2Flow({ data, entry }: { data: FlowData; entry: FlowE
             onContinents={setContinents}
             onMaxHours={setMaxHours}
             onNeedHome={() => setToast('Choose where you live first')}
-            onSeeAll={onSeeAll}
             onSave={openDnaSheet}
             onDna={openDnaSheet}
             onCloseDna={() => setDnaSheet(false)}
@@ -724,7 +725,7 @@ export function OnboardingV2Flow({ data, entry }: { data: FlowData; entry: FlowE
         ) : screen === 'saved' ? (
           <SavedScreen
             tags={dnaTags({ bands, care, vibes, levels, subs, chips, interestOrder: orderedByLevel(levels), interestName: (k) => interestByKey(k) ?? { icon: '•', label: k } })}
-            calibration={Math.round(computeDisplayCalibrationPercent(dnaStateFor(input, data.dimensions), data.cards))}
+            calibration={dnaMeter}
             rows={dnaRows(rowCtx)}
             keep={keep}
             onPreview={entry.fresh ? seeAsReturning : undefined}

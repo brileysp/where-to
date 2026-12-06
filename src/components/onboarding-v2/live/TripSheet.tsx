@@ -18,7 +18,7 @@ import { ALL_PLACE_TYPES, allPlaceTypes, placeTypesText } from '@/lib/onboarding
 import { TripName } from './TripsSheet';
 import { PeakScale } from './PeakScale';
 import { DEFAULT_PEAK, PEAK_NAMES, PEAK_TITLE } from '@/lib/onboarding/peak';
-import { nextYearFor, type Trip } from '@/lib/onboarding/trips';
+import { nextYearFor, noMonthLabel, rankedForLabel, type Trip } from '@/lib/onboarding/trips';
 import { LengthPicker } from './LengthPicker';
 import type { TripsApi } from './useTrips';
 
@@ -71,8 +71,8 @@ export function tripSetCount(v: TripValues): number {
   );
 }
 
-/** The month as the list heading shows it: "Mar", or "Any month". */
-export const monthShort = (month: number | null): string => (month == null ? 'Any month' : MONTHS[month]);
+/** The month as the list heading shows it: "Mar", or "Ranked for December" when none is picked (owner, 5 Dec 2026). */
+export const monthShort = (month: number | null): string => (month == null ? rankedForLabel() : MONTHS[month]);
 
 export function bandText(bands: Bands, dim: string, any: string): string {
   const d = BAND_DIMENSIONS.find((x) => x.key === dim);
@@ -172,7 +172,7 @@ export function TripSheet({ v, h, placeCount, adjust, names, inScope, api, defau
     {
       id: 'when',
       label: 'When',
-      value: v.month == null ? 'Any month' : `${MONTH_NAMES[v.month]}${trip.year != null ? ` ${trip.year}` : ''}${v.week ? ` · week ${v.week}` : ''}`,
+      value: v.month == null ? noMonthLabel() : `${MONTH_NAMES[v.month]}${trip.year != null ? ` ${trip.year}` : ''}${v.week ? ` · week ${v.week}` : ''}`,
       set: false,
       body: (
         <>

@@ -41,7 +41,7 @@ import { BlurredPreview } from '../live/BlurredPreview';
 import { peakGain } from '@/lib/onboarding/peak';
 import { careMatch } from '@/lib/onboarding/care-match';
 import { TripSheet, monthShort, originOf, tripSetCount } from '../live/TripSheet';
-import { tripSummary } from '@/lib/onboarding/trips';
+import { rankedForLabel, tripSummary } from '@/lib/onboarding/trips';
 import { TRIP_LENGTHS, farForLabel } from '@/lib/onboarding/trip-length';
 import { REGION_LABELS } from '@/lib/onboarding/regions';
 import type { TripsApi } from '../live/useTrips';
@@ -92,6 +92,8 @@ export interface ShortlistProps {
   qa: InterestAnswers;
   onAnswer: (interest: string, questionKey: string, picks: number[]) => void;
   onTick: (interest: string, chip: string) => void;
+  /** The bar's Travel DNA percent, so the Travel DNA page shows the same number. */
+  onMeter?: (percent: number) => void;
   onAddInterest: (interest: string) => void;
   onRemoveInterest: (interest: string) => void;
   onSharpenAnswer: (card: DnaCard, type: SwipeType) => void;
@@ -115,7 +117,6 @@ export interface ShortlistProps {
   peak: number;
   onPeak: (step: number) => void;
   onNeedHome: () => void;
-  onSeeAll: (weights: Record<string, number>) => void;
   onSave: () => void;
   onDna: () => void;
   /** The Travel DNA page as a sheet over the results, or null when closed; and the way to close it. */
@@ -177,7 +178,9 @@ export function ShortlistScreen(p: ShortlistProps) {
     return () => clearTimeout(t);
   }, []);
   const listReady = fitsReady || waited;
-  const match = useMemo(() => liveMatch({ interests: interestKeys, setups: data.setups, fits, ticked: p.subs, qa: p.qa, month: p.month, settings: data.matchSettings }), [interestKeys, data.setups, fits, p.subs, p.qa, p.month, data.matchSettings]);
+  // Answers that read the month (booking ahead, hot springs weather) use the month the list is ranked for: the one picked, else the current one (P13).
+  const matchMonth = rankingMonth(p.month) - 1;
+  const match = useMemo(() => liveMatch({ interests: interestKeys, setups: data.setups, fits, ticked: p.subs, qa: p.qa, month: matchMonth, settings: data.matchSettings }), [interestKeys, data.setups, fits, p.subs, p.qa, matchMonth, data.matchSettings]);
   // The trip settings: where flights start from, what the trip length does to far places, and which continents are left out.
   const origin = useMemo(() => originOf(p.loc), [p.loc.airport, p.loc.country, p.loc.sub]); // eslint-disable-line react-hooks/exhaustive-deps
   const adjust = useMemo(
@@ -213,7 +216,7 @@ export function ShortlistScreen(p: ShortlistProps) {
   /** The places that would be kept (best first) if the traveler's answers were these. */
   const keptWith = useCallback(
     (nextQa: InterestAnswers) => {
-      const m = liveMatch({ interests: interestKeys, setups: data.setups, fits, ticked: p.subs, qa: nextQa, month: p.month, settings: data.matchSettings });
+      const m = liveMatch({ interests: interestKeys, setups: data.setups, fits, ticked: p.subs, qa: nextQa, month: matchMonth, settings: data.matchSettings });
       return applyFlightLimitFrom(rankPlaces(data.destinations, weights, p.month, p.bands, m.factors, placeFactors, seasonGain, shares, data.matchSettings.keepIfBandMissed).filter((r) => !isOut(r.d.id)), origin, p.maxHours, data.coords).kept;
     },
     [interestKeys, data.setups, data.destinations, data.matchSettings, data.coords, fits, p.subs, weights, p.month, p.bands, placeFactors, isOut, origin, p.maxHours, seasonGain, shares],
@@ -251,6 +254,7 @@ export function ShortlistScreen(p: ShortlistProps) {
     describeMove,
   });
   const liveOn = live.applies;
+  useEffect(() => { p.onMeter?.(live.percent); }, [live.percent]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // "Reshuffles ~2 of your top 5": how many of the top five positions an answer would change, averaged over its options. Kept per state.
   const impactCache = useRef<{ sig: string; map: Map<string, string> }>({ sig: '', map: new Map() });
@@ -418,7 +422,7 @@ export function ShortlistScreen(p: ShortlistProps) {
     }
   }
 
-  const whenLabel = p.month == null ? 'Any month' : MONTHS[p.month] + (p.week ? ` · week ${p.week}` : '');
+  const whenLabel = p.month == null ? rankedForLabel() : MONTHS[p.month] + (p.week ? ` · week ${p.week}` : '');
   const whoLabel = p.who.length ? p.who.map((k) => COMPANIONS.find((c) => c.key === k)?.label ?? k).join(' + ') : 'Who?';
   const bandLabel = (dim: string, any: string) => (isNarrowed(p.bands, dim) ? p.bands[dim].map((b) => BAND_DIMENSIONS.find((d) => d.key === dim)!.bands.find((x) => x.key === b)!.label).join(' / ') : any);
   const home = airportByCode(p.home);
@@ -597,17 +601,16 @@ export function ShortlistScreen(p: ShortlistProps) {
               <span>Answer {liveOn ? live.remaining : questionsToUnlock(p.sharpenAnswered)} more question{(liveOn ? live.remaining : questionsToUnlock(p.sharpenAnswered)) === 1 ? '' : 's'} to unlock</span>
             </span>
           </button>
-        ) : (
-          <button type="button" className="ob2-seeall" onClick={() => p.onSeeAll(weights)}>
+        ) : liveOn && live.listShown && visibleCount < shown.length ? (
+          // The old results page is retired (owner, 22 Nov 2026) and the home address sends travelers back here, so this button used to save the
+          // Travel DNA and return to this same list (bug found 4 Dec 2026). It now opens the rest of this list, and saves nothing.
+          <button type="button" className="ob2-seeall" onClick={() => setVisibleCount(shown.length)}>
             <span className="tx">
-              <b>See {limited.kept.length} places that fit your criteria</b>
-              <span>
-                the full results page
-              </span>
+              <b>See all {shown.length} places that fit your criteria</b>
             </span>
             <i aria-hidden="true">›</i>
           </button>
-        )}
+        ) : null}
         <HiddenPlaces items={hiddenItems} />
       </div>
       <div className="ob2-foot lq-foot">

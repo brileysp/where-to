@@ -80,6 +80,36 @@ Judgement: For any month set to 0, name the kinds of the interest and say why no
 
 Story and reasons: memory note `feedback_zero_means_no_kind`.
 
+### S13. Walking safaris are not hiking: a place whose walking is guided game walks scores Hiking 6.6 or less
+
+Owner: "yes, rescore south luangwa" (5 Dec 2026). South Luangwa scored Hiking 8 from June to September for its walking safaris and came 8th when sorting by Hiking for July; now 6, in line with Kruger & Sabi Sands (5.8) and Victoria Falls & Hwange (6.6).
+
+Enforced by checks: `src/lib/authoring/walking-safari.ts::walkingSafariHits`, `scripts/check-walking-safari-hiking.ts`, `tests/data/walking-safari-hiking.test.ts`.
+
+Judgement: For a new place whose Hiking texts mention walking safaris, say whether it has real trekking too and put it on one of the two lists.
+
+Story and reasons: memory note `feedback_walking_safari_not_hiking`.
+
+### S14. A booking-ahead warning counts only in the months booking matters: the busy months of the interest
+
+Owner: "do your rec" (5 Dec 2026), on Glacier showing "Needs booking ahead" in December. Busy months are the months whose Hiking score is at least 70% of the best month, stored per place as Months booking matters.
+
+Enforced by checks: `src/lib/onboarding/booking-months.ts::bookingMonths`, `scripts/apply-booking-months-dec05.ts`, `tests/scoring/interestMatch.test.ts`.
+
+Judgement: For a place whose permits sell out outside its busy months, say so and set its months by hand.
+
+Story and reasons: memory note `feedback_booking_and_station_highs`.
+
+### S15. The weather band reads afternoon highs from where most visitors are, not a station far below or outside the place
+
+Owner: "do your rec" (5 Dec 2026). Petra & Wadi Rum used Aqaba (July 106 F against Wadi Musa's 86 F); Kruger & Sabi Sands used Mbombela, 3 to 9 F cooler than Skukuza, so January showed "Colder than you want" to someone who wanted Hot.
+
+Enforced by checks: `src/lib/places/climate-highs.ts::bandHighs`, `scripts/data/climate-highs-overrides.json`, `tests/data/climate-highs.test.ts`.
+
+Judgement: For a new place, name the station its highs come from and say whether most visitors stay near it.
+
+Story and reasons: memory note `feedback_booking_and_station_highs`.
+
 ### W01. No filler about the year being even ("year-round", "all year", "every season")
 
 Owner: (31 Oct 2026) Readers assume it; say only what is closed, seasonal or reduced.
@@ -459,6 +489,30 @@ Owner: (10 Nov 2026) Algarve is not first a "seabird coast".
 Judgement: Use places.settingTags (first = primary).
 
 Story and reasons: memory note `feedback_place_grouping_setting_tags`.
+
+### P11. An interest bar shows only the chips a place matches; a miss shows only when none of the ticked chips match
+
+Owner: "When the subinterest chips partially match, just show the matches in the outside card, do not show the ones that don't match. Nobody expects one place to be beaches AND desert AND forest AND city. Only show a "miss" if none of the selected chips match." (4 Dec 2026, Uganda: Scenic Landscapes showed ✓ Mountains ✗ Deserts ✗ Coasts.)
+
+Enforced by checks: `src/components/results/ForYouTab.tsx::barLine`, `tests/scoring/score-explanations.test.ts::Uganda`.
+
+Story and reasons: memory note `feedback_chip_marks_matches_only`.
+
+### P12. Each photo pick makes its own main interest a Top interest; "Total quiet" adds no interests and keeps Secluded and Easygoing places
+
+Owner: "yes, let's go with your recs" (5 Dec 2026), on photo picks: Toes in the sand → Beaches & Swimming, Long lunches → Street Food & Markets, A hotel → Luxury Hotels, Trail dust → Hiking & Trekking, Old streets → History & Archaeology, Rooftops → Nightlife, Wild animals → Wildlife Viewing; Total quiet → none, acting only through Crowds & prices and Social Vibe; "Secluded + Easygoing" (5 Dec 2026): Total quiet keeps Secluded & Quiet and Easygoing & Low-Key, not Secluded only. Before, all photo interests were Like and a February beach list had Tuscany 5th.
+
+Enforced by checks: `tests/onboarding/vibe-interests.test.ts::photo picks give Top interests`, `src/lib/onboarding/vibes.ts::top`.
+
+Story and reasons: memory note `feedback_photo_picks_top`.
+
+### P13. With no month picked, every label names the month the list is ranked for; never "Any month"
+
+Owner: "we can't really rank across the whole year, so yes, let's just label it honestly ... just needs to be transparent about what month it has picked." (5 Dec 2026)
+
+Enforced by checks: `src/lib/onboarding/trips.ts::rankedForLabel`, `tests/onboarding/trips.test.ts::no month picked`.
+
+Story and reasons: memory note `feedback_photo_picks_top`.
 
 ## How we work
 

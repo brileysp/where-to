@@ -15,6 +15,13 @@ import type { Doors, FlowMode, ScreenId } from './path';
 export const RESUME_KEY = 'ob2-resume';
 /** Bumped whenever the shape changes, so an old snapshot is ignored rather than half-read. */
 export const RESUME_VERSION = 1;
+/**
+ * Runs before the page paints: when this tab has onboarding progress to pick up, the onboarding screen stays hidden until the flow has put it
+ * back, so a refresh never flashes the first screen. It shows again after 4 s whatever happens. Loaded from the root layout with next/script
+ * (beforeInteractive), the only place Next.js runs a script this early without a console warning (5 Dec 2026); it does nothing off the
+ * onboarding page.
+ */
+export const RESUME_GUARD = `try{if(location.pathname.indexOf('/onboarding-v2')===0&&sessionStorage.getItem(${JSON.stringify(RESUME_KEY)})){var st=document.createElement('style');st.id='ob2-resuming';st.textContent='.ob2-phone{visibility:hidden}';document.head.appendChild(st);setTimeout(function(){st.remove()},4000)}}catch(e){}`;
 /** A snapshot older than this is ignored (a tab left open overnight starts fresh). */
 export const RESUME_MAX_AGE_MS = 12 * 60 * 60 * 1000;
 

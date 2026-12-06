@@ -124,6 +124,8 @@
 @media (prefers-color-scheme: light) { .ob2 { --ob-blue: #2f6d9c; --ob-blue-soft: #2f6d9c18; } }
 .ob2-fine { font-size: 13px; color: var(--text-faint); }
 .ob2-sub.small { font-size: 13.5px; }
+/* 5 Dec 2026: the up-to-4 note under the photo picks; empty until a fifth photo is tapped. */
+.ob2-full-note { color: var(--text); font-weight: 600; }
 .ob2-card2 { background: var(--bg-card); border: 1px solid var(--border); border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
 .ob2-card2 h3 { margin: 0; font-size: 17px; }
 .ob2-otg { display: flex; flex-direction: column; gap: 6px; }

@@ -361,12 +361,15 @@ export interface BarLine {
 /**
  * What goes inside an interest's bar under its name (owner, 4 Dec 2026): the ticked chips as marks with their own names, "✓ Snorkeling
  * ✓ Wrecks" or "✗ Orcas". Defining chips get ✓ at 7+ (or "yes") and ✗ below; a bonus chip shows only when the place fully has it and it
- * added points this month. With no marks, the first answer that lowered the interest. The caller shows it only when the bar moved.
+ * added points this month. When any mark is ✓ only the ✓ marks show; ✗ marks show only when none match (P11). With no marks, the first answer that lowered the interest. The caller shows it only when the bar moved.
  * Exported for tests.
  */
 export function barLine(note: PlaceNote | undefined, bonusPts: number): BarLine {
   if (!note) return { marks: [], text: '' };
-  const marks = (note.marks ?? []).filter((m) => m.role === 'defines' || bonusPts >= 1).map(({ label, ok }) => ({ label, ok }));
+  const all = (note.marks ?? []).filter((m) => m.role === 'defines' || bonusPts >= 1).map(({ label, ok }) => ({ label, ok }));
+  // P11 (owner, 4 Dec 2026): "Nobody expects one place to be beaches AND desert AND forest AND city." A partial match shows only the chips the
+  // place matches; the misses show only when none of the ticked chips match.
+  const marks = all.some((m) => m.ok) ? all.filter((m) => m.ok) : all;
   return { marks, text: marks.length ? '' : (note.reasons.find((r) => r.source !== 'chip')?.message ?? '') };
 }
 

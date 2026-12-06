@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { DEFAULT_START_INTERESTS, interestsFromVibes, startingInterests } from '@/lib/onboarding/vibe-interests';
+import { DEFAULT_START_INTERESTS, interestsFromVibes, startingInterests, topsFromVibes } from '@/lib/onboarding/vibe-interests';
 import { VIBES } from '@/lib/onboarding/vibes';
 
 const any = () => true;
@@ -29,8 +29,11 @@ describe('interests from photo picks', () => {
     expect(startingInterests([], (k) => k !== 'streetFood')).toEqual(DEFAULT_START_INTERESTS.filter((k) => k !== 'streetFood'));
     expect(startingInterests(['night'], any)).toEqual(['nightlife', 'festivals']);
   });
-  it('every photo points at least one interest', () => {
-    for (const v of VIBES) expect(v.interests.length).toBeGreaterThan(0);
+  it('every photo but "Total quiet" points at least one interest, and its first one is its Top', () => {
+    for (const v of VIBES.filter((x) => x.key !== 'quiet')) {
+      expect(v.interests.length).toBeGreaterThan(0);
+      expect(v.top).toBe(v.interests[0]);
+    }
   });
 });
 
@@ -72,10 +75,31 @@ describe('photo picks after the audit (owner, 2 Dec 2026)', () => {
   it('"Wild animals up close" is Wildlife only, since Safari folded into it (2 Dec 2026)', () => {
     expect(ALL_VIBES.find((v) => v.key === 'wild')!.interests).toEqual(['wildlifeViewing']);
   });
-  it('"Total quiet" keeps only Secluded & Quiet, unless the traveler narrowed Social Vibe', () => {
+  it('"Total quiet" keeps Secluded & Quiet and Easygoing & Low-Key (owner, 5 Dec 2026), unless the traveler narrowed Social Vibe', () => {
     const all = ['secluded', 'easygoing', 'lively', 'highenergy'];
-    expect(vibeBandsAfterVibes(all, all, ['quiet'], false)).toEqual({ bands: ['secluded'], narrowed: true });
+    // Secluded only (2 Dec) dropped Barbados, Maui and the Bahamas (tagged easygoing + lively) to about half their score on a beach trip.
+    expect(vibeBandsAfterVibes(all, all, ['quiet'], false)).toEqual({ bands: ['secluded', 'easygoing'], narrowed: true });
     expect(vibeBandsAfterVibes(['lively'], all, ['quiet'], false)).toEqual({ bands: ['lively'], narrowed: false });
     expect(vibeBandsAfterVibes(['secluded'], all, ['beach'], true)).toEqual({ bands: all, narrowed: false });
+  });
+});
+
+describe('photo picks give Top interests (owner, 5 Dec 2026)', () => {
+  it('the February beach case: Beaches, Street Food and Luxury Hotels are Top; "Total quiet" adds nothing', () => {
+    const picks = ['beach', 'food', 'hotel', 'quiet'];
+    const chosen = interestsFromVibes(picks, any);
+    expect(chosen).not.toContain('scenicLandscapes');
+    expect(topsFromVibes(picks, chosen)).toEqual(['beachesSwimming', 'streetFood', 'luxuryHotels']);
+  });
+  it('the recommended Top for each photo', () => {
+    const top = Object.fromEntries(VIBES.map((v) => [v.key, v.top ?? null]));
+    expect(top).toEqual({ beach: 'beachesSwimming', food: 'streetFood', hotel: 'luxuryHotels', trail: 'hiking', old: 'historyArchaeology', night: 'nightlife', wild: 'wildlifeViewing', quiet: null });
+  });
+  it('"Total quiet" brings in no interests; picked alone, the common starting interests stand in', () => {
+    expect(VIBES.find((v) => v.key === 'quiet')!.interests).toEqual([]);
+    expect(startingInterests(['quiet'], any)).toEqual(DEFAULT_START_INTERESTS);
+  });
+  it('a Top that was not allowed in (for example no questions yet) is not made Top', () => {
+    expect(topsFromVibes(['beach'], ['sunbathing'])).toEqual([]);
   });
 });
