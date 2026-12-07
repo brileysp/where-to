@@ -294,6 +294,7 @@ export const TRUTHS: Truth[] = [
     return noneOf(bad, 'places that break the coast rule');
   } },
   { id: 'P10', area: 'Places and scores', says: 'Every place has both its peak crowd intensity and its seasonal price swing set (Crowds & prices reads them separately).', check: (ctx) => noneOf(ctx.places.filter((p) => !p.peakIntensity || !p.priceSwing).map((p) => p.name), 'places missing a peak crowd intensity or a price swing') },
+  { id: 'P11', area: 'Places and scores', says: 'No place keeps a score above 0 for an interest marked not applicable (owner, 7 Dec 2026: leftover Zanzibar scores ranked Northern Tanzania for Beaches). A flat 0 curve is allowed: Sunbathing is stored that way when it is N/A (W38).', check: (ctx) => noneOf(ctx.places.flatMap((p) => p.naSliders.filter((k) => (p.curves[k]?.anchors ?? []).some((a) => a.value > 0)).map((k) => `${p.name}: ${k}`)), 'not-applicable interests that still have a curve') },
   { id: 'P08', area: 'Places and scores', says: 'The Red Sea & Nile counts as a wreck-diving destination (its famous wrecks are recorded).', check: (ctx) => {
     const p = ctx.places.find((x) => /red sea/i.test(x.name)); const f = p && ctx.facts.find((r) => r.placeId === p.id && r.interestKey === 'diving');
     const draw = (f?.facts.drawType as string[] | undefined) ?? [];

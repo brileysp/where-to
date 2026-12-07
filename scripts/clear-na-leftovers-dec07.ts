@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-// usage: npx tsx --env-file=.env.local scripts/clear-na-leftovers-dec07.ts [--apply]
+// usage: npx tsx --env-file=.env.local scripts/clear-na-leftovers-dec07.ts [--rest] [--apply]
+// --rest (owner, 7 Dec 2026, 'whichever you suggest'): also every other N/A interest that still has a curve (57 cells, all under 5).
 // Owner, 7 Dec 2026 (bug check two, item 2, approved): nine N/A interests still held old scores of 5 or more, and sorting the list by that
 // interest ranked them (Northern Tanzania 9th for Beaches & Swimming from old Zanzibar scores). By the N/A convention the interest's curve,
 // texts, overrides and base score are cleared; the N/A reason is kept. Saved through applyAdminEdits (audit rows). Dry run unless --apply.
@@ -19,13 +20,21 @@ const CELLS: Record<string, string[]> = {
   'olympic-national-park': ['coffeeTea'],
 };
 const APPLY = process.argv.includes('--apply');
+const REST = process.argv.includes('--rest');
 const MAP_FIELDS = ['sliderCurves', 'sliderOverview', 'sliderMonthlyWeather', 'sliderOverviewMeta', 'sliderMonthlyWeatherMeta', 'scoreOverrides', 'baseScores'] as const;
 
 (async () => {
   let problems = 0;
-  for (const [slug, keys] of Object.entries(CELLS)) {
+  let todo: Array<[string, string[]]> = Object.entries(CELLS).map(([slug, keys]) => {
     const id = (PLACE as Record<string, string>)[slug];
     if (!id) throw new Error('unknown place ' + slug);
+    return [id, keys];
+  });
+  if (REST) {
+    const all: any[] = await db.select().from(places).where(eq(places.isPrimaryDestination, true));
+    todo = all.map((p) => [p.id, (p.naSliders ?? []).filter((k: string) => (p.sliderCurves ?? {})[k])] as [string, string[]]).filter(([, keys]) => keys.length);
+  }
+  for (const [id, keys] of todo) {
     const [p]: any[] = await db.select().from(places).where(eq(places.id, id));
     const notNA = keys.filter((k) => !(p.naSliders ?? []).includes(k));
     if (notNA.length) throw new Error(`${p.name}: not N/A: ${notNA.join(', ')}`);
