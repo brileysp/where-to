@@ -373,6 +373,18 @@ export function barLine(note: PlaceNote | undefined, bonusPts: number): BarLine 
   return { marks, text: marks.length ? '' : (note.reasons.find((r) => r.source !== 'chip')?.message ?? '') };
 }
 
+/**
+ * The line an interest's bar shows. When the bar moved, the full line. When it did not move (often a place already at 100%), only the chips
+ * the place matches: owner, 6 Dec 2026 (bug check item 4), Namibia showed no "✓ Certified dark-sky places" while Grand Canyon did, which reads
+ * as if Namibia were not certified. Misses and reasons still show only when the bar moved. Exported for tests.
+ */
+export function barLineFor(note: PlaceNote | undefined, bonusPts: number, moved: boolean): BarLine | null {
+  const l = barLine(note, bonusPts);
+  if (moved) return l;
+  const ok = l.marks.filter((m) => m.ok);
+  return ok.length ? { marks: ok, text: '' } : null;
+}
+
 /** The same line as plain text, for tests and screen readers. */
 export const barLineText = (l: BarLine) => l.marks.map((m) => `${m.ok ? '✓' : '✗'} ${m.label}`).join(' ') || l.text;
 
@@ -385,8 +397,8 @@ function MatchRows({ dest, weights, selectedStyles, factors, notes, emojiOverrid
     const origPct = Math.round(orig * 10);
     // Points the bonus chips add in this month (none in a weak month).
     const bonusPts = na ? 0 : pct - Math.round(personalScore(orig, factors?.[dest.id], s.key, true, false, previewIdx) * 10);
-    // A line only when the bar visibly moved: a change that rounds to the same % says nothing.
-    const line = na || pct === origPct ? null : barLine(notes?.[s.key], bonusPts);
+    // The full line only when the bar visibly moved; an unmoved bar still shows the chips the place matches.
+    const line = na ? null : barLineFor(notes?.[s.key], bonusPts, pct !== origPct);
     return { s, na, pct, origPct, cut: !na && origPct - pct >= 1, line, top: (weights[s.key] || 0) >= TOP_WEIGHT };
   });
   const has = (l: BarLine | null) => !!l && (l.marks.length > 0 || !!l.text);

@@ -403,7 +403,11 @@ export function scoreForMonth(
   // weight e.g. diving highly shouldn't have an otherwise broadly
   // excellent destination dragged down just because diving is marked
   // not-applicable there). Same rule timingScoreForMonth already follows.
-  const eligible = SLIDERS.filter((s) => !isSliderNA(dest, s.key));
+  // Exception (owner, 6 Dec 2026, bug check item 1): a TOP interest that is not applicable counts as a 0 here, not left out. Leaving it out
+  // let a place with no blossoms at all (Cambodia, 5.8) outrank places that have blossoms but not the kind picked (Nepal and Bhutan, 5.0)
+  // for cherry blossoms + temples in April. Lesser interests keep the old rule.
+  const countsAsZero = (key: string) => isSliderNA(dest, key) && (stated[key] || 0) >= TOP_INTEREST_WEIGHT;
+  const eligible = SLIDERS.filter((s) => !isSliderNA(dest, s.key) || countsAsZero(s.key));
 
   const tw = eligible.reduce((s, c) => s + (weights[c.key] || 0), 0);
   if (tw === 0) {
@@ -413,7 +417,7 @@ export function scoreForMonth(
     return defaultAppealScore(dest, monthIdx, selectedStyles) * bandPenalty(dest, monthIdx, selectedBands, bandKeep);
   }
 
-  const broadAvg = eligible.reduce((s, c) => s + (weights[c.key] || 0) * scoreFor(c.key), 0) / tw;
+  const broadAvg = eligible.reduce((s, c) => s + (weights[c.key] || 0) * (countsAsZero(c.key) ? 0 : scoreFor(c.key)), 0) / tw;
 
   // The rank-decayed SPECIALIST average below treats N/A differently:
   // it's a real 0, not excluded — and unlike `eligible` above, an N/A

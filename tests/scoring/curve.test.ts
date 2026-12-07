@@ -314,8 +314,11 @@ describe('property fuzzing — curveValue over the schema-guaranteed-valid domai
     }
   });
 
+  // 6 Dec 2026 (bug check item 10): this ran past the 5-second limit with 24 expect() calls per curve. Same checks, collected and asserted
+  // once, so it runs in a fraction of the time.
   it('interpolated values never overshoot outside [min(anchor values), max(anchor values)]', () => {
     const rand = mulberry32(7);
+    const bad: string[] = [];
     for (let i = 0; i < ITERATIONS; i++) {
       const anchors = randomValidAnchors(rand);
       const curve = makeCurve(anchors);
@@ -324,10 +327,10 @@ describe('property fuzzing — curveValue over the schema-guaranteed-valid domai
       const hi = Math.max(...values);
       for (let m = 1; m <= 12; m++) {
         const v = curveValue(m, curve);
-        expect(v).toBeGreaterThanOrEqual(lo - 1e-9);
-        expect(v).toBeLessThanOrEqual(hi + 1e-9);
+        if (v < lo - 1e-9 || v > hi + 1e-9) bad.push(`curve ${i} month ${m}: ${v} outside [${lo}, ${hi}]`);
       }
     }
+    expect(bad.slice(0, 5)).toEqual([]);
   });
 
   it('holds when the query month is a random out-of-range (but finite integer) value', () => {

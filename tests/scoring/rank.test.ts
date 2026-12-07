@@ -151,34 +151,31 @@ describe('scoreForMonth — N/A sliders', () => {
   // priorities, it only loses its share of the tie (this test); the
   // caller's one undisputed top priority, it loses everything (see
   // 'costs a destination its full specialist credit...' below).
-  it('excludes an N/A slider from the broad average, but only discounts (not zeroes) the specialist read when tied with other top priorities', () => {
+  // Owner, 6 Dec 2026 (bug check item 1): a TOP interest that is N/A counts as a 0, so a place lacking it entirely never beats a place
+  // that has it but scores low. Before, the N/A place came out ahead (6.67 against 6.33 here).
+  it('counts an N/A top interest as 0, so lacking it never beats scoring low on it', () => {
     const monthly: Record<string, number[]> = {};
     SLIDERS.forEach((s) => (monthly[s.key] = new Array(12).fill(8)));
-    monthly.diving = new Array(12).fill(1); // a near-zero N/A placeholder value
+    monthly.diving = new Array(12).fill(1);
 
     const withoutNAFlag = makeDestination({ monthly, naSliders: [] });
     const withNAFlag = makeDestination({ monthly, naSliders: ['diving'] });
-    // diving ties with birding/wildlifeViewing for the #1 spot — N/A here
-    // should only cost its one-third share of that tie, not the whole
-    // destination's read.
     const weights = { diving: 9, birding: 9, wildlifeViewing: 9, hiking: 6, scenicLandscapes: 6 };
 
     const scoreCountingDiving = scoreForMonth(withoutNAFlag, weights, 0, allBandsSelected());
     const scoreExcludingDiving = scoreForMonth(withNAFlag, weights, 0, allBandsSelected());
 
-    expect(scoreExcludingDiving).toBeGreaterThan(scoreCountingDiving);
-    // Every OTHER weighted slider is a flat 8, so a fully-excluded N/A
-    // would land exactly on 8 — the real answer is meaningfully lower
-    // (diving's share of the top priority now scores 0, not silently
-    // dropped), but still clearly high, reflecting genuine broad strength.
-    // Pinned value moved from 6.6667 when the specialist read changed from
-    // ordinal rank decay to proportional priority weighting; the three
-    // behavioural assertions around it are unchanged and still hold.
-    // 3 Dec 2026 (owner: other interests help but never hurt): the three 9s are top interests and decide (6.0 with diving N/A); hiking and
-    // scenery at 6 score 8, so they add the full point.
-    expect(scoreExcludingDiving).toBeCloseTo(7, 3);
-    expect(scoreExcludingDiving).toBeLessThan(8);
-    expect(scoreExcludingDiving).toBeGreaterThan(6);
+    expect(scoreExcludingDiving).toBeLessThan(scoreCountingDiving);
+    // The three 9s are top interests and decide; hiking and scenery at 6 add up to one point.
+    expect(scoreExcludingDiving).toBeCloseTo(6.3333, 3);
+  });
+
+  it('cherry blossoms + temples: no blossoms at all (Cambodia) does not outrank blossoms of another kind (Nepal)', () => {
+    const base = (): Record<string, number[]> => Object.fromEntries(SLIDERS.map((s) => [s.key, new Array(12).fill(5)]));
+    const cambodia = makeDestination({ monthly: { ...base(), religiousSites: new Array(12).fill(9.2), wildflowerBlooms: new Array(12).fill(0) }, naSliders: ['wildflowerBlooms'] });
+    const nepal = makeDestination({ monthly: { ...base(), religiousSites: new Array(12).fill(10), wildflowerBlooms: new Array(12).fill(0) }, naSliders: [] });
+    const weights = { wildflowerBlooms: 9, religiousSites: 9 };
+    expect(scoreForMonth(nepal, weights, 3, allBandsSelected())).toBeGreaterThan(scoreForMonth(cambodia, weights, 3, allBandsSelected()));
   });
 
   it('costs a destination its full specialist credit when N/A on the caller\'s one undisputed top priority', () => {
