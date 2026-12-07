@@ -89,7 +89,7 @@ export async function updateChip(interestKey: string, chipKey: string, patch: Ch
     const problem = liveProblem(next, interestKey);
     if (problem) return fail(problem);
     if (cur.status !== 'live' && !cur.approvedAt) return fail('This chip has not been approved yet. Approve it first, then it can go live.');
-    if (cur.status !== 'live' && all.filter((c) => c.status === 'live').length >= maxLiveChips(interestKey)) return fail(`${maxLiveChips(interestKey)} chips are already live. Make one a draft first.`);
+    if (cur.status !== 'live' && all.filter((c) => c.status === 'live').length >= maxLiveChips(interestKey)) return fail(`${['Zero','One','Two','Three','Four','Five','Six','Seven'][maxLiveChips(interestKey)] ?? maxLiveChips(interestKey)} chips are already live. Make one a draft first.`);
   }
   const set = { label: next.label, status: next.status, drivers: next.drivers, needsColumn: next.needsColumn, role: next.role, updatedBy: admin.email, updatedAt: new Date() };
   const [row] = await withAdminAudit<ChipDbRow[]>({
