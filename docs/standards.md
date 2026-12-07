@@ -110,6 +110,16 @@ Judgement: For a new place, name the station its highs come from and say whether
 
 Story and reasons: memory note `feedback_booking_and_station_highs`.
 
+### S16. Lush green earns a slight Scenic boost only in the dry months right after the rains, never in the rainy season itself
+
+Owner: "i dont want the actual rainy season to score higher if its considered a worse time to be there. def no monsoons. im really talking about right after the rainy season ... when the landscape is lush but its not very rainy ... would be only a slight score boost" (6 Dec 2026). The first proposal raised Myanmar in August (182 mm at Bagan) by a full point.
+
+Enforced by checks: `src/lib/authoring/green-after-rain.ts::greenBoostProblems`, `scripts/check-green-after-rain.ts`, `tests/data/green-after-rain.test.ts`.
+
+Judgement: For a boosted month, name the climate table and its rainfall, and say why the landscape is green that month. Dry and dusty months are not cut for being brown unless something else makes them worse.
+
+Story and reasons: memory note `feedback_green_after_rain`.
+
 ### W01. No filler about the year being even ("year-round", "all year", "every season")
 
 Owner: (31 Oct 2026) Readers assume it; say only what is closed, seasonal or reduced.

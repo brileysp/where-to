@@ -83,6 +83,10 @@ export const STANDARDS: Standard[] = [
     words: '"do your rec" (5 Dec 2026). Petra & Wadi Rum used Aqaba (July 106 F against Wadi Musa\'s 86 F); Kruger & Sabi Sands used Mbombela, 3 to 9 F cooler than Skukuza, so January showed "Colder than you want" to someone who wanted Hot.',
     checks: [{ file: 'src/lib/places/climate-highs.ts', symbol: 'bandHighs' }, { file: 'scripts/data/climate-highs-overrides.json' }, { file: 'tests/data/climate-highs.test.ts' }],
     judgement: 'For a new place, name the station its highs come from and say whether most visitors stay near it.', memory: 'feedback_booking_and_station_highs' },
+  { id: 'S16', title: 'Lush green earns a slight Scenic boost only in the dry months right after the rains, never in the rainy season itself', level: 'cell',
+    words: '"i dont want the actual rainy season to score higher if its considered a worse time to be there. def no monsoons. im really talking about right after the rainy season ... when the landscape is lush but its not very rainy ... would be only a slight score boost" (6 Dec 2026). The first proposal raised Myanmar in August (182 mm at Bagan) by a full point.',
+    checks: [{ file: 'src/lib/authoring/green-after-rain.ts', symbol: 'greenBoostProblems' }, { file: 'scripts/check-green-after-rain.ts' }, { file: 'tests/data/green-after-rain.test.ts' }],
+    judgement: 'For a boosted month, name the climate table and its rainfall, and say why the landscape is green that month. Dry and dusty months are not cut for being brown unless something else makes them worse.', memory: 'feedback_green_after_rain' },
 
   // ---- Writing ----
   { id: 'W01', title: 'No filler about the year being even ("year-round", "all year", "every season")', level: 'cell',
