@@ -303,6 +303,7 @@ export const TRUTHS: Truth[] = [
     for (const p of ctx.places) for (const k of ALWAYS) { if (p.naSliders.includes(k) || SHUTS[p.id]?.includes(k)) continue; const a = p.curves[k]?.anchors ?? []; if (a.some((x) => x.value === 0) && a.some((x) => x.value >= 4)) bad.push(`${p.name}: ${k}`); }
     return noneOf(bad, 'always-possible interests with a month at 0');
   } },
+  { id: 'P13', area: 'Places and scores', says: 'No place scores Festivals 6 or more in every month: festivals depend on the month (owner, 7 Dec 2026: Bavaria & Munich was 10 all year). New Orleans, with a major festival nearly every month, is the exception.', check: (ctx) => noneOf(ctx.places.filter((p) => p.id !== PLACE['new-orleans'] && !p.naSliders.includes('festivals')).filter((p) => { const a = p.curves.festivals?.anchors ?? []; return a.length > 0 && a.every((x) => x.value >= 6) && Math.max(...a.map((x) => x.value)) - Math.min(...a.map((x) => x.value)) < 0.6; }).map((p) => p.name), 'places with Festivals flat at 6 or more') },
   { id: 'P08', area: 'Places and scores', says: 'The Red Sea & Nile counts as a wreck-diving destination (its famous wrecks are recorded).', check: (ctx) => {
     const p = ctx.places.find((x) => /red sea/i.test(x.name)); const f = p && ctx.facts.find((r) => r.placeId === p.id && r.interestKey === 'diving');
     const draw = (f?.facts.drawType as string[] | undefined) ?? [];
