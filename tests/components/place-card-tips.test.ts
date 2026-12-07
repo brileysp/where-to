@@ -13,3 +13,12 @@ describe('place card tips', () => {
     expect(tips).toMatch(/key: 'month'[^\n]*clear: \[[^\]]*months-chart-labels/);
   });
 });
+
+// Bug check two (7 Dec 2026): the list's first tip sat on the "places visited · Hide visited · Show saved" row.
+describe('list tips', () => {
+  const src = readFileSync('src/components/onboarding-v2/screens/ShortlistScreen.tsx', 'utf8');
+  const tips = src.slice(src.indexOf('const LIST_TIPS'), src.indexOf('];', src.indexOf('const LIST_TIPS')));
+  it('the sort tip clears the visited / saved row as well as the interest pills', () => {
+    expect(tips).toMatch(/key: 'sort'[^\n]*clear: \[[^\]]*results-stats-row/);
+  });
+});

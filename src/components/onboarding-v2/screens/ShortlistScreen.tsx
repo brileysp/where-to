@@ -134,7 +134,8 @@ const PREVIEW_PLACES = 10;
 
 /** The list's helper tips (owner, 2 Dec 2026: Ping style, the list tips stop at the list, the place card has its own; no search tip). */
 const LIST_TIPS: PingStep[] = [
-  { key: 'sort', selector: '.lq-chipstick .quick-chip-row .ichip:nth-child(2)', accept: '.lq-chipstick .quick-chip-row .ichip', text: 'Tap an interest to sort your list by it', place: 'below' },
+  { key: 'sort', selector: '.lq-chipstick .quick-chip-row .ichip:nth-child(2)', accept: '.lq-chipstick .quick-chip-row .ichip', text: 'Tap an interest to sort your list by it', place: 'below', clear: ['.lq-statswrap .results-stats-row'] },
+  // ^ Clears the visited / saved row as well (bug check two, 7 Dec 2026: the tip sat on Hide visited and Show saved), so like the next tip it sits over the first card.
   // On the second place, so the tip sits over the first card and never over the chip row (owner, 2 Dec 2026).
   { key: 'mark', selector: '.card-bookmark-btn', pick: () => secondCard()?.querySelector<HTMLElement>('.card-bookmark-btn') ?? null, accept: '.card-bookmark-btn', text: 'Save a place, or mark where you’ve been', place: 'above', clear: ['.results-list > .card-reveal:nth-of-type(2) article.card'] },
 ];
