@@ -17,14 +17,19 @@ const norm = (v: unknown): string => JSON.stringify(v, (_k, x) => (x && typeof x
   console.log(`public payload (old, with text): ${mb(JSON.stringify(full).length)} MB; (new list, no text): ${mb(JSON.stringify(list).length)} MB`);
   const byId = new Map(list.map((d) => [d.id, d]));
   let bad = 0, detailBytes = 0, maxDetail = 0;
-  for (const f of full) {
+  for (let f of full) {
     const l = byId.get(f.id);
     if (!l) { console.log('MISSING in list:', f.id); bad++; continue; }
     const d = await getPlaceDetailText(f.id);
     if (!d) { console.log('NO DETAIL:', f.id); bad++; continue; }
     const n = JSON.stringify(d).length; detailBytes += n; maxDetail = Math.max(maxDetail, n);
     // The public list leaves out `explanations` and `sliderCurves` on purpose (never read by the public page); everything else must match.
-    const merged = { ...l, ...d, explanations: f.explanations, sliderCurves: f.sliderCurves };
+    // 7 Dec 2026 (bug check two): the detail read also carries two fields the old full read never had (the cost-season card and the N/A
+    // reasons) and sorts the cost items by price; leave the extra fields out and compare cost items in the same order.
+    const byPrice = (xs: Array<{ price: number }> = []) => [...xs].sort((a, b) => a.price - b.price);
+    const { costSeasonality: _cs, naReasonText: _na, ...detail } = d as typeof d & { costSeasonality?: unknown; naReasonText?: unknown };
+    const merged = { ...l, ...detail, costItems: byPrice(detail.costItems), explanations: f.explanations, sliderCurves: f.sliderCurves };
+    f = { ...f, costItems: byPrice(f.costItems) } as typeof f;
     if (norm(merged) !== norm(f)) {
       bad++;
       const diffKeys = Object.keys({ ...f, ...merged }).filter((k) => norm((f as any)[k]) !== norm((merged as any)[k]));

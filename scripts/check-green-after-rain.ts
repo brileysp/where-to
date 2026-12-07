@@ -5,7 +5,6 @@
 // checks the live months against the rule. Exit 1 on any problem.
 import { getPrimaryPlaceRows } from '../src/lib/db/queries/primary-place-rows';
 import { scorePlace } from '../src/lib/db/queries/places';
-import { PLACE } from '../src/lib/places/keys.generated';
 import { greenBoostProblems } from '../src/lib/authoring/green-after-rain';
 import data from './data/scenic-green-after-rain.json';
 (async () => {
@@ -13,7 +12,7 @@ import data from './data/scenic-green-after-rain.json';
   let bad = 0;
   const same = (a: number[], b: number[]) => a.every((x, i) => Math.abs(x - b[i]) < 0.05);
   for (const e of data) {
-    const r = rows.get((PLACE as any)[e.slug]);
+    const r = rows.get(e.key);
     const live: number[] | undefined = r && scorePlace(r).monthly.scenicLandscapes;
     if (!live) { console.log(`${e.label}: no live Scenic months`); bad++; continue; }
     const state = same(live, e.after) ? (same(live, e.before) ? 'no change proposed' : 'boost applied') : same(live, e.before) ? 'not applied yet' : 'live months differ from both before and after';

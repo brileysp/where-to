@@ -14,7 +14,6 @@ import { getPrimaryPlaceRows } from '../src/lib/db/queries/primary-place-rows';
 import { applyAdminEdits } from '../src/lib/admin/apply-edits';
 import { SYSTEM_ACTOR } from '../src/lib/gemini/apply-actor';
 import { parseSliderCurve } from '../src/lib/scoring/curve';
-import { PLACE } from '../src/lib/places/keys.generated';
 import { greenBoostProblems } from '../src/lib/authoring/green-after-rain';
 import data from './data/scenic-green-after-rain.json';
 import texts from './data/scenic-green-after-rain-texts.json';
@@ -30,7 +29,7 @@ const same = (a: number[], b: number[]) => a.every((x, i) => Math.abs(x - b[i]) 
   let saved = 0;
   for (const e of data) {
     if (same(e.before, e.after)) continue;
-    const id = (PLACE as any)[e.slug] as string;
+    const id = e.key as string;
     const now: number[] = scorePlace(live.get(id)).monthly[K];
     const probs = greenBoostProblems(e.rainMm, e.before, e.after);
     if (probs.length) throw new Error(`${e.label}: ${probs.join('; ')}`);
@@ -38,7 +37,7 @@ const same = (a: number[], b: number[]) => a.every((x, i) => Math.abs(x - b[i]) 
     if (!same(now, e.before)) throw new Error(`${e.label}: live months ${now.join(' ')} are not the stored before`);
     const [row] = await db.select().from(places).where(eq(places.id, id));
     const curve = parseSliderCurve({ anchors: e.after.map((v, i) => ({ month: i + 1, value: v })) });
-    const t = texts.find((x) => x.slug === e.slug);
+    const t = texts.find((x) => x.key === e.key);
     const months: string[] = [...((row.sliderMonthlyWeather as any)?.[K] ?? [])];
     if (t) for (const m of t.months) months[m - 1] = t.text;
     console.log(`${e.label}: ${e.before.join(' ')} -> ${e.after.join(' ')}${t ? ` | text for months ${t.months.join(',')}` : ''}`);
