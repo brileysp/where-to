@@ -296,6 +296,13 @@ export const TRUTHS: Truth[] = [
   } },
   { id: 'P10', area: 'Places and scores', says: 'Every place has both its peak crowd intensity and its seasonal price swing set (Crowds & prices reads them separately).', check: (ctx) => noneOf(ctx.places.filter((p) => !p.peakIntensity || !p.priceSwing).map((p) => p.name), 'places missing a peak crowd intensity or a price swing') },
   { id: 'P11', area: 'Places and scores', says: 'No place keeps a score above 0 for an interest marked not applicable (owner, 7 Dec 2026: leftover Zanzibar scores ranked Northern Tanzania for Beaches). A flat 0 curve is allowed: Sunbathing is stored that way when it is N/A (W38).', check: (ctx) => noneOf(ctx.places.flatMap((p) => p.naSliders.filter((k) => (p.curves[k]?.anchors ?? []).some((a) => a.value > 0)).map((k) => `${p.name}: ${k}`)), 'not-applicable interests that still have a curve') },
+  { id: 'P12', area: 'Places and scores', says: 'Interests that can be done in any month (history, city, museums, food, hotels, spas, all-inclusive and the like) are never scored 0 in a month where the place scores 4 or more for them in its best month, except where the whole place shuts (Ladakh in winter; ski towns between seasons for Shopping and Nightlife). Standard S12, owner 7 Dec 2026.', check: (ctx) => {
+    const ALWAYS = ['historyArchaeology', 'cityExploration', 'museumsArt', 'religiousSites', 'shopping', 'fineDining', 'streetFood', 'luxuryHotels', 'spaWellness', 'allInclusive', 'familyFun', 'traditionalCrafts', 'indigenousCultures', 'architecture', 'nightlife', 'coffeeTea', 'wineSpirits'];
+    const SHUTS: Record<string, string[]> = { [PLACE.ladakh]: ALWAYS, [PLACE['chamonix-and-french-alps']]: ['shopping', 'nightlife'], [PLACE.dolomites]: ['shopping', 'nightlife'] };
+    const bad: string[] = [];
+    for (const p of ctx.places) for (const k of ALWAYS) { if (p.naSliders.includes(k) || SHUTS[p.id]?.includes(k)) continue; const a = p.curves[k]?.anchors ?? []; if (a.some((x) => x.value === 0) && a.some((x) => x.value >= 4)) bad.push(`${p.name}: ${k}`); }
+    return noneOf(bad, 'always-possible interests with a month at 0');
+  } },
   { id: 'P08', area: 'Places and scores', says: 'The Red Sea & Nile counts as a wreck-diving destination (its famous wrecks are recorded).', check: (ctx) => {
     const p = ctx.places.find((x) => /red sea/i.test(x.name)); const f = p && ctx.facts.find((r) => r.placeId === p.id && r.interestKey === 'diving');
     const draw = (f?.facts.drawType as string[] | undefined) ?? [];
