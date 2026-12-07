@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react';
 import type { InterestChipDriver } from '@/lib/db/schema';
 import type { ChipOverrideRow, ChipRow, InterestPlaceRow, QuestionRow } from '@/lib/admin/interest-pages/types';
 import { blankMeaning, type FactDef } from '@/lib/admin/interest-pages/config';
-import { canDrive, chipFit, chipIsYesNo, HARD_MISS_CHIPS, driverLabel, driverProblem, fitBasis, MAX_DRIVERS, MAX_LIVE_CHIPS, needsOption, roundFit } from '@/lib/admin/interest-pages/chips';
+import { canDrive, chipFit, chipIsYesNo, HARD_MISS_CHIPS, driverLabel, driverProblem, fitBasis, MAX_DRIVERS, maxLiveChips, needsOption, roundFit } from '@/lib/admin/interest-pages/chips';
 import { createChip, updateChip, moveChip, deleteChip, setChipApproval, saveChipOverride, clearChipOverride, type ChipPatch } from '@/app/admin/destinations/interests/[key]/chip-actions';
 
 const FIT_WELL = 7;
@@ -119,7 +119,7 @@ export function ChipsSection({
   return (
     <div className="ip-section">
       <div className="ip-toolbar">
-        <span className={`ip-chip ${liveCount >= MAX_LIVE_CHIPS ? 'warn' : 'good'}`}>{liveCount} of {MAX_LIVE_CHIPS} chips live</span>
+        <span className={`ip-chip ${liveCount >= maxLiveChips(interestKey) ? 'warn' : 'good'}`}>{liveCount} of {maxLiveChips(interestKey)} chips live</span>
         <span className="ip-chip dim">{sorted.length - liveCount} draft</span>
         <span className="ip-chip info" title="Defining chips set the interest's level; bonus chips only add">{sorted.filter((c) => c.role === 'defines').length} defining · {sorted.filter((c) => c.role !== 'defines').length} bonus</span>
         <span className={`ip-chip ${sorted.some((c) => c.approvedAt) ? "info" : "dim"}`}>{sorted.filter((c) => c.approvedAt).length} of {sorted.length} approved</span>
@@ -139,7 +139,7 @@ export function ChipsSection({
                 const fits = scored.map((p) => shownFit(c, p));
                 const strong = fits.filter((f) => f !== null && f >= FIT_WELL).length;
                 const blank = fits.filter((f) => f === null).length;
-                const blocked = c.status !== 'live' && (liveCount >= MAX_LIVE_CHIPS || !!c.needsColumn || c.drivers.length === 0 || !c.approvedAt);
+                const blocked = c.status !== 'live' && (liveCount >= maxLiveChips(interestKey) || !!c.needsColumn || c.drivers.length === 0 || !c.approvedAt);
                 return (
                   <tr key={c.key} className={c.key === current?.key ? 'sel' : ''} onClick={() => { setSelected(c.key); setEditing(null); }}>
                     <td style={{ whiteSpace: 'nowrap' }} onClick={(e) => e.stopPropagation()}>
@@ -161,7 +161,7 @@ export function ChipsSection({
                       <button
                         className={`ip-ch-status ${c.status}`}
                         disabled={busy || blocked}
-                        title={!c.approvedAt && c.status !== 'live' ? 'Approve the chip first' : c.needsColumn ? 'Waiting on a new column' : c.drivers.length === 0 && c.status !== 'live' ? 'Add a column first' : liveCount >= MAX_LIVE_CHIPS && c.status !== 'live' ? 'Five chips are already live' : 'Switch between live and draft'}
+                        title={!c.approvedAt && c.status !== 'live' ? 'Approve the chip first' : c.needsColumn ? 'Waiting on a new column' : c.drivers.length === 0 && c.status !== 'live' ? 'Add a column first' : liveCount >= maxLiveChips(interestKey) && c.status !== 'live' ? `${maxLiveChips(interestKey)} chips are already live` : 'Switch between live and draft'}
                         onClick={() => patch(c, { status: c.status === 'live' ? 'draft' : 'live' })}
                       >{c.status === 'live' ? 'Live' : 'Draft'}</button>
                     </td>

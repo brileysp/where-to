@@ -1,5 +1,5 @@
 import { factDefsFor } from '@/lib/admin/interest-pages/config';
-import { canDrive, driverProblem, MAX_LIVE_CHIPS, mixesYesNoAndRating } from '@/lib/admin/interest-pages/chips';
+import { canDrive, driverProblem, MAX_LIVE_CHIPS, maxLiveChips, mixesYesNoAndRating } from '@/lib/admin/interest-pages/chips';
 import { interestMatchFor, type MatchChipDef, type MatchQuestionDef } from '@/lib/scoring/interestMatch';
 import { DEFAULT_MATCH_SETTINGS, mergeMatchSettings, matchSettingsProblem } from '@/lib/scoring/matchSettings';
 import { bonusKey, matchInterest, personalScore, type AnswerCheck, type TickedChip } from '@/lib/scoring/personalMatch';
@@ -188,9 +188,9 @@ export const TRUTHS: Truth[] = [
     return noneOf(bad, 'broken chip measures');
   } },
   { id: 'C06b', area: 'Chips and questions', says: 'No live chip mixes yes-or-no measures with plain 0 to 10 ratings (a "yes" would count as a perfect 10 and lift any place to the top: Multi-day touring, owner 7 Dec 2026).', check: (ctx) => noneOf(ctx.chips.filter((c) => c.status === 'live' && mixesYesNoAndRating(c.drivers, factDefsFor(c.interestKey))).map((c) => KEY(c.interestKey, c.label)), 'chips that mix yes-or-no and rated measures') },
-  { id: 'C07', area: 'Chips and questions', says: `No interest has more than ${MAX_LIVE_CHIPS} live chips.`, check: (ctx) => {
+  { id: 'C07', area: 'Chips and questions', says: `No interest has more than ${MAX_LIVE_CHIPS} live chips (Wildlife may have six: owner, 7 Dec 2026).`, check: (ctx) => {
     const n = new Map<string, number>(); for (const c of ctx.chips) if (c.status === 'live') n.set(c.interestKey, (n.get(c.interestKey) ?? 0) + 1);
-    return noneOf([...n].filter(([, v]) => v > MAX_LIVE_CHIPS).map(([k, v]) => `${k} has ${v}`), 'interests over the chip limit');
+    return noneOf([...n].filter(([k, v]) => v > maxLiveChips(k)).map(([k, v]) => `${k} has ${v}`), 'interests over the chip limit');
   } },
   { id: 'C08', area: 'Chips and questions', says: 'Every question\'s column rule has exactly one entry per answer, so a reworded or reordered answer list cannot silently shift the checks.', check: (ctx) => noneOf(ctx.questions.filter((q) => q.fitRule && q.fitRule.answers.length !== q.options.length).map((q) => KEY(q.interestKey, q.questionKey)), 'rules that no longer match their answers') },
   { id: 'C09', area: 'Chips and questions', says: 'No question lets a traveler pick more answers than it has.', check: (ctx) => noneOf(ctx.questions.filter((q) => q.maxPicks > q.options.length || q.maxPicks < 1).map((q) => KEY(q.interestKey, q.questionKey)), 'questions with a bad pick limit') },

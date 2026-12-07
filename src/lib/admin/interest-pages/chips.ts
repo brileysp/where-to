@@ -16,6 +16,10 @@ import { bestOdds, blankMeaning, LIKELIHOODS, type FactDef } from './config';
  */
 
 export const MAX_LIVE_CHIPS = 5;
+/** Interests allowed more live chips than MAX_LIVE_CHIPS (owner, 7 Dec 2026: Wildlife keeps six, since folding Safari in added the Safari chip
+ *  that opens the Safari questions). */
+const LIVE_CHIP_EXCEPTIONS: Record<string, number> = { wildlifeViewing: 6 };
+export const maxLiveChips = (interestKey: string): number => LIVE_CHIP_EXCEPTIONS[interestKey] ?? MAX_LIVE_CHIPS;
 export const MAX_DRIVERS = 4;
 
 const ODDS_FIT: Record<number, number> = { 4: 10, 3: 8, 2: 5, 1: 2 };
