@@ -8,6 +8,7 @@ import { BookmarkIcon } from '@/components/results/BookmarkIcon';
 import { ONBOARDING_SEEN_KEY } from '@/components/results/useResortDemo';
 import { PLACE_TIPS_SEEN_KEY } from '@/components/results/PlaceCardTips';
 import { SLIDERS } from '@/lib/scoring/constants';
+import { sortByInterest } from '@/lib/scoring/interestSort';
 import { orderedByLevel } from '@/lib/onboarding/levels';
 import { DestinationDetailSheet } from '@/components/results/DestinationDetailSheet';
 import '@/components/results/results.css';
@@ -320,10 +321,7 @@ export function ShortlistScreen(p: ShortlistProps) {
     if (showWishlistOnly) list = list.filter((r) => favorited[r.d.id]);
     if (pinnedChip) {
       const monthIdx = rankingMonth(p.month) - 1;
-      list = list
-        .map((r) => ({ d: r.d, s: (r.d.monthly[pinnedChip]?.[monthIdx] ?? 0) * (matchFactors[r.d.id]?.[pinnedChip] ?? 1), overall: r.s }))
-        .sort((a, b) => b.s - a.s || b.overall - a.overall)
-        .map(({ d, s }) => ({ d, s }));
+      list = sortByInterest(list, pinnedChip, monthIdx, matchFactors);
     }
     return list;
   }, [toolsOn, shownBase, hideVisited, showWishlistOnly, visited, favorited, pinnedChip, p.month, matchFactors]);
