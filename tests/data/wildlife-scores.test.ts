@@ -22,4 +22,7 @@ describe('Wildlife animal scores (hand-judged, owner 4 Dec 2026)', () => {
     expect(S[PLACE.paris].predatorsScore).toBeLessThanOrEqual(1);
     expect(S[PLACE['maasai-mara-and-amboseli']].predatorsScore).toBe(10);
   });
+  it('keeps Uganda at 7 for predators so it shows a tick (owner, 7 Dec 2026: Murchison and Kazinga crocodiles, hyenas, lions; cut-off stays 7)', () => {
+    expect(S[PLACE.uganda].predatorsScore).toBe(7);
+  });
 });
