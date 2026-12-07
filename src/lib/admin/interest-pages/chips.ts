@@ -49,6 +49,7 @@ export function driverProblem(d: InterestChipDriver, defs: FactDef[]): string | 
   if (!canDrive(def)) return `${def.label} cannot drive a chip.`;
   if (needsOption(def) && !(def.options ?? []).some((o) => o.value === d.option)) return `Pick which option of ${def.label} counts.`;
   if (def.type === 'int' && !(typeof d.fullAt === 'number' && d.fullAt > 0)) return `Set the number at which ${def.label} counts as 10.`;
+  if (d.atLeast !== undefined && !(def.type === 'rating' && d.atLeast > 0 && d.atLeast <= 10)) return `A yes-from number only works on a 0 to 10 rating.`;
   return null;
 }
 
@@ -64,7 +65,9 @@ export function driverFit(d: InterestChipDriver, defs: FactDef[], facts: Record<
   if (empty) return blankMeaning(def) === 'none' ? 0 : null;
   switch (def.type) {
     case 'rating':
-      return typeof v === 'number' ? Math.max(0, Math.min(10, v)) : null;
+      if (typeof v !== 'number') return null;
+      if (typeof d.atLeast === 'number') return v >= d.atLeast ? 10 : 0;
+      return Math.max(0, Math.min(10, v));
     case 'int':
       return typeof v === 'number' && d.fullAt ? Math.min(10, (v / d.fullAt) * 10) : null;
     case 'likelihood':
@@ -86,9 +89,17 @@ export function driverFit(d: InterestChipDriver, defs: FactDef[], facts: Record<
   }
 }
 
-/** A chip whose every driver can only say yes (10) or no (0): a tick, a choice or a list. A "no" on a defining one is scored at the yes-or-no miss level. */
+/** A chip whose every driver can only say yes (10) or no (0): a tick, a choice, a list, or a rating with a yes-from number (atLeast). A "no" on a
+ *  defining one is scored at the yes-or-no miss level; a "yes" keeps the place's own level. */
 export function chipIsYesNo(drivers: InterestChipDriver[], defs: FactDef[]): boolean {
-  return drivers.length > 0 && drivers.every((d) => { const t = defs.find((x) => x.key === d.column)?.type; return t === 'bool' || t === 'choice' || t === 'multi'; });
+  return drivers.length > 0 && drivers.every((d) => { const t = defs.find((x) => x.key === d.column)?.type; return t === 'bool' || t === 'choice' || t === 'multi' || (t === 'rating' && typeof d.atLeast === 'number'); });
+}
+
+/** A defining chip that mixes yes-or-no drivers with plain ratings would read a "yes" as a perfect 10 and lift any place to the top (the
+ *  Multi-day touring bug, 7 Dec 2026). Give the rating a yes-from number (atLeast) instead. */
+export function mixesYesNoAndRating(drivers: InterestChipDriver[], defs: FactDef[]): boolean {
+  const kinds = drivers.map((d) => { const t = defs.find((x) => x.key === d.column)?.type; return t === 'bool' || t === 'choice' || t === 'multi' || (t === 'rating' && typeof d.atLeast === 'number') ? 'yesNo' : 'rated'; });
+  return kinds.includes('yesNo') && kinds.includes('rated');
 }
 
 /** Defining yes-or-no chips whose "no" means it truly cannot be done there, so a miss counts as 1 instead of the usual level (owner, 3 Dec 2026). */

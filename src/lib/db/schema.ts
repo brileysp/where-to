@@ -1088,6 +1088,9 @@ export interface InterestChipDriver {
   option?: string;
   /** For count columns: the number that counts as a full 10. */
   fullAt?: number;
+  /** For rating columns: read as yes (10) at this rating or more, otherwise no (0), so the chip is a yes-or-no chip (owner, 7 Dec 2026:
+   *  Multi-day touring mixed a tick with a bikepacking rating and was scored as a 0-10 kind, so a "yes" lifted any place to 10). */
+  atLeast?: number;
 }
 
 export const INTEREST_CHIP_ROLES = ['bonus', 'defines'] as const;

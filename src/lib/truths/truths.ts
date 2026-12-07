@@ -1,5 +1,5 @@
 import { factDefsFor } from '@/lib/admin/interest-pages/config';
-import { canDrive, driverProblem, MAX_LIVE_CHIPS } from '@/lib/admin/interest-pages/chips';
+import { canDrive, driverProblem, MAX_LIVE_CHIPS, mixesYesNoAndRating } from '@/lib/admin/interest-pages/chips';
 import { interestMatchFor, type MatchChipDef, type MatchQuestionDef } from '@/lib/scoring/interestMatch';
 import { DEFAULT_MATCH_SETTINGS, mergeMatchSettings, matchSettingsProblem } from '@/lib/scoring/matchSettings';
 import { bonusKey, matchInterest, personalScore, type AnswerCheck, type TickedChip } from '@/lib/scoring/personalMatch';
@@ -187,6 +187,7 @@ export const TRUTHS: Truth[] = [
     for (const c of ctx.chips) { const d = factDefsFor(c.interestKey); for (const dr of c.drivers) { const p = driverProblem(dr, d); if (p) bad.push(`${c.interestKey}/${c.label}: ${p}`); else if (!canDrive(d.find((x) => x.key === dr.column)!)) bad.push(`${c.label}: ${dr.column} cannot drive`); } }
     return noneOf(bad, 'broken chip measures');
   } },
+  { id: 'C06b', area: 'Chips and questions', says: 'No live chip mixes yes-or-no measures with plain 0 to 10 ratings (a "yes" would count as a perfect 10 and lift any place to the top: Multi-day touring, owner 7 Dec 2026).', check: (ctx) => noneOf(ctx.chips.filter((c) => c.status === 'live' && mixesYesNoAndRating(c.drivers, factDefsFor(c.interestKey))).map((c) => KEY(c.interestKey, c.label)), 'chips that mix yes-or-no and rated measures') },
   { id: 'C07', area: 'Chips and questions', says: `No interest has more than ${MAX_LIVE_CHIPS} live chips.`, check: (ctx) => {
     const n = new Map<string, number>(); for (const c of ctx.chips) if (c.status === 'live') n.set(c.interestKey, (n.get(c.interestKey) ?? 0) + 1);
     return noneOf([...n].filter(([, v]) => v > MAX_LIVE_CHIPS).map(([k, v]) => `${k} has ${v}`), 'interests over the chip limit');

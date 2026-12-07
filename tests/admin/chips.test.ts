@@ -6,7 +6,7 @@ import { eq } from 'drizzle-orm';
 import path from 'node:path';
 import * as schema from '@/lib/db/schema';
 import { factDefsFor } from '@/lib/admin/interest-pages/config';
-import { canDrive, chipFit, chipKeyFor, driverFit, driverProblem, fitBasis } from '@/lib/admin/interest-pages/chips';
+import { canDrive, chipFit, chipIsYesNo, chipKeyFor, driverFit, driverProblem, fitBasis, mixesYesNoAndRating } from '@/lib/admin/interest-pages/chips';
 
 const h = vi.hoisted(() => ({ db: null as unknown }));
 vi.mock('@/lib/db/client', () => ({
@@ -213,5 +213,22 @@ describe('chip actions', () => {
     // deleting the question removes its rows, and then the chip can go
     await dbx.delete(schema.interestQuestions).where(eq(schema.interestQuestions.questionKey, 'q1'));
     expect((await dbx.select().from(schema.interestQuestionChips).where(eq(schema.interestQuestionChips.interestKey, 'hiking'))).length).toBe(0);
+  });
+});
+
+describe('Multi-day touring is a yes-or-no chip (owner, 7 Dec 2026)', () => {
+  // The chip mixed a tick with the bikepacking rating, so a tick counted as a perfect 10 and Northern Tanzania (Cycling peak 4.0) scored 10.
+  const defs = factDefsFor('cyclingRoad');
+  const drivers = [{ column: 'multiDayTouring' }, { column: 'bikepackingRoutes', atLeast: 4 }];
+  it('reads the bikepacking rating as yes from 4, no below', () => {
+    expect(driverFit(drivers[1], defs, { bikepackingRoutes: 7 })).toBe(10);
+    expect(driverFit(drivers[1], defs, { bikepackingRoutes: 0, multiDayTouring: true })).toBe(0);
+  });
+  it('counts as a yes-or-no chip, so a yes keeps the place\'s own level', () => {
+    expect(chipIsYesNo(drivers, defs)).toBe(true);
+    expect(mixesYesNoAndRating(drivers, defs)).toBe(false);
+  });
+  it('flags the old mixed setup', () => {
+    expect(mixesYesNoAndRating([{ column: 'multiDayTouring' }, { column: 'bikepackingRoutes' }], defs)).toBe(true);
   });
 });
