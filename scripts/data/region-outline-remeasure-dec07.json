@@ -1,0 +1,3303 @@
+{
+ "changes": [
+  {
+   "label": "Golf courses",
+   "interest": "golf",
+   "pid": "p0005",
+   "col": "golfCourses",
+   "before": 9,
+   "after": 120,
+   "how": "recount",
+   "old": 9,
+   "new": 120,
+   "note": "120 golf courses in the place's area: 95 mapped course areas, 22 courses known only as map points, 3 more from OpenStreetMap; driving ranges, putting greens, par-3 and pitch-and-putt, indoor and park golf removed; entries within about 1 km of each other merged. Sources: Overture Maps land use and places, OpenStreetMap."
+  },
+  {
+   "label": "Links golf",
+   "interest": "golf",
+   "pid": "p0005",
+   "col": "linksGolf",
+   "before": 0,
+   "after": 7,
+   "how": "recount",
+   "old": 0,
+   "new": 7,
+   "note": "1 links course(s) (of which 0 on Wikipedia's list of links courses): Alcadeisa Links: within 1 km of the coast (Natural Earth 10 m coastline) and either named 'Links' or within 3 km of a course on Wikipedia's List of links golf courses (by the article's coordinates). Gives 7 (none 0, 1 course 7, 2-3 gives 8, 4-6 gives 9, 7 or more gives 10; one course on Wikipedia's links list gives at least 9)."
+  },
+  {
+   "label": "Bucket-list courses",
+   "interest": "golf",
+   "pid": "p0005",
+   "col": "bucketListCourses",
+   "before": 0,
+   "after": 9,
+   "how": "recount",
+   "old": 0,
+   "new": 9,
+   "note": "1 venue(s) in the place's area that hosted a men's major, a Ryder Cup, a Presidents Cup or Olympic golf since 1990 (1997 Ryder Cup). Gives 9 (none 0, one venue 9, two or more 10)."
+  },
+  {
+   "label": "Scenic courses",
+   "interest": "golf",
+   "pid": "p0005",
+   "col": "scenicCourses",
+   "before": 0,
+   "after": 10,
+   "how": "recount",
+   "old": 0,
+   "new": 10,
+   "note": "30 scenic course(s): 30 within 1 km of the coast and 0 on land at 1,000 m or higher (Open-Meteo elevation at the course centre). Gives 10, same scale as links."
+  },
+  {
+   "label": "Resort courses",
+   "interest": "golf",
+   "pid": "p0005",
+   "col": "resortCourses",
+   "before": 9,
+   "after": 10,
+   "how": "recount",
+   "old": 9,
+   "new": 10,
+   "note": "73 full-size course(s) with a hotel, resort or lodge within 1 km (Overture Maps places), e.g. Alcaidesa Links Golf Resort, Alhaurin Golf, Antequera Golf. Gives 10, same scale as links."
+  },
+  {
+   "label": "Course kinds",
+   "interest": "golf",
+   "pid": "p0005",
+   "col": "courseKinds",
+   "before": [
+    "easy",
+    "standard"
+   ],
+   "after": [
+    "easy",
+    "standard",
+    "championship"
+   ],
+   "how": "recount",
+   "old": [
+    "easy",
+    "standard"
+   ],
+   "new": [
+    "easy",
+    "standard",
+    "championship"
+   ],
+   "note": "Course kinds present: easy = 9-hole or short courses (under 40 ha or fewer than 18 greens) 24; standard = regulation courses 74; championship = 90 ha or more, or a major or cup venue 22."
+  },
+  {
+   "label": "Golf courses",
+   "interest": "golf",
+   "pid": "p0022",
+   "col": "golfCourses",
+   "before": 18,
+   "after": 23,
+   "how": "scale",
+   "old": 15,
+   "new": 19,
+   "note": "19 golf courses in the place's area: 15 mapped course areas, 1 courses known only as map points, 3 more from OpenStreetMap; driving ranges, putting greens, par-3 and pitch-and-putt, indoor and park golf removed; entries within about 1 km of each other merged. Sources: Overture Maps land use and places, OpenStreetMap."
+  },
+  {
+   "label": "Resort courses",
+   "interest": "golf",
+   "pid": "p0022",
+   "col": "resortCourses",
+   "before": 9,
+   "after": 10,
+   "how": "recount",
+   "old": 9,
+   "new": 10,
+   "note": "8 full-size course(s) with a hotel, resort or lodge within 1 km (Overture Maps places), e.g. Comunidad de Propietarios Antiguo Golf Segunda Fase, Izki Golf, Karakas. Gives 10, same scale as links."
+  },
+  {
+   "label": "Golf courses",
+   "interest": "golf",
+   "pid": "p0023",
+   "col": "golfCourses",
+   "before": 143,
+   "after": 237,
+   "how": "scale",
+   "old": 149,
+   "new": 247,
+   "note": "247 golf courses in the place's area: 180 mapped course areas, 61 courses known only as map points, 6 more from OpenStreetMap; driving ranges, putting greens, par-3 and pitch-and-putt, indoor and park golf removed; entries within about 1 km of each other merged. Sources: Overture Maps land use and places, OpenStreetMap."
+  },
+  {
+   "label": "Scenic courses",
+   "interest": "golf",
+   "pid": "p0023",
+   "col": "scenicCourses",
+   "before": 9,
+   "after": 0,
+   "how": "shift",
+   "old": 8,
+   "new": 0,
+   "note": "0 scenic course(s): 0 within 1 km of the coast and 0 on land at 1,000 m or higher (Open-Meteo elevation at the course centre). Gives 0, same scale as links."
+  },
+  {
+   "label": "Golf courses",
+   "interest": "golf",
+   "pid": "p0030",
+   "col": "golfCourses",
+   "before": 35,
+   "after": 21,
+   "how": "scale",
+   "old": 44,
+   "new": 27,
+   "note": "27 golf courses in the place's area: 18 mapped course areas, 9 courses known only as map points, 0 more from OpenStreetMap; driving ranges, putting greens, par-3 and pitch-and-putt, indoor and park golf removed; entries within about 1 km of each other merged. Sources: Overture Maps land use and places, OpenStreetMap."
+  },
+  {
+   "label": "Golf courses",
+   "interest": "golf",
+   "pid": "p0051",
+   "col": "golfCourses",
+   "before": 136,
+   "after": 20,
+   "how": "scale",
+   "old": 128,
+   "new": 19,
+   "note": "19 golf courses in the place's area: 18 mapped course areas, 1 courses known only as map points, 0 more from OpenStreetMap; driving ranges, putting greens, par-3 and pitch-and-putt, indoor and park golf removed; entries within about 1 km of each other merged. Sources: Overture Maps land use and places, OpenStreetMap."
+  },
+  {
+   "label": "Scenic courses",
+   "interest": "golf",
+   "pid": "p0051",
+   "col": "scenicCourses",
+   "before": 7,
+   "after": 0,
+   "how": "recount",
+   "old": 7,
+   "new": 0,
+   "note": "0 scenic course(s): 0 within 1 km of the coast and 0 on land at 1,000 m or higher (Open-Meteo elevation at the course centre). Gives 0, same scale as links."
+  },
+  {
+   "label": "Golf courses",
+   "interest": "golf",
+   "pid": "p0082",
+   "col": "golfCourses",
+   "before": 96,
+   "after": 152,
+   "how": "scale",
+   "old": 99,
+   "new": 157,
+   "note": "157 golf courses in the place's area: 133 mapped course areas, 18 courses known only as map points, 6 more from OpenStreetMap; driving ranges, putting greens, par-3 and pitch-and-putt, indoor and park golf removed; entries within about 1 km of each other merged. Sources: Overture Maps land use and places, OpenStreetMap."
+  },
+  {
+   "label": "Bucket-list courses",
+   "interest": "golf",
+   "pid": "p0082",
+   "col": "bucketListCourses",
+   "before": 0,
+   "after": 9,
+   "how": "recount",
+   "old": 0,
+   "new": 9,
+   "note": "1 venue(s) in the place's area that hosted a men's major, a Ryder Cup, a Presidents Cup or Olympic golf since 1990 (1997 PGA Championship). Gives 9 (none 0, one venue 9, two or more 10)."
+  },
+  {
+   "label": "Scenic courses",
+   "interest": "golf",
+   "pid": "p0082",
+   "col": "scenicCourses",
+   "before": 0,
+   "after": 9,
+   "how": "recount",
+   "old": 0,
+   "new": 9,
+   "note": "4 scenic course(s): 4 within 1 km of the coast and 0 on land at 1,000 m or higher (Open-Meteo elevation at the course centre). Gives 9, same scale as links."
+  },
+  {
+   "label": "Course kinds",
+   "interest": "golf",
+   "pid": "p0082",
+   "col": "courseKinds",
+   "before": [
+    "easy",
+    "standard"
+   ],
+   "after": [
+    "easy",
+    "standard",
+    "championship"
+   ],
+   "how": "recount",
+   "old": [
+    "easy",
+    "standard"
+   ],
+   "new": [
+    "easy",
+    "standard",
+    "championship"
+   ],
+   "note": "Course kinds present: easy = 9-hole or short courses (under 40 ha or fewer than 18 greens) 125; standard = regulation courses 32; championship = 90 ha or more, or a major or cup venue 2."
+  },
+  {
+   "label": "Golf courses",
+   "interest": "golf",
+   "pid": "p0115",
+   "col": "golfCourses",
+   "before": 62,
+   "after": 33,
+   "how": "scale",
+   "old": 58,
+   "new": 31,
+   "note": "31 golf courses in the place's area: 26 mapped course areas, 5 courses known only as map points, 0 more from OpenStreetMap; driving ranges, putting greens, par-3 and pitch-and-putt, indoor and park golf removed; entries within about 1 km of each other merged. Sources: Overture Maps land use and places, OpenStreetMap."
+  },
+  {
+   "label": "Links golf",
+   "interest": "golf",
+   "pid": "p0115",
+   "col": "linksGolf",
+   "before": 7,
+   "after": 8,
+   "how": "recount",
+   "old": 7,
+   "new": 8,
+   "note": "2 links course(s) (of which 0 on Wikipedia's list of links courses): The Links at Bodega Harbour, The Sea Ranch Golf Links: within 1 km of the coast (Natural Earth 10 m coastline) and either named 'Links' or within 3 km of a course on Wikipedia's List of links golf courses (by the article's coordinates). Gives 8 (none 0, 1 course 7, 2-3 gives 8, 4-6 gives 9, 7 or more gives 10; one course on Wikipedia's links list gives at least 9)."
+  },
+  {
+   "label": "Scenic courses",
+   "interest": "golf",
+   "pid": "p0115",
+   "col": "scenicCourses",
+   "before": 8,
+   "after": 9,
+   "how": "shift",
+   "old": 7,
+   "new": 8,
+   "note": "2 scenic course(s): 2 within 1 km of the coast and 0 on land at 1,000 m or higher (Open-Meteo elevation at the course centre). Gives 8, same scale as links."
+  },
+  {
+   "label": "Golf courses",
+   "interest": "golf",
+   "pid": "p0142",
+   "col": "golfCourses",
+   "before": 32,
+   "after": 56,
+   "how": "scale",
+   "old": 31,
+   "new": 54,
+   "note": "54 golf courses in the place's area: 44 mapped course areas, 5 courses known only as map points, 5 more from OpenStreetMap; driving ranges, putting greens, par-3 and pitch-and-putt, indoor and park golf removed; entries within about 1 km of each other merged. Sources: Overture Maps land use and places, OpenStreetMap."
+  },
+  {
+   "label": "Resort courses",
+   "interest": "golf",
+   "pid": "p0142",
+   "col": "resortCourses",
+   "before": 8,
+   "after": 9,
+   "how": "shift",
+   "old": 9,
+   "new": 10,
+   "note": "10 full-size course(s) with a hotel, resort or lodge within 1 km (Overture Maps places), e.g. Golf Club Bogogno, Golf Club Castelconturbia, Golf Club Colonnetti. Gives 10, same scale as links."
+  },
+  {
+   "label": "Golf courses",
+   "interest": "golf",
+   "pid": "p0146",
+   "col": "golfCourses",
+   "before": 4,
+   "after": 5,
+   "how": "recount",
+   "old": 4,
+   "new": 5,
+   "note": "5 golf courses in the place's area: 3 mapped course areas, 0 courses known only as map points, 2 more from OpenStreetMap; driving ranges, putting greens, par-3 and pitch-and-putt, indoor and park golf removed; entries within about 1 km of each other merged. Sources: Overture Maps land use and places, OpenStreetMap."
+  },
+  {
+   "label": "Scenic courses",
+   "interest": "golf",
+   "pid": "p0146",
+   "col": "scenicCourses",
+   "before": 0,
+   "after": 7,
+   "how": "recount",
+   "old": 0,
+   "new": 7,
+   "note": "1 scenic course(s): 1 within 1 km of the coast and 0 on land at 1,000 m or higher (Open-Meteo elevation at the course centre). Gives 7, same scale as links."
+  },
+  {
+   "label": "Resort courses",
+   "interest": "golf",
+   "pid": "p0146",
+   "col": "resortCourses",
+   "before": 7,
+   "after": 8,
+   "how": "shift",
+   "old": 8,
+   "new": 9,
+   "note": "4 full-size course(s) with a hotel, resort or lodge within 1 km (Overture Maps places), e.g. Acaia Golf Resort, Barialto Golf Club, San Domenico Golf. Gives 9, same scale as links."
+  },
+  {
+   "label": "Course kinds",
+   "interest": "golf",
+   "pid": "p0146",
+   "col": "courseKinds",
+   "before": [
+    "standard"
+   ],
+   "after": [
+    "standard",
+    "championship"
+   ],
+   "how": "recount",
+   "old": [
+    "standard"
+   ],
+   "new": [
+    "standard",
+    "championship"
+   ],
+   "note": "Course kinds present: easy = 9-hole or short courses (under 40 ha or fewer than 18 greens) 0; standard = regulation courses 4; championship = 90 ha or more, or a major or cup venue 1."
+  },
+  {
+   "label": "Golf courses",
+   "interest": "golf",
+   "pid": "p0154",
+   "col": "golfCourses",
+   "before": 9,
+   "after": 5,
+   "how": "recount",
+   "old": 9,
+   "new": 5,
+   "note": "5 golf courses in the place's area: 3 mapped course areas, 1 courses known only as map points, 1 more from OpenStreetMap; driving ranges, putting greens, par-3 and pitch-and-putt, indoor and park golf removed; entries within about 1 km of each other merged. Sources: Overture Maps land use and places, OpenStreetMap."
+  },
+  {
+   "label": "Course kinds",
+   "interest": "golf",
+   "pid": "p0154",
+   "col": "courseKinds",
+   "before": [
+    "easy",
+    "standard",
+    "championship"
+   ],
+   "after": [
+    "standard",
+    "championship"
+   ],
+   "how": "recount",
+   "old": [
+    "easy",
+    "standard",
+    "championship"
+   ],
+   "new": [
+    "standard",
+    "championship"
+   ],
+   "note": "Course kinds present: easy = 9-hole or short courses (under 40 ha or fewer than 18 greens) 0; standard = regulation courses 4; championship = 90 ha or more, or a major or cup venue 1."
+  },
+  {
+   "label": "Golf courses",
+   "interest": "golf",
+   "pid": "p0164",
+   "col": "golfCourses",
+   "before": 13,
+   "after": 51,
+   "how": "recount",
+   "old": 13,
+   "new": 51,
+   "note": "51 golf courses in the place's area: 44 mapped course areas, 6 courses known only as map points, 1 more from OpenStreetMap; driving ranges, putting greens, par-3 and pitch-and-putt, indoor and park golf removed; entries within about 1 km of each other merged. Sources: Overture Maps land use and places, OpenStreetMap."
+  },
+  {
+   "label": "Links golf",
+   "interest": "golf",
+   "pid": "p0164",
+   "col": "linksGolf",
+   "before": 7,
+   "after": 10,
+   "how": "recount",
+   "old": 7,
+   "new": 10,
+   "note": "9 links course(s) (of which 8 on Wikipedia's list of links courses): Brora Golf Club, Carnegie Links, Castle Stuart Golf Links: within 1 km of the coast (Natural Earth 10 m coastline) and either named 'Links' or within 3 km of a course on Wikipedia's List of links golf courses (by the article's coordinates). Gives 10 (none 0, 1 course 7, 2-3 gives 8, 4-6 gives 9, 7 or more gives 10; one course on Wikipedia's links list gives at least 9)."
+  },
+  {
+   "label": "Scenic courses",
+   "interest": "golf",
+   "pid": "p0164",
+   "col": "scenicCourses",
+   "before": 8,
+   "after": 10,
+   "how": "recount",
+   "old": 8,
+   "new": 10,
+   "note": "21 scenic course(s): 21 within 1 km of the coast and 0 on land at 1,000 m or higher (Open-Meteo elevation at the course centre). Gives 10, same scale as links."
+  },
+  {
+   "label": "Golf courses",
+   "interest": "golf",
+   "pid": "p0174",
+   "col": "golfCourses",
+   "before": 157,
+   "after": 50,
+   "how": "scale",
+   "old": 131,
+   "new": 42,
+   "note": "42 golf courses in the place's area: 38 mapped course areas, 3 courses known only as map points, 1 more from OpenStreetMap; driving ranges, putting greens, par-3 and pitch-and-putt, indoor and park golf removed; entries within about 1 km of each other merged. Sources: Overture Maps land use and places, OpenStreetMap."
+  },
+  {
+   "label": "Links golf",
+   "interest": "golf",
+   "pid": "p0174",
+   "col": "linksGolf",
+   "before": 10,
+   "after": 9,
+   "how": "recount",
+   "old": 10,
+   "new": 9,
+   "note": "6 links course(s) (of which 3 on Wikipedia's list of links courses): Craighead Links, Dumbarnie Links, Elie Golf Course: within 1 km of the coast (Natural Earth 10 m coastline) and either named 'Links' or within 3 km of a course on Wikipedia's List of links golf courses (by the article's coordinates). Gives 9 (none 0, 1 course 7, 2-3 gives 8, 4-6 gives 9, 7 or more gives 10; one course on Wikipedia's links list gives at least 9)."
+  },
+  {
+   "label": "Bucket-list courses",
+   "interest": "golf",
+   "pid": "p0174",
+   "col": "bucketListCourses",
+   "before": 10,
+   "after": 9,
+   "how": "recount",
+   "old": 10,
+   "new": 9,
+   "note": "1 venue(s) in the place's area that hosted a men's major, a Ryder Cup, a Presidents Cup or Olympic golf since 1990 (1990 Open Championship). Gives 9 (none 0, one venue 9, two or more 10)."
+  },
+  {
+   "label": "Golf courses",
+   "interest": "golf",
+   "pid": "p0185",
+   "col": "golfCourses",
+   "before": 21,
+   "after": 39,
+   "how": "scale",
+   "old": 23,
+   "new": 43,
+   "note": "43 golf courses in the place's area: 29 mapped course areas, 9 courses known only as map points, 5 more from OpenStreetMap; driving ranges, putting greens, par-3 and pitch-and-putt, indoor and park golf removed; entries within about 1 km of each other merged. Sources: Overture Maps land use and places, OpenStreetMap."
+  },
+  {
+   "label": "Scenic courses",
+   "interest": "golf",
+   "pid": "p0185",
+   "col": "scenicCourses",
+   "before": 0,
+   "after": 9,
+   "how": "recount",
+   "old": 0,
+   "new": 9,
+   "note": "4 scenic course(s): 4 within 1 km of the coast and 0 on land at 1,000 m or higher (Open-Meteo elevation at the course centre). Gives 9, same scale as links."
+  },
+  {
+   "label": "Golf courses",
+   "interest": "golf",
+   "pid": "p0188",
+   "col": "golfCourses",
+   "before": 6,
+   "after": 61,
+   "how": "recount",
+   "old": 6,
+   "new": 61,
+   "note": "61 golf courses in the place's area: 19 mapped course areas, 11 courses known only as map points, 31 more from OpenStreetMap; driving ranges, putting greens, par-3 and pitch-and-putt, indoor and park golf removed; entries within about 1 km of each other merged. Sources: Overture Maps land use and places, OpenStreetMap."
+  },
+  {
+   "label": "Resort courses",
+   "interest": "golf",
+   "pid": "p0188",
+   "col": "resortCourses",
+   "before": 7,
+   "after": 10,
+   "how": "recount",
+   "old": 7,
+   "new": 10,
+   "note": "12 full-size course(s) with a hotel, resort or lodge within 1 km (Overture Maps places), e.g. Escanaba Country Club, Gateway Lodge Golf Course, Jewel Golf Course - Grand Nine. Gives 10, same scale as links."
+  },
+  {
+   "label": "Golf courses",
+   "interest": "golf",
+   "pid": "p0150",
+   "col": "golfCourses",
+   "before": 32,
+   "after": 12,
+   "how": "scale",
+   "old": 34,
+   "new": 13,
+   "note": "13 golf courses in the place's area: 9 mapped course areas, 3 courses known only as map points, 1 more from OpenStreetMap; driving ranges, putting greens, par-3 and pitch-and-putt, indoor and park golf removed; entries within about 1 km of each other merged. Sources: Overture Maps land use and places, OpenStreetMap."
+  },
+  {
+   "label": "Resort courses",
+   "interest": "golf",
+   "pid": "p0150",
+   "col": "resortCourses",
+   "before": 10,
+   "after": 8,
+   "how": "recount",
+   "old": 10,
+   "new": 8,
+   "note": "3 full-size course(s) with a hotel, resort or lodge within 1 km (Overture Maps places), e.g. Army golf course, Cambay Golf Resort, Chinto Park. Gives 8, same scale as links."
+  },
+  {
+   "label": "Golf courses",
+   "interest": "golf",
+   "pid": "p0141",
+   "col": "golfCourses",
+   "before": 9,
+   "after": 13,
+   "how": "scale",
+   "old": 14,
+   "new": 20,
+   "note": "20 golf courses in the place's area: 15 mapped course areas, 4 courses known only as map points, 1 more from OpenStreetMap; driving ranges, putting greens, par-3 and pitch-and-putt, indoor and park golf removed; entries within about 1 km of each other merged. Sources: Overture Maps land use and places, OpenStreetMap."
+  },
+  {
+   "label": "Golf courses",
+   "interest": "golf",
+   "pid": "p0002",
+   "col": "golfCourses",
+   "before": 34,
+   "after": 42,
+   "how": "scale",
+   "old": 33,
+   "new": 41,
+   "note": "41 golf courses in the place's area: 34 mapped course areas, 5 courses known only as map points, 2 more from OpenStreetMap; driving ranges, putting greens, par-3 and pitch-and-putt, indoor and park golf removed; entries within about 1 km of each other merged. Sources: Overture Maps land use and places, OpenStreetMap."
+  },
+  {
+   "label": "Golf courses",
+   "interest": "golf",
+   "pid": "p0036",
+   "col": "golfCourses",
+   "before": 73,
+   "after": 52,
+   "how": "scale",
+   "old": 70,
+   "new": 50,
+   "note": "50 golf courses in the place's area: 42 mapped course areas, 7 courses known only as map points, 1 more from OpenStreetMap; driving ranges, putting greens, par-3 and pitch-and-putt, indoor and park golf removed; entries within about 1 km of each other merged. Sources: Overture Maps land use and places, OpenStreetMap."
+  },
+  {
+   "label": "Course kinds",
+   "interest": "golf",
+   "pid": "p0036",
+   "col": "courseKinds",
+   "before": [
+    "easy",
+    "standard",
+    "championship"
+   ],
+   "after": [
+    "easy",
+    "standard"
+   ],
+   "how": "recount",
+   "old": [
+    "easy",
+    "standard",
+    "championship"
+   ],
+   "new": [
+    "easy",
+    "standard"
+   ],
+   "note": "Course kinds present: easy = 9-hole or short courses (under 40 ha or fewer than 18 greens) 35; standard = regulation courses 15; championship = 90 ha or more, or a major or cup venue 0."
+  },
+  {
+   "label": "Golf courses",
+   "interest": "golf",
+   "pid": "p0049",
+   "col": "golfCourses",
+   "before": 41,
+   "after": 46,
+   "how": "scale",
+   "old": 38,
+   "new": 43,
+   "note": "43 golf courses in the place's area: 38 mapped course areas, 5 courses known only as map points, 0 more from OpenStreetMap; driving ranges, putting greens, par-3 and pitch-and-putt, indoor and park golf removed; entries within about 1 km of each other merged. Sources: Overture Maps land use and places, OpenStreetMap."
+  },
+  {
+   "label": "Golf courses",
+   "interest": "golf",
+   "pid": "p0112",
+   "col": "golfCourses",
+   "before": 24,
+   "after": 26,
+   "how": "scale",
+   "old": 23,
+   "new": 25,
+   "note": "25 golf courses in the place's area: 23 mapped course areas, 2 courses known only as map points, 0 more from OpenStreetMap; driving ranges, putting greens, par-3 and pitch-and-putt, indoor and park golf removed; entries within about 1 km of each other merged. Sources: Overture Maps land use and places, OpenStreetMap."
+  },
+  {
+   "label": "Golf courses",
+   "interest": "golf",
+   "pid": "p0120",
+   "col": "golfCourses",
+   "before": 32,
+   "after": 24,
+   "how": "recount",
+   "old": 32,
+   "new": 24,
+   "note": "24 golf courses in the place's area: 17 mapped course areas, 7 courses known only as map points, 0 more from OpenStreetMap; driving ranges, putting greens, par-3 and pitch-and-putt, indoor and park golf removed; entries within about 1 km of each other merged. Sources: Overture Maps land use and places, OpenStreetMap."
+  },
+  {
+   "label": "Course kinds",
+   "interest": "golf",
+   "pid": "p0120",
+   "col": "courseKinds",
+   "before": [
+    "easy",
+    "standard",
+    "championship"
+   ],
+   "after": [
+    "easy",
+    "standard"
+   ],
+   "how": "recount",
+   "old": [
+    "easy",
+    "standard",
+    "championship"
+   ],
+   "new": [
+    "easy",
+    "standard"
+   ],
+   "note": "Course kinds present: easy = 9-hole or short courses (under 40 ha or fewer than 18 greens) 12; standard = regulation courses 12; championship = 90 ha or more, or a major or cup venue 0."
+  },
+  {
+   "label": "Golf courses",
+   "interest": "golf",
+   "pid": "p0125",
+   "col": "golfCourses",
+   "before": 2,
+   "after": 40,
+   "how": "recount",
+   "old": 2,
+   "new": 40,
+   "note": "40 golf courses in the place's area: 32 mapped course areas, 7 courses known only as map points, 1 more from OpenStreetMap; driving ranges, putting greens, par-3 and pitch-and-putt, indoor and park golf removed; entries within about 1 km of each other merged. Sources: Overture Maps land use and places, OpenStreetMap."
+  },
+  {
+   "label": "Scenic courses",
+   "interest": "golf",
+   "pid": "p0125",
+   "col": "scenicCourses",
+   "before": 0,
+   "after": 10,
+   "how": "recount",
+   "old": 0,
+   "new": 10,
+   "note": "13 scenic course(s): 13 within 1 km of the coast and 0 on land at 1,000 m or higher (Open-Meteo elevation at the course centre). Gives 10, same scale as links."
+  },
+  {
+   "label": "Resort courses",
+   "interest": "golf",
+   "pid": "p0125",
+   "col": "resortCourses",
+   "before": 0,
+   "after": 9,
+   "how": "recount",
+   "old": 0,
+   "new": 9,
+   "note": "4 full-size course(s) with a hotel, resort or lodge within 1 km (Overture Maps places), e.g. Bergen Golfsenter, Fana Golfklubb, Hareid Golfbane. Gives 9, same scale as links."
+  },
+  {
+   "label": "Golf courses",
+   "interest": "golf",
+   "pid": "p0057",
+   "col": "golfCourses",
+   "before": 9,
+   "after": 22,
+   "how": "scale",
+   "old": 10,
+   "new": 25,
+   "note": "25 golf courses in the place's area: 18 mapped course areas, 5 courses known only as map points, 2 more from OpenStreetMap; driving ranges, putting greens, par-3 and pitch-and-putt, indoor and park golf removed; entries within about 1 km of each other merged. Sources: Overture Maps land use and places, OpenStreetMap."
+  },
+  {
+   "label": "Resort courses",
+   "interest": "golf",
+   "pid": "p0057",
+   "col": "resortCourses",
+   "before": 8,
+   "after": 10,
+   "how": "recount",
+   "old": 8,
+   "new": 10,
+   "note": "12 full-size course(s) with a hotel, resort or lodge within 1 km (Overture Maps places), e.g. Altogarda Golf A.S.D., Break Point Golf Club A.S.D., Club Golf Folgaria. Gives 10, same scale as links."
+  },
+  {
+   "label": "Golf courses",
+   "interest": "golf",
+   "pid": "p0038",
+   "col": "golfCourses",
+   "before": 12,
+   "after": 11,
+   "how": "scale",
+   "old": 30,
+   "new": 28,
+   "note": "28 golf courses in the place's area: 24 mapped course areas, 1 courses known only as map points, 3 more from OpenStreetMap; driving ranges, putting greens, par-3 and pitch-and-putt, indoor and park golf removed; entries within about 1 km of each other merged. Sources: Overture Maps land use and places, OpenStreetMap."
+  },
+  {
+   "label": "Golf courses",
+   "interest": "golf",
+   "pid": "p0199",
+   "col": "golfCourses",
+   "before": 21,
+   "after": 11,
+   "how": "scale",
+   "old": 19,
+   "new": 10,
+   "note": "10 golf courses in the place's area: 9 mapped course areas, 0 courses known only as map points, 1 more from OpenStreetMap; driving ranges, putting greens, par-3 and pitch-and-putt, indoor and park golf removed; entries within about 1 km of each other merged. Sources: Overture Maps land use and places, OpenStreetMap."
+  },
+  {
+   "label": "Scenic courses",
+   "interest": "golf",
+   "pid": "p0199",
+   "col": "scenicCourses",
+   "before": 10,
+   "after": 9,
+   "how": "recount",
+   "old": 10,
+   "new": 9,
+   "note": "6 scenic course(s): 0 within 1 km of the coast and 6 on land at 1,000 m or higher (Open-Meteo elevation at the course centre). Gives 9, same scale as links."
+  },
+  {
+   "label": "Resort courses",
+   "interest": "golf",
+   "pid": "p0199",
+   "col": "resortCourses",
+   "before": 10,
+   "after": 9,
+   "how": "recount",
+   "old": 10,
+   "new": 9,
+   "note": "6 full-size course(s) with a hotel, resort or lodge within 1 km (Overture Maps places), e.g. Golf Club Leuk, Golf Club de Sierre, Golf Club de Sion. Gives 9, same scale as links."
+  },
+  {
+   "label": "Golf courses",
+   "interest": "golf",
+   "pid": "p0144",
+   "col": "golfCourses",
+   "before": 32,
+   "after": 61,
+   "how": "scale",
+   "old": 25,
+   "new": 48,
+   "note": "48 golf courses in the place's area: 39 mapped course areas, 8 courses known only as map points, 1 more from OpenStreetMap; driving ranges, putting greens, par-3 and pitch-and-putt, indoor and park golf removed; entries within about 1 km of each other merged. Sources: Overture Maps land use and places, OpenStreetMap."
+  },
+  {
+   "label": "Scenic courses",
+   "interest": "golf",
+   "pid": "p0144",
+   "col": "scenicCourses",
+   "before": 0,
+   "after": 9,
+   "how": "recount",
+   "old": 0,
+   "new": 9,
+   "note": "5 scenic course(s): 3 within 1 km of the coast and 2 on land at 1,000 m or higher (Open-Meteo elevation at the course centre). Gives 9, same scale as links."
+  },
+  {
+   "label": "Golf courses",
+   "interest": "golf",
+   "pid": "p0044",
+   "col": "golfCourses",
+   "before": 9,
+   "after": 11,
+   "how": "recount",
+   "old": 9,
+   "new": 11,
+   "note": "11 golf courses in the place's area: 10 mapped course areas, 0 courses known only as map points, 1 more from OpenStreetMap; driving ranges, putting greens, par-3 and pitch-and-putt, indoor and park golf removed; entries within about 1 km of each other merged. Sources: Overture Maps land use and places, OpenStreetMap."
+  },
+  {
+   "label": "Golf courses",
+   "interest": "golf",
+   "pid": "p0008",
+   "col": "golfCourses",
+   "before": 3,
+   "after": 6,
+   "how": "recount",
+   "old": 3,
+   "new": 6,
+   "note": "6 golf courses in the place's area: 6 mapped course areas, 0 courses known only as map points, 0 more from OpenStreetMap; driving ranges, putting greens, par-3 and pitch-and-putt, indoor and park golf removed; entries within about 1 km of each other merged. Sources: Overture Maps land use and places, OpenStreetMap."
+  },
+  {
+   "label": "Scenic courses",
+   "interest": "golf",
+   "pid": "p0008",
+   "col": "scenicCourses",
+   "before": 0,
+   "after": 8,
+   "how": "recount",
+   "old": 0,
+   "new": 8,
+   "note": "2 scenic course(s): 0 within 1 km of the coast and 2 on land at 1,000 m or higher (Open-Meteo elevation at the course centre). Gives 8, same scale as links."
+  },
+  {
+   "label": "Golf courses",
+   "interest": "golf",
+   "pid": "p0041",
+   "col": "golfCourses",
+   "before": 14,
+   "after": 22,
+   "how": "scale",
+   "old": 22,
+   "new": 35,
+   "note": "35 golf courses in the place's area: 32 mapped course areas, 3 courses known only as map points, 0 more from OpenStreetMap; driving ranges, putting greens, par-3 and pitch-and-putt, indoor and park golf removed; entries within about 1 km of each other merged. Sources: Overture Maps land use and places, OpenStreetMap."
+  },
+  {
+   "label": "Golf courses",
+   "interest": "golf",
+   "pid": "p0172",
+   "col": "golfCourses",
+   "before": 1,
+   "after": 4,
+   "how": "recount",
+   "old": 1,
+   "new": 4,
+   "note": "4 golf courses in the place's area: 4 mapped course areas, 0 courses known only as map points, 0 more from OpenStreetMap; driving ranges, putting greens, par-3 and pitch-and-putt, indoor and park golf removed; entries within about 1 km of each other merged. Sources: Overture Maps land use and places, OpenStreetMap."
+  },
+  {
+   "label": "Links golf",
+   "interest": "golf",
+   "pid": "p0172",
+   "col": "linksGolf",
+   "before": 0,
+   "after": 7,
+   "how": "recount",
+   "old": 0,
+   "new": 7,
+   "note": "1 links course(s) (of which 0 on Wikipedia's list of links courses): Valley of the Eagles Golf Links: within 1 km of the coast (Natural Earth 10 m coastline) and either named 'Links' or within 3 km of a course on Wikipedia's List of links golf courses (by the article's coordinates). Gives 7 (none 0, 1 course 7, 2-3 gives 8, 4-6 gives 9, 7 or more gives 10; one course on Wikipedia's links list gives at least 9)."
+  },
+  {
+   "label": "Scenic courses",
+   "interest": "golf",
+   "pid": "p0172",
+   "col": "scenicCourses",
+   "before": 0,
+   "after": 8,
+   "how": "recount",
+   "old": 0,
+   "new": 8,
+   "note": "2 scenic course(s): 2 within 1 km of the coast and 0 on land at 1,000 m or higher (Open-Meteo elevation at the course centre). Gives 8, same scale as links."
+  },
+  {
+   "label": "Golf courses",
+   "interest": "golf",
+   "pid": "p0147",
+   "col": "golfCourses",
+   "before": 117,
+   "after": 102,
+   "how": "scale",
+   "old": 184,
+   "new": 160,
+   "note": "160 golf courses in the place's area: 124 mapped course areas, 30 courses known only as map points, 6 more from OpenStreetMap; driving ranges, putting greens, par-3 and pitch-and-putt, indoor and park golf removed; entries within about 1 km of each other merged. Sources: Overture Maps land use and places, OpenStreetMap."
+  },
+  {
+   "label": "Golf courses",
+   "interest": "golf",
+   "pid": "p0189",
+   "col": "golfCourses",
+   "before": 60,
+   "after": 47,
+   "how": "scale",
+   "old": 91,
+   "new": 72,
+   "note": "72 golf courses in the place's area: 62 mapped course areas, 10 courses known only as map points, 0 more from OpenStreetMap; driving ranges, putting greens, par-3 and pitch-and-putt, indoor and park golf removed; entries within about 1 km of each other merged. Sources: Overture Maps land use and places, OpenStreetMap."
+  },
+  {
+   "label": "Golf courses",
+   "interest": "golf",
+   "pid": "p0104",
+   "col": "golfCourses",
+   "before": 9,
+   "after": 16,
+   "how": "scale",
+   "old": 10,
+   "new": 18,
+   "note": "18 golf courses in the place's area: 18 mapped course areas, 0 courses known only as map points, 0 more from OpenStreetMap; driving ranges, putting greens, par-3 and pitch-and-putt, indoor and park golf removed; entries within about 1 km of each other merged. Sources: Overture Maps land use and places, OpenStreetMap."
+  },
+  {
+   "label": "Resort courses",
+   "interest": "golf",
+   "pid": "p0104",
+   "col": "resortCourses",
+   "before": 0,
+   "after": 7,
+   "how": "recount",
+   "old": 0,
+   "new": 7,
+   "note": "1 full-size course(s) with a hotel, resort or lodge within 1 km (Overture Maps places), e.g. Marlborough Golf Club. Gives 7, same scale as links."
+  },
+  {
+   "label": "Golf courses",
+   "interest": "golf",
+   "pid": "p0161",
+   "col": "golfCourses",
+   "before": 8,
+   "after": 3,
+   "how": "scale",
+   "old": 12,
+   "new": 4,
+   "note": "4 golf courses in the place's area: 3 mapped course areas, 1 courses known only as map points, 0 more from OpenStreetMap; driving ranges, putting greens, par-3 and pitch-and-putt, indoor and park golf removed; entries within about 1 km of each other merged. Sources: Overture Maps land use and places, OpenStreetMap."
+  },
+  {
+   "label": "Scenic courses",
+   "interest": "golf",
+   "pid": "p0161",
+   "col": "scenicCourses",
+   "before": 10,
+   "after": 9,
+   "how": "recount",
+   "old": 10,
+   "new": 9,
+   "note": "4 scenic course(s): 0 within 1 km of the coast and 4 on land at 1,000 m or higher (Open-Meteo elevation at the course centre). Gives 9, same scale as links."
+  },
+  {
+   "label": "Resort courses",
+   "interest": "golf",
+   "pid": "p0161",
+   "col": "resortCourses",
+   "before": 8,
+   "after": 7,
+   "how": "shift",
+   "old": 10,
+   "new": 8,
+   "note": "3 full-size course(s) with a hotel, resort or lodge within 1 km (Overture Maps places), e.g. Club Colonial de San Miguel, Club de Golf Ventanas de San Miguel, Club de Golf Zirándaro. Gives 8, same scale as links."
+  },
+  {
+   "label": "Golf courses",
+   "interest": "golf",
+   "pid": "p0155",
+   "col": "golfCourses",
+   "before": 14,
+   "after": 8,
+   "how": "scale",
+   "old": 13,
+   "new": 7,
+   "note": "7 golf courses in the place's area: 2 mapped course areas, 2 courses known only as map points, 3 more from OpenStreetMap; driving ranges, putting greens, par-3 and pitch-and-putt, indoor and park golf removed; entries within about 1 km of each other merged. Sources: Overture Maps land use and places, OpenStreetMap."
+  },
+  {
+   "label": "Scenic courses",
+   "interest": "golf",
+   "pid": "p0155",
+   "col": "scenicCourses",
+   "before": 9,
+   "after": 8,
+   "how": "recount",
+   "old": 9,
+   "new": 8,
+   "note": "2 scenic course(s): 2 within 1 km of the coast and 0 on land at 1,000 m or higher (Open-Meteo elevation at the course centre). Gives 8, same scale as links."
+  },
+  {
+   "label": "Resort courses",
+   "interest": "golf",
+   "pid": "p0155",
+   "col": "resortCourses",
+   "before": 10,
+   "after": 9,
+   "how": "recount",
+   "old": 10,
+   "new": 9,
+   "note": "4 full-size course(s) with a hotel, resort or lodge within 1 km (Overture Maps places), e.g. El Camaleón Golf Course, El Manglar, Hard Rock Campo de Golf. Gives 9, same scale as links."
+  },
+  {
+   "label": "Campgrounds",
+   "interest": "campingBackcountry",
+   "pid": "p0164",
+   "col": "campgrounds",
+   "before": 7,
+   "after": 9,
+   "how": "recount",
+   "old": 7,
+   "new": 9,
+   "note": "363 distinct campgrounds, caravan sites and camp sites in the place's area (191 from Overture Maps places, 172 from OpenStreetMap, 0 mapped camp-site areas; duplicates within about 300 m merged). Gives 9 (under 20 -> 4, 20-39 -> 5, 40-79 -> 6, 80-149 -> 7, 150-299 -> 8, 300-599 -> 9, 600 or more -> 10)."
+  },
+  {
+   "label": "How remote",
+   "interest": "campingBackcountry",
+   "pid": "p0181",
+   "col": "howRemote",
+   "before": 7,
+   "after": 9,
+   "how": "recount",
+   "old": 7,
+   "new": 9,
+   "note": "For the 63 mapped sites, the farthest-flung tenth are 40.0 km or more from the nearest town or village of 1,000 people or more (median 17.3 km; GeoNames). Gives 9 (under 3 km -> 1, 3-8 -> 3, 8-15 -> 5, 15-30 -> 7, 30-60 -> 9, over 60 -> 10). This is straight-line distance to a settlement, not road distance."
+  },
+  {
+   "label": "Campgrounds",
+   "interest": "campingBackcountry",
+   "pid": "p0188",
+   "col": "campgrounds",
+   "before": 6,
+   "after": 9,
+   "how": "recount",
+   "old": 6,
+   "new": 9,
+   "note": "456 distinct campgrounds, caravan sites and camp sites in the place's area (250 from Overture Maps places, 206 from OpenStreetMap, 0 mapped camp-site areas; duplicates within about 300 m merged). Gives 9 (under 20 -> 4, 20-39 -> 5, 40-79 -> 6, 80-149 -> 7, 150-299 -> 8, 300-599 -> 9, 600 or more -> 10)."
+  },
+  {
+   "label": "Backcountry camping",
+   "interest": "campingBackcountry",
+   "pid": "p0188",
+   "col": "backcountry",
+   "before": 4,
+   "after": 10,
+   "how": "recount",
+   "old": 4,
+   "new": 10,
+   "note": "65 backcountry camp sites mapped (OpenStreetMap camp_site with backcountry=yes), e.g. Au Sable Point Campground, Au Sable Point Campsite, Backcountry Campsite #BC-2. Gives 10, same tiers. How much is mapped differs by country, so a blank or low figure does not rule out walk-in camping."
+  },
+  {
+   "label": "How remote",
+   "interest": "campingBackcountry",
+   "pid": "p0188",
+   "col": "howRemote",
+   "before": 7,
+   "after": 9,
+   "how": "recount",
+   "old": 7,
+   "new": 9,
+   "note": "For the 456 mapped sites, the farthest-flung tenth are 41.0 km or more from the nearest town or village of 1,000 people or more (median 25.4 km; GeoNames). Gives 9 (under 3 km -> 1, 3-8 -> 3, 8-15 -> 5, 15-30 -> 7, 30-60 -> 9, over 60 -> 10). This is straight-line distance to a settlement, not road distance."
+  },
+  {
+   "label": "Campgrounds",
+   "interest": "campingBackcountry",
+   "pid": "p0054",
+   "col": "campgrounds",
+   "before": 7,
+   "after": 9,
+   "how": "recount",
+   "old": 7,
+   "new": 9,
+   "note": "358 distinct campgrounds, caravan sites and camp sites in the place's area (220 from Overture Maps places, 138 from OpenStreetMap, 0 mapped camp-site areas; duplicates within about 300 m merged). Gives 9 (under 20 -> 4, 20-39 -> 5, 40-79 -> 6, 80-149 -> 7, 150-299 -> 8, 300-599 -> 9, 600 or more -> 10)."
+  },
+  {
+   "label": "Glamping",
+   "interest": "campingBackcountry",
+   "pid": "p0054",
+   "col": "glamping",
+   "before": 3,
+   "after": 4,
+   "how": "recount",
+   "old": 3,
+   "new": 4,
+   "note": "4 glamping-style place(s) by name (glamp, yurt, safari tent, tipi, bell tent, tented camp, treehouse, dome, shepherd's hut), e.g. Grande Glamping, Medora Orbis Camping and Glamping, Robinzonski Glamping Kamp Marta. Gives 4 (none 0, 1 -> 2, 2-3 -> 3, 4-6 -> 4, 7-10 -> 6, 11-20 -> 8, 21 or more -> 10). Names in other languages are missed, so this can undercount."
+  },
+  {
+   "label": "Campgrounds",
+   "interest": "campingBackcountry",
+   "pid": "p0125",
+   "col": "campgrounds",
+   "before": 7,
+   "after": 9,
+   "how": "recount",
+   "old": 7,
+   "new": 9,
+   "note": "598 distinct campgrounds, caravan sites and camp sites in the place's area (307 from Overture Maps places, 291 from OpenStreetMap, 0 mapped camp-site areas; duplicates within about 300 m merged). Gives 9 (under 20 -> 4, 20-39 -> 5, 40-79 -> 6, 80-149 -> 7, 150-299 -> 8, 300-599 -> 9, 600 or more -> 10)."
+  },
+  {
+   "label": "Glamping",
+   "interest": "campingBackcountry",
+   "pid": "p0125",
+   "col": "glamping",
+   "before": 2,
+   "after": 3,
+   "how": "recount",
+   "old": 2,
+   "new": 3,
+   "note": "2 glamping-style place(s) by name (glamp, yurt, safari tent, tipi, bell tent, tented camp, treehouse, dome, shepherd's hut), e.g. Undredal Glamping, Åkrafjorden Glamping. Gives 3 (none 0, 1 -> 2, 2-3 -> 3, 4-6 -> 4, 7-10 -> 6, 11-20 -> 8, 21 or more -> 10). Names in other languages are missed, so this can undercount."
+  },
+  {
+   "label": "Backcountry camping",
+   "interest": "campingBackcountry",
+   "pid": "p0125",
+   "col": "backcountry",
+   "before": 2,
+   "after": 6,
+   "how": "shift",
+   "old": 3,
+   "new": 6,
+   "note": "8 backcountry camp sites mapped (OpenStreetMap camp_site with backcountry=yes), e.g. Bodal, Tunga villmarksleir. Gives 6, same tiers. How much is mapped differs by country, so a blank or low figure does not rule out walk-in camping."
+  },
+  {
+   "label": "Campgrounds",
+   "interest": "campingBackcountry",
+   "pid": "p0057",
+   "col": "campgrounds",
+   "before": 9,
+   "after": 10,
+   "how": "recount",
+   "old": 9,
+   "new": 10,
+   "note": "640 distinct campgrounds, caravan sites and camp sites in the place's area (231 from Overture Maps places, 409 from OpenStreetMap, 0 mapped camp-site areas; duplicates within about 300 m merged). Gives 10 (under 20 -> 4, 20-39 -> 5, 40-79 -> 6, 80-149 -> 7, 150-299 -> 8, 300-599 -> 9, 600 or more -> 10)."
+  },
+  {
+   "label": "Glamping",
+   "interest": "campingBackcountry",
+   "pid": "p0038",
+   "col": "glamping",
+   "before": 3,
+   "after": 2,
+   "how": "shift",
+   "old": 4,
+   "new": 3,
+   "note": "3 glamping-style place(s) by name (glamp, yurt, safari tent, tipi, bell tent, tented camp, treehouse, dome, shepherd's hut), e.g. Camping Les Domes De Miage, Camping Municipal Domelin, Camping Onlycamp de Domelin. Gives 3 (none 0, 1 -> 2, 2-3 -> 3, 4-6 -> 4, 7-10 -> 6, 11-20 -> 8, 21 or more -> 10). Names in other languages are missed, so this can undercount."
+  },
+  {
+   "label": "How remote",
+   "interest": "campingBackcountry",
+   "pid": "p0038",
+   "col": "howRemote",
+   "before": 5,
+   "after": 7,
+   "how": "shift",
+   "old": 3,
+   "new": 5,
+   "note": "For the 514 mapped sites, the farthest-flung tenth are 8.2 km or more from the nearest town or village of 1,000 people or more (median 3.7 km; GeoNames). Gives 5 (under 3 km -> 1, 3-8 -> 3, 8-15 -> 5, 15-30 -> 7, 30-60 -> 9, over 60 -> 10). This is straight-line distance to a settlement, not road distance."
+  },
+  {
+   "label": "Campgrounds",
+   "interest": "campingBackcountry",
+   "pid": "p0199",
+   "col": "campgrounds",
+   "before": 9,
+   "after": 7,
+   "how": "recount",
+   "old": 9,
+   "new": 7,
+   "note": "113 distinct campgrounds, caravan sites and camp sites in the place's area (51 from Overture Maps places, 62 from OpenStreetMap, 0 mapped camp-site areas; duplicates within about 300 m merged). Gives 7 (under 20 -> 4, 20-39 -> 5, 40-79 -> 6, 80-149 -> 7, 150-299 -> 8, 300-599 -> 9, 600 or more -> 10)."
+  },
+  {
+   "label": "Backcountry camping",
+   "interest": "campingBackcountry",
+   "pid": "p0199",
+   "col": "backcountry",
+   "before": 2,
+   "after": 0,
+   "how": "recount",
+   "old": 2,
+   "new": 0,
+   "note": "0 backcountry camp sites mapped (OpenStreetMap camp_site with backcountry=yes). Gives 0, same tiers. How much is mapped differs by country, so a blank or low figure does not rule out walk-in camping."
+  },
+  {
+   "label": "How remote",
+   "interest": "campingBackcountry",
+   "pid": "p0199",
+   "col": "howRemote",
+   "before": 5,
+   "after": 7,
+   "how": "shift",
+   "old": 3,
+   "new": 5,
+   "note": "For the 113 mapped sites, the farthest-flung tenth are 10.7 km or more from the nearest town or village of 1,000 people or more (median 3.5 km; GeoNames). Gives 5 (under 3 km -> 1, 3-8 -> 3, 8-15 -> 5, 15-30 -> 7, 30-60 -> 9, over 60 -> 10). This is straight-line distance to a settlement, not road distance."
+  },
+  {
+   "label": "Campgrounds",
+   "interest": "campingBackcountry",
+   "pid": "p0144",
+   "col": "campgrounds",
+   "before": 9,
+   "after": 10,
+   "how": "recount",
+   "old": 9,
+   "new": 10,
+   "note": "1012 distinct campgrounds, caravan sites and camp sites in the place's area (721 from Overture Maps places, 291 from OpenStreetMap, 0 mapped camp-site areas; duplicates within about 300 m merged). Gives 10 (under 20 -> 4, 20-39 -> 5, 40-79 -> 6, 80-149 -> 7, 150-299 -> 8, 300-599 -> 9, 600 or more -> 10)."
+  },
+  {
+   "label": "Glamping",
+   "interest": "campingBackcountry",
+   "pid": "p0144",
+   "col": "glamping",
+   "before": 2,
+   "after": 3,
+   "how": "recount",
+   "old": 2,
+   "new": 3,
+   "note": "2 glamping-style place(s) by name (glamp, yurt, safari tent, tipi, bell tent, tented camp, treehouse, dome, shepherd's hut), e.g. Le Monde des Tipis, M.a Destination Glamping. Gives 3 (none 0, 1 -> 2, 2-3 -> 3, 4-6 -> 4, 7-10 -> 6, 11-20 -> 8, 21 or more -> 10). Names in other languages are missed, so this can undercount."
+  },
+  {
+   "label": "Backcountry camping",
+   "interest": "campingBackcountry",
+   "pid": "p0144",
+   "col": "backcountry",
+   "before": 2,
+   "after": 0,
+   "how": "recount",
+   "old": 2,
+   "new": 0,
+   "note": "0 backcountry camp sites mapped (OpenStreetMap camp_site with backcountry=yes). Gives 0, same tiers. How much is mapped differs by country, so a blank or low figure does not rule out walk-in camping."
+  },
+  {
+   "label": "How remote",
+   "interest": "campingBackcountry",
+   "pid": "p0144",
+   "col": "howRemote",
+   "before": 3,
+   "after": 5,
+   "how": "recount",
+   "old": 3,
+   "new": 5,
+   "note": "For the 1012 mapped sites, the farthest-flung tenth are 10.7 km or more from the nearest town or village of 1,000 people or more (median 2.7 km; GeoNames). Gives 5 (under 3 km -> 1, 3-8 -> 3, 8-15 -> 5, 15-30 -> 7, 30-60 -> 9, over 60 -> 10). This is straight-line distance to a settlement, not road distance."
+  },
+  {
+   "label": "Campgrounds",
+   "interest": "campingBackcountry",
+   "pid": "p0044",
+   "col": "campgrounds",
+   "before": 8,
+   "after": 9,
+   "how": "recount",
+   "old": 8,
+   "new": 9,
+   "note": "311 distinct campgrounds, caravan sites and camp sites in the place's area (140 from Overture Maps places, 171 from OpenStreetMap, 0 mapped camp-site areas; duplicates within about 300 m merged). Gives 9 (under 20 -> 4, 20-39 -> 5, 40-79 -> 6, 80-149 -> 7, 150-299 -> 8, 300-599 -> 9, 600 or more -> 10)."
+  },
+  {
+   "label": "Backcountry camping",
+   "interest": "campingBackcountry",
+   "pid": "p0044",
+   "col": "backcountry",
+   "before": 8,
+   "after": 10,
+   "how": "recount",
+   "old": 8,
+   "new": 10,
+   "note": "22 backcountry camp sites mapped (OpenStreetMap camp_site with backcountry=yes), e.g. Laguna Azul, Volcán Quetrupillán. Gives 10, same tiers. How much is mapped differs by country, so a blank or low figure does not rule out walk-in camping."
+  },
+  {
+   "label": "How remote",
+   "interest": "campingBackcountry",
+   "pid": "p0044",
+   "col": "howRemote",
+   "before": 7,
+   "after": 9,
+   "how": "recount",
+   "old": 7,
+   "new": 9,
+   "note": "For the 311 mapped sites, the farthest-flung tenth are 37.7 km or more from the nearest town or village of 1,000 people or more (median 19.3 km; GeoNames). Gives 9 (under 3 km -> 1, 3-8 -> 3, 8-15 -> 5, 15-30 -> 7, 30-60 -> 9, over 60 -> 10). This is straight-line distance to a settlement, not road distance."
+  },
+  {
+   "label": "Campgrounds",
+   "interest": "campingBackcountry",
+   "pid": "p0008",
+   "col": "campgrounds",
+   "before": 7,
+   "after": 8,
+   "how": "recount",
+   "old": 7,
+   "new": 8,
+   "note": "266 distinct campgrounds, caravan sites and camp sites in the place's area (93 from Overture Maps places, 173 from OpenStreetMap, 0 mapped camp-site areas; duplicates within about 300 m merged). Gives 8 (under 20 -> 4, 20-39 -> 5, 40-79 -> 6, 80-149 -> 7, 150-299 -> 8, 300-599 -> 9, 600 or more -> 10)."
+  },
+  {
+   "label": "Campgrounds",
+   "interest": "campingBackcountry",
+   "pid": "p0104",
+   "col": "campgrounds",
+   "before": 7,
+   "after": 9,
+   "how": "recount",
+   "old": 7,
+   "new": 9,
+   "note": "338 distinct campgrounds, caravan sites and camp sites in the place's area (52 from Overture Maps places, 286 from OpenStreetMap, 0 mapped camp-site areas; duplicates within about 300 m merged). Gives 9 (under 20 -> 4, 20-39 -> 5, 40-79 -> 6, 80-149 -> 7, 150-299 -> 8, 300-599 -> 9, 600 or more -> 10)."
+  },
+  {
+   "label": "Easy flow trails",
+   "interest": "cyclingRoad",
+   "pid": "p0005",
+   "col": "easyFlowTrails",
+   "before": 2,
+   "after": 10,
+   "how": "recount",
+   "old": 2,
+   "new": 10,
+   "note": "1065 km of easy (green) trail mapped inside the outline (old circle 6 km), OpenStreetMap mtb:scale; none 0, under 20 km 2, 20-50 4, 50-150 6, 150-400 8, over 400 10."
+  },
+  {
+   "label": "Bikepacking routes",
+   "interest": "cyclingRoad",
+   "pid": "p0005",
+   "col": "bikepackingRoutes",
+   "before": 0,
+   "after": 8,
+   "how": "recount",
+   "old": 0,
+   "new": 8,
+   "note": "2 mountain-bike route relation(s) of 150 km or more inside the outline (old circle 0): Transandalus, Via Serrana; none 0, 1 route 7, 2-3 8, 4-6 9, 7 or more 10."
+  },
+  {
+   "label": "Bike rental",
+   "interest": "cyclingRoad",
+   "pid": "p0005",
+   "col": "mtbBikeRental",
+   "before": 6,
+   "after": 10,
+   "how": "recount",
+   "old": 6,
+   "new": 10,
+   "note": "89 bike rental business(es) inside the outline (old circle 9), OpenStreetMap and Overture Maps, e.g. Alikindoi Rent a Bike, Alkimoto Sevilla Alquiler de Motos - Motos Lebrón Venta y Taller, All Of Seville \"bike Rental& Tours\"; none 0, 1 -> 2, 2-3 -> 3, 4-6 -> 4, 7-10 -> 6, 11-20 -> 8, 21 or more -> 10."
+  },
+  {
+   "label": "E-bike rental",
+   "interest": "cyclingRoad",
+   "pid": "p0005",
+   "col": "mtbEBikeRental",
+   "before": 0,
+   "after": 8,
+   "how": "shift",
+   "old": 2,
+   "new": 10,
+   "note": "27 rental business(es) whose name says e-bike or electric inside the outline (old circle 1); none 0, 1 -> 2, 2-3 -> 4, 4-6 -> 6, 7-10 -> 8, 11 or more -> 10."
+  },
+  {
+   "label": "Trail grades",
+   "interest": "cyclingRoad",
+   "pid": "p0005",
+   "col": "trailGrades",
+   "before": [
+    "green",
+    "intermediate",
+    "black"
+   ],
+   "after": [
+    "green",
+    "intermediate",
+    "black",
+    "expert"
+   ],
+   "how": "recount",
+   "old": [
+    "green",
+    "intermediate",
+    "black"
+   ],
+   "new": [
+    "green",
+    "intermediate",
+    "black",
+    "expert"
+   ],
+   "note": "Grades with at least 5 km mapped inside the outline: green, intermediate, black, expert (1065 km green, 553 intermediate, 46 black, 17 expert)."
+  },
+  {
+   "label": "Bike rental",
+   "interest": "cyclingRoad",
+   "pid": "p0022",
+   "col": "mtbBikeRental",
+   "before": 4,
+   "after": 8,
+   "how": "recount",
+   "old": 4,
+   "new": 8,
+   "note": "12 bike rental business(es) inside the outline (old circle 6), OpenStreetMap and Overture Maps, e.g. Adicto.Bike, Axpe Ebike, Basoa Bike; none 0, 1 -> 2, 2-3 -> 3, 4-6 -> 4, 7-10 -> 6, 11-20 -> 8, 21 or more -> 10."
+  },
+  {
+   "label": "E-bike rental",
+   "interest": "cyclingRoad",
+   "pid": "p0022",
+   "col": "mtbEBikeRental",
+   "before": 2,
+   "after": 0,
+   "how": "shift",
+   "old": 4,
+   "new": 2,
+   "note": "1 rental business(es) whose name says e-bike or electric inside the outline (old circle 2); none 0, 1 -> 2, 2-3 -> 4, 4-6 -> 6, 7-10 -> 8, 11 or more -> 10."
+  },
+  {
+   "label": "Bike rental",
+   "interest": "cyclingRoad",
+   "pid": "p0039",
+   "col": "mtbBikeRental",
+   "before": 4,
+   "after": 6,
+   "how": "recount",
+   "old": 4,
+   "new": 6,
+   "note": "7 bike rental business(es) inside the outline (old circle 6), OpenStreetMap and Overture Maps, e.g. Biclou 10130 Location Vélos Électriques, Epernay Bike Hire, Facil-e-bike; none 0, 1 -> 2, 2-3 -> 3, 4-6 -> 4, 7-10 -> 6, 11-20 -> 8, 21 or more -> 10."
+  },
+  {
+   "label": "Trail grades",
+   "interest": "cyclingRoad",
+   "pid": "p0039",
+   "col": "trailGrades",
+   "before": [
+    "green",
+    "intermediate"
+   ],
+   "after": [
+    "green",
+    "intermediate",
+    "expert"
+   ],
+   "how": "recount",
+   "old": [
+    "green",
+    "intermediate"
+   ],
+   "new": [
+    "green",
+    "intermediate",
+    "expert"
+   ],
+   "note": "Grades with at least 5 km mapped inside the outline: green, intermediate, expert (806 km green, 218 intermediate, 2 black, 5 expert)."
+  },
+  {
+   "label": "Easy flow trails",
+   "interest": "cyclingRoad",
+   "pid": "p0051",
+   "col": "easyFlowTrails",
+   "before": 4,
+   "after": 2,
+   "how": "shift",
+   "old": 6,
+   "new": 4,
+   "note": "22 km of easy (green) trail mapped inside the outline (old circle 59 km), OpenStreetMap mtb:scale; none 0, under 20 km 2, 20-50 4, 50-150 6, 150-400 8, over 400 10."
+  },
+  {
+   "label": "Bike rental",
+   "interest": "cyclingRoad",
+   "pid": "p0051",
+   "col": "mtbBikeRental",
+   "before": 8,
+   "after": 2,
+   "how": "shift",
+   "old": 10,
+   "new": 4,
+   "note": "4 bike rental business(es) inside the outline (old circle 21), OpenStreetMap and Overture Maps, e.g. Cotswold Bike Hire, Cotswold eBikes, Hartwells Cotswold Cycle Hire; none 0, 1 -> 2, 2-3 -> 3, 4-6 -> 4, 7-10 -> 6, 11-20 -> 8, 21 or more -> 10."
+  },
+  {
+   "label": "Bike rental",
+   "interest": "cyclingRoad",
+   "pid": "p0082",
+   "col": "mtbBikeRental",
+   "before": 4,
+   "after": 6,
+   "how": "recount",
+   "old": 4,
+   "new": 6,
+   "note": "9 bike rental business(es) inside the outline (old circle 5), OpenStreetMap and Overture Maps, e.g. Berkshire Bike And Board Hudson, Bike Rental, Cervones E-bikes; none 0, 1 -> 2, 2-3 -> 3, 4-6 -> 4, 7-10 -> 6, 11-20 -> 8, 21 or more -> 10."
+  },
+  {
+   "label": "E-bike rental",
+   "interest": "cyclingRoad",
+   "pid": "p0082",
+   "col": "mtbEBikeRental",
+   "before": 2,
+   "after": 4,
+   "how": "recount",
+   "old": 2,
+   "new": 4,
+   "note": "2 rental business(es) whose name says e-bike or electric inside the outline (old circle 1); none 0, 1 -> 2, 2-3 -> 4, 4-6 -> 6, 7-10 -> 8, 11 or more -> 10."
+  },
+  {
+   "label": "Easy flow trails",
+   "interest": "cyclingRoad",
+   "pid": "p0115",
+   "col": "easyFlowTrails",
+   "before": 2,
+   "after": 0,
+   "how": "shift",
+   "old": 4,
+   "new": 2,
+   "note": "5 km of easy (green) trail mapped inside the outline (old circle 31 km), OpenStreetMap mtb:scale; none 0, under 20 km 2, 20-50 4, 50-150 6, 150-400 8, over 400 10."
+  },
+  {
+   "label": "Bike rental",
+   "interest": "cyclingRoad",
+   "pid": "p0115",
+   "col": "mtbBikeRental",
+   "before": 6,
+   "after": 4,
+   "how": "shift",
+   "old": 8,
+   "new": 6,
+   "note": "9 bike rental business(es) inside the outline (old circle 12), OpenStreetMap and Overture Maps, e.g. Bicycle Works, Fat Tire Bike Rentals, Napa Valley Bicycle Rentals; none 0, 1 -> 2, 2-3 -> 3, 4-6 -> 4, 7-10 -> 6, 11-20 -> 8, 21 or more -> 10."
+  },
+  {
+   "label": "E-bike rental",
+   "interest": "cyclingRoad",
+   "pid": "p0115",
+   "col": "mtbEBikeRental",
+   "before": 2,
+   "after": 0,
+   "how": "shift",
+   "old": 4,
+   "new": 2,
+   "note": "1 rental business(es) whose name says e-bike or electric inside the outline (old circle 2); none 0, 1 -> 2, 2-3 -> 4, 4-6 -> 6, 7-10 -> 8, 11 or more -> 10."
+  },
+  {
+   "label": "Trail grades",
+   "interest": "cyclingRoad",
+   "pid": "p0115",
+   "col": "trailGrades",
+   "before": [
+    "green",
+    "intermediate",
+    "black"
+   ],
+   "after": [
+    "intermediate",
+    "black"
+   ],
+   "how": "recount",
+   "old": [
+    "green",
+    "intermediate",
+    "black"
+   ],
+   "new": [
+    "intermediate",
+    "black"
+   ],
+   "note": "Grades with at least 5 km mapped inside the outline: intermediate, black (5 km green, 72 intermediate, 23 black, 0 expert)."
+  },
+  {
+   "label": "Easy flow trails",
+   "interest": "cyclingRoad",
+   "pid": "p0146",
+   "col": "easyFlowTrails",
+   "before": 6,
+   "after": 8,
+   "how": "recount",
+   "old": 6,
+   "new": 8,
+   "note": "319 km of easy (green) trail mapped inside the outline (old circle 110 km), OpenStreetMap mtb:scale; none 0, under 20 km 2, 20-50 4, 50-150 6, 150-400 8, over 400 10."
+  },
+  {
+   "label": "Trail grades",
+   "interest": "cyclingRoad",
+   "pid": "p0146",
+   "col": "trailGrades",
+   "before": [
+    "green",
+    "intermediate"
+   ],
+   "after": [
+    "green",
+    "intermediate",
+    "black",
+    "expert"
+   ],
+   "how": "recount",
+   "old": [
+    "green",
+    "intermediate"
+   ],
+   "new": [
+    "green",
+    "intermediate",
+    "black",
+    "expert"
+   ],
+   "note": "Grades with at least 5 km mapped inside the outline: green, intermediate, black, expert (319 km green, 105 intermediate, 15 black, 12 expert)."
+  },
+  {
+   "label": "Easy flow trails",
+   "interest": "cyclingRoad",
+   "pid": "p0154",
+   "col": "easyFlowTrails",
+   "before": 10,
+   "after": 8,
+   "how": "recount",
+   "old": 10,
+   "new": 8,
+   "note": "200 km of easy (green) trail mapped inside the outline (old circle 1173 km), OpenStreetMap mtb:scale; none 0, under 20 km 2, 20-50 4, 50-150 6, 150-400 8, over 400 10."
+  },
+  {
+   "label": "Trail grades",
+   "interest": "cyclingRoad",
+   "pid": "p0154",
+   "col": "trailGrades",
+   "before": [
+    "green",
+    "intermediate",
+    "black",
+    "expert"
+   ],
+   "after": [
+    "green",
+    "intermediate",
+    "black"
+   ],
+   "how": "recount",
+   "old": [
+    "green",
+    "intermediate",
+    "black",
+    "expert"
+   ],
+   "new": [
+    "green",
+    "intermediate",
+    "black"
+   ],
+   "note": "Grades with at least 5 km mapped inside the outline: green, intermediate, black (200 km green, 42 intermediate, 37 black, 4 expert)."
+  },
+  {
+   "label": "Easy flow trails",
+   "interest": "cyclingRoad",
+   "pid": "p0164",
+   "col": "easyFlowTrails",
+   "before": 4,
+   "after": 6,
+   "how": "recount",
+   "old": 4,
+   "new": 6,
+   "note": "101 km of easy (green) trail mapped inside the outline (old circle 41 km), OpenStreetMap mtb:scale; none 0, under 20 km 2, 20-50 4, 50-150 6, 150-400 8, over 400 10."
+  },
+  {
+   "label": "Bikepacking routes",
+   "interest": "cyclingRoad",
+   "pid": "p0164",
+   "col": "bikepackingRoutes",
+   "before": 8,
+   "after": 9,
+   "how": "recount",
+   "old": 8,
+   "new": 9,
+   "note": "4 mountain-bike route relation(s) of 150 km or more inside the outline (old circle 3): Great North Trail (John o' Groats), Great North Trail (Northern Highlands), Highland Trail 550, Scotland Trail; none 0, 1 route 7, 2-3 8, 4-6 9, 7 or more 10."
+  },
+  {
+   "label": "Bike rental",
+   "interest": "cyclingRoad",
+   "pid": "p0164",
+   "col": "mtbBikeRental",
+   "before": 4,
+   "after": 6,
+   "how": "recount",
+   "old": 4,
+   "new": 6,
+   "note": "10 bike rental business(es) inside the outline (old circle 6), OpenStreetMap and Overture Maps, e.g. Eigg Bike Hire, Glenurquhart Road E-Bike Hire, Highland Motorcycle Hire; none 0, 1 -> 2, 2-3 -> 3, 4-6 -> 4, 7-10 -> 6, 11-20 -> 8, 21 or more -> 10."
+  },
+  {
+   "label": "Trail grades",
+   "interest": "cyclingRoad",
+   "pid": "p0164",
+   "col": "trailGrades",
+   "before": [
+    "green",
+    "intermediate",
+    "black"
+   ],
+   "after": [
+    "green",
+    "intermediate",
+    "black",
+    "expert"
+   ],
+   "how": "recount",
+   "old": [
+    "green",
+    "intermediate",
+    "black"
+   ],
+   "new": [
+    "green",
+    "intermediate",
+    "black",
+    "expert"
+   ],
+   "note": "Grades with at least 5 km mapped inside the outline: green, intermediate, black, expert (101 km green, 47 intermediate, 14 black, 10 expert)."
+  },
+  {
+   "label": "Easy flow trails",
+   "interest": "cyclingRoad",
+   "pid": "p0174",
+   "col": "easyFlowTrails",
+   "before": 6,
+   "after": 2,
+   "how": "recount",
+   "old": 6,
+   "new": 2,
+   "note": "3 km of easy (green) trail mapped inside the outline (old circle 56 km), OpenStreetMap mtb:scale; none 0, under 20 km 2, 20-50 4, 50-150 6, 150-400 8, over 400 10."
+  },
+  {
+   "label": "Bike rental",
+   "interest": "cyclingRoad",
+   "pid": "p0174",
+   "col": "mtbBikeRental",
+   "before": 8,
+   "after": 2,
+   "how": "recount",
+   "old": 8,
+   "new": 2,
+   "note": "1 bike rental business(es) inside the outline (old circle 11), OpenStreetMap and Overture Maps, e.g. Ryan's Bike Surgery; none 0, 1 -> 2, 2-3 -> 3, 4-6 -> 4, 7-10 -> 6, 11-20 -> 8, 21 or more -> 10."
+  },
+  {
+   "label": "E-bike rental",
+   "interest": "cyclingRoad",
+   "pid": "p0174",
+   "col": "mtbEBikeRental",
+   "before": 4,
+   "after": 0,
+   "how": "recount",
+   "old": 4,
+   "new": 0,
+   "note": "0 rental business(es) whose name says e-bike or electric inside the outline (old circle 2); none 0, 1 -> 2, 2-3 -> 4, 4-6 -> 6, 7-10 -> 8, 11 or more -> 10."
+  },
+  {
+   "label": "Trail grades",
+   "interest": "cyclingRoad",
+   "pid": "p0174",
+   "col": "trailGrades",
+   "before": [
+    "green",
+    "intermediate"
+   ],
+   "after": [],
+   "how": "recount",
+   "old": [
+    "green",
+    "intermediate"
+   ],
+   "new": [],
+   "note": "Grades with at least 5 km mapped inside the outline: none (3 km green, 1 intermediate, 0 black, 0 expert)."
+  },
+  {
+   "label": "Bikepacking routes",
+   "interest": "cyclingRoad",
+   "pid": "p0185",
+   "col": "bikepackingRoutes",
+   "before": 0,
+   "after": 7,
+   "how": "recount",
+   "old": 0,
+   "new": 7,
+   "note": "1 mountain-bike route relation(s) of 150 km or more inside the outline (old circle 0): Lunigiana Trail MTB; none 0, 1 route 7, 2-3 8, 4-6 9, 7 or more 10."
+  },
+  {
+   "label": "Bikepacking routes",
+   "interest": "cyclingRoad",
+   "pid": "p0188",
+   "col": "bikepackingRoutes",
+   "before": 0,
+   "after": 7,
+   "how": "recount",
+   "old": 0,
+   "new": 7,
+   "note": "1 mountain-bike route relation(s) of 150 km or more inside the outline (old circle 0): State Line Trail; none 0, 1 route 7, 2-3 8, 4-6 9, 7 or more 10."
+  },
+  {
+   "label": "Bike rental",
+   "interest": "cyclingRoad",
+   "pid": "p0188",
+   "col": "mtbBikeRental",
+   "before": 3,
+   "after": 4,
+   "how": "recount",
+   "old": 3,
+   "new": 4,
+   "note": "4 bike rental business(es) inside the outline (old circle 2), OpenStreetMap and Overture Maps, e.g. Island House Bike Rental, MQT Bike Rental LLC, Munising E-Bike Rentals; none 0, 1 -> 2, 2-3 -> 3, 4-6 -> 4, 7-10 -> 6, 11-20 -> 8, 21 or more -> 10."
+  },
+  {
+   "label": "Bike rental",
+   "interest": "cyclingRoad",
+   "pid": "p0002",
+   "col": "mtbBikeRental",
+   "before": 8,
+   "after": 10,
+   "how": "recount",
+   "old": 8,
+   "new": 10,
+   "note": "23 bike rental business(es) inside the outline (old circle 20), OpenStreetMap and Overture Maps, e.g. Abílio Bikes, Alvor Bike Rent Tic Tac Bike Tour, Angela Rent; none 0, 1 -> 2, 2-3 -> 3, 4-6 -> 4, 7-10 -> 6, 11-20 -> 8, 21 or more -> 10."
+  },
+  {
+   "label": "Easy flow trails",
+   "interest": "cyclingRoad",
+   "pid": "p0054",
+   "col": "easyFlowTrails",
+   "before": 6,
+   "after": 8,
+   "how": "recount",
+   "old": 6,
+   "new": 8,
+   "note": "380 km of easy (green) trail mapped inside the outline (old circle 71 km), OpenStreetMap mtb:scale; none 0, under 20 km 2, 20-50 4, 50-150 6, 150-400 8, over 400 10."
+  },
+  {
+   "label": "Bike rental",
+   "interest": "cyclingRoad",
+   "pid": "p0054",
+   "col": "mtbBikeRental",
+   "before": 6,
+   "after": 8,
+   "how": "shift",
+   "old": 8,
+   "new": 10,
+   "note": "38 bike rental business(es) inside the outline (old circle 19), OpenStreetMap and Overture Maps, e.g. Bike Rent Bibinje, Bike Rental Croatia, Bota Bike and Car rental; none 0, 1 -> 2, 2-3 -> 3, 4-6 -> 4, 7-10 -> 6, 11-20 -> 8, 21 or more -> 10."
+  },
+  {
+   "label": "Trail grades",
+   "interest": "cyclingRoad",
+   "pid": "p0054",
+   "col": "trailGrades",
+   "before": [
+    "green",
+    "intermediate"
+   ],
+   "after": [
+    "green",
+    "intermediate",
+    "expert"
+   ],
+   "how": "recount",
+   "old": [
+    "green",
+    "intermediate"
+   ],
+   "new": [
+    "green",
+    "intermediate",
+    "expert"
+   ],
+   "note": "Grades with at least 5 km mapped inside the outline: green, intermediate, expert (380 km green, 110 intermediate, 3 black, 6 expert)."
+  },
+  {
+   "label": "Easy flow trails",
+   "interest": "cyclingRoad",
+   "pid": "p0125",
+   "col": "easyFlowTrails",
+   "before": 6,
+   "after": 10,
+   "how": "recount",
+   "old": 6,
+   "new": 10,
+   "note": "558 km of easy (green) trail mapped inside the outline (old circle 139 km), OpenStreetMap mtb:scale; none 0, under 20 km 2, 20-50 4, 50-150 6, 150-400 8, over 400 10."
+  },
+  {
+   "label": "Bike rental",
+   "interest": "cyclingRoad",
+   "pid": "p0125",
+   "col": "mtbBikeRental",
+   "before": 3,
+   "after": 4,
+   "how": "recount",
+   "old": 3,
+   "new": 4,
+   "note": "4 bike rental business(es) inside the outline (old circle 2), OpenStreetMap and Overture Maps, e.g. Bergen Bike Rent, Bicycle rental Fitjar, Flåm Bike Rental; none 0, 1 -> 2, 2-3 -> 3, 4-6 -> 4, 7-10 -> 6, 11-20 -> 8, 21 or more -> 10."
+  },
+  {
+   "label": "Trail grades",
+   "interest": "cyclingRoad",
+   "pid": "p0125",
+   "col": "trailGrades",
+   "before": [
+    "green",
+    "intermediate",
+    "black"
+   ],
+   "after": [
+    "green",
+    "intermediate",
+    "black",
+    "expert"
+   ],
+   "how": "recount",
+   "old": [
+    "green",
+    "intermediate",
+    "black"
+   ],
+   "new": [
+    "green",
+    "intermediate",
+    "black",
+    "expert"
+   ],
+   "note": "Grades with at least 5 km mapped inside the outline: green, intermediate, black, expert (558 km green, 479 intermediate, 23 black, 10 expert)."
+  },
+  {
+   "label": "Bikepacking routes",
+   "interest": "cyclingRoad",
+   "pid": "p0038",
+   "col": "bikepackingRoutes",
+   "before": 0,
+   "after": 7,
+   "how": "recount",
+   "old": 0,
+   "new": 7,
+   "note": "1 mountain-bike route relation(s) of 150 km or more inside the outline (old circle 0): Les Chemins du Soleil: Thonon-les-Bains–Grenoble; none 0, 1 route 7, 2-3 8, 4-6 9, 7 or more 10."
+  },
+  {
+   "label": "Bike rental",
+   "interest": "cyclingRoad",
+   "pid": "p0199",
+   "col": "mtbBikeRental",
+   "before": 10,
+   "after": 4,
+   "how": "recount",
+   "old": 10,
+   "new": 4,
+   "note": "6 bike rental business(es) inside the outline (old circle 33), OpenStreetMap and Overture Maps, e.g. Arnold, E-bikes Fully, Ebike Shop Bouveret-vionnaz-torgon; none 0, 1 -> 2, 2-3 -> 3, 4-6 -> 4, 7-10 -> 6, 11-20 -> 8, 21 or more -> 10."
+  },
+  {
+   "label": "E-bike rental",
+   "interest": "cyclingRoad",
+   "pid": "p0199",
+   "col": "mtbEBikeRental",
+   "before": 10,
+   "after": 4,
+   "how": "recount",
+   "old": 10,
+   "new": 4,
+   "note": "3 rental business(es) whose name says e-bike or electric inside the outline (old circle 20); none 0, 1 -> 2, 2-3 -> 4, 4-6 -> 6, 7-10 -> 8, 11 or more -> 10."
+  },
+  {
+   "label": "Lift-served bike parks",
+   "interest": "cyclingRoad",
+   "pid": "p0144",
+   "col": "liftServedParks",
+   "before": 0,
+   "after": 8,
+   "how": "recount",
+   "old": 0,
+   "new": 8,
+   "note": "5 lift(s) tagged open to bikes inside the outline (old circle 0): Belvédère, Brec, Clos Bertrand, Sauze; none 0, 1 lift 4, 2-3 6, 4-6 8, 7-10 9, 11 or more 10."
+  },
+  {
+   "label": "Bikepacking routes",
+   "interest": "cyclingRoad",
+   "pid": "p0144",
+   "col": "bikepackingRoutes",
+   "before": 0,
+   "after": 8,
+   "how": "recount",
+   "old": 0,
+   "new": 8,
+   "note": "3 mountain-bike route relation(s) of 150 km or more inside the outline (old circle 0): L'Alpes-Provence, Les Chemins du Soleil : Sisteron – Nice, TransVerdon; none 0, 1 route 7, 2-3 8, 4-6 9, 7 or more 10."
+  },
+  {
+   "label": "E-bike rental",
+   "interest": "cyclingRoad",
+   "pid": "p0144",
+   "col": "mtbEBikeRental",
+   "before": 6,
+   "after": 8,
+   "how": "shift",
+   "old": 8,
+   "new": 10,
+   "note": "18 rental business(es) whose name says e-bike or electric inside the outline (old circle 10); none 0, 1 -> 2, 2-3 -> 4, 4-6 -> 6, 7-10 -> 8, 11 or more -> 10."
+  },
+  {
+   "label": "Bike rental",
+   "interest": "cyclingRoad",
+   "pid": "p0044",
+   "col": "mtbBikeRental",
+   "before": 3,
+   "after": 4,
+   "how": "shift",
+   "old": 2,
+   "new": 3,
+   "note": "3 bike rental business(es) inside the outline (old circle 1), OpenStreetMap and Overture Maps, e.g. Gravel Travel Bike and Outdoor Rentals, Rueda al Sur, Turismo Hua Hum - Bikerental; none 0, 1 -> 2, 2-3 -> 3, 4-6 -> 4, 7-10 -> 6, 11-20 -> 8, 21 or more -> 10."
+  },
+  {
+   "label": "Easy flow trails",
+   "interest": "cyclingRoad",
+   "pid": "p0147",
+   "col": "easyFlowTrails",
+   "before": 6,
+   "after": 8,
+   "how": "shift",
+   "old": 8,
+   "new": 10,
+   "note": "501 km of easy (green) trail mapped inside the outline (old circle 198 km), OpenStreetMap mtb:scale; none 0, under 20 km 2, 20-50 4, 50-150 6, 150-400 8, over 400 10."
+  },
+  {
+   "label": "Bike rental",
+   "interest": "cyclingRoad",
+   "pid": "p0147",
+   "col": "mtbBikeRental",
+   "before": 8,
+   "after": 10,
+   "how": "recount",
+   "old": 8,
+   "new": 10,
+   "note": "24 bike rental business(es) inside the outline (old circle 20), OpenStreetMap and Overture Maps, e.g. Atmosphère, Bicycle/Scooter Rental, Centre de location ÉCOrécréo; none 0, 1 -> 2, 2-3 -> 3, 4-6 -> 4, 7-10 -> 6, 11-20 -> 8, 21 or more -> 10."
+  },
+  {
+   "label": "Easy flow trails",
+   "interest": "cyclingRoad",
+   "pid": "p0104",
+   "col": "easyFlowTrails",
+   "before": 4,
+   "after": 6,
+   "how": "recount",
+   "old": 4,
+   "new": 6,
+   "note": "107 km of easy (green) trail mapped inside the outline (old circle 30 km), OpenStreetMap mtb:scale; none 0, under 20 km 2, 20-50 4, 50-150 6, 150-400 8, over 400 10."
+  },
+  {
+   "label": "Bike rental",
+   "interest": "cyclingRoad",
+   "pid": "p0104",
+   "col": "mtbBikeRental",
+   "before": 2,
+   "after": 3,
+   "how": "recount",
+   "old": 2,
+   "new": 3,
+   "note": "2 bike rental business(es) inside the outline (old circle 1), OpenStreetMap and Overture Maps, e.g. A2B Ebike Hire, Bike Hire Marlborough; none 0, 1 -> 2, 2-3 -> 3, 4-6 -> 4, 7-10 -> 6, 11-20 -> 8, 21 or more -> 10."
+  },
+  {
+   "label": "Easy flow trails",
+   "interest": "cyclingRoad",
+   "pid": "p0161",
+   "col": "easyFlowTrails",
+   "before": 4,
+   "after": 2,
+   "how": "recount",
+   "old": 4,
+   "new": 2,
+   "note": "0 km of easy (green) trail mapped inside the outline (old circle 35 km), OpenStreetMap mtb:scale; none 0, under 20 km 2, 20-50 4, 50-150 6, 150-400 8, over 400 10."
+  },
+  {
+   "label": "Trail grades",
+   "interest": "cyclingRoad",
+   "pid": "p0161",
+   "col": "trailGrades",
+   "before": [
+    "green",
+    "intermediate"
+   ],
+   "after": [],
+   "how": "recount",
+   "old": [
+    "green",
+    "intermediate"
+   ],
+   "new": [],
+   "note": "Grades with at least 5 km mapped inside the outline: none (0 km green, 0 intermediate, 0 black, 0 expert)."
+  },
+  {
+   "label": "Sea kayaking",
+   "interest": "kayakingRafting",
+   "pid": "p0005",
+   "col": "seaKayaking",
+   "before": 2,
+   "after": 9,
+   "how": "recount",
+   "old": 2,
+   "new": 9,
+   "note": "484 km of coastline inside the outline (old circle 22 km; Natural Earth 10 m coast) and 19 kayak or canoe rental point(s) within 3 km of it (old circle 0); average of the two tiers."
+  },
+  {
+   "label": "Sea kayaking",
+   "interest": "kayakingRafting",
+   "pid": "p0022",
+   "col": "seaKayaking",
+   "before": 5,
+   "after": 4,
+   "how": "recount",
+   "old": 5,
+   "new": 4,
+   "note": "48 km of coastline inside the outline (old circle 163 km; Natural Earth 10 m coast) and 4 kayak or canoe rental point(s) within 3 km of it (old circle 3); average of the two tiers."
+  },
+  {
+   "label": "Sea kayaking",
+   "interest": "kayakingRafting",
+   "pid": "p0051",
+   "col": "seaKayaking",
+   "before": 3,
+   "after": 0,
+   "how": "recount",
+   "old": 3,
+   "new": 0,
+   "note": "0 km of coastline inside the outline (old circle 56 km; Natural Earth 10 m coast) and 0 kayak or canoe rental point(s) within 3 km of it (old circle 0); average of the two tiers."
+  },
+  {
+   "label": "Sea kayaking",
+   "interest": "kayakingRafting",
+   "pid": "p0082",
+   "col": "seaKayaking",
+   "before": 2,
+   "after": 3,
+   "how": "shift",
+   "old": 3,
+   "new": 4,
+   "note": "101 km of coastline inside the outline (old circle 39 km; Natural Earth 10 m coast) and 3 kayak or canoe rental point(s) within 3 km of it (old circle 1); average of the two tiers."
+  },
+  {
+   "label": "Sea kayaking",
+   "interest": "kayakingRafting",
+   "pid": "p0115",
+   "col": "seaKayaking",
+   "before": 5,
+   "after": 4,
+   "how": "recount",
+   "old": 5,
+   "new": 4,
+   "note": "88 km of coastline inside the outline (old circle 225 km; Natural Earth 10 m coast) and 1 kayak or canoe rental point(s) within 3 km of it (old circle 2); average of the two tiers."
+  },
+  {
+   "label": "Sea kayaking",
+   "interest": "kayakingRafting",
+   "pid": "p0142",
+   "col": "seaKayaking",
+   "before": 2,
+   "after": 0,
+   "how": "shift",
+   "old": 3,
+   "new": 0,
+   "note": "0 km of coastline inside the outline (old circle 30 km; Natural Earth 10 m coast) and 0 kayak or canoe rental point(s) within 3 km of it (old circle 2); average of the two tiers."
+  },
+  {
+   "label": "Sea kayaking",
+   "interest": "kayakingRafting",
+   "pid": "p0146",
+   "col": "seaKayaking",
+   "before": 6,
+   "after": 7,
+   "how": "shift",
+   "old": 5,
+   "new": 6,
+   "note": "264 km of coastline inside the outline (old circle 219 km; Natural Earth 10 m coast) and 5 kayak or canoe rental point(s) within 3 km of it (old circle 3); average of the two tiers."
+  },
+  {
+   "label": "Sea kayaking",
+   "interest": "kayakingRafting",
+   "pid": "p0164",
+   "col": "seaKayaking",
+   "before": 5,
+   "after": 7,
+   "how": "shift",
+   "old": 6,
+   "new": 8,
+   "note": "1344 km of coastline inside the outline (old circle 460 km; Natural Earth 10 m coast) and 8 kayak or canoe rental point(s) within 3 km of it (old circle 3); average of the two tiers."
+  },
+  {
+   "label": "Sea kayaking",
+   "interest": "kayakingRafting",
+   "pid": "p0174",
+   "col": "seaKayaking",
+   "before": 4,
+   "after": 2,
+   "how": "shift",
+   "old": 5,
+   "new": 3,
+   "note": "78 km of coastline inside the outline (old circle 340 km; Natural Earth 10 m coast) and 0 kayak or canoe rental point(s) within 3 km of it (old circle 2); average of the two tiers."
+  },
+  {
+   "label": "Sea kayaking",
+   "interest": "kayakingRafting",
+   "pid": "p0185",
+   "col": "seaKayaking",
+   "before": 2,
+   "after": 7,
+   "how": "shift",
+   "old": 1,
+   "new": 6,
+   "note": "250 km of coastline inside the outline (old circle 14 km; Natural Earth 10 m coast) and 4 kayak or canoe rental point(s) within 3 km of it (old circle 0); average of the two tiers."
+  },
+  {
+   "label": "Sea kayaking",
+   "interest": "kayakingRafting",
+   "pid": "p0002",
+   "col": "seaKayaking",
+   "before": 6,
+   "after": 5,
+   "how": "shift",
+   "old": 7,
+   "new": 6,
+   "note": "132 km of coastline inside the outline (old circle 217 km; Natural Earth 10 m coast) and 10 kayak or canoe rental point(s) within 3 km of it (old circle 10); average of the two tiers."
+  },
+  {
+   "label": "Sea kayaking",
+   "interest": "kayakingRafting",
+   "pid": "p0112",
+   "col": "seaKayaking",
+   "before": 2,
+   "after": 3,
+   "how": "shift",
+   "old": 3,
+   "new": 4,
+   "note": "174 km of coastline inside the outline (old circle 162 km; Natural Earth 10 m coast) and 4 kayak or canoe rental point(s) within 3 km of it (old circle 3); average of the two tiers, minus 2 for waves."
+  },
+  {
+   "label": "Sea kayaking",
+   "interest": "kayakingRafting",
+   "pid": "p0125",
+   "col": "seaKayaking",
+   "before": 9,
+   "after": 10,
+   "how": "recount",
+   "old": 9,
+   "new": 10,
+   "note": "5489 km of coastline inside the outline (old circle 610 km; Natural Earth 10 m coast) and 22 kayak or canoe rental point(s) within 3 km of it (old circle 3); average of the two tiers, with the published-list floor of 9."
+  },
+  {
+   "label": "Sea kayaking",
+   "interest": "kayakingRafting",
+   "pid": "p0144",
+   "col": "seaKayaking",
+   "before": 6,
+   "after": 10,
+   "how": "shift",
+   "old": 5,
+   "new": 9,
+   "note": "280 km of coastline inside the outline (old circle 198 km; Natural Earth 10 m coast) and 33 kayak or canoe rental point(s) within 3 km of it (old circle 2); average of the two tiers."
+  },
+  {
+   "label": "Sea kayaking",
+   "interest": "kayakingRafting",
+   "pid": "p0044",
+   "col": "seaKayaking",
+   "before": 0,
+   "after": 5,
+   "how": "recount",
+   "old": 0,
+   "new": 5,
+   "note": "439 km of coastline inside the outline (old circle 0 km; Natural Earth 10 m coast) and 0 kayak or canoe rental point(s) within 3 km of it (old circle 0); average of the two tiers."
+  },
+  {
+   "label": "Sea kayaking",
+   "interest": "kayakingRafting",
+   "pid": "p0104",
+   "col": "seaKayaking",
+   "before": 6,
+   "after": 7,
+   "how": "shift",
+   "old": 5,
+   "new": 6,
+   "note": "448 km of coastline inside the outline (old circle 312 km; Natural Earth 10 m coast) and 3 kayak or canoe rental point(s) within 3 km of it (old circle 3); average of the two tiers."
+  },
+  {
+   "label": "Vineyards and wine regions",
+   "interest": "wineSpirits",
+   "pid": "p0005",
+   "col": "wineRegion",
+   "before": 4,
+   "after": 8,
+   "how": "recount",
+   "old": 4,
+   "new": 8,
+   "note": "Vineyard land inside the outline 85.2 km2 (old circle 5.2), 425 listed wineries with a website (old circle 48), notable wine items none; the highest tier counts."
+  },
+  {
+   "label": "Craft beer and breweries",
+   "interest": "wineSpirits",
+   "pid": "p0005",
+   "col": "beerCulture",
+   "before": 6,
+   "after": 7,
+   "how": "recount",
+   "old": 6,
+   "new": 7,
+   "note": "126 breweries with a website inside the outline (old circle 40); notable: none."
+  },
+  {
+   "label": "Other spirits",
+   "interest": "wineSpirits",
+   "pid": "p0005",
+   "col": "otherSpirits",
+   "before": 2,
+   "after": 5,
+   "how": "recount",
+   "old": 2,
+   "new": 5,
+   "note": "Other distilleries inside the outline: notable none; 9 further listed (old circle 1)."
+  },
+  {
+   "label": "Vineyards and wine regions",
+   "interest": "wineSpirits",
+   "pid": "p0022",
+   "col": "wineRegion",
+   "before": 6,
+   "after": 8,
+   "how": "recount",
+   "old": 6,
+   "new": 8,
+   "note": "Vineyard land inside the outline 44.0 km2 (old circle 6.2), 273 listed wineries with a website (old circle 77), notable wine items none; the highest tier counts."
+  },
+  {
+   "label": "Craft beer and breweries",
+   "interest": "wineSpirits",
+   "pid": "p0022",
+   "col": "beerCulture",
+   "before": 6,
+   "after": 7,
+   "how": "recount",
+   "old": 6,
+   "new": 7,
+   "note": "51 breweries with a website inside the outline (old circle 42); notable: none."
+  },
+  {
+   "label": "Vineyards and wine regions",
+   "interest": "wineSpirits",
+   "pid": "p0023",
+   "col": "wineRegion",
+   "before": 6,
+   "after": 8,
+   "how": "recount",
+   "old": 6,
+   "new": 8,
+   "note": "Vineyard land inside the outline 103.4 km2 (old circle 0.2), 678 listed wineries with a website (old circle 101), notable wine items none; the highest tier counts."
+  },
+  {
+   "label": "Craft beer and breweries",
+   "interest": "wineSpirits",
+   "pid": "p0030",
+   "col": "beerCulture",
+   "before": 7,
+   "after": 6,
+   "how": "recount",
+   "old": 7,
+   "new": 6,
+   "note": "46 breweries with a website inside the outline (old circle 99); notable: none."
+  },
+  {
+   "label": "Vineyards and wine regions",
+   "interest": "wineSpirits",
+   "pid": "p0051",
+   "col": "wineRegion",
+   "before": 4,
+   "after": 2,
+   "how": "recount",
+   "old": 4,
+   "new": 2,
+   "note": "Vineyard land inside the outline 0.5 km2 (old circle 3.1), 5 listed wineries with a website (old circle 40), notable wine items none; the highest tier counts."
+  },
+  {
+   "label": "Craft beer and breweries",
+   "interest": "wineSpirits",
+   "pid": "p0051",
+   "col": "beerCulture",
+   "before": 8,
+   "after": 6,
+   "how": "recount",
+   "old": 8,
+   "new": 6,
+   "note": "14 breweries with a website inside the outline (old circle 150); notable: none."
+  },
+  {
+   "label": "Whisky",
+   "interest": "wineSpirits",
+   "pid": "p0051",
+   "col": "whiskyCulture",
+   "before": 2,
+   "after": 0,
+   "how": "recount",
+   "old": 2,
+   "new": 0,
+   "note": "Whisky distilleries inside the outline: notable none; 0 further listed."
+  },
+  {
+   "label": "Other spirits",
+   "interest": "wineSpirits",
+   "pid": "p0051",
+   "col": "otherSpirits",
+   "before": 8,
+   "after": 7,
+   "how": "shift",
+   "old": 6,
+   "new": 5,
+   "note": "Other distilleries inside the outline: notable none; 7 further listed (old circle 34)."
+  },
+  {
+   "label": "Whisky",
+   "interest": "wineSpirits",
+   "pid": "p0082",
+   "col": "whiskyCulture",
+   "before": 2,
+   "after": 4,
+   "how": "shift",
+   "old": 0,
+   "new": 2,
+   "note": "Whisky distilleries inside the outline: notable none; 1 further listed."
+  },
+  {
+   "label": "Craft beer and breweries",
+   "interest": "wineSpirits",
+   "pid": "p0146",
+   "col": "beerCulture",
+   "before": 6,
+   "after": 7,
+   "how": "recount",
+   "old": 6,
+   "new": 7,
+   "note": "62 breweries with a website inside the outline (old circle 30); notable: none."
+  },
+  {
+   "label": "Other spirits",
+   "interest": "wineSpirits",
+   "pid": "p0146",
+   "col": "otherSpirits",
+   "before": 5,
+   "after": 6,
+   "how": "recount",
+   "old": 5,
+   "new": 6,
+   "note": "Other distilleries inside the outline: notable none; 27 further listed (old circle 7)."
+  },
+  {
+   "label": "Craft beer and breweries",
+   "interest": "wineSpirits",
+   "pid": "p0154",
+   "col": "beerCulture",
+   "before": 6,
+   "after": 2,
+   "how": "recount",
+   "old": 6,
+   "new": 2,
+   "note": "1 breweries with a website inside the outline (old circle 11); notable: none."
+  },
+  {
+   "label": "Craft beer and breweries",
+   "interest": "wineSpirits",
+   "pid": "p0164",
+   "col": "beerCulture",
+   "before": 4,
+   "after": 6,
+   "how": "recount",
+   "old": 4,
+   "new": 6,
+   "note": "16 breweries with a website inside the outline (old circle 6); notable: none."
+  },
+  {
+   "label": "Other spirits",
+   "interest": "wineSpirits",
+   "pid": "p0164",
+   "col": "otherSpirits",
+   "before": 5,
+   "after": 6,
+   "how": "recount",
+   "old": 5,
+   "new": 6,
+   "note": "Other distilleries inside the outline: notable none; 49 further listed (old circle 14)."
+  },
+  {
+   "label": "Vineyards and wine regions",
+   "interest": "wineSpirits",
+   "pid": "p0174",
+   "col": "wineRegion",
+   "before": 2,
+   "after": 0,
+   "how": "recount",
+   "old": 2,
+   "new": 0,
+   "note": "Vineyard land inside the outline 0.0 km2 (old circle 0.0), 1 listed wineries with a website (old circle 5), notable wine items none; the highest tier counts."
+  },
+  {
+   "label": "Craft beer and breweries",
+   "interest": "wineSpirits",
+   "pid": "p0174",
+   "col": "beerCulture",
+   "before": 7,
+   "after": 6,
+   "how": "recount",
+   "old": 7,
+   "new": 6,
+   "note": "12 breweries with a website inside the outline (old circle 63); notable: none."
+  },
+  {
+   "label": "Other spirits",
+   "interest": "wineSpirits",
+   "pid": "p0174",
+   "col": "otherSpirits",
+   "before": 8,
+   "after": 7,
+   "how": "shift",
+   "old": 6,
+   "new": 5,
+   "note": "Other distilleries inside the outline: notable none; 12 further listed (old circle 67)."
+  },
+  {
+   "label": "Craft beer and breweries",
+   "interest": "wineSpirits",
+   "pid": "p0181",
+   "col": "beerCulture",
+   "before": 0,
+   "after": 4,
+   "how": "recount",
+   "old": 0,
+   "new": 4,
+   "note": "4 breweries with a website inside the outline (old circle 0); notable: none."
+  },
+  {
+   "label": "Other spirits",
+   "interest": "wineSpirits",
+   "pid": "p0185",
+   "col": "otherSpirits",
+   "before": 6,
+   "after": 7,
+   "how": "shift",
+   "old": 5,
+   "new": 6,
+   "note": "Other distilleries inside the outline: notable none; 37 further listed (old circle 16)."
+  },
+  {
+   "label": "Vineyards and wine regions",
+   "interest": "wineSpirits",
+   "pid": "p0188",
+   "col": "wineRegion",
+   "before": 0,
+   "after": 2,
+   "how": "recount",
+   "old": 0,
+   "new": 2,
+   "note": "Vineyard land inside the outline 0.0 km2 (old circle 0.0), 10 listed wineries with a website (old circle 0), notable wine items none; the highest tier counts."
+  },
+  {
+   "label": "Other spirits",
+   "interest": "wineSpirits",
+   "pid": "p0188",
+   "col": "otherSpirits",
+   "before": 2,
+   "after": 3,
+   "how": "recount",
+   "old": 2,
+   "new": 3,
+   "note": "Other distilleries inside the outline: notable none; 4 further listed (old circle 1)."
+  },
+  {
+   "label": "Other spirits",
+   "interest": "wineSpirits",
+   "pid": "p0036",
+   "col": "otherSpirits",
+   "before": 5,
+   "after": 3,
+   "how": "recount",
+   "old": 5,
+   "new": 3,
+   "note": "Other distilleries inside the outline: notable none; 4 further listed (old circle 6)."
+  },
+  {
+   "label": "Vineyards and wine regions",
+   "interest": "wineSpirits",
+   "pid": "p0054",
+   "col": "wineRegion",
+   "before": 4,
+   "after": 6,
+   "how": "recount",
+   "old": 4,
+   "new": 6,
+   "note": "Vineyard land inside the outline 56.3 km2 (old circle 18.9), 104 listed wineries with a website (old circle 39), notable wine items none; the highest tier counts."
+  },
+  {
+   "label": "Craft beer and breweries",
+   "interest": "wineSpirits",
+   "pid": "p0054",
+   "col": "beerCulture",
+   "before": 4,
+   "after": 6,
+   "how": "recount",
+   "old": 4,
+   "new": 6,
+   "note": "12 breweries with a website inside the outline (old circle 7); notable: none."
+  },
+  {
+   "label": "Other spirits",
+   "interest": "wineSpirits",
+   "pid": "p0054",
+   "col": "otherSpirits",
+   "before": 0,
+   "after": 3,
+   "how": "recount",
+   "old": 0,
+   "new": 3,
+   "note": "Other distilleries inside the outline: notable none; 3 further listed (old circle 0)."
+  },
+  {
+   "label": "Vineyards and wine regions",
+   "interest": "wineSpirits",
+   "pid": "p0120",
+   "col": "wineRegion",
+   "before": 6,
+   "after": 4,
+   "how": "recount",
+   "old": 6,
+   "new": 4,
+   "note": "Vineyard land inside the outline 1.2 km2 (old circle 14.2), 40 listed wineries with a website (old circle 95), notable wine items none; the highest tier counts."
+  },
+  {
+   "label": "Vineyards and wine regions",
+   "interest": "wineSpirits",
+   "pid": "p0057",
+   "col": "wineRegion",
+   "before": 6,
+   "after": 10,
+   "how": "recount",
+   "old": 6,
+   "new": 10,
+   "note": "Vineyard land inside the outline 221.7 km2 (old circle 15.1), 451 listed wineries with a website (old circle 70), notable wine items none; the highest tier counts."
+  },
+  {
+   "label": "Craft beer and breweries",
+   "interest": "wineSpirits",
+   "pid": "p0057",
+   "col": "beerCulture",
+   "before": 6,
+   "after": 7,
+   "how": "recount",
+   "old": 6,
+   "new": 7,
+   "note": "85 breweries with a website inside the outline (old circle 41); notable: none."
+  },
+  {
+   "label": "Whisky",
+   "interest": "wineSpirits",
+   "pid": "p0057",
+   "col": "whiskyCulture",
+   "before": 0,
+   "after": 3,
+   "how": "recount",
+   "old": 0,
+   "new": 3,
+   "note": "Whisky distilleries inside the outline: notable none; 2 further listed."
+  },
+  {
+   "label": "Other spirits",
+   "interest": "wineSpirits",
+   "pid": "p0057",
+   "col": "otherSpirits",
+   "before": 5,
+   "after": 6,
+   "how": "recount",
+   "old": 5,
+   "new": 6,
+   "note": "Other distilleries inside the outline: notable none; 62 further listed (old circle 8)."
+  },
+  {
+   "label": "Craft beer and breweries",
+   "interest": "wineSpirits",
+   "pid": "p0199",
+   "col": "beerCulture",
+   "before": 7,
+   "after": 6,
+   "how": "recount",
+   "old": 7,
+   "new": 6,
+   "note": "30 breweries with a website inside the outline (old circle 51); notable: none."
+  },
+  {
+   "label": "Whisky",
+   "interest": "wineSpirits",
+   "pid": "p0144",
+   "col": "whiskyCulture",
+   "before": 0,
+   "after": 2,
+   "how": "recount",
+   "old": 0,
+   "new": 2,
+   "note": "Whisky distilleries inside the outline: notable none; 1 further listed."
+  },
+  {
+   "label": "Vineyards and wine regions",
+   "interest": "wineSpirits",
+   "pid": "p0044",
+   "col": "wineRegion",
+   "before": 0,
+   "after": 2,
+   "how": "recount",
+   "old": 0,
+   "new": 2,
+   "note": "Vineyard land inside the outline 1.4 km2 (old circle 0.0), 1 listed wineries with a website (old circle 1), notable wine items none; the highest tier counts."
+  },
+  {
+   "label": "Craft beer and breweries",
+   "interest": "wineSpirits",
+   "pid": "p0044",
+   "col": "beerCulture",
+   "before": 4,
+   "after": 6,
+   "how": "recount",
+   "old": 4,
+   "new": 6,
+   "note": "20 breweries with a website inside the outline (old circle 8); notable: none."
+  },
+  {
+   "label": "Other spirits",
+   "interest": "wineSpirits",
+   "pid": "p0008",
+   "col": "otherSpirits",
+   "before": 0,
+   "after": 2,
+   "how": "recount",
+   "old": 0,
+   "new": 2,
+   "note": "Other distilleries inside the outline: notable none; 1 further listed (old circle 0)."
+  },
+  {
+   "label": "Craft beer and breweries",
+   "interest": "wineSpirits",
+   "pid": "p0147",
+   "col": "beerCulture",
+   "before": 7,
+   "after": 6,
+   "how": "shift",
+   "old": 8,
+   "new": 7,
+   "note": "140 breweries with a website inside the outline (old circle 163); notable: none."
+  },
+  {
+   "label": "Vineyards and wine regions",
+   "interest": "wineSpirits",
+   "pid": "p0104",
+   "col": "wineRegion",
+   "before": 4,
+   "after": 6,
+   "how": "recount",
+   "old": 4,
+   "new": 6,
+   "note": "Vineyard land inside the outline 0.0 km2 (old circle 0.0), 114 listed wineries with a website (old circle 31), notable wine items none; the highest tier counts."
+  },
+  {
+   "label": "Craft beer and breweries",
+   "interest": "wineSpirits",
+   "pid": "p0104",
+   "col": "beerCulture",
+   "before": 4,
+   "after": 6,
+   "how": "recount",
+   "old": 4,
+   "new": 6,
+   "note": "10 breweries with a website inside the outline (old circle 6); notable: none."
+  },
+  {
+   "label": "Other spirits",
+   "interest": "wineSpirits",
+   "pid": "p0104",
+   "col": "otherSpirits",
+   "before": 4,
+   "after": 6,
+   "how": "shift",
+   "old": 3,
+   "new": 5,
+   "note": "Other distilleries inside the outline: notable none; 6 further listed (old circle 4)."
+  },
+  {
+   "label": "Vineyards and wine regions",
+   "interest": "wineSpirits",
+   "pid": "p0161",
+   "col": "wineRegion",
+   "before": 4,
+   "after": 2,
+   "how": "recount",
+   "old": 4,
+   "new": 2,
+   "note": "Vineyard land inside the outline 0.0 km2 (old circle 0.0), 13 listed wineries with a website (old circle 28), notable wine items none; the highest tier counts."
+  },
+  {
+   "label": "Craft beer and breweries",
+   "interest": "wineSpirits",
+   "pid": "p0161",
+   "col": "beerCulture",
+   "before": 6,
+   "after": 4,
+   "how": "recount",
+   "old": 6,
+   "new": 4,
+   "note": "5 breweries with a website inside the outline (old circle 17); notable: none."
+  },
+  {
+   "label": "Other spirits",
+   "interest": "wineSpirits",
+   "pid": "p0161",
+   "col": "otherSpirits",
+   "before": 4,
+   "after": 3,
+   "how": "shift",
+   "old": 3,
+   "new": 2,
+   "note": "Other distilleries inside the outline: notable none; 1 further listed (old circle 3)."
+  },
+  {
+   "label": "Glaciers and ice",
+   "interest": "geologyVolcanoes",
+   "pid": "p0125",
+   "col": "glaciersIce",
+   "before": 6,
+   "after": 9,
+   "how": "recount",
+   "old": 6,
+   "new": 9,
+   "note": "Best feature Jostedal Glacier (40 pages): base 8; 8 notable glaciers (Folgefonna, Briksdalsbreen, Hardangerjøkulen and others) add 1; total 9. The old circle held only Hardangerjøkulen."
+  },
+  {
+   "label": "Volcanoes and volcanic landscapes",
+   "interest": "geologyVolcanoes",
+   "pid": "p0044",
+   "col": "volcanicLandscapes",
+   "before": 8,
+   "after": 9,
+   "how": "recount",
+   "old": 8,
+   "new": 9,
+   "note": "Best feature Osorno (39 pages): base 8; 10 notable volcanoes (Puyehue-Cordón Caulle, Calbuco, Villarrica and others) add 1; total 9."
+  }
+ ],
+ "holds": [
+  {
+   "label": "Golf courses",
+   "interest": "golf",
+   "pid": "p0003",
+   "col": "golfCourses",
+   "before": 4,
+   "after": 0,
+   "how": "recount",
+   "old": 4,
+   "new": 0,
+   "note": "0 golf courses in the place's area: 0 mapped course areas, 0 courses known only as map points, 0 more from OpenStreetMap; driving ranges, putting greens, par-3 and pitch-and-putt, indoor and park golf removed; entries within about 1 km of each other merged. Sources: Overture Maps land use and places, OpenStreetMap.",
+   "why": "Amalfi Coast scope question"
+  },
+  {
+   "label": "Scenic courses",
+   "interest": "golf",
+   "pid": "p0003",
+   "col": "scenicCourses",
+   "before": 7,
+   "after": 0,
+   "how": "recount",
+   "old": 7,
+   "new": 0,
+   "note": "0 scenic course(s): 0 within 1 km of the coast and 0 on land at 1,000 m or higher (Open-Meteo elevation at the course centre). Gives 0, same scale as links.",
+   "why": "Amalfi Coast scope question"
+  },
+  {
+   "label": "Resort courses",
+   "interest": "golf",
+   "pid": "p0003",
+   "col": "resortCourses",
+   "before": 7,
+   "after": 0,
+   "how": "recount",
+   "old": 7,
+   "new": 0,
+   "note": "0 full-size course(s) with a hotel, resort or lodge within 1 km (Overture Maps places). Gives 0, same scale as links.",
+   "why": "Amalfi Coast scope question"
+  },
+  {
+   "label": "Course kinds",
+   "interest": "golf",
+   "pid": "p0003",
+   "col": "courseKinds",
+   "before": [
+    "easy",
+    "standard",
+    "championship"
+   ],
+   "after": [],
+   "how": "recount",
+   "old": [
+    "easy",
+    "standard",
+    "championship"
+   ],
+   "new": [],
+   "note": "Course kinds present: easy = 9-hole or short courses (under 40 ha or fewer than 18 greens) 0; standard = regulation courses 0; championship = 90 ha or more, or a major or cup venue 0.",
+   "why": "Amalfi Coast scope question"
+  },
+  {
+   "label": "Easy flow trails",
+   "interest": "cyclingRoad",
+   "pid": "p0003",
+   "col": "easyFlowTrails",
+   "before": 4,
+   "after": 2,
+   "how": "recount",
+   "old": 4,
+   "new": 2,
+   "note": "1 km of easy (green) trail mapped inside the outline (old circle 45 km), OpenStreetMap mtb:scale; none 0, under 20 km 2, 20-50 4, 50-150 6, 150-400 8, over 400 10.",
+   "why": "Amalfi Coast scope question"
+  },
+  {
+   "label": "Bike rental",
+   "interest": "cyclingRoad",
+   "pid": "p0003",
+   "col": "mtbBikeRental",
+   "before": 10,
+   "after": 2,
+   "how": "recount",
+   "old": 10,
+   "new": 2,
+   "note": "1 bike rental business(es) inside the outline (old circle 36), OpenStreetMap and Overture Maps, e.g. Black Lemon E-bike; none 0, 1 -> 2, 2-3 -> 3, 4-6 -> 4, 7-10 -> 6, 11-20 -> 8, 21 or more -> 10.",
+   "why": "Amalfi Coast scope question"
+  },
+  {
+   "label": "Trail grades",
+   "interest": "cyclingRoad",
+   "pid": "p0003",
+   "col": "trailGrades",
+   "before": [
+    "green",
+    "intermediate"
+   ],
+   "after": [],
+   "how": "recount",
+   "old": [
+    "green",
+    "intermediate"
+   ],
+   "new": [],
+   "note": "Grades with at least 5 km mapped inside the outline: none (1 km green, 2 intermediate, 0 black, 0 expert).",
+   "why": "Amalfi Coast scope question"
+  },
+  {
+   "label": "Whisky",
+   "interest": "wineSpirits",
+   "pid": "p0164",
+   "col": "whiskyCulture",
+   "before": 7,
+   "after": 10,
+   "how": "recount",
+   "old": 7,
+   "new": 10,
+   "note": "Whisky distilleries inside the outline: notable Brora distillery (6 pages), Dalwhinnie distillery (10 pages), Balblair distillery (11 pages), Balmenach distillery (6 pages); 4 further listed.",
+   "why": "Your anchor says the Highlands are 7 for whisky because Speyside is outside; the Highland council area itself gives 10."
+  },
+  {
+   "label": "Whisky",
+   "interest": "wineSpirits",
+   "pid": "p0174",
+   "col": "whiskyCulture",
+   "before": 10,
+   "after": 7,
+   "how": "shift",
+   "old": 9,
+   "new": 6,
+   "note": "Whisky distilleries inside the outline: notable Auchtermuchty (3 pages), Cameronbridge distillery (4 pages), Daftmill distillery (8 pages), Lindores Abbey distillery (3 pages); 0 further listed.",
+   "why": "Your anchor says Fife is 10 for whisky; Fife alone gives 6 (the old circle took in distilleries south of the Forth)."
+  },
+  {
+   "label": "Vineyards and wine regions",
+   "interest": "wineSpirits",
+   "pid": "p0003",
+   "col": "wineRegion",
+   "before": 8,
+   "after": 2,
+   "how": "recount",
+   "old": 8,
+   "new": 2,
+   "note": "Vineyard land inside the outline 0.2 km2 (old circle 13.7), 13 listed wineries with a website (old circle 409), notable wine items none; the highest tier counts.",
+   "why": "Amalfi Coast scope question"
+  },
+  {
+   "label": "Craft beer and breweries",
+   "interest": "wineSpirits",
+   "pid": "p0003",
+   "col": "beerCulture",
+   "before": 7,
+   "after": 4,
+   "how": "recount",
+   "old": 7,
+   "new": 4,
+   "note": "3 breweries with a website inside the outline (old circle 69); notable: none.",
+   "why": "Amalfi Coast scope question"
+  },
+  {
+   "label": "Other spirits",
+   "interest": "wineSpirits",
+   "pid": "p0003",
+   "col": "otherSpirits",
+   "before": 6,
+   "after": 5,
+   "how": "recount",
+   "old": 6,
+   "new": 5,
+   "note": "Other distilleries inside the outline: notable none; 7 further listed (old circle 59).",
+   "why": "Amalfi Coast scope question"
+  },
+  {
+   "label": "Volcanoes and volcanic landscapes",
+   "interest": "geologyVolcanoes",
+   "pid": "p0003",
+   "col": "volcanicLandscapes",
+   "before": 10,
+   "after": 0,
+   "how": "recount",
+   "old": 10,
+   "new": 0,
+   "note": "No volcano with 8 or more pages inside the 13 Amalfi Coast towns; Vesuvius and Mount Somma are outside (they were inside the old 60 km circle).",
+   "why": "Amalfi Coast scope question"
+  },
+  {
+   "label": "Caves and karst",
+   "interest": "geologyVolcanoes",
+   "pid": "p0003",
+   "col": "cavesKarst",
+   "before": 8,
+   "after": 6,
+   "how": "recount",
+   "old": 8,
+   "new": 6,
+   "note": "20 cave entrances mapped inside the 13 towns (OpenStreetMap), e.g. Grotta del Dragone, Grotta Paradiso; count tier capped at 6. The Blue Grotto (Capri) is outside.",
+   "why": "Amalfi Coast scope question"
+  }
+ ],
+ "kept": [
+  [
+   "golf",
+   "p0142",
+   "scenicCourses",
+   7,
+   0,
+   9,
+   "stored value was set another way (more than 2 away from today's recount)"
+  ],
+  [
+   "golf",
+   "p0125",
+   "courseKinds",
+   [
+    "easy",
+    "standard"
+   ],
+   [
+    "easy"
+   ],
+   [
+    "easy",
+    "standard"
+   ],
+   "stored value was set another way"
+  ],
+  [
+   "golf",
+   "p0172",
+   "courseKinds",
+   [
+    "easy"
+   ],
+   [
+    "standard"
+   ],
+   [
+    "easy",
+    "standard"
+   ],
+   "stored value was set another way"
+  ],
+  [
+   "campingBackcountry",
+   "p0164",
+   "glamping",
+   6,
+   3,
+   6,
+   "stored value was set another way (more than 2 away from today's recount)"
+  ],
+  [
+   "campingBackcountry",
+   "p0199",
+   "glamping",
+   3,
+   0,
+   2,
+   "stored value was set another way (more than 2 away from today's recount)"
+  ],
+  [
+   "campingBackcountry",
+   "p0044",
+   "glamping",
+   3,
+   0,
+   3,
+   "stored value was set another way (more than 2 away from today's recount)"
+  ],
+  [
+   "campingBackcountry",
+   "p0069",
+   "campgrounds",
+   9,
+   5,
+   9,
+   "stored value was set another way (more than 2 away from today's recount)"
+  ],
+  [
+   "campingBackcountry",
+   "p0069",
+   "glamping",
+   3,
+   0,
+   2,
+   "stored value was set another way (more than 2 away from today's recount)"
+  ],
+  [
+   "campingBackcountry",
+   "p0069",
+   "backcountry",
+   10,
+   0,
+   10,
+   "stored value was set another way (more than 2 away from today's recount)"
+  ],
+  [
+   "cyclingRoad",
+   "p0051",
+   "mtbEBikeRental",
+   2,
+   6,
+   2,
+   "stored value was set another way (more than 2 away from today's recount)"
+  ],
+  [
+   "cyclingRoad",
+   "p0142",
+   "liftServedParks",
+   6,
+   0,
+   10,
+   "stored value was set another way (more than 2 away from today's recount)"
+  ],
+  [
+   "cyclingRoad",
+   "p0164",
+   "liftServedParks",
+   4,
+   0,
+   4,
+   "stored value was set another way (more than 2 away from today's recount)"
+  ],
+  [
+   "cyclingRoad",
+   "p0003",
+   "mtbEBikeRental",
+   4,
+   10,
+   2,
+   "stored value was set another way (more than 2 away from today's recount)"
+  ],
+  [
+   "cyclingRoad",
+   "p0054",
+   "mtbEBikeRental",
+   0,
+   6,
+   8,
+   "stored value was set another way (more than 2 away from today's recount)"
+  ],
+  [
+   "cyclingRoad",
+   "p0120",
+   "mtbEBikeRental",
+   6,
+   10,
+   6,
+   "stored value was set another way (more than 2 away from today's recount)"
+  ],
+  [
+   "cyclingRoad",
+   "p0038",
+   "mtbEBikeRental",
+   6,
+   10,
+   8,
+   "stored value was set another way (more than 2 away from today's recount)"
+  ],
+  [
+   "cyclingRoad",
+   "p0147",
+   "liftServedParks",
+   10,
+   0,
+   6,
+   "stored value was set another way (more than 2 away from today's recount)"
+  ],
+  [
+   "cyclingRoad",
+   "p0147",
+   "bikepackingRoutes",
+   0,
+   7,
+   8,
+   "stored value was set another way (more than 2 away from today's recount)"
+  ],
+  [
+   "cyclingRoad",
+   "p0069",
+   "liftServedParks",
+   4,
+   0,
+   4,
+   "stored value was set another way (more than 2 away from today's recount)"
+  ],
+  [
+   "cyclingRoad",
+   "p0069",
+   "trailGrades",
+   [
+    "green",
+    "intermediate",
+    "black",
+    "expert"
+   ],
+   [
+    "green",
+    "intermediate"
+   ],
+   [
+    "green",
+    "intermediate",
+    "black",
+    "expert"
+   ],
+   "stored value was set another way"
+  ],
+  [
+   "kayakingRafting",
+   "p0003",
+   "seaKayaking",
+   5,
+   8,
+   5,
+   "stored value was set another way (more than 2 away from today's recount)"
+  ],
+  [
+   "kayakingRafting",
+   "p0120",
+   "seaKayaking",
+   6,
+   9,
+   6,
+   "stored value was set another way (more than 2 away from today's recount)"
+  ],
+  [
+   "kayakingRafting",
+   "p0189",
+   "seaKayaking",
+   6,
+   10,
+   8,
+   "stored value was set another way (more than 2 away from today's recount)"
+  ],
+  [
+   "kayakingRafting",
+   "p0069",
+   "seaKayaking",
+   3,
+   0,
+   3,
+   "stored value was set another way (more than 2 away from today's recount)"
+  ],
+  [
+   "wineSpirits",
+   "p0038",
+   "wineRegion",
+   4,
+   8,
+   6,
+   "stored value was set another way (more than 2 away from today's recount)"
+  ]
+ ],
+ "geoKept": [
+  [
+   "Bavaria & Munich",
+   "Caves and karst",
+   8,
+   "The best cave in the old circle was the Eisriesenwelt (Austria). Inside Bavaria the best notable caves are the Ofnet caves in the Ries, a UNESCO Global Geopark, which keeps base 8."
+  ],
+  [
+   "Dalmatian Coast",
+   "Volcanoes and volcanic landscapes",
+   0,
+   "Jabuka, a volcanic islet 60 km offshore with 18 pages, is inside Split-Dalmatia county. The formula would give 6, but it is an uninhabited rock that visitors cannot reach, so it stays 0."
+  ],
+  [
+   "Scottish Highlands & Isle of Skye",
+   "Caves and karst",
+   6,
+   "Smoo Cave (11 pages) is now inside; it alone gives 4, below the 6 from 85 mapped caves, so it stays 6."
+  ],
+  [
+   "Dolomites",
+   "Glaciers and ice",
+   6,
+   "Eiskar Glacier is outside the outline; Marmolada stays the best, value unchanged."
+  ],
+  [
+   "Chamonix & French Alps",
+   "Glaciers and ice",
+   10,
+   "Swiss and Italian glaciers drop out, but Mont Blanc and the Mer de Glace stay: still 10."
+  ]
+ ]
+}

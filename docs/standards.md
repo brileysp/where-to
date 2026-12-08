@@ -546,6 +546,16 @@ Judgement: Before any Gemini batch or any facts, ratings or signature views are 
 
 Story and reasons: memory note `feedback_old_names_again`.
 
+### D07. A place is measured inside its official boundary, never a circle around its centre point; a circle only where no official area exists, with the reason listed
+
+Owner: "Why would you be measuring from a Center point instead of a boundary? ??????!" (7 Dec 2026). Found: since 28 Oct countries, islands and states used their outlines, but the 53 regions and 13 coastal areas kept a 60 km circle round one point; Andalucía's golf counted 9 courses near Seville and missed the Costa del Sol. Remeasured inside 44 official outlines the same day (216 cells in golf, camping, mountain biking, sea kayaking, wine and geology).
+
+Enforced by checks: `tests/data/region-outlines.test.ts::every region or coastal place has an outline or a listed reason for a circle`, `src/lib/truths/truths.ts::id: 'P14'`, `scripts/data/region-outlines.json::MULTIPOLYGON`.
+
+Judgement: Before counting anything inside a place, say which area was used (outline, park outline plus gateway towns, or a circle and why). Use scripts/data/region-outlines.json for regions and coasts. Where a place has no single official area, name the official areas chosen and put them to the owner.
+
+Story and reasons: memory note `feedback_measure_inside_boundary`.
+
 ### D03. A place has an unchanging key, an editable label and a tracked scope; nothing is identified by a word that can go out of date
 
 Owner: "I think your solutions to the naming issue are bullshit. they have failed over and over again" and "what if each place only has a numerical string as primary key, and then we have an editable place label field that we can change as many times as we want to without creating trouble?" (18 Nov 2026). Decided: p0012 format, alphabetical, steps 1 and 2 of docs/place-naming-plan.md first.
