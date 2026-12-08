@@ -110,7 +110,7 @@ const NAMES = {
   'faroe-islands': 'p0067', // Faroe Islands
   fiji: 'p0068', // Fiji
   'finnish-lapland': 'p0069', // Finnish Lapland
-  fjords: 'p0125', // Norwegian Fjords (old id)
+  fjords: 'p0125', // Western Fjords (old id)
   'french-polynesia': 'p0070', // French Polynesia
   galapagos: 'p0071', // Galápagos Islands (old id)
   'galapagos-islands': 'p0071', // Galápagos Islands
@@ -197,7 +197,7 @@ const NAMES = {
   'northern-ireland': 'p0123', // Northern Ireland
   'northern-tanzania': 'p0124', // Northern Tanzania
   'northern-thailand': 'p0041', // Northern Thailand
-  'norwegian-fjords': 'p0125', // Norwegian Fjords
+  'norwegian-fjords': 'p0125', // Western Fjords (old slug)
   'nova-scotia': 'p0126', // Nova Scotia
   nyc: 'p0118', // New York City (old id)
   oaxaca: 'p0127', // Oaxaca
@@ -301,6 +301,7 @@ const NAMES = {
   vienna: 'p0194', // Vienna
   vietnam: 'p0195', // Vietnam
   wales: 'p0196', // Wales
+  'western-fjords': 'p0125', // Western Fjords
   whistler: 'p0189', // Vancouver & Whistler (old id)
   yellowstone: 'p0197', // Yellowstone National Park (old id)
   'yellowstone-national-park': 'p0197', // Yellowstone National Park

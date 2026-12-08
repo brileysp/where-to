@@ -8,6 +8,7 @@ import { lowestTempF } from '@/lib/onboarding/question-fit';
 import { questionsToAsk, questionsWaitingOnDrafts } from '@/lib/onboarding/question-rules';
 import { pickerInterests } from '@/lib/onboarding/interests';
 import { birdCaseProblems, SPECIES_CASE_INTERESTS } from '@/lib/text/species-case';
+import OUTLINED_PLACES from '@/lib/places/outlined-places.json';
 import { retiredBirdNames } from '@/lib/text/retired-bird-names';
 import { emphasisIsBalanced } from '@/lib/text/emphasis';
 import { VISIBLE_SLIDERS } from '@/lib/scoring/constants';
@@ -49,6 +50,14 @@ const COASTAL_WITHOUT_SURF = [PLACE.copenhagen, PLACE['acadia-national-park'], P
 const INLAND_SWIMMING = [PLACE['guilin-and-yangshuo'], PLACE['hudson-valley']];
 /** A not-applicable reason that says the place is too far away. Murky water or no diving is a fine reason; being too far is not (owner rule, 24 Oct 2026). */
 const TOO_FAR = /too far|far from|requires? travel|other regions/i;
+/** Evidence lines that are counts over the place's area (owner, 7 Dec 2026: count inside the boundary, not a circle round the centre). */
+const AREA_COUNT_LINES: Record<string, { evk: string; labels: string[] }> = {
+  golf: { evk: 'evidence', labels: ['Golf courses', 'Links golf', 'Scenic courses', 'Resort courses', 'Bucket-list courses'] },
+  campingBackcountry: { evk: 'evidence', labels: ['Campgrounds', 'Glamping', 'Backcountry camping'] },
+  cyclingRoad: { evk: 'mtbEvidence', labels: ['Bike rental', 'E-bike rental', 'Easy flow trails', 'Trail grades', 'Lift-served bike parks', 'Bikepacking routes'] },
+  kayakingRafting: { evk: 'evidence', labels: ['Sea kayaking'] },
+  wineSpirits: { evk: 'evidence', labels: ['Vineyards and wine regions', 'Craft beer and breweries', 'Whisky', 'Other spirits'] },
+};
 const pass: TruthResult = { ok: true };
 const fail = (detail: string): TruthResult => ({ ok: false, detail });
 const some = (xs: string[], n = 5) => (xs.length > n ? `${xs.slice(0, n).join('; ')} (and ${xs.length - n} more)` : xs.join('; '));
@@ -338,6 +347,20 @@ export const TRUTHS: Truth[] = [
   } },
   { id: 'F04', area: 'Facts', says: 'Every safari place has an odds entry for "Great herds" (the migration chip measures it).', check: (ctx) => noneOf(ctx.facts.filter((r) => r.interestKey === 'safari' && !r.facts.herds).map((r) => r.placeId), 'safari places without a Great herds entry'),
     pending: 'Safari to-do: Great herds is filled for 15 of 17 places (28 Oct 2026, sources in docs/evidence/safari-great-herds-evidence.json); Nepal and Uganda stay blank until a herd-size source is found (chip measures audit, item L5).' },
+  { id: 'F05', area: 'Facts', says: 'For every place with a drawn outline, area counts say they were counted inside the outline, so old counts made in a circle round the centre cannot come back from a re-seed (owner, 7 Dec 2026: "make sure the new boundaries are correctly reflected everywhere").', check: (ctx) => {
+    const bad: string[] = [];
+    const outlined = new Set<string>(OUTLINED_PLACES as string[]);
+    for (const r of ctx.facts) {
+      if (!outlined.has(r.placeId)) continue;
+      const rule = AREA_COUNT_LINES[r.interestKey]; if (!rule) continue;
+      const ev = String(r.facts[rule.evk] ?? ''); if (!ev) continue;
+      for (const line of ev.split('\n')) {
+        const label = line.split(':')[0];
+        if (rule.labels.includes(label) && !/outline|Left blank/i.test(line)) bad.push(`${r.placeId}/${r.interestKey}/${label}`);
+      }
+    }
+    return noneOf(bad, 'area counts for outlined places that do not say they were counted inside the outline');
+  } },
   // ======================= Text =======================
   { id: 'T01', area: 'Text', says: 'Every bird we name is written in Title Case in the live text ("Atlantic Puffin", not "atlantic puffin").', check: (ctx) => {
     const bad: string[] = [];

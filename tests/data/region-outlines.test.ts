@@ -47,6 +47,7 @@ describe('regions and coasts are measured inside their official outline (D07)', 
       [PLACE['st-andrews-and-fife'], 'Carnoustie', 56.501, -2.715], [PLACE.puglia, 'Matera', 40.666, 16.604], [PLACE['riviera-maya'], 'Cozumel', 20.51, -86.95],
       [PLACE.cotswolds, 'Stratford-upon-Avon', 52.192, -1.708], [PLACE.provence, 'Nîmes', 43.837, 4.36], [PLACE['nice-and-the-french-riviera'], 'Saint-Raphaël', 43.425, 6.768],
       [PLACE['chamonix-and-french-alps'], 'Courmayeur', 45.791, 6.972], [PLACE['san-miguel-de-allende-and-guanajuato'], 'Dolores Hidalgo', 21.156, -100.933],
+      [PLACE['western-fjords'], 'Preikestolen', 58.986, 6.19], [PLACE['western-fjords'], 'Geiranger', 62.101, 7.206], [PLACE['western-fjords'], 'Bergen', 60.39, 5.32],
     ];
     expect(inside.filter(([k, , la, lo]) => !inOutline(OUT[k].wkt, la, lo)).map(([, n]) => n)).toEqual([]);
   });
@@ -63,6 +64,7 @@ describe('regions and coasts are measured inside their official outline (D07)', 
       [PLACE['amalfi-coast'], 'Vesuvius', 40.821, 14.426], [PLACE['amalfi-coast'], 'Pompeii', 40.749, 14.485], [PLACE['st-andrews-and-fife'], 'Edinburgh', 55.953, -3.189],
       [PLACE['bavaria-and-munich'], 'Salzburg', 47.8, 13.04], [PLACE['chamonix-and-french-alps'], 'Aosta', 45.737, 7.317], [PLACE['zermatt-and-the-swiss-alps'], 'Aosta', 45.737, 7.317],
       [PLACE['nice-and-the-french-riviera'], 'Sanremo', 43.817, 7.776], [PLACE.cotswolds, 'Oxford', 51.752, -1.258], [PLACE.rioja, 'Vitoria', 42.847, -2.672],
+      [PLACE['western-fjords'], 'Molde', 62.737, 7.16], [PLACE['western-fjords'], 'Kristiansund', 63.11, 7.73], [PLACE['western-fjords'], 'Lofoten (Svolvær)', 68.234, 14.568],
     ];
     expect(outside.filter(([k, , la, lo]) => inOutline(OUT[k].wkt, la, lo)).map(([, n]) => n)).toEqual([]);
   });

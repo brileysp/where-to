@@ -35,9 +35,10 @@ const EVK: Record<string, string> = { cyclingRoad: 'mtbEvidence' };
     let ev: string = facts[ek] ?? '';
     for (const c of list) {
       if (JSON.stringify(facts[c.col]) !== JSON.stringify(c.before)) { console.log('changed since the plan, skipped:', k, c.col, facts[c.col], c.before); stale++; continue; }
-      before[c.col] = facts[c.col]; facts[c.col] = c.after; after[c.col] = c.after; cells++;
+      before[c.col] = facts[c.col] ?? null; if (c.after === null) delete facts[c.col]; else facts[c.col] = c.after; after[c.col] = c.after; cells++;
       const step = c.how === 'shift' ? ` The stored ${c.before} was moved by the same step as the recount (earlier area ${JSON.stringify(c.old)}, outline ${JSON.stringify(c.new)}), because the stored figure was worked out slightly differently from today's recount.` : '';
-      const line = `${c.label}: ${LEAD} ${c.note}${step} Gives ${Array.isArray(c.after) ? c.after.join(', ') || 'none' : c.after}.`;
+      const gives = c.gives === false ? '' : ` Gives ${Array.isArray(c.after) ? c.after.join(', ') || 'none' : c.after}.`;
+      const line = `${c.label}: ${LEAD} ${c.note}${step}${gives}`;
       const lines = ev ? ev.split('\n') : [];
       const i = lines.findIndex((l) => l.startsWith(`${c.label}:`));
       if (i >= 0) lines[i] = line; else lines.push(line);

@@ -4,14 +4,14 @@ Run Python with a folder of installed packages: `pip install --target <folder> d
 
 ## OpenStreetMap through QLever (use this, not Overpass)
 - Endpoint `https://qlever.dev/api/osm-planet` (the old qlever.cs.uni-freiburg.de address redirects). POST `query=<sparql>`, header `Accept: text/tab-separated-values`, send a User-Agent. Without a UA you get 406.
-- Whole-planet tag exports finish in about a minute: e.g. all `mtb:scale` ways (1M rows) with centroid and length (`scripts/qlever/mtb.rq`), lifts, mtb routes, camp sites, golf courses, bike shops. Then do the place-by-place filtering locally with numpy (`geo.py`). Per-place distance queries inside SPARQL take about 45 s each, so avoid them.
+- Whole-planet tag exports finish in about a minute: e.g. all `mtb:scale` ways (1M rows) with centroid and length (`scripts/qlever/mtb.rq`), lifts, mtb routes, camp sites, golf courses, bike shops. Then do the place-by-place filtering locally against each place's outline (`geo.py` `inside`). Per-place distance queries inside SPARQL take about 45 s each, so avoid them.
 - Prefixes: `osmkey:` is `https://www.openstreetmap.org/wiki/Key:`. Geometry: `geo:hasGeometry/geo:asWKT`, centroid and length via `geof:centroid`, `geof:latitude`, `geof:longitude`, `geof:metricLength`.
 - The Overpass servers (overpass-api.de and mirrors) were down all day on 28 Oct 2026; the patient-retry worker never got one answer. Do not plan on them.
 
 ## Overture Maps through DuckDB
 - Release path `s3://overturemaps-us-west-2/release/2026-10-21.0` (check for a newer release). `INSTALL httpfs; LOAD httpfs; SET s3_region='us-west-2'; INSTALL spatial; LOAD spatial`.
 - `theme=places/type=place` has `names.primary`, `taxonomy.primary` (not `categories`), `confidence`, `bbox`. `theme=base/type=land_use` has `class` (golf_course, green, camp_site, caravan_site, downhill...) and polygons.
-- Query with a bbox filter first, then the haversine distance, as in `overture_*_example.py`. About 5 to 30 s per place.
+- Query with the outline's bounding box first, then keep only points inside the outline, as in `overture_*_example.py`. About 5 to 30 s per place.
 - Noise to expect: duplicates (merge within about 300 m to 1 km), practice ranges and shops, bike-share docking stations named like streets, names in non-Latin scripts, area `NaN` for some Japanese polygons.
 
 ## Other

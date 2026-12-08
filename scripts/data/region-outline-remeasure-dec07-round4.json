@@ -1,0 +1,220 @@
+{
+ "lead": "Remeasured inside the place's outline on 7 Dec 2026 (owner: count inside the place's boundary, gateway towns included, not a circle round its centre).",
+ "about": "Round 4: geology features checked against the outlines (Wikidata pages and coordinates, OpenStreetMap geological tags), 7 Dec 2026. Also fills the Alaska Inside Passage camping cells the old circle left blank. And five other blank cells where the outline recount found mapped sites.",
+ "changes": [
+  {
+   "label": "Rock formations and canyons",
+   "interest": "geologyVolcanoes",
+   "pid": "p0023",
+   "col": "rockFormations",
+   "after": 4,
+   "how": "recount",
+   "note": "Leutasch Gorge and Liechtensteinklamm, which set the old 8, are in Austria and lie outside Bavaria. Inside: best feature Partnach Gorge (10 Wikipedia/Wikidata pages): base 4; 1 notable feature adds 0; fame adds 0; total 4 (Breitachklamm, 7 pages, is under the cut). The map count agrees: 4 mapped features inside (2 impact craters including the Nördlinger Ries, 1 inselberg, 1 giants' kettle), count tier 4.",
+   "before": 8
+  },
+  {
+   "label": "Caves and karst",
+   "interest": "geologyVolcanoes",
+   "pid": "p0023",
+   "col": "cavesKarst",
+   "after": 8,
+   "how": "recount",
+   "note": "Eisriesenwelt and Lamprechtsofen, which the old line named, are in Austria and lie outside Bavaria. Inside: best feature the Ofnet caves (11 pages), which lie in the Ries UNESCO Global Geopark (a Bavarian geotope on the crater rim at Nördlingen, LfU Bayern: https://www.lfu.bayern.de/geologie/bayerns_schoenste_geotope/38): base 8; notable features Ofnet caves, Devil's Cave (10 pages), Bing Cave (8 pages) add 0; total 8.",
+   "before": 8
+  },
+  {
+   "label": "Rocks, minerals and mines",
+   "interest": "geologyVolcanoes",
+   "pid": "p0023",
+   "col": "mineralsMines",
+   "after": 2,
+   "how": "recount",
+   "note": "Hallein Salt Mine and the Hallstatt salt mine, which the old line named, are in Austria. Inside: the Berchtesgaden salt mine (Salzbergwerk Berchtesgaden, 3 pages, a show mine open to visitors): base 2; total 2.",
+   "before": 2
+  },
+  {
+   "label": "Glaciers and ice",
+   "interest": "geologyVolcanoes",
+   "pid": "p0023",
+   "col": "glaciersIce",
+   "after": 6,
+   "how": "recount",
+   "note": "The old count (213 glacier polygons) took in Austrian glaciers. Inside Bavaria 8 glacier areas are mapped (OpenStreetMap natural=glacier, e.g. Höllentalferner, Blaueis), count tier 6 capped at 6 (most mapped glaciers cannot be visited).",
+   "before": 6
+  },
+  {
+   "label": "Fossils and dinosaurs",
+   "interest": "geologyVolcanoes",
+   "pid": "p0023",
+   "col": "fossilsDinosaurs",
+   "after": 6,
+   "how": "recount",
+   "note": "13 palaeontological sites mapped inside Bavaria (OpenStreetMap geological tags, e.g. the Solnhofen quarries), count tier 8 capped at 6 (old area 3). Nothing notable with 8 or more pages was counted.",
+   "before": 3
+  },
+  {
+   "label": "UNESCO geological site or geopark",
+   "interest": "geologyVolcanoes",
+   "pid": "p0023",
+   "col": "unescoGeology",
+   "after": true,
+   "how": "recount",
+   "note": "ticked. The Ore of the Alps geopark named before is in Austria; inside Bavaria the Ries UNESCO Global Geopark (the Nördlinger Ries impact crater) keeps the tick. Source: UNESCO Global Geoparks list, https://www.unesco.org/en/iggp/geoparks.",
+   "before": true,
+   "gives": false
+  },
+  {
+   "label": "Geothermal features",
+   "interest": "geologyVolcanoes",
+   "pid": "p0003",
+   "col": "geothermalFeatures",
+   "after": 0,
+   "how": "recount",
+   "note": "The 10 fumarole and mud-pot points the old count used are at the Phlegraean Fields and Ischia, in the Bay of Naples, outside the Amalfi Coast outline. None is mapped inside, and no notable geothermal feature is inside: 0 (a mapped-features zero).",
+   "before": 6
+  },
+  {
+   "label": "Fossils and dinosaurs",
+   "interest": "geologyVolcanoes",
+   "pid": "p0054",
+   "col": "fossilsDinosaurs",
+   "after": 3,
+   "how": "recount",
+   "note": "3 palaeontological sites mapped inside the outline (OpenStreetMap geological tags, e.g. Kozarina), count tier 3 capped at 6 (old area 1).",
+   "before": 2
+  },
+  {
+   "label": "Rock formations and canyons",
+   "interest": "geologyVolcanoes",
+   "pid": "p0125",
+   "col": "rockFormations",
+   "after": 8,
+   "how": "recount",
+   "note": "Best feature Preikestolen (39 Wikipedia/Wikidata pages), with the Troll Wall (18 pages) also inside: base 8 (30 or more pages); 2 notable features add 0; fame adds 0; total 8. The map count gives 6 features (giants' kettles and the Ritland crater), count tier 4; the higher counts."
+  },
+  {
+   "label": "Fossils and dinosaurs",
+   "interest": "geologyVolcanoes",
+   "pid": "p0038",
+   "col": "fossilsDinosaurs",
+   "after": null,
+   "how": "recount",
+   "note": "Left blank: no palaeontological site is mapped inside the outline (the one the old count found lay outside) and nothing notable with 8 or more pages was found; coverage of fossil sites is thin, so this is not a zero.",
+   "before": 2,
+   "gives": false
+  },
+  {
+   "label": "Rock formations and canyons",
+   "interest": "geologyVolcanoes",
+   "pid": "p0199",
+   "col": "rockFormations",
+   "after": 6,
+   "how": "recount",
+   "note": "Best feature the Aare Gorge (21 Wikipedia/Wikidata pages) at Meiringen: base 6 (15 or more pages); 1 notable feature adds 0; fame adds 0; total 6. The 3 giants' kettles the old count used lie outside the outline.",
+   "before": 3
+  },
+  {
+   "label": "Geothermal features",
+   "interest": "geologyVolcanoes",
+   "pid": "p0044",
+   "col": "geothermalFeatures",
+   "after": 2,
+   "how": "recount",
+   "note": "1 geyser point mapped inside the outline (OpenStreetMap), count tier 2; no geothermal feature with 3 or more pages found (old area 0).",
+   "before": 0
+  },
+  {
+   "label": "Fossils and dinosaurs",
+   "interest": "geologyVolcanoes",
+   "pid": "p0044",
+   "col": "fossilsDinosaurs",
+   "after": 2,
+   "how": "recount",
+   "note": "1 palaeontological site mapped inside the outline (Pilauco Bajo, OpenStreetMap), count tier 2 capped at 6 (old area 0)."
+  },
+  {
+   "label": "Campgrounds",
+   "interest": "campingBackcountry",
+   "pid": "p0172",
+   "col": "campgrounds",
+   "after": 7,
+   "how": "recount",
+   "note": "85 distinct campgrounds, caravan sites and camp sites inside the outline (22 from Overture Maps places, 63 from OpenStreetMap, 0 mapped camp-site areas; duplicates within about 300 m merged). The old circle, centred on open water, found too few sites to rate, so the cell was blank."
+  },
+  {
+   "label": "Glamping",
+   "interest": "campingBackcountry",
+   "pid": "p0172",
+   "col": "glamping",
+   "after": 0,
+   "how": "recount",
+   "note": "0 glamping-style place(s) by name (glamp, yurt, safari tent, tipi, bell tent, tented camp, treehouse, dome, shepherd's hut). The old circle, centred on open water, found too few sites to rate, so the cell was blank."
+  },
+  {
+   "label": "Backcountry camping",
+   "interest": "campingBackcountry",
+   "pid": "p0172",
+   "col": "backcountry",
+   "after": 6,
+   "how": "recount",
+   "note": "8 backcountry camp sites mapped (OpenStreetMap camp_site with backcountry=yes), e.g. Canyon City, High Canyon, Mary SW (reported). The old circle, centred on open water, found too few sites to rate, so the cell was blank."
+  },
+  {
+   "label": "How remote",
+   "interest": "campingBackcountry",
+   "pid": "p0172",
+   "col": "howRemote",
+   "after": 9,
+   "how": "recount",
+   "note": "For the 85 mapped sites, the farthest-flung tenth are 52.0 km or more from the nearest town or village of 1,000 people or more (median 16.6 km; GeoNames). The old circle, centred on open water, found too few sites to rate, so the cell was blank."
+  },
+  {
+   "label": "Backcountry camping",
+   "interest": "campingBackcountry",
+   "pid": "p0104",
+   "col": "backcountry",
+   "after": 8,
+   "how": "recount",
+   "note": "15 backcountry camp sites mapped inside the outline (OpenStreetMap camp_site with backcountry=yes), e.g. Bay Of Many Coves Campsite, Black Rock Campsite, Blumine Island/oruawairua Campsite.. Before, none was mapped in the old circle, so the cell was blank."
+  },
+  {
+   "label": "Backcountry camping",
+   "interest": "campingBackcountry",
+   "pid": "p0054",
+   "col": "backcountry",
+   "after": 2,
+   "how": "recount",
+   "note": "1 backcountry camp site mapped inside the outline (OpenStreetMap camp_site with backcountry=yes, unnamed). Before, none was mapped in the old circle, so the cell was blank."
+  },
+  {
+   "label": "Lift-served bike parks",
+   "interest": "cyclingRoad",
+   "pid": "p0082",
+   "col": "liftServedParks",
+   "after": 6,
+   "how": "recount",
+   "note": "2 lift(s) tagged open to bikes inside the outline (Kaatskill Flyer, Westside Six, Hunter Mountain); none 0, 1 lift 4, 2-3 6, 4-6 8, 7-10 9, 11 or more 10. The old circle found lifts but none tagged for bikes, so the cell was blank."
+  },
+  {
+   "label": "Bike rental",
+   "interest": "cyclingRoad",
+   "pid": "p0172",
+   "col": "mtbBikeRental",
+   "after": 2,
+   "how": "recount",
+   "note": "1 bike rental business inside the outline, OpenStreetMap and Overture Maps (e.g. Kat and Koot Inc. eBike Rental); none 0, 1 -> 2, 2-3 -> 3, 4-6 -> 4, 7-10 -> 6, 11-20 -> 8, 21 or more -> 10. Shops that rent without saying so are not seen, so this can undercount."
+  },
+  {
+   "label": "E-bike rental",
+   "interest": "cyclingRoad",
+   "pid": "p0172",
+   "col": "mtbEBikeRental",
+   "after": 2,
+   "how": "recount",
+   "note": "1 rental business whose name says e-bike inside the outline (Kat and Koot Inc. eBike Rental); none 0, 1 -> 2, 2-3 -> 4, 4-6 -> 6, 7-10 -> 8, 11 or more -> 10."
+  }
+ ],
+ "holds": [],
+ "kept": [],
+ "geoKept": []
+}
