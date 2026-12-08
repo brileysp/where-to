@@ -37,6 +37,86 @@
    [
     "Naturpark Schwarzwald Mitte/Nord",
     "de"
+   ],
+   [
+    "Freiburg im Breisgau",
+    "de"
+   ],
+   [
+    "Ihringen",
+    "de"
+   ],
+   [
+    "Vogtsburg im Kaiserstuhl",
+    "de"
+   ],
+   [
+    "Breisach am Rhein",
+    "de"
+   ],
+   [
+    "Sasbach am Kaiserstuhl",
+    "de"
+   ],
+   [
+    "Bötzingen",
+    "de"
+   ],
+   [
+    "Eichstetten am Kaiserstuhl",
+    "de"
+   ],
+   [
+    "Endingen am Kaiserstuhl",
+    "de"
+   ],
+   [
+    "Riegel am Kaiserstuhl",
+    "de"
+   ],
+   [
+    "Bahlingen am Kaiserstuhl",
+    "de"
+   ],
+   [
+    "Schallstadt",
+    "de"
+   ],
+   [
+    "Heitersheim",
+    "de"
+   ],
+   [
+    "Buggingen",
+    "de"
+   ],
+   [
+    "Schliengen",
+    "de"
+   ],
+   [
+    "Bad Bellingen",
+    "de"
+   ],
+   [
+    "Bad Krozingen",
+    "de"
+   ],
+   [
+    "Umkirch",
+    "de"
+   ],
+   [
+    "Gundelfingen, Breisgau-Hochschwarzwald",
+    "de"
+   ],
+   [
+    "Müllheim im Markgräflerland",
+    "de"
+   ],
+   [
+    "Auggen",
+    "de"
    ]
   ]
  },
@@ -50,6 +130,10 @@
    [
     "Aube",
     "fr"
+   ],
+   [
+    "Communauté d'agglomération de la Région de Château-Thierry",
+    "fr"
    ]
   ]
  },
@@ -58,6 +142,30 @@
   "parts": [
    [
     "Cotswolds National Landscape",
+    "gb"
+   ],
+   [
+    "Stratford-upon-Avon, Warwickshire",
+    "gb"
+   ],
+   [
+    "Cheltenham",
+    "gb"
+   ],
+   [
+    "Tewkesbury, Gloucestershire",
+    "gb"
+   ],
+   [
+    "Evesham",
+    "gb"
+   ],
+   [
+    "Pershore",
+    "gb"
+   ],
+   [
+    "Shipston-on-Stour",
     "gb"
    ]
   ]
@@ -127,6 +235,14 @@
    [
     "Municipio de Los Cabos",
     "mx"
+   ],
+   [
+    "@circle 23.4464 -110.2265 8",
+    "mx"
+   ],
+   [
+    "@circle 23.3642 -110.1683 6",
+    "mx"
    ]
   ]
  },
@@ -175,6 +291,10 @@
    [
     "Puglia",
     "it"
+   ],
+   [
+    "@osm R40622",
+    "it"
    ]
   ]
  },
@@ -183,6 +303,42 @@
   "parts": [
    [
     "La Rioja, España",
+    "es"
+   ],
+   [
+    "Cuadrilla de Laguardia-Rioja Alavesa",
+    "es"
+   ],
+   [
+    "Mendavia",
+    "es"
+   ],
+   [
+    "San Adrián, Navarra",
+    "es"
+   ],
+   [
+    "Azagra",
+    "es"
+   ],
+   [
+    "Andosilla",
+    "es"
+   ],
+   [
+    "Viana, Navarra",
+    "es"
+   ],
+   [
+    "Aras, Navarra",
+    "es"
+   ],
+   [
+    "Bargota",
+    "es"
+   ],
+   [
+    "Sartaguda",
     "es"
    ]
   ]
@@ -196,6 +352,10 @@
    ],
    [
     "Municipio de Guanajuato",
+    "mx"
+   ],
+   [
+    "@osm R5605749",
     "mx"
    ]
   ]
@@ -214,6 +374,18 @@
   "parts": [
    [
     "Fife",
+    "gb"
+   ],
+   [
+    "Dundee City",
+    "gb"
+   ],
+   [
+    "@circle 56.5010 -2.7150 4",
+    "gb"
+   ],
+   [
+    "@circle 56.4810 -2.8200 3",
     "gb"
    ]
   ]
@@ -309,11 +481,11 @@
     "in"
    ],
    [
-    "Delhi",
+    "Agra district",
     "in"
    ],
    [
-    "Agra district",
+    "National Capital Territory of Delhi",
     "in"
    ]
   ]
@@ -402,6 +574,42 @@
    [
     "Vietri sul Mare",
     "it"
+   ],
+   [
+    "Sorrento",
+    "it"
+   ],
+   [
+    "Sant'Agnello",
+    "it"
+   ],
+   [
+    "Piano di Sorrento",
+    "it"
+   ],
+   [
+    "Meta, Campania",
+    "it"
+   ],
+   [
+    "Vico Equense",
+    "it"
+   ],
+   [
+    "Massa Lubrense",
+    "it"
+   ],
+   [
+    "Capri, Napoli",
+    "it"
+   ],
+   [
+    "Anacapri",
+    "it"
+   ],
+   [
+    "@osm R40671",
+    "it"
    ]
   ]
  },
@@ -475,6 +683,14 @@
    [
     "Monaco",
     "mc"
+   ],
+   [
+    "Saint-Raphaël, Var",
+    "fr"
+   ],
+   [
+    "Fréjus",
+    "fr"
    ]
   ]
  },
@@ -504,6 +720,10 @@
    ],
    [
     "Puerto Morelos, Quintana Roo",
+    "mx"
+   ],
+   [
+    "Cozumel, Quintana Roo",
     "mx"
    ]
   ]
@@ -535,6 +755,18 @@
    [
     "Savoie",
     "fr"
+   ],
+   [
+    "Courmayeur",
+    "it"
+   ],
+   [
+    "Orsières",
+    "ch"
+   ],
+   [
+    "Trient",
+    "ch"
    ]
   ]
  },
@@ -543,6 +775,10 @@
   "parts": [
    [
     "Valais",
+    "ch"
+   ],
+   [
+    "Verwaltungsregion Oberland",
     "ch"
    ]
   ]
@@ -565,6 +801,30 @@
    [
     "Alpes-de-Haute-Provence",
     "fr"
+   ],
+   [
+    "Villeneuve-lès-Avignon",
+    "fr"
+   ],
+   [
+    "Vers-Pont-du-Gard",
+    "fr"
+   ],
+   [
+    "Uzès",
+    "fr"
+   ],
+   [
+    "Nîmes",
+    "fr"
+   ],
+   [
+    "Beaucaire, Gard",
+    "fr"
+   ],
+   [
+    "Communauté de communes des Baronnies en Drôme Provençale",
+    "fr"
    ]
   ]
  },
@@ -581,6 +841,18 @@
    ],
    [
     "Provincia de Llanquihue",
+    "cl"
+   ],
+   [
+    "Pucón",
+    "cl"
+   ],
+   [
+    "Villarrica, Cautín",
+    "cl"
+   ],
+   [
+    "Curarrehue",
     "cl"
    ]
   ]
@@ -602,6 +874,10 @@
    ],
    [
     "Departamento Huiliches",
+    "ar"
+   ],
+   [
+    "Dina Huapi",
     "ar"
    ]
   ]
@@ -723,6 +999,10 @@
    [
     "Estrie",
     "ca"
+   ],
+   [
+    "Lévis, Québec",
+    "ca"
    ]
   ]
  },
@@ -763,5 +1043,6 @@
   "denali-and-the-interior": "park outlines file",
   "palm-springs-and-joshua-tree": "park outlines file",
   "peruvian-amazon": "park outlines file (Madre de Dios)"
- }
+ },
+ "_parts_note": "Owner, 7 Dec 2026 (folk boundary): towns and areas added on her answers follow the original parts. \"@osm R123\" is an OpenStreetMap relation looked up by id; \"@circle lat lon km\" is a small circle round a town with no official outline (Carnoustie, Monifieth, Todos Santos, El Pescadero). Riviera Maya also keeps the filled corridor between its three towns (see region-outlines.json parts)."
 }

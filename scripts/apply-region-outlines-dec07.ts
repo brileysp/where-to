@@ -1,5 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-// usage: npx tsx --env-file=.env.local scripts/apply-region-outlines-dec07.ts [--apply]
+// usage: npx tsx --env-file=.env.local scripts/apply-region-outlines-dec07.ts [--apply] [--plan=scripts/data/region-outline-remeasure-dec07-round2.json]
+// Round 2 (same day): the owner's folk-boundary answers added gateway towns and towns cut off only by a line on the map; that plan carries
+// its own evidence lead.
 // Owner, 7 Dec 2026: places typed region or coastal area were measured inside a circle around one centre point (60 km for most), so
 // Andalucía's golf counted only courses near Seville and missed the Costa del Sol. She asked for every region and coast with an official
 // boundary to be remeasured inside that boundary (outlines: scripts/data/region-outlines-spec.json, from OpenStreetMap). The recount used
@@ -14,7 +16,9 @@ import { adminAuditLog, placeInterestFacts } from '../src/lib/db/schema';
 
 const ACTOR = '00000000-0000-0000-0000-000000000000';
 const APPLY = process.argv.includes('--apply');
-const PLAN = JSON.parse(readFileSync('scripts/data/region-outline-remeasure-dec07.json', 'utf8'));
+const PLAN_FILE = process.argv.find((a) => a.startsWith('--plan='))?.slice(7) ?? 'scripts/data/region-outline-remeasure-dec07.json';
+const PLAN = JSON.parse(readFileSync(PLAN_FILE, 'utf8'));
+const LEAD: string = PLAN.lead ?? "Remeasured inside the place's official outline on 7 Dec 2026 (owner: measure inside the boundary, not a circle around the centre).";
 const EVK: Record<string, string> = { cyclingRoad: 'mtbEvidence' };
 
 (async () => {
@@ -32,8 +36,8 @@ const EVK: Record<string, string> = { cyclingRoad: 'mtbEvidence' };
     for (const c of list) {
       if (JSON.stringify(facts[c.col]) !== JSON.stringify(c.before)) { console.log('changed since the plan, skipped:', k, c.col, facts[c.col], c.before); stale++; continue; }
       before[c.col] = facts[c.col]; facts[c.col] = c.after; after[c.col] = c.after; cells++;
-      const step = c.how === 'shift' ? ` The stored ${c.before} was moved by the same step as the recount (old circle ${JSON.stringify(c.old)}, outline ${JSON.stringify(c.new)}), because the stored figure was worked out slightly differently from today's recount.` : '';
-      const line = `${c.label}: Remeasured inside the place's official outline on 7 Dec 2026 (owner: measure inside the boundary, not a circle around the centre). ${c.note}${step} Gives ${Array.isArray(c.after) ? c.after.join(', ') || 'none' : c.after}.`;
+      const step = c.how === 'shift' ? ` The stored ${c.before} was moved by the same step as the recount (earlier area ${JSON.stringify(c.old)}, outline ${JSON.stringify(c.new)}), because the stored figure was worked out slightly differently from today's recount.` : '';
+      const line = `${c.label}: ${LEAD} ${c.note}${step} Gives ${Array.isArray(c.after) ? c.after.join(', ') || 'none' : c.after}.`;
       const lines = ev ? ev.split('\n') : [];
       const i = lines.findIndex((l) => l.startsWith(`${c.label}:`));
       if (i >= 0) lines[i] = line; else lines.push(line);
