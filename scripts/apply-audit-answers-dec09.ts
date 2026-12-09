@@ -16,6 +16,10 @@ const SET: Array<{ pid: string; interest: string; set: Record<string, unknown>; 
   { pid: PLACE['monterey-and-big-sur'], interest: 'surfing', was: { beginnerRating: 7.5, advancedRating: 8.5, waveDirection: 'rights' }, set: {
     breaks: 'Del Monte Beach (beach, beginner, year-round); Asilomar State Beach (reef and beach, intermediate, Oct-Mar); Carmel Beach (beach, intermediate-advanced, Oct-Mar)',
     beginnerRating: 6, advancedRating: 6.5, waveType: ['beach', 'reef'], waveDirection: 'both' } },
+  // Owner, 9 Dec 2026 ("Yes, clear them"): the crowd and localism notes described Santa Cruz (Steamer Lane), with no source for the Monterey
+  // breaks, so they are cleared, and "crowded lineups" leaves the hazards.
+  { pid: PLACE['monterey-and-big-sur'], interest: 'surfing', was: { crowds: 'crowded', localism: 'protective', hazards: 'Cold water, great white sharks, rips, and crowded lineups' }, set: {
+    crowds: null, localism: null, hazards: 'Cold water, great white sharks and rips' } },
   { pid: PLACE['los-cabos'], interest: 'windSports', was: { kitesurfingRating: 10, windsurfingRating: 5, wingFoilingRating: 7 }, set: { kitesurfingRating: 9, windsurfingRating: 8, wingFoilingRating: 8 } },
 ];
 (async () => {
@@ -27,7 +31,7 @@ const SET: Array<{ pid: string; interest: string; set: Record<string, unknown>; 
     console.log(s.pid, s.interest, before, '->', s.set);
     if (!APPLY) continue;
     await db.transaction(async (tx) => {
-      await tx.update(placeInterestFacts).set({ facts: { ...row.facts, ...s.set } as never }).where(and(eq(placeInterestFacts.placeId, s.pid), eq(placeInterestFacts.interestKey, s.interest)));
+      await tx.update(placeInterestFacts).set({ facts: Object.fromEntries(Object.entries({ ...row.facts, ...s.set }).filter(([, v]) => v !== null)) as never }).where(and(eq(placeInterestFacts.placeId, s.pid), eq(placeInterestFacts.interestKey, s.interest)));
       await tx.insert(adminAuditLog).values({ actorId: ACTOR, entityType: 'place_interest_facts', entityId: `${s.pid}:${s.interest}`, action: 'update', beforeValue: before, afterValue: s.set });
     });
   }
