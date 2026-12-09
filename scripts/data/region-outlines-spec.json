@@ -179,6 +179,14 @@
    [
     "Shipston-on-Stour",
     "gb"
+   ],
+   [
+    "Cirencester, Gloucestershire",
+    "gb"
+   ],
+   [
+    "@circle 51.7457 -2.2178 3",
+    "gb"
    ]
   ]
  },
@@ -254,6 +262,10 @@
    ],
    [
     "@circle 23.3642 -110.1683 6",
+    "mx"
+   ],
+   [
+    "@circle 23.672 -109.703 6",
     "mx"
    ]
   ]
@@ -1213,5 +1225,5 @@
   "palm-springs-and-joshua-tree": "park outlines file",
   "peruvian-amazon": "park outlines file (Madre de Dios)"
  },
- "_parts_note": "Owner, 7 Dec 2026 (folk boundary): towns and areas added on her answers follow the original parts. \"@osm R123\" is an OpenStreetMap relation looked up by id; \"@circle lat lon km\" is a small circle round a town with no official outline (Carnoustie, Monifieth, Todos Santos, El Pescadero). Riviera Maya also keeps the filled corridor between its three towns (see region-outlines.json parts). Round 5 (8 Dec 2026, boundary audit answers aud-bf, aud-rm, aud-tdf, aud-kaik, aud-cusco, aud-chiloe, aud-hl, aud-swiss, aud-basque, aud-nice): Rust and Offenburg; Cancún (Benito Juárez), Isla Mujeres and Holbox; Isla Navarino; Kaikōura District; Pitumarca, Cusipata and Ocongate (Rainbow Mountain, Ausangate); Chiloé province; the Cairngorms National Park with circles for Pitlochry, Aberfeldy and Oban; Graubünden and Uri; the French Basque agglomeration; the Gulf of Saint-Tropez and Roquebrune-sur-Argens; and, for Quebec City & Montreal, the Saguenay fjord park and Tadoussac (the scope she confirmed)."
+ "_parts_note": "Owner, 7 Dec 2026 (folk boundary): towns and areas added on her answers follow the original parts. \"@osm R123\" is an OpenStreetMap relation looked up by id; \"@circle lat lon km\" is a small circle round a town with no official outline (Carnoustie, Monifieth, Todos Santos, El Pescadero). Riviera Maya also keeps the filled corridor between its three towns (see region-outlines.json parts). Round 5 (8 Dec 2026, boundary audit answers aud-bf, aud-rm, aud-tdf, aud-kaik, aud-cusco, aud-chiloe, aud-hl, aud-swiss, aud-basque, aud-nice): Rust and Offenburg; Cancún (Benito Juárez), Isla Mujeres and Holbox; Isla Navarino; Kaikōura District; Pitumarca, Cusipata and Ocongate (Rainbow Mountain, Ausangate); Chiloé province; the Cairngorms National Park with circles for Pitlochry, Aberfeldy and Oban; Graubünden and Uri; the French Basque agglomeration; the Gulf of Saint-Tropez and Roquebrune-sur-Argens; and, for Quebec City & Montreal, the Saguenay fjord park and Tadoussac (the scope she confirmed). Round 6 (9 Dec 2026, answers aud-cots and aud-cabos-barriles, given in chat: \"yes to all 3 of your recs\"): Cirencester parish and a 3 km circle round Stroud (no parish outline in the map data) for the Cotswolds; a 6 km circle round Los Barriles and Buena Vista on the East Cape for Los Cabos."
 }

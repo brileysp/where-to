@@ -69,6 +69,9 @@ describe('regions and coasts are measured inside their official outline (D07)', 
       [PLACE['scottish-highlands-and-isle-of-skye'], 'Pitlochry', 56.703, -3.735], [PLACE['scottish-highlands-and-isle-of-skye'], 'Oban', 56.415, -5.472], [PLACE['zermatt-and-the-swiss-alps'], 'St. Moritz', 46.498, 9.839],
       [PLACE['zermatt-and-the-swiss-alps'], 'Andermatt', 46.636, 8.594], [PLACE['basque-country'], 'Biarritz', 43.483, -1.559], [PLACE['nice-and-the-french-riviera'], 'Saint-Tropez', 43.27, 6.64],
       [PLACE['quebec-city-and-montreal'], 'Tadoussac', 48.146, -69.716],
+      // Round 6 (9 Dec 2026, answers aud-cots and aud-cabos-barriles, given in chat: "yes to all 3 of your recs").
+      [PLACE.cotswolds, 'Cirencester', 51.718, -1.968], [PLACE.cotswolds, 'Stroud', 51.745, -2.218],
+      [PLACE['los-cabos'], 'Los Barriles', 23.682, -109.699], [PLACE['los-cabos'], 'Buena Vista', 23.656, -109.703],
     ];
     expect(inside.filter(([k, , la, lo]) => !inOutline(OUT[k].wkt, la, lo)).map(([, n]) => n)).toEqual([]);
   });

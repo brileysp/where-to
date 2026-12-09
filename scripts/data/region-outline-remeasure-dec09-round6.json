@@ -1,0 +1,30 @@
+{
+ "changes": [
+  {
+   "label": "Golf courses",
+   "interest": "golf",
+   "pid": "p0097",
+   "col": "golfCourses",
+   "before": 13,
+   "after": 14,
+   "how": "scale",
+   "old": 16,
+   "new": 17,
+   "note": "17 golf courses in the place's area: 15 mapped course areas, 2 courses known only as map points, 0 more from OpenStreetMap; driving ranges, putting greens, par-3 and pitch-and-putt, indoor and park golf removed; entries within about 1 km of each other merged. Sources: Overture Maps land use and places, OpenStreetMap."
+  }
+ ],
+ "holds": [],
+ "kept": [
+  [
+   "wineSpirits",
+   "p0097",
+   "wineRegion",
+   0,
+   10,
+   10,
+   "vineyard area unreadable in the map data (set from the official figure instead)"
+  ]
+ ],
+ "geoKept": [],
+ "lead": "Remeasured inside the place's outline on 9 Dec 2026, after the owner added Los Barriles and Buena Vista (answer aud-cabos-barriles)."
+}
