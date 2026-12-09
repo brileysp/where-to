@@ -687,3 +687,11 @@ Judgement: Paste the acceptance report and answer each judgement standard it lis
 Owner: "We should start over in how we work together because these things keep happening over and over" (14 Nov 2026).
 
 Judgement: Show the standard, the test that fails on the owner's example, and the fix.
+
+### H11. Never say the owner decided something unless her recorded answer says so; cite the answer
+
+Owner: "i dont think i ever decided to keep san tropez out of french riviera. why would i do that?" (8 Dec 2026, after a page said "as you decided").
+
+Enforced by checks: `.claude/skills/review-artifact/scripts/build_review_page.py::owner_claims`, `tests/scripts/review-page-owner-decisions.test.ts`.
+
+Judgement: Before writing that she decided, chose or agreed, find the recorded answer (review-page decisions or her chat words) and cite it; an open question stays an open question.

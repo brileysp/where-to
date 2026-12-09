@@ -1,0 +1,95 @@
+{
+ "lead": "Fixed on 8 Dec 2026 after the boundary audit (owner approved: texts and facts must not lean on places outside the boundary).",
+ "about": "aud-tx fact cells. Hiking and Hot Springs have no evidence column, so the evidence lines for those three cells were removed after saving (truth F02); their sources are kept in this file.",
+ "changes": [
+  {
+   "label": "Resort courses",
+   "interest": "golf",
+   "pid": "p0038",
+   "col": "resortCourses",
+   "before": 8,
+   "after": 10,
+   "how": "set",
+   "note": "Counted inside the outline: full-size courses with a hotel, resort or lodge within 1 km (Overture Maps places). The earlier line named Golf Club de Verbier, which is in Switzerland and does not count. Same scale as links."
+  },
+  {
+   "label": "E-bike rental",
+   "interest": "cyclingRoad",
+   "pid": "p0003",
+   "col": "mtbEBikeRental",
+   "before": 4,
+   "after": 2,
+   "how": "set",
+   "note": "1 rental business inside the outline whose name or listing says e-bike, electric or pedelec (Black Lemon E-bike); the two Procida shops are in the Bay of Naples, outside the place. none 0, 1 -> 2, 2-3 -> 4, 4-6 -> 6, 7-10 -> 8, 11 or more -> 10. Shops that rent e-bikes without saying so in their name are not seen, so this can undercount."
+  },
+  {
+   "label": "Bareboat base",
+   "interest": "sailing",
+   "pid": "p0003",
+   "col": "bareboatBase",
+   "before": true,
+   "after": false,
+   "how": "set",
+   "gives": false,
+   "note": "The Moorings (https://www.moorings.com/destinations) and Sunsail (https://www.sunsail.com/destinations) list Procida in the Bay of Naples as their Italian base; Procida is outside the Amalfi Coast, so unticked. An untick means no base was found on those two lists, not that no charter exists."
+  },
+  {
+   "label": "Celebrated wines",
+   "interest": "wineSpirits",
+   "pid": "p0003",
+   "col": "celebratedReds",
+   "before": "Taurasi DOCG and Falerno del Massico (Aglianico wines of Campania)",
+   "after": "Costa d'Amalfi Rosso DOC (Piedirosso with Aglianico or Sciascinoso), with Furore, Ravello and Tramonti sub-zone reds",
+   "how": "set",
+   "gives": false,
+   "note": "The coast's own Costa d'Amalfi DOC: reds from Piedirosso (at least 40%) with Aglianico or Sciascinoso; whites from Falanghina and Biancolella (at least 40%); sub-zones Furore, Ravello and Tramonti. Source: the DOC rules, https://aisitalia.it/Disciplinari/Campania/DOC/Costa%20d'Amalfi.pdf (confidence high). Replaces Taurasi, Falerno del Massico and Greco di Tufo, which are Campania wines from outside the place."
+  },
+  {
+   "label": "Celebrated wines",
+   "interest": "wineSpirits",
+   "pid": "p0003",
+   "col": "celebratedWhites",
+   "before": "Greco di Tufo (the famous white of Campania)",
+   "after": "Costa d'Amalfi Bianco DOC (Falanghina and Biancolella), including the Furore whites",
+   "how": "set",
+   "gives": false,
+   "note": "The coast's own Costa d'Amalfi DOC: reds from Piedirosso (at least 40%) with Aglianico or Sciascinoso; whites from Falanghina and Biancolella (at least 40%); sub-zones Furore, Ravello and Tramonti. Source: the DOC rules, https://aisitalia.it/Disciplinari/Campania/DOC/Costa%20d'Amalfi.pdf (confidence high). Replaces Taurasi, Falerno del Massico and Greco di Tufo, which are Campania wines from outside the place."
+  },
+  {
+   "label": "Signature springs",
+   "interest": "hotSprings",
+   "pid": "p0057",
+   "col": "signatureSprings",
+   "before": "Terme Dolomia in Val di Fassa, Trentino's only sulphur spring (first documented 1493); Bagni Vecchi di Bormio, a 1,000-year-old pool built into a Roman tunnel",
+   "after": "Terme Dolomia in Val di Fassa, Trentino's only sulphur spring (first documented 1493)",
+   "how": "set",
+   "gives": false,
+   "note": "Bagni Vecchi di Bormio removed: Bormio is in Lombardy, outside the Dolomites."
+  },
+  {
+   "label": "Multi-day hikes",
+   "interest": "hiking",
+   "pid": "p0054",
+   "col": "multiDayHikes",
+   "before": "Premuzic Trail on Velebit (about 3 days, about 35 miles, mountain huts, trek, Jun-Sep)",
+   "after": "Velika Paklenica to Vaganski vrh in Paklenica National Park (about 2 days, overnight at the Paklenica hut or the Struge refuge, trek, Jun-Sep)",
+   "how": "set",
+   "gives": false,
+   "note": "The Premužić Trail is on northern Velebit in Lika-Senj, outside Dalmatia. Replaced with the two-day climb from Velika Paklenica (Starigrad-Paklenica, inside the place) to Vaganski vrh, the highest point of Velebit, which sits on the county line about 1 km out (a border line, so it counts). Sources: Paklenica National Park hiking pages, https://www.np-paklenica.hr/en/hiking ; route times, https://www.summitpost.org/struge-route-vpp/157230 (confidence medium)."
+  },
+  {
+   "label": "Signature day hikes",
+   "interest": "hiking",
+   "pid": "p0185",
+   "col": "signatureDayHikes",
+   "before": "Cinque Terre Sentiero Azzurro in Liguria (point to point, about 7.5 miles, steady, Mar-Nov; Cinque Terre Card needed); Pienza to Monticchiello in the Val d'Orcia (point to point, about 3.5 miles, easy, Mar-May and Sep-Oct)",
+   "after": "Pienza to Monticchiello in the Val d'Orcia (point to point, about 3.5 miles, easy, Mar-May and Sep-Oct)",
+   "how": "set",
+   "gives": false,
+   "note": "Cinque Terre removed: it is in Liguria, outside Tuscany."
+  }
+ ],
+ "holds": [],
+ "kept": [],
+ "geoKept": []
+}

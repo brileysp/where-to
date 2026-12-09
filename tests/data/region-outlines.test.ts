@@ -59,6 +59,27 @@ describe('regions and coasts are measured inside their official outline (D07)', 
     expect(after(PLACE['st-andrews-and-fife'], 'whiskyCulture')).toBe(6);
     expect(PLAN2.holds).toEqual([]);
   });
+  // Round 5, her boundary-audit answers (8 Dec 2026): aud-bf, aud-rm, aud-tdf, aud-kaik, aud-cusco, aud-chiloe, aud-hl, aud-swiss,
+  // aud-basque, aud-nice ("i dont think i ever decided to keep san tropez out of french riviera"), and the Quebec scope she confirmed.
+  it('the places she added back after the boundary audit are inside', () => {
+    const inside: Array<[string, string, number, number]> = [
+      [PLACE['black-forest'], 'Europa-Park', 48.266, 7.722], [PLACE['riviera-maya'], 'Cancún', 21.161, -86.851], [PLACE['riviera-maya'], 'Isla Mujeres', 21.232, -86.731],
+      [PLACE['riviera-maya'], 'Holbox', 21.522, -87.379], [PLACE['tierra-del-fuego'], 'Puerto Williams', -54.934, -67.606], [PLACE['marlborough-and-abel-tasman'], 'Kaikōura', -42.4, 173.68],
+      [PLACE['cusco-and-sacred-valley'], 'Vinicunca', -13.869, -71.303], [PLACE['chilean-lake-district'], 'Castro', -42.48, -73.762], [PLACE['scottish-highlands-and-isle-of-skye'], 'Aviemore', 57.195, -3.825],
+      [PLACE['scottish-highlands-and-isle-of-skye'], 'Pitlochry', 56.703, -3.735], [PLACE['scottish-highlands-and-isle-of-skye'], 'Oban', 56.415, -5.472], [PLACE['zermatt-and-the-swiss-alps'], 'St. Moritz', 46.498, 9.839],
+      [PLACE['zermatt-and-the-swiss-alps'], 'Andermatt', 46.636, 8.594], [PLACE['basque-country'], 'Biarritz', 43.483, -1.559], [PLACE['nice-and-the-french-riviera'], 'Saint-Tropez', 43.27, 6.64],
+      [PLACE['quebec-city-and-montreal'], 'Tadoussac', 48.146, -69.716],
+    ];
+    expect(inside.filter(([k, , la, lo]) => !inOutline(OUT[k].wkt, la, lo)).map(([, n]) => n)).toEqual([]);
+  });
+  it('what she kept out after the boundary audit stays outside', () => {
+    const outside: Array<[string, string, number, number]> = [
+      [PLACE['monterey-and-big-sur'], 'Santa Cruz (Steamer Lane)', 36.951, -122.026], [PLACE['los-cabos'], 'La Ventana', 24.05, -109.99],
+      [PLACE['chamonix-and-french-alps'], 'Grenoble', 45.188, 5.724], [PLACE['nice-and-the-french-riviera'], 'Hyères', 43.12, 6.13],
+      [PLACE.tuscany, 'Cinque Terre (Vernazza)', 44.135, 9.684], [PLACE.dolomites, 'Bormio', 46.467, 10.371],
+    ];
+    expect(outside.filter(([k, , la, lo]) => inOutline(OUT[k].wkt, la, lo)).map(([, n]) => n)).toEqual([]);
+  });
   it('towns that belong to another place stay outside', () => {
     const outside: Array<[string, string, number, number]> = [
       [PLACE['amalfi-coast'], 'Vesuvius', 40.821, 14.426], [PLACE['amalfi-coast'], 'Pompeii', 40.749, 14.485], [PLACE['st-andrews-and-fife'], 'Edinburgh', 55.953, -3.189],

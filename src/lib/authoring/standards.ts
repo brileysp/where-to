@@ -264,4 +264,8 @@ export const STANDARDS: Standard[] = [
   { id: 'H10', title: 'A correction becomes a standard, a failing test and a check in the same turn', level: 'process',
     words: '"We should start over in how we work together because these things keep happening over and over" (14 Nov 2026).',
     judgement: 'Show the standard, the test that fails on the owner\'s example, and the fix.' },
+  { id: 'H11', title: 'Never say the owner decided something unless her recorded answer says so; cite the answer', level: 'process',
+    words: '"i dont think i ever decided to keep san tropez out of french riviera. why would i do that?" (8 Dec 2026, after a page said "as you decided").',
+    checks: [{ file: '.claude/skills/review-artifact/scripts/build_review_page.py', symbol: 'owner_claims' }, { file: 'tests/scripts/review-page-owner-decisions.test.ts' }],
+    judgement: 'Before writing that she decided, chose or agreed, find the recorded answer (review-page decisions or her chat words) and cite it; an open question stays an open question.' },
 ];
