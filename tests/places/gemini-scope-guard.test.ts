@@ -19,10 +19,10 @@ describe('renamed and widened places are not sent to Gemini until the owner has 
   it('does not block a place that was never renamed, even with a draft scope', () => {
     expect(renamedWithoutConfirmedScope([{ k: 'scenicLandscapes', id: PLACE.paris }], renamed, { [PLACE.paris]: 'draft' })).toEqual([]);
   });
-  // 25 since 2 Dec 2026: five more places got shorter names (same area).
-  it('covers all 25 renamed places', () => {
-    expect(Object.keys(renamed)).toHaveLength(25);
-    expect(renamedWithoutConfirmedScope(Object.keys(renamed).map((id) => ({ k: 'scenicLandscapes', id })), renamed, {})).toHaveLength(25);
+  // 25 since 2 Dec 2026: five more places got shorter names (same area). 26 since 7 Dec 2026: Western Fjords (was Norwegian Fjords).
+  it('covers all 26 renamed places', () => {
+    expect(Object.keys(renamed)).toHaveLength(26);
+    expect(renamedWithoutConfirmedScope(Object.keys(renamed).map((id) => ({ k: 'scenicLandscapes', id })), renamed, {})).toHaveLength(26);
   });
   it('both scripts that send places to Gemini use the check', () => {
     expect(readFileSync(join(root, 'scripts', 'gemini-batch.ts'), 'utf8')).toContain('renamedWithoutConfirmedScope');

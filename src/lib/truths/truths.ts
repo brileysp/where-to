@@ -81,6 +81,12 @@ const world = (): { chips: MatchChipDef[]; questions: MatchQuestionDef[] } => ({
   questions: [{ key: 'q1', kind: 'limit', whenChips: ['one'], fitRule: { answers: [{ checks: [{ type: 'atLeast', columns: ['level'], value: 8 }] }] }, missMessage: 'Too low', approved: true }],
 });
 
+/**
+ * Ids never repeat an id from the owner's standards (src/lib/authoring/standards.ts), which also use P and F. Bug check three (10 Dec 2026): standard
+ * P11 (interest bars show only matching chips) and known truth P11 (N/A interests stay at 0) were two different rules with one number. The Places
+ * and scores truths were renamed P01-P14 -> PS01-PS14 and the Facts truths F01-F05 -> FA01-FA05 (same numbers); older commit messages and notes
+ * that say "known truth P11" mean PS11.
+ */
 export const TRUTHS: Truth[] = [
   // ======================= Matching =======================
   { id: 'M01', area: 'Matching', says: 'A missed answer can only lower a place\'s score, and a missed bonus chip costs nothing.', check: () => {
@@ -255,8 +261,8 @@ export const TRUTHS: Truth[] = [
   } },
 
   // ======================= Places and scores =======================
-  { id: 'P01', area: 'Places and scores', says: 'Every place has a name, a region and an emoji.', check: (ctx) => noneOf(ctx.places.filter((p) => !p.name.trim() || !p.region.trim() || !p.emoji.trim()).map((p) => p.id), 'places missing a name, region or emoji') },
-  { id: 'P02', area: 'Places and scores', says: 'Every score is between 0 and 10, and every curve point is in a month from 1 to 12.', check: (ctx) => {
+  { id: 'PS01', area: 'Places and scores', says: 'Every place has a name, a region and an emoji.', check: (ctx) => noneOf(ctx.places.filter((p) => !p.name.trim() || !p.region.trim() || !p.emoji.trim()).map((p) => p.id), 'places missing a name, region or emoji') },
+  { id: 'PS02', area: 'Places and scores', says: 'Every score is between 0 and 10, and every curve point is in a month from 1 to 12.', check: (ctx) => {
     const bad: string[] = [];
     for (const p of ctx.places) {
       for (const [k, v] of Object.entries(p.baseScores)) if (typeof v === 'number' && (v < 0 || v > 10)) bad.push(`${p.id} base ${k} ${v}`);
@@ -264,33 +270,33 @@ export const TRUTHS: Truth[] = [
     }
     return noneOf(bad, 'out-of-range scores');
   } },
-  { id: 'P03', area: 'Places and scores', says: 'Every place marked not applicable for Safari, Diving, Surfing or Whale Watching has a stored reason.', check: (ctx) => {
+  { id: 'PS03', area: 'Places and scores', says: 'Every place marked not applicable for Safari, Diving, Surfing or Whale Watching has a stored reason.', check: (ctx) => {
     const bad: string[] = [];
     for (const p of ctx.places) for (const k of ['safari', 'diving', 'surfing', 'whaleWatching']) if (p.naSliders.includes(k) && !p.naReasons?.[k]?.reason) bad.push(`${p.name} (${k})`);
     return noneOf(bad, 'N/A marks without a reason');
   } },
-  { id: 'P04', area: 'Places and scores', says: 'No place, score or flag mentions an interest that was removed (Spectator Sports is now part of Festivals).', check: (ctx) => {
+  { id: 'PS04', area: 'Places and scores', says: 'No place, score or flag mentions an interest that was removed (Spectator Sports is now part of Festivals).', check: (ctx) => {
     const bad: string[] = [];
     for (const p of ctx.places) for (const key of REMOVED_INTERESTS) {
       if (p.naSliders.includes(key) || key in p.baseScores || key in p.curves || key in p.overview || key in p.monthly || key in (p.naReasons ?? {})) bad.push(`${p.name}: ${key}`);
     }
     return noneOf(bad, 'places still mention a removed interest');
   } },
-  { id: 'P05', area: 'Places and scores', says: 'Hidden interests (Landscape Photography) are never offered in the interest picker, and removed ones are gone from it.', check: () => {
+  { id: 'PS05', area: 'Places and scores', says: 'Hidden interests (Landscape Photography) are never offered in the interest picker, and removed ones are gone from it.', check: () => {
     const keys = pickerInterests().map((i) => i.key);
     const bad = ['landscapePhotography', ...REMOVED_INTERESTS].filter((k) => keys.includes(k));
     return bad.length ? fail(`in the picker: ${bad.join(', ')}`) : pass;
   } },
-  { id: 'P06', area: 'Places and scores', says: 'The Wildflowers interest is called "Blooms and Fall Colors", shown as "Blooms & Colors" on the pill.', check: () => {
+  { id: 'PS06', area: 'Places and scores', says: 'The Wildflowers interest is called "Blooms and Fall Colors", shown as "Blooms & Colors" on the pill.', check: () => {
     const i = pickerInterests().find((x) => x.key === 'wildflowerBlooms');
     return i && /Blooms/.test(i.label) ? pass : fail(`label is "${i?.label}"`);
   } },
-  { id: 'P07', area: 'Places and scores', says: 'The Red Sea & Nile is among the ten best places for diving.', check: (ctx) => {
+  { id: 'PS07', area: 'Places and scores', says: 'The Red Sea & Nile is among the ten best places for diving.', check: (ctx) => {
     const peak = (p: (typeof ctx.places)[number]) => Math.max(0, ...(p.curves.diving?.anchors ?? []).map((a) => a.value));
     const rank = [...ctx.places].filter((p) => !p.naSliders.includes('diving')).sort((a, b) => peak(b) - peak(a)).findIndex((p) => /red sea/i.test(p.name));
     return rank >= 0 && rank < 10 ? pass : fail(rank < 0 ? 'not found' : `ranks ${rank + 1}`);
   } },
-  { id: 'P09', area: 'Places and scores', says: 'The coast rule holds: a place scored for Surfing also has Beaches & Swimming switched on, and a place close enough to the ocean to have a surf or beach score is close enough to be considered for diving. It can be not applicable for murky water or no diving, but never for being "too far from the coast". (River and city swimming that has nothing to do with the ocean is not covered.)', check: (ctx) => {
+  { id: 'PS09', area: 'Places and scores', says: 'The coast rule holds: a place scored for Surfing also has Beaches & Swimming switched on, and a place close enough to the ocean to have a surf or beach score is close enough to be considered for diving. It can be not applicable for murky water or no diving, but never for being "too far from the coast". (River and city swimming that has nothing to do with the ocean is not covered.)', check: (ctx) => {
     const on = (p: (typeof ctx.places)[number], k: string) => !p.naSliders.includes(k);
     const bad: string[] = [];
     for (const p of ctx.places) {
@@ -303,25 +309,25 @@ export const TRUTHS: Truth[] = [
     }
     return noneOf(bad, 'places that break the coast rule');
   } },
-  { id: 'P10', area: 'Places and scores', says: 'Every place has both its peak crowd intensity and its seasonal price swing set (Crowds & prices reads them separately).', check: (ctx) => noneOf(ctx.places.filter((p) => !p.peakIntensity || !p.priceSwing).map((p) => p.name), 'places missing a peak crowd intensity or a price swing') },
-  { id: 'P11', area: 'Places and scores', says: 'No place keeps a score above 0 for an interest marked not applicable (owner, 7 Dec 2026: leftover Zanzibar scores ranked Northern Tanzania for Beaches). A flat 0 curve is allowed: Sunbathing is stored that way when it is N/A (W38).', check: (ctx) => noneOf(ctx.places.flatMap((p) => p.naSliders.filter((k) => (p.curves[k]?.anchors ?? []).some((a) => a.value > 0)).map((k) => `${p.name}: ${k}`)), 'not-applicable interests that still have a curve') },
-  { id: 'P12', area: 'Places and scores', says: 'Interests that can be done in any month (history, city, museums, food, hotels, spas, all-inclusive and the like) are never scored 0 in a month where the place scores 4 or more for them in its best month, except where the whole place shuts (Ladakh in winter; ski towns between seasons for Shopping and Nightlife). Standard S12, owner 7 Dec 2026.', check: (ctx) => {
+  { id: 'PS10', area: 'Places and scores', says: 'Every place has both its peak crowd intensity and its seasonal price swing set (Crowds & prices reads them separately).', check: (ctx) => noneOf(ctx.places.filter((p) => !p.peakIntensity || !p.priceSwing).map((p) => p.name), 'places missing a peak crowd intensity or a price swing') },
+  { id: 'PS11', area: 'Places and scores', says: 'No place keeps a score above 0 for an interest marked not applicable (owner, 7 Dec 2026: leftover Zanzibar scores ranked Northern Tanzania for Beaches). A flat 0 curve is allowed: Sunbathing is stored that way when it is N/A (W38).', check: (ctx) => noneOf(ctx.places.flatMap((p) => p.naSliders.filter((k) => (p.curves[k]?.anchors ?? []).some((a) => a.value > 0)).map((k) => `${p.name}: ${k}`)), 'not-applicable interests that still have a curve') },
+  { id: 'PS12', area: 'Places and scores', says: 'Interests that can be done in any month (history, city, museums, food, hotels, spas, all-inclusive and the like) are never scored 0 in a month where the place scores 4 or more for them in its best month, except where the whole place shuts (Ladakh in winter; ski towns between seasons for Shopping and Nightlife). Standard S12, owner 7 Dec 2026.', check: (ctx) => {
     const ALWAYS = ['historyArchaeology', 'cityExploration', 'museumsArt', 'religiousSites', 'shopping', 'fineDining', 'streetFood', 'luxuryHotels', 'spaWellness', 'allInclusive', 'familyFun', 'traditionalCrafts', 'indigenousCultures', 'architecture', 'nightlife', 'coffeeTea', 'wineSpirits'];
     const SHUTS: Record<string, string[]> = { [PLACE.ladakh]: ALWAYS, [PLACE['chamonix-and-french-alps']]: ['shopping', 'nightlife'], [PLACE.dolomites]: ['shopping', 'nightlife'] };
     const bad: string[] = [];
     for (const p of ctx.places) for (const k of ALWAYS) { if (p.naSliders.includes(k) || SHUTS[p.id]?.includes(k)) continue; const a = p.curves[k]?.anchors ?? []; if (a.some((x) => x.value === 0) && a.some((x) => x.value >= 4)) bad.push(`${p.name}: ${k}`); }
     return noneOf(bad, 'always-possible interests with a month at 0');
   } },
-  { id: 'P14', area: 'Places and scores', says: 'Regions are measured inside their official outline, not a circle round one point: Andalucía counts the Costa del Sol golf courses (50 or more), the Cotswolds no longer count Bath, Cheltenham and Oxford (under 40) (owner, 7 Dec 2026).', check: (ctx) => { const g = (k: string) => Number(ctx.facts.find((f) => f.placeId === k && f.interestKey === 'golf')?.facts.golfCourses ?? NaN); const bad: string[] = []; if (!(g(PLACE.andalucia) >= 50)) bad.push(`Andalucía golf courses ${g(PLACE.andalucia)}`); if (!(g(PLACE.cotswolds) < 40)) bad.push(`Cotswolds golf courses ${g(PLACE.cotswolds)}`); return noneOf(bad, 'regions still measured with the old circle'); } },
-  { id: 'P13', area: 'Places and scores', says: 'No place scores Festivals 6 or more in every month: festivals depend on the month (owner, 7 Dec 2026: Bavaria & Munich was 10 all year). New Orleans, with a major festival nearly every month, is the exception.', check: (ctx) => noneOf(ctx.places.filter((p) => p.id !== PLACE['new-orleans'] && !p.naSliders.includes('festivals')).filter((p) => { const a = p.curves.festivals?.anchors ?? []; return a.length > 0 && a.every((x) => x.value >= 6) && Math.max(...a.map((x) => x.value)) - Math.min(...a.map((x) => x.value)) < 0.6; }).map((p) => p.name), 'places with Festivals flat at 6 or more') },
-  { id: 'P08', area: 'Places and scores', says: 'The Red Sea & Nile counts as a wreck-diving destination (its famous wrecks are recorded).', check: (ctx) => {
+  { id: 'PS14', area: 'Places and scores', says: 'Regions are measured inside their official outline, not a circle round one point: Andalucía counts the Costa del Sol golf courses (50 or more), the Cotswolds no longer count Bath, Cheltenham and Oxford (under 40) (owner, 7 Dec 2026).', check: (ctx) => { const g = (k: string) => Number(ctx.facts.find((f) => f.placeId === k && f.interestKey === 'golf')?.facts.golfCourses ?? NaN); const bad: string[] = []; if (!(g(PLACE.andalucia) >= 50)) bad.push(`Andalucía golf courses ${g(PLACE.andalucia)}`); if (!(g(PLACE.cotswolds) < 40)) bad.push(`Cotswolds golf courses ${g(PLACE.cotswolds)}`); return noneOf(bad, 'regions still measured with the old circle'); } },
+  { id: 'PS13', area: 'Places and scores', says: 'No place scores Festivals 6 or more in every month: festivals depend on the month (owner, 7 Dec 2026: Bavaria & Munich was 10 all year). New Orleans, with a major festival nearly every month, is the exception.', check: (ctx) => noneOf(ctx.places.filter((p) => p.id !== PLACE['new-orleans'] && !p.naSliders.includes('festivals')).filter((p) => { const a = p.curves.festivals?.anchors ?? []; return a.length > 0 && a.every((x) => x.value >= 6) && Math.max(...a.map((x) => x.value)) - Math.min(...a.map((x) => x.value)) < 0.6; }).map((p) => p.name), 'places with Festivals flat at 6 or more') },
+  { id: 'PS08', area: 'Places and scores', says: 'The Red Sea & Nile counts as a wreck-diving destination (its famous wrecks are recorded).', check: (ctx) => {
     const p = ctx.places.find((x) => /red sea/i.test(x.name)); const f = p && ctx.facts.find((r) => r.placeId === p.id && r.interestKey === 'diving');
     const draw = (f?.facts.drawType as string[] | undefined) ?? [];
     return draw.includes('wrecks') ? pass : fail(`its dive draw is recorded as: ${draw.join(', ') || 'nothing'}`);
   } },
 
   // ======================= Facts =======================
-  { id: 'F01', area: 'Facts', says: 'Every stored fact is a legal value for its column: ratings 0 to 10, choices and lists from the allowed options.', check: (ctx) => {
+  { id: 'FA01', area: 'Facts', says: 'Every stored fact is a legal value for its column: ratings 0 to 10, choices and lists from the allowed options.', check: (ctx) => {
     const bad: string[] = [];
     for (const r of ctx.facts) {
       const defs = factDefsFor(r.interestKey); if (!defs.length) continue;
@@ -335,19 +341,19 @@ export const TRUTHS: Truth[] = [
     }
     return noneOf(bad, 'facts with an illegal value');
   } },
-  { id: 'F02', area: 'Facts', says: 'No fact is stored under a column name that does not exist for its interest.', check: (ctx) => {
+  { id: 'FA02', area: 'Facts', says: 'No fact is stored under a column name that does not exist for its interest.', check: (ctx) => {
     const bad = new Set<string>();
     for (const r of ctx.facts) { const keys = new Set(factDefsFor(r.interestKey).map((d) => d.key)); if (!keys.size) continue; for (const k of Object.keys(r.facts)) if (!keys.has(k)) bad.add(`${r.interestKey}.${k}`); }
     return noneOf([...bad], 'unknown column names in saved facts');
   } },
-  { id: 'F03', area: 'Facts', says: 'Water temperatures for Diving and Surfing are written so a number can be read from them (for example "54-79 F").', check: (ctx) => {
+  { id: 'FA03', area: 'Facts', says: 'Water temperatures for Diving and Surfing are written so a number can be read from them (for example "54-79 F").', check: (ctx) => {
     const bad: string[] = [];
     for (const r of ctx.facts) if ((r.interestKey === 'diving' || r.interestKey === 'surfing') && typeof r.facts.waterTemp === 'string' && r.facts.waterTemp.trim() && lowestTempF(r.facts.waterTemp) === null) bad.push(`${r.placeId}: "${r.facts.waterTemp.slice(0, 30)}"`);
     return noneOf(bad, 'water temperatures the matching cannot read');
   } },
-  { id: 'F04', area: 'Facts', says: 'Every safari place has an odds entry for "Great herds" (the migration chip measures it).', check: (ctx) => noneOf(ctx.facts.filter((r) => r.interestKey === 'safari' && !r.facts.herds).map((r) => r.placeId), 'safari places without a Great herds entry'),
+  { id: 'FA04', area: 'Facts', says: 'Every safari place has an odds entry for "Great herds" (the migration chip measures it).', check: (ctx) => noneOf(ctx.facts.filter((r) => r.interestKey === 'safari' && !r.facts.herds).map((r) => r.placeId), 'safari places without a Great herds entry'),
     pending: 'Safari to-do: Great herds is filled for 15 of 17 places (28 Oct 2026, sources in docs/evidence/safari-great-herds-evidence.json); Nepal and Uganda stay blank until a herd-size source is found (chip measures audit, item L5).' },
-  { id: 'F05', area: 'Facts', says: 'For every place with a drawn outline, area counts say they were counted inside the outline, so old counts made in a circle round the centre cannot come back from a re-seed (owner, 7 Dec 2026: "make sure the new boundaries are correctly reflected everywhere").', check: (ctx) => {
+  { id: 'FA05', area: 'Facts', says: 'For every place with a drawn outline, area counts say they were counted inside the outline, so old counts made in a circle round the centre cannot come back from a re-seed (owner, 7 Dec 2026: "make sure the new boundaries are correctly reflected everywhere").', check: (ctx) => {
     const bad: string[] = [];
     const outlined = new Set<string>(OUTLINED_PLACES as string[]);
     for (const r of ctx.facts) {
