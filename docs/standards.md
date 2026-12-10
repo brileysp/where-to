@@ -14,9 +14,9 @@ Judged on each cell separately. A batch total can look fine while a single cell 
 
 ### S01. Last digits are used evenly, in each cell and in each batch on its own
 
-Owner: "Each last digit should turn up about 10%... a string of .5s followed by a different string of .5s is what looks artificial" (3 Oct, 11 Oct 2026); "UGH why am I having to explain this over and over" (13 Nov 2026). A cell is clumped when more than 40% of its distinct runs end in .0 or .5 (confirmed 14 Nov 2026); a flat stretch is fine at any value; zeros and 10s do not count. Scope (14 Nov 2026): judge new Gemini batches; do not go repairing other live scores, especially for interests Gemini has not authored.
+Owner: "Each last digit should turn up about 10%... a string of .5s followed by a different string of .5s is what looks artificial" (3 Oct, 11 Oct 2026); "UGH why am I having to explain this over and over" (13 Nov 2026). A cell is clumped when more than 40% of its distinct runs end in .0 or .5 (confirmed 14 Nov 2026); a flat stretch is fine at any value; zeros and 10s do not count. Scope (14 Nov 2026): judge new Gemini batches; do not go repairing other live scores, especially for interests Gemini has not authored. Peaks (24 Nov 2026): "you cant figure out that i have told you dozens of times to stop giving me/allowing an excess of whole, round numbers, and then you go and turn a whole bunch of peaks into exclusively whole, round numbers?" A sweep had rescaled eight cells to a peak of exactly 6.0, 5.0 or 4.0, in a batch whose peaks were already one in five whole. Never set a peak, a target or a rating-driven score to a round number; the peaks of a batch are judged on their own (at most 13% whole, from 0.5 up to 10).
 
-Enforced by checks: `src/lib/gemini/clump.ts::checkBatch`, `src/lib/gemini/clump.ts::cellClump`, `scripts/apply-family-text.ts::assertBatchAcceptable`, `tests/gemini/clump.test.ts::DOLOMITES`.
+Enforced by checks: `src/lib/gemini/clump.ts::checkPeaks`, `tests/gemini/peak-digits.test.ts::peaks of a batch are not clumped on whole numbers`, `src/lib/gemini/clump.ts::checkBatch`, `src/lib/gemini/clump.ts::cellClump`, `scripts/apply-family-text.ts::assertBatchAcceptable`, `tests/gemini/clump.test.ts::DOLOMITES`.
 
 Story and reasons: memory note `feedback_even_tenths_and_liveaboard`.
 
@@ -278,11 +278,55 @@ Story and reasons: memory note `feedback_place_is_the_subject`.
 
 ### W34. A month with real typhoon or hurricane risk is not described as a clear-sky peak month, and a text never claims something the place does not do (the Amazon flood does not reach the canopy)
 
-Owner: On Okinawa: "Typhoon season is still pretty high, still a pretty good Time to enjoy the landscapes?" and on the Peruvian Amazon: "Reword Dec - Apr - it doesn't flood to the canopy lol. But it allows easier navigation by boat on channels through the flooded forest." (19 Nov 2026). The Japan Meteorological Agency's 1991 to 2020 averages for typhoons within 300 km of Okinawa are 2.2 in August, 1.9 in September, 1.1 in October and 0.3 in November, so October is not a clear-sky month.
+Owner: On Okinawa: "Typhoon season is still pretty high, still a pretty good Time to enjoy the landscapes?" and on the Peruvian Amazon: "Reword Dec - Apr - it doesn't flood to the canopy lol. But it allows easier navigation by boat on channels through the flooded forest." (19 Nov 2026). The Japan Meteorological Agency's 1991 to 2020 averages for typhoons within 300 km of Okinawa are 2.2 in August, 1.9 in September, 1.1 in October and 0.3 in November, so October is not a clear-sky month. On Charleston in the Sunbathing batch: "what about hurricane season? do we not need to worry about that here?" (24 Nov 2026): September and October were a peak group with no storm wording. Applied to every storm place in the batch: a month with more than half the worst month's storm frequency scores at most 92 percent of the best month without a storm, is not in a group that reads as peak, and its blurb names the storm season (weights are stored on each place as hazard.weights).
 
-Judgement: For every place with a storm season (typhoon, hurricane, cyclone, monsoon), give the agency's monthly frequency, say which months the text groups as clear or peak, and list any month in a peak group that has more than half the frequency of the worst month. For any physical claim about water, ice or weather, say what the source says.
+Enforced by checks: `tests/authoring/storm-months.test.ts::storm months are not clear peak months (W34)`.
+
+Judgement: For every place with a storm season (typhoon, hurricane, cyclone, monsoon), give the agency's monthly frequency, say which months the text groups as clear or peak, and list any month in a peak group that has more than half the frequency of the worst month. For any physical claim about water, ice or weather, say what the source says. Say which monthly figures were estimated because the agency table could not be retrieved.
 
 Story and reasons: memory note `feedback_storm_months_not_clear`.
+
+### W35. A month with heavy smoke, haze or dust is not described as a clear, sunny or peak month, and its score is lowered for it (sunbathing and any other outdoor interest)
+
+Owner: On the B places of the Sunbathing batch she asked about Beijing and its smog, and whether haze should count (24 Nov 2026). Chiang Mai was the clear case: the text called February clear and sunny and said rain showers arrive in March and April, but the burning season runs from about February to April and peaks in March (IQAir: February averaged 47.7 and March 83.3 micrograms of fine particles per cubic metre, against a World Health Organization daily guideline of 15). Hazy months are stored in scripts/data/sunbathing-haze-nov24.json with the evidence, and the score is lowered by a stated amount.
+
+Judgement: For every place with a smoke, haze or dust season (crop or forest burning, winter inversion smog, peat fires, Saharan dust), name the hazy months and the measured monthly average that shows it, say which months the text groups as clear or peak, and list any hazy month in a clear or peak group. Say how much the score was lowered and why that amount.
+
+Story and reasons: memory note `feedback_haze_months`.
+
+### W36. A month of heavy mosquitoes, midges or black flies is not described as pleasant for lying still outdoors, and its score is lowered for it
+
+Owner: On Finnish Lapland in the Sunbathing batch: "is it buggy in summer? too buggy for sunbathing? might also be true in alaska, everglades or scotland?" (24 Nov 2026). It was, and in all four places: Lapland mosquitoes from about midsummer to the end of July, Denali mosquitoes from June to the end of July, the Everglades wet season (May to November, NPS), Scottish midges from late May to early September, worst in July and August. Biting-insect months are stored in scripts/data/sunbathing-biting-insects-nov24.json with the evidence. Lofoten (24 Nov 2026): "dont mention evenings if we're talking about sunbathing, silly! any other bug mentions need this note?" Lying out is a daytime activity, so only insects that bite by day count, and no sunbathing text mentions evenings, dusk, dawn or nights; seven of my own insect sentences had.
+
+Enforced by scanner rules: `daytimeOnly`; checks: `tests/authoring/rules.test.ts::sunbathing texts are about daytime`.
+
+Judgement: For every place with a biting-insect season (northern summers, wetlands, wet seasons, the Scottish west), name the months and the source that shows them, say which months the text groups as pleasant, and say how much the score was cut and why that amount. Say what is unchecked.
+
+Story and reasons: memory note `feedback_biting_insects`.
+
+### W37. A sunbathing text never calls a beach or spot "the best"; best known is fine, and a month can still have the best weather
+
+Owner: On Madagascar: "I doubt the 2 spots you mention are the best for sunbathing, maybe best known? Ok to mention them, but hard to ever have a best in this interest" (25 Nov 2026). Found six: Madagascar, Hong Kong, Guatemala, Maui and Santorini said the best spots or best pool days; all reworded.
+
+Enforced by scanner rules: `bestPlace`; checks: `tests/authoring/rules.test.ts::sunbathing texts do not name a "best" beach`.
+
+Story and reasons: memory note `feedback_no_best_beach`.
+
+### W38. A place that scores 0.0 in every month for an interest is not applicable to it; the blurb becomes the N/A reason
+
+Owner: On Svalbard: "0.0 all year would be NA. ok to make this NA, and save the current blurb as the NA reason." (25 Nov 2026). Svalbard and the Antarctic Peninsula both scored zero in all twelve months of the Sunbathing batch; both are now N/A with their blurb as the reason. Greenland (0.2 at its peak) stays applicable.
+
+Enforced by checks: `src/lib/authoring/rules.ts::zeroAllYear`, `tests/authoring/rules.test.ts::a place that scores 0.0 in every month is not applicable`.
+
+Story and reasons: memory note `feedback_zero_all_year_is_na`.
+
+### W39. The word "offer" is allowed in Sunbathing and Scenic Landscapes texts; it is not counted as a wording problem for them
+
+Owner: On the completeness page, where 68 Sunbathing and 77 Scenic places were listed as using "offer": "mark offer as ok everywhere it's used for this interest" (25 Nov 2026). The general rule (an occasional "offer" is fine, but do not lean on it) stays for every other interest.
+
+Enforced by checks: `src/lib/authoring/rules.ts::OFFER_ALLOWED_INTERESTS`, `tests/authoring/rules.test.ts::offer is allowed in sunbathing and scenic texts`, `scripts/interest-status.ts::OFFER_ALLOWED_INTERESTS`.
+
+Story and reasons: memory note `feedback_offer_ok_sunbathing_scenic`.
 
 ### W05. Never write "this interest" in a text
 

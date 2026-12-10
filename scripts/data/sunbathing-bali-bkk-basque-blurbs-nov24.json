@@ -1,0 +1,296 @@
+[
+ {
+  "id": "p0017",
+  "name": "Bali",
+  "before": [
+   {
+    "months": [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "level": "peak",
+    "text": "The dry season brings long, clear days and slightly lower humidity, making it the best time to reserve a cabana. Highs sit comfortably in the mid-80s, perfect for lingering by the infinity pools in Ubud or the lively oceanfront decks in Canggu."
+   },
+   {
+    "months": [
+     11,
+     12,
+     1,
+     2,
+     3,
+     4
+    ],
+    "level": "good",
+    "text": "Tropical showers are frequent, often heavy afternoon downpours, but the mornings usually stay bright enough for the beach. Temperatures push into the upper 80s with high humidity, keeping the resort pools warm."
+   }
+  ],
+  "before_best": [
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "after": [
+   {
+    "months": [
+     11,
+     12,
+     1,
+     2,
+     3
+    ],
+    "level": "good",
+    "text": "Tropical showers are frequent, often heavy afternoon downpours, but the mornings usually stay bright enough for the beach. Temperatures push into the upper 80s with high humidity, keeping the resort pools warm."
+   },
+   {
+    "months": [
+     4,
+     5
+    ],
+    "level": "peak",
+    "text": "Rain is light and most days are clear, with highs in the upper 80s. Beach clubs and resort pools are in full swing, and the island is less crowded than in high season."
+   },
+   {
+    "months": [
+     6,
+     7,
+     8,
+     9
+    ],
+    "level": "peak",
+    "text": "The dry season brings long, clear days and slightly lower humidity, making it the best time to reserve a cabana. Highs sit comfortably in the mid-80s, perfect for lingering by the infinity pools in Ubud or the lively oceanfront decks in Canggu."
+   },
+   {
+    "months": [
+     10
+    ],
+    "level": "peak",
+    "text": "Skies stay mostly clear and highs reach the upper 80s, with the first afternoon showers arriving by the end of the month. Pools and beach clubs stay lively."
+   }
+  ]
+ },
+ {
+  "id": "p0019",
+  "name": "Bangkok",
+  "before": [
+   {
+    "months": [
+     12,
+     1,
+     2,
+     3
+    ],
+    "level": "peak",
+    "text": "The dry season brings long, sunny days and highs in the low 90s, ideal for lounging by a hotel pool."
+   },
+   {
+    "months": [
+     4,
+     5
+    ],
+    "level": "good",
+    "text": "Heat peaks in the mid-90s and rain showers become more frequent, but mornings still provide plenty of sun by the water."
+   },
+   {
+    "months": [
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "level": "fair",
+    "text": "The wet season brings heavy cloud cover and frequent rain, though the persistent heat means pool decks remain usable during dry spells."
+   },
+   {
+    "months": [
+     11
+    ],
+    "level": "good",
+    "text": "The rains taper off and sunshine increases, returning to prime conditions for relaxing by the pool."
+   }
+  ],
+  "before_best": [
+   12,
+   1,
+   2,
+   3
+  ],
+  "after": [
+   {
+    "months": [
+     12,
+     1,
+     2,
+     3
+    ],
+    "level": "peak",
+    "text": "The dry season brings long, sunny days and highs in the low 90s, ideal for lounging by a hotel pool."
+   },
+   {
+    "months": [
+     4,
+     5
+    ],
+    "level": "good",
+    "text": "Heat peaks in the mid-90s and rain showers become more frequent, but mornings still provide plenty of sun by the water."
+   },
+   {
+    "months": [
+     6,
+     7,
+     8,
+     9
+    ],
+    "level": "fair",
+    "text": "The wet season brings heavy cloud cover and frequent rain, though the persistent heat means pool decks remain usable during dry spells."
+   },
+   {
+    "months": [
+     10
+    ],
+    "level": "fair",
+    "text": "Heavy showers are still common and cloud lingers for long stretches, though pool decks often get a few hours of sun between downpours."
+   },
+   {
+    "months": [
+     11
+    ],
+    "level": "peak",
+    "text": "The rains taper off and sunshine increases, returning to prime conditions for relaxing by the pool."
+   }
+  ]
+ },
+ {
+  "id": "p0022",
+  "name": "Basque Country",
+  "before": [
+   {
+    "months": [
+     11,
+     12,
+     1,
+     2
+    ],
+    "level": "poor",
+    "text": "Highs drop into the 50s and low 60s with frequent rain, leaving the coastal sands empty."
+   },
+   {
+    "months": [
+     3,
+     4
+    ],
+    "level": "poor",
+    "text": "Spring brings more sunshine, but afternoon highs in the low to mid-60s remain too cool to lie out by the water."
+   },
+   {
+    "months": [
+     5
+    ],
+    "level": "fair",
+    "text": "Highs reach the low 70s, bringing the first warm afternoons to the coastal towns, though passing clouds are common."
+   },
+   {
+    "months": [
+     6
+    ],
+    "level": "good",
+    "text": "Summer weather settles in with highs in the mid-70s, drawing people to the shores of Zarautz and San Sebastián."
+   },
+   {
+    "months": [
+     7,
+     8
+    ],
+    "level": "peak",
+    "text": "The warmest and sunniest weather brings highs near 80 degrees and long afternoons on the sand."
+   },
+   {
+    "months": [
+     9
+    ],
+    "level": "good",
+    "text": "Highs hold in the mid-70s, giving comfortable, quieter afternoons by the sea before the autumn rains begin."
+   },
+   {
+    "months": [
+     10
+    ],
+    "level": "fair",
+    "text": "Temperatures slip back into the low 70s, and increasing rain limits the chances to sit out on the beach."
+   }
+  ],
+  "before_best": [
+   7,
+   8
+  ],
+  "after": [
+   {
+    "months": [
+     11
+    ],
+    "level": "poor",
+    "text": "Highs sit in the low 60s with frequent rain, leaving the coastal sands empty."
+   },
+   {
+    "months": [
+     12,
+     1,
+     2
+    ],
+    "level": "poor",
+    "text": "Highs stay in the mid to upper 50s with frequent rain, leaving the coastal sands empty."
+   },
+   {
+    "months": [
+     3,
+     4
+    ],
+    "level": "poor",
+    "text": "Spring brings more sunshine, but afternoon highs in the low to mid-60s remain too cool to lie out by the water."
+   },
+   {
+    "months": [
+     5
+    ],
+    "level": "fair",
+    "text": "Highs reach the low 70s, bringing the first warm afternoons to the coastal towns, though passing clouds are common."
+   },
+   {
+    "months": [
+     6
+    ],
+    "level": "good",
+    "text": "Summer weather settles in with highs in the mid-70s, drawing people to the shores of Zarautz and San Sebastián."
+   },
+   {
+    "months": [
+     7,
+     8
+    ],
+    "level": "peak",
+    "text": "The warmest and sunniest weather brings highs near 80 degrees and long afternoons on the sand."
+   },
+   {
+    "months": [
+     9
+    ],
+    "level": "good",
+    "text": "Highs hold in the mid-70s, giving comfortable, quieter afternoons by the sea before the autumn rains begin."
+   },
+   {
+    "months": [
+     10
+    ],
+    "level": "fair",
+    "text": "Temperatures slip back into the low 70s, and increasing rain limits the chances to sit out on the beach."
+   }
+  ]
+ }
+]

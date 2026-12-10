@@ -1,0 +1,210 @@
+[
+  {
+    "id": "p0034",
+    "name": "Cambodia",
+    "where": "Months 12,1,2,3",
+    "before": "The dry season brings long, sunny days. Highs reach the mid-80s on the southern coast, where the islands and beaches have calm waters and clear skies, and the upper 80s to mid-90s inland, where resort pools are a reliable retreat from the heat.",
+    "after": "The dry season brings long, sunny days. Highs reach the upper 80s on the southern coast, where the islands and beaches have calm waters and clear skies, and the upper 80s to mid-90s inland, where resort pools are a reliable retreat from the heat.",
+    "why": "Sihanoukville highs are 88F from December to March (1982-2024), not the mid-80s."
+  },
+  {
+    "id": "p0034",
+    "name": "Cambodia",
+    "where": "Months 4,5",
+    "before": "Heat peaks inland with highs in the low 90s, while the coast stays in the upper 80s, and rain showers become more frequent as the wet season nears. Resort pools are essential for cooling off inland, though coastal areas still see plenty of sunshine between downpours.",
+    "after": "Heat peaks inland with highs in the mid-90s, while the coast stays near 90, and rain showers become more frequent as the wet season nears. Resort pools are essential for cooling off inland, though coastal areas still see plenty of sunshine between downpours.",
+    "why": "Inland highs are 95 to 96F in April and May (stored climate table); Sihanoukville is 90 to 91F."
+  },
+  {
+    "id": "p0034",
+    "name": "Cambodia",
+    "where": "Months 7,8,9",
+    "before": "The monsoon brings heavy, frequent rain and increased cloud cover. Highs are around 90 inland and in the mid-80s on the coast. Resort pools stay warm, but beach days on the coast are often interrupted by storms.",
+    "after": "The monsoon brings heavy, frequent rain and increased cloud cover. Highs are around 90 inland and in the mid to upper 80s on the coast. Resort pools stay warm, but beach days on the coast are often interrupted by storms.",
+    "why": "Sihanoukville July to September highs are 86.5 to 87.4F."
+  },
+  {
+    "id": "p0034",
+    "name": "Cambodia",
+    "where": "Months 10",
+    "before": "Heavy, frequent rain and cloud continue, with highs around 90 inland and in the mid-80s on the coast, though resort pools stay warm and some sunny breaks come between storms.",
+    "after": "Heavy, frequent rain and cloud continue, with highs around 90 inland and in the upper 80s on the coast, though resort pools stay warm and some sunny breaks come between storms.",
+    "why": "Sihanoukville October high is 87F."
+  },
+  {
+    "id": "p0042",
+    "name": "Chiapas",
+    "where": "Months 12,1,2",
+    "before": "Clear, dry days provide plenty of sunshine for the coast or inland lakes. Afternoon highs in the upper 60s to low 70s are slightly cooler but still pleasant for relaxing outside.",
+    "after": "Clear, dry days provide plenty of sunshine for the coast or inland lakes. The Pacific coast is hot, with highs in the mid-90s, while the inland lakes and resort pools are milder, with highs in the low 70s.",
+    "why": "The stored highs (69 to 77F) describe the highland towns. Tapachula on the Pacific coast has highs of 94 to 98F from December to April; the text gave the highland figure for the coast."
+  },
+  {
+    "id": "p0042",
+    "name": "Chiapas",
+    "where": "Months 3,4",
+    "before": "The warmest and driest weather of the year makes this the best time to lay out on the Pacific sands or by an inland pool. Highs reach the mid-70s with almost no rain.",
+    "after": "The warmest and driest weather of the year makes this the best time to lay out on the Pacific sands or by an inland pool. Highs reach the upper 90s on the coast and the mid-70s inland, with almost no rain.",
+    "why": "Tapachula March and April highs are 97.5 and 97.7F (1991-2020); rain is 21 and 68 mm."
+  },
+  {
+    "id": "p0042",
+    "name": "Chiapas",
+    "where": "Months 5",
+    "before": "The rainy season begins to set in, bringing frequent showers that interrupt time outside. Afternoon highs remain comfortable in the mid-70s.",
+    "after": "The rainy season begins to set in, bringing frequent showers that interrupt time outside. Afternoon highs reach the mid-90s on the coast and the mid-70s inland.",
+    "why": "Tapachula May high is 95F."
+  },
+  {
+    "id": "p0042",
+    "name": "Chiapas",
+    "where": "Months 6,7,8",
+    "before": "Heavy and frequent rains dominate the wet season, leaving fewer clear hours for the beach or pool. Highs hover in the low 70s.",
+    "after": "Heavy and frequent rains dominate the wet season, leaving fewer clear hours for the beach or pool. Highs hover in the low 70s inland and the low to mid-90s on the coast.",
+    "why": "Tapachula June to August highs are 93 to 94F."
+  },
+  {
+    "id": "p0042",
+    "name": "Chiapas",
+    "where": "Months 9,10",
+    "before": "Heavy rain continues, leaving few clear hours for the beach or pool, though highs stay around 70 degrees.",
+    "after": "Heavy rain continues, leaving few clear hours for the beach or pool, though highs stay around 70 degrees inland and in the low 90s on the coast.",
+    "why": "Tapachula September and October highs are 92F."
+  },
+  {
+    "id": "p0042",
+    "name": "Chiapas",
+    "where": "Months 11",
+    "before": "The rains taper off significantly, leaving mostly sunny skies. Highs sit around 70 degrees, giving mild conditions for relaxing by the water.",
+    "after": "The rains taper off significantly, leaving mostly sunny skies. Highs sit around 70 degrees inland and in the low 90s on the coast, giving mild to hot conditions for relaxing by the water.",
+    "why": "Tapachula November high is 93F."
+  },
+  {
+    "id": "p0098",
+    "name": "Maasai Mara & Amboseli",
+    "where": "Month 3 (split from January to March)",
+    "before": "Warm and sunny, with highs in the low 80s making for pleasant afternoons by the lodge pools.",
+    "after": "Highs stay in the low 80s, but the long rains begin, with frequent heavy afternoon showers, so the lodge pools are best in the mornings.",
+    "why": "The long rains run March to May in the Mara and Serengeti (safari guides, Kenya and Tanzania weather sources); the text called March warm and sunny with rare showers."
+  },
+  {
+    "id": "p0124",
+    "name": "Northern Tanzania",
+    "where": "Month 3 (split from January to March)",
+    "before": "Warm days and strong sunshine make for comfortable afternoons by the lodge pools, though passing showers occasionally interrupt the heat.",
+    "after": "The long rains begin, with frequent heavy showers, though mornings often stay bright enough for the lodge pools.",
+    "why": "Arusha has 170 mm in March against 80 mm in February and 360 mm in April; the text called March warm with only occasional passing showers."
+  },
+  {
+    "id": "p0138",
+    "name": "Paris",
+    "where": "Months 6 to 8 (split into June and July to August)",
+    "before": "Summer brings the warmest weather, with highs in the mid-70s to low 80s. The city transforms the banks of the Seine and the Bassin de la Villette into Paris Plages, complete with sand, deckchairs, and parasols for a beach-like experience in the city center.",
+    "after": "June: Summer brings warm days with highs in the mid-70s, and the banks of the Seine and the lawns of the city parks fill with people relaxing in the sun. July and August: The warmest weather of the year brings highs in the upper 70s to low 80s. The city transforms the banks of the Seine and the Bassin de la Villette into Paris Plages, complete with sand, deckchairs and parasols for a beach-like experience in the city center. (Paris Plages runs 5 July to 31 August, so it now sits with July and August only.)",
+    "why": "Paris Plages ran 5 July to 31 August in 2025 (city of Paris, Sortiraparis); it is not in place in June."
+  },
+  {
+    "id": "p0135",
+    "name": "Panama",
+    "where": "Months 5 to 11 (split into May to August, September to October, and November)",
+    "before": "The wet season brings heavy clouds and frequent rain showers, reducing daily sunshine. Afternoon highs stay in the upper 80s, keeping the air warm when the sun does break through.",
+    "after": "May to August: unchanged wording. September and October: The Pacific side is at its wettest, with heavy cloud and showers most days, while the Caribbean coast around Bocas del Toro has its drier spell, which makes the islands the better bet. Highs stay in the upper 80s. November: Heavy clouds and frequent showers continue, though highs stay in the upper 80s and the sun breaks through between them.",
+    "why": "Bocas del Toro has a drier spell in September and October while the Pacific side is at its wettest (Lonely Planet, KimKim); the text gave the Pacific pattern for both coasts."
+  },
+  {
+    "id": "p0028",
+    "name": "Bhutan",
+    "where": "Overview",
+    "before": "Luxury lodges in the lower valleys are the main place to lie out, with heated outdoor pools in Paro and Punakha that face the mountains and catch the afternoon light. The warmest weather arrives in summer, though heavy monsoon rains are common.",
+    "after": "Luxury lodges in the lower valleys are the main place to lie out, with heated pools in Paro and Punakha, outdoors at the Punakha lodges, that face the mountains and catch the afternoon light. The warmest weather arrives in summer, though heavy monsoon rains are common.",
+    "why": "Amankora Punakha, Six Senses Punakha and andBeyond Punakha have heated outdoor pools; the Six Senses pool in Paro is indoors."
+  },
+  {
+    "id": "p0111",
+    "name": "Mongolia",
+    "where": "Overview",
+    "before": "Mongolia's short summer gives a brief window to relax outdoors. Visitors can find a few spots to lie out along the shores of Lake Khövsgöl or at a handful of luxury resort pools in Ulaanbaatar. The season is short, with only a few weeks of genuinely warm weather.",
+    "after": "Mongolia's short summer gives a brief window to relax outdoors. Visitors can find a few spots to lie out along the shores of Lake Khövsgöl or at a seasonal outdoor pool at a lodge in Terelj near Ulaanbaatar, since the big hotel pools in the capital are mostly indoors. The season is short, with only a few weeks of genuinely warm weather.",
+    "why": "The Ulaanbaatar hotels with pools (Shangri-La, Chinggis Khaan, Khubilai) list indoor pools; the outdoor pool found is at Terelj Hills Lodge, outside the city."
+  },
+  {
+    "id": "p0111",
+    "name": "Mongolia",
+    "where": "Months 6,7,8",
+    "before": "Highs in the 70s make this the only real window to relax by a resort pool or along a lakeshore. The sun is strong, though rain showers are common.",
+    "after": "Highs in the 70s make this the only real window to relax by a lodge pool or along a lakeshore. The sun is strong, though rain showers are common.",
+    "why": "Same reason: outdoor pools are at lodges such as those in Terelj."
+  },
+  {
+    "id": "p0037",
+    "name": "Cape Town",
+    "where": "Months 12,1,2",
+    "before": "Long, sunny days with highs near 80 degrees make this the prime time to lie out on the sands of Camps Bay or Clifton. The sun shines for up to 13 hours a day, though the famous Cape Doctor wind can sometimes blow across the exposed beaches.",
+    "after": "Long, sunny days with highs near 80 degrees make this the prime time to lie out on the sands of Camps Bay or Clifton. The sun shines for about 11 hours a day, though the famous Cape Doctor wind can sometimes blow across the exposed beaches.",
+    "why": "Cape Town airport averages 10.9 to 11.4 hours of sunshine a day from December to February (1991-2020)."
+  },
+  {
+    "id": "p0060",
+    "name": "Dubai",
+    "where": "Months 4",
+    "before": "Highs reach the low 90s, bringing intense heat to the sand. The resort pools and shaded cabanas remain popular as the sun shines for nearly 11 hours a day.",
+    "after": "Highs reach the low 90s, bringing intense heat to the sand. The resort pools and shaded cabanas remain popular as the sun shines for about 10 hours a day.",
+    "why": "Dubai averages 10.2 hours of sunshine a day in April (1977-2015)."
+  },
+  {
+    "id": "p0129",
+    "name": "Okinawa",
+    "where": "Months 7,8,9",
+    "before": "The heat peaks with highs in the upper 80s, and the sun shines for up to ten hours a day. The beaches and resort pools are busy, but this is also typhoon season, so there's always a chance that a passing storm could close beaches and cancel flights.",
+    "after": "The heat peaks with highs in the upper 80s, and the sun shines for six to seven hours a day. The beaches and resort pools are busy, but this is also typhoon season, so there's always a chance that a passing storm could close beaches and cancel flights.",
+    "why": "Naha averages 7.3, 6.7 and 6.0 hours a day in July, August and September (1991-2020)."
+  },
+  {
+    "id": "p0077",
+    "name": "Greenland",
+    "where": "Months 7",
+    "before": "The warmest time of the year barely reaches the low 50s. While the sun shines for nearly ten hours a day, the chill in the air prevents any real time spent lounging outdoors.",
+    "after": "The warmest time of the year barely reaches the low 50s. While the sun shines for about six hours a day, the chill in the air prevents any real time spent lounging outdoors.",
+    "why": "Nuuk averages 6.3 hours of sunshine a day in July (1991-2020)."
+  },
+  {
+    "id": "p0188",
+    "name": "Upper Peninsula",
+    "where": "Months 6",
+    "before": "Afternoon highs reach the upper 60s with over 12 hours of daily sunshine, making the lake beaches pleasant for lying out. Black flies are common near the lakes, so repellent helps.",
+    "after": "Afternoon highs reach the upper 60s with nearly ten hours of daily sunshine, making the lake beaches pleasant for lying out. Black flies are common near the lakes, so repellent helps.",
+    "why": "Marquette averages 290 hours in June, about 9.7 a day. Over 12 hours is daylight, not sunshine."
+  },
+  {
+    "id": "p0009",
+    "name": "Aruba",
+    "where": "Overview",
+    "before": "Aruba is known for its reliable sunshine and warm weather. Visitors can choose between expansive resort pools and white-sand beaches lined with loungers and beach clubs. The island's arid climate means there is no true wet season, making it a dependable choice for sunshine any time of year.",
+    "after": "Aruba is known for its reliable sunshine and warm weather. Visitors can choose between expansive resort pools and white-sand beaches lined with loungers and beach clubs. The island's arid climate means showers are brief even in its rainiest months, making it a dependable choice for sunshine any time of year.",
+    "why": "The blurb for October and November says rain is most frequent, so the overview could not say there is no wet season."
+  },
+  {
+    "id": "p0177",
+    "name": "Taiwan",
+    "where": "Months 5,6",
+    "before": "Highs push into the 90s with intense humidity and frequent rain showers. The heat is strong, and the wet season brings regular downpours, though sunny breaks still allow for time on the sand or by a hotel pool.",
+    "after": "Highs reach the upper 80s and 90s with intense humidity and frequent rain showers. The heat is strong, and the wet season brings regular downpours, though sunny breaks still allow for time on the sand or by a hotel pool.",
+    "why": "Taipei May high is 85F, June 91F."
+  },
+  {
+    "id": "p0040",
+    "name": "Charleston & Savannah",
+    "where": "Months 6,7",
+    "before": "Highs push into the 90s with frequent afternoon thunderstorms and high humidity.",
+    "after": "Highs reach the upper 80s and low 90s with frequent afternoon thunderstorms and high humidity.",
+    "why": "June high is 88F, July 91F."
+  },
+  {
+    "id": "p0124",
+    "name": "Northern Tanzania",
+    "where": "Months 6 to 8",
+    "before": "though afternoon highs are cooler, often staying in the low to mid 70s.",
+    "after": "Dry, clear weather settles over the savanna, though afternoon highs are a little cooler, around 80 on the Serengeti plains and lower around the Ngorongoro Crater.",
+    "why": "Serengeti (Ikoma Safari Camp, 1,400 m, Climates to Travel) has highs of 79 to 81F in June to August, not the low to mid 70s; Arusha (68 to 72F) is higher ground. Highs for the place were also added to the record."
+  }
+]

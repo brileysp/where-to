@@ -1,0 +1,772 @@
+[
+ {
+  "name": "Santorini & Cyclades",
+  "note": "overview rewritten: one subject per sentence, named beaches",
+  "before": {
+   "scores": [
+    1.1,
+    1.2,
+    1.4,
+    4.2,
+    6.5,
+    7.9,
+    8.2,
+    8.1,
+    7.7,
+    6.1,
+    4.1,
+    1.3
+   ],
+   "overview": "Santorini and the Cyclades have volcanic beaches and sandy coves, from lively beach clubs to quiet shores, though the summer Meltemi winds can make some coasts breezy. Cliffside resort pools are the other option for lying out. The warmest weather for lying out runs from June through September.",
+   "blurbs": [
+    {
+     "months": [
+      12,
+      1,
+      2,
+      3
+     ],
+     "level": "poor",
+     "text": "Highs sit in the upper 50s and low 60s. The weather is too cool to lie out, though the days are often bright and sunny."
+    },
+    {
+     "months": [
+      4
+     ],
+     "level": "fair",
+     "text": "Highs reach the upper 60s. The weather is warming up, making it possible to find a sheltered spot on a sunny afternoon, though the air remains crisp."
+    },
+    {
+     "months": [
+      5
+     ],
+     "level": "good",
+     "text": "Highs in the mid-70s bring comfortable, warm days. Resort pools and beaches become inviting, with plenty of sunshine and almost no rain."
+    },
+    {
+     "months": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "level": "peak",
+     "text": "Highs in the 80s provide hot, sunny days for the beaches and cliffside pools. The Meltemi winds often blow across the islands, so sheltered coves on the southern coasts give relief from the breeze."
+    },
+    {
+     "months": [
+      10
+     ],
+     "level": "good",
+     "text": "Highs in the low 70s keep the afternoons warm enough for the beaches and pools, though the days are noticeably shorter and cooler than the summer peak."
+    },
+    {
+     "months": [
+      11
+     ],
+     "level": "fair",
+     "text": "Highs drop into the upper 60s. The weather is mostly too cool for the beaches, though a few warm afternoons might allow for a short time in the sun."
+    }
+   ],
+   "best": [
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "after": {
+   "scores": [
+    1.1,
+    1.2,
+    1.4,
+    4.2,
+    6.5,
+    7.9,
+    8.2,
+    8.1,
+    7.7,
+    6.1,
+    4.1,
+    1.3
+   ],
+   "overview": "Santorini has black and red volcanic sand beaches at Perissa, Kamari and Red Beach, while Mykonos and Paros add sandy coves and beach clubs. Cliffside resort pools are the other main place to lie out. The Meltemi wind makes some coasts breezy in summer, and the warmest weather runs from June through September.",
+   "blurbs": [
+    {
+     "months": [
+      12,
+      1,
+      2,
+      3
+     ],
+     "level": "poor",
+     "text": "Highs sit in the upper 50s and low 60s. The weather is too cool to lie out, though the days are often bright and sunny."
+    },
+    {
+     "months": [
+      4
+     ],
+     "level": "fair",
+     "text": "Highs reach the upper 60s. The weather is warming up, making it possible to find a sheltered spot on a sunny afternoon, though the air remains crisp."
+    },
+    {
+     "months": [
+      5
+     ],
+     "level": "good",
+     "text": "Highs in the mid-70s bring comfortable, warm days. Resort pools and beaches become inviting, with plenty of sunshine and almost no rain."
+    },
+    {
+     "months": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "level": "peak",
+     "text": "Highs in the 80s provide hot, sunny days for the beaches and cliffside pools. The Meltemi winds often blow across the islands, so sheltered coves on the southern coasts give relief from the breeze."
+    },
+    {
+     "months": [
+      10
+     ],
+     "level": "good",
+     "text": "Highs in the low 70s keep the afternoons warm enough for the beaches and pools, though the days are noticeably shorter and cooler than the summer peak."
+    },
+    {
+     "months": [
+      11
+     ],
+     "level": "fair",
+     "text": "Highs drop into the upper 60s. The weather is mostly too cool for the beaches, though a few warm afternoons might allow for a short time in the sun."
+    }
+   ],
+   "best": [
+    6,
+    7,
+    8,
+    9
+   ]
+  }
+ },
+ {
+  "name": "Scottish Highlands & Isle of Skye",
+  "note": "her overview, verbatim",
+  "before": {
+   "scores": [
+    0.0,
+    0.0,
+    0.0,
+    0.2,
+    0.7,
+    1.2,
+    1.6,
+    1.5,
+    1.1,
+    0.4,
+    0.0,
+    0.0
+   ],
+   "overview": "The Scottish Highlands and Isle of Skye have quiet shores that give a place to sit in the sun on the rare mild days. Visitors can find remote, sandy bays along the coast or rest by inland lochs. The best chances for clear skies are in midsummer, though frequent rain and wind keep conditions cool.",
+   "blurbs": [
+    {
+     "months": [
+      11,
+      12,
+      1,
+      2,
+      3
+     ],
+     "level": "closed",
+     "text": "Highs stay in the 40s with frequent rain, wind and short daylight hours."
+    },
+    {
+     "months": [
+      4
+     ],
+     "level": "poor",
+     "text": "Highs reach the low 50s, remaining too chilly to sit out for long."
+    },
+    {
+     "months": [
+      5
+     ],
+     "level": "poor",
+     "text": "Highs approach 60 degrees, and longer days bring more sunshine to the loch shores."
+    },
+    {
+     "months": [
+      6,
+      7,
+      8
+     ],
+     "level": "peak",
+     "text": "Highs reach the mid-60s, giving the best chance to sit out on the quiet coastal bays, though rain remains common. Midges can be a nuisance on still, overcast days, though they keep away in direct sun and a breeze."
+    },
+    {
+     "months": [
+      9
+     ],
+     "level": "fair",
+     "text": "Highs drop back to the low 60s, and the shores begin to cool as autumn approaches."
+    },
+    {
+     "months": [
+      10
+     ],
+     "level": "poor",
+     "text": "Highs fall into the mid-50s with increasing rain and wind."
+    }
+   ],
+   "best": [
+    7,
+    8
+   ]
+  },
+  "after": {
+   "scores": [
+    0.0,
+    0.0,
+    0.0,
+    0.2,
+    0.7,
+    1.2,
+    1.6,
+    1.5,
+    1.1,
+    0.4,
+    0.0,
+    0.0
+   ],
+   "overview": "The Scottish Highlands and Isle of Skye have remote, sandy bays and inland lochs that give a place to sit in the sun on the rare mild days. The best chances for clear skies are in midsummer, though frequent rain and wind keep conditions cool.",
+   "blurbs": [
+    {
+     "months": [
+      11,
+      12,
+      1,
+      2,
+      3
+     ],
+     "level": "closed",
+     "text": "Highs stay in the 40s with frequent rain, wind and short daylight hours."
+    },
+    {
+     "months": [
+      4
+     ],
+     "level": "poor",
+     "text": "Highs reach the low 50s, remaining too chilly to sit out for long."
+    },
+    {
+     "months": [
+      5
+     ],
+     "level": "poor",
+     "text": "Highs approach 60 degrees, and longer days bring more sunshine to the loch shores."
+    },
+    {
+     "months": [
+      6,
+      7,
+      8
+     ],
+     "level": "peak",
+     "text": "Highs reach the mid-60s, giving the best chance to sit out on the quiet coastal bays, though rain remains common. Midges can be a nuisance on still, overcast days, though they keep away in direct sun and a breeze."
+    },
+    {
+     "months": [
+      9
+     ],
+     "level": "fair",
+     "text": "Highs drop back to the low 60s, and the shores begin to cool as autumn approaches."
+    },
+    {
+     "months": [
+      10
+     ],
+     "level": "poor",
+     "text": "Highs fall into the mid-50s with increasing rain and wind."
+    }
+   ],
+   "best": [
+    7,
+    8
+   ]
+  }
+ },
+ {
+  "name": "St Andrews & Fife",
+  "note": "her overview, verbatim",
+  "before": {
+   "scores": [
+    0,
+    0,
+    0,
+    0,
+    0.5,
+    1.4,
+    2.4,
+    1.5,
+    1.3,
+    0,
+    0,
+    0
+   ],
+   "overview": "St Andrews and the Fife coast have wide, sandy beaches like West Sands and Elie, but the Scottish climate keeps things cool. Even at the height of summer, lying out on the sand is a brisk experience, often needing a windbreak and a sweater. The long daylight hours provide plenty of time outside, though true heat is rare.",
+   "blurbs": [
+    {
+     "months": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "level": "closed",
+     "text": "Highs stay in the 40s and low 50s. The beaches are empty of anyone lying out, as the cold wind and frequent rain make the shores a place for brisk walks."
+    },
+    {
+     "months": [
+      5
+     ],
+     "level": "poor",
+     "text": "Afternoon highs reach the upper 50s. The days are long and often bright, but the air remains too chilly to comfortably lie on the sand."
+    },
+    {
+     "months": [
+      6
+     ],
+     "level": "poor",
+     "text": "Highs reach the low 60s on long, bright days. On the calmest days, locals set up windbreaks on West Sands to catch the sun, though the air stays cool."
+    },
+    {
+     "months": [
+      7
+     ],
+     "level": "peak",
+     "text": "Highs in the upper 60s are the warmest weather of the year. On the brightest, calmest days, locals set up windbreaks on West Sands or the sheltered coves of the East Neuk to catch the sun, though the air stays cool and rain is common."
+    },
+    {
+     "months": [
+      8
+     ],
+     "level": "poor",
+     "text": "Highs stay in the mid-60s. On calm, bright days, locals set up windbreaks on West Sands or the sheltered coves of the East Neuk to catch the sun, though the air stays cool and rain is common."
+    },
+    {
+     "months": [
+      9
+     ],
+     "level": "poor",
+     "text": "Highs reach the low 60s. A calm, bright afternoon can still bring a few people to West Sands with a windbreak, though the air is cool."
+    },
+    {
+     "months": [
+      10,
+      11,
+      12
+     ],
+     "level": "closed",
+     "text": "Temperatures drop back into the 40s and 50s, and the days grow short and gray. The shores are too cold and damp to sit out."
+    }
+   ],
+   "best": [
+    7
+   ]
+  },
+  "after": {
+   "scores": [
+    0,
+    0,
+    0,
+    0,
+    0.5,
+    1.4,
+    2.4,
+    1.5,
+    1.3,
+    0,
+    0,
+    0
+   ],
+   "overview": "St Andrews and the Fife coast have wide, sandy beaches like West Sands and Elie, but the Scottish climate keeps things cool. Even at the height of summer, lying out on the sand is a brisk experience, often needing a windbreak and a sweater.",
+   "blurbs": [
+    {
+     "months": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "level": "closed",
+     "text": "Highs stay in the 40s and low 50s. The beaches are empty of anyone lying out, as the cold wind and frequent rain make the shores a place for brisk walks."
+    },
+    {
+     "months": [
+      5
+     ],
+     "level": "poor",
+     "text": "Afternoon highs reach the upper 50s. The days are long and often bright, but the air remains too chilly to comfortably lie on the sand."
+    },
+    {
+     "months": [
+      6
+     ],
+     "level": "poor",
+     "text": "Highs reach the low 60s on long, bright days. On the calmest days, locals set up windbreaks on West Sands to catch the sun, though the air stays cool."
+    },
+    {
+     "months": [
+      7
+     ],
+     "level": "peak",
+     "text": "Highs in the upper 60s are the warmest weather of the year. On the brightest, calmest days, locals set up windbreaks on West Sands or the sheltered coves of the East Neuk to catch the sun, though the air stays cool and rain is common."
+    },
+    {
+     "months": [
+      8
+     ],
+     "level": "poor",
+     "text": "Highs stay in the mid-60s. On calm, bright days, locals set up windbreaks on West Sands or the sheltered coves of the East Neuk to catch the sun, though the air stays cool and rain is common."
+    },
+    {
+     "months": [
+      9
+     ],
+     "level": "poor",
+     "text": "Highs reach the low 60s. A calm, bright afternoon can still bring a few people to West Sands with a windbreak, though the air is cool."
+    },
+    {
+     "months": [
+      10,
+      11,
+      12
+     ],
+     "level": "closed",
+     "text": "Temperatures drop back into the 40s and 50s, and the days grow short and gray. The shores are too cold and damp to sit out."
+    }
+   ],
+   "best": [
+    7
+   ]
+  }
+ },
+ {
+  "name": "Sicily",
+  "note": "peak 6.4 -> 8.6",
+  "before": {
+   "scores": [
+    1.1,
+    1.3,
+    1.8,
+    3.2,
+    5.5,
+    6.3,
+    6.4,
+    6.3,
+    6.1,
+    5.2,
+    3,
+    1.4
+   ],
+   "overview": "Sicily has a mix of sandy stretches, rocky coves, and resort pools for lying out by the Mediterranean. The island's long, hot summers provide reliable heat and clear skies, especially along the southern and eastern coasts. The warmest weather runs from June through September.",
+   "blurbs": [
+    {
+     "months": [
+      12,
+      1,
+      2,
+      3
+     ],
+     "level": "poor",
+     "text": "Highs sit in the upper 50s and low 60s, keeping the coastal resorts and rocky coves quiet."
+    },
+    {
+     "months": [
+      4
+     ],
+     "level": "fair",
+     "text": "Afternoon highs approach 70 degrees, bringing the first mild afternoons to the sheltered shores, though clouds and rain showers are still common."
+    },
+    {
+     "months": [
+      5
+     ],
+     "level": "good",
+     "text": "Temperatures reach the mid-70s, making for comfortable afternoons on the sand before the intense summer heat arrives."
+    },
+    {
+     "months": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "level": "peak",
+     "text": "Long, dry days push highs well into the 80s, providing ideal heat for the beach clubs and coastal resorts."
+    },
+    {
+     "months": [
+      10
+     ],
+     "level": "good",
+     "text": "Highs remain in the mid-70s, giving plenty of warmth for the coastal resorts even as the days grow shorter and rain becomes more frequent."
+    },
+    {
+     "months": [
+      11
+     ],
+     "level": "fair",
+     "text": "Highs drop back into the upper 60s, and frequent rain showers make for unreliable weather along the coast."
+    }
+   ],
+   "best": [
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "after": {
+   "scores": [
+    1.6,
+    1.7,
+    2.4,
+    4.3,
+    7.4,
+    8.5,
+    8.6,
+    8.5,
+    8.2,
+    7.0,
+    4.0,
+    1.9
+   ],
+   "overview": "Sicily has a mix of sandy stretches, rocky coves, and resort pools for lying out by the Mediterranean. The island's long, hot summers provide reliable heat and clear skies, especially along the southern and eastern coasts. The warmest weather runs from June through September.",
+   "blurbs": [
+    {
+     "months": [
+      12,
+      1,
+      2
+     ],
+     "level": "poor",
+     "text": "Highs sit in the upper 50s and low 60s, keeping the coastal resorts and rocky coves quiet."
+    },
+    {
+     "months": [
+      3
+     ],
+     "level": "poor",
+     "text": "Highs reach the low 60s, so the coastal resorts and rocky coves are still quiet, though sunny afternoons become more frequent."
+    },
+    {
+     "months": [
+      4
+     ],
+     "level": "fair",
+     "text": "Afternoon highs approach 70 degrees, bringing the first mild afternoons to the sheltered shores, though clouds and rain showers are still common."
+    },
+    {
+     "months": [
+      5
+     ],
+     "level": "good",
+     "text": "Temperatures reach the mid-70s, making for comfortable afternoons on the sand before the intense summer heat arrives."
+    },
+    {
+     "months": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "level": "peak",
+     "text": "Long, dry days push highs well into the 80s, providing ideal heat for the beach clubs and coastal resorts."
+    },
+    {
+     "months": [
+      10
+     ],
+     "level": "good",
+     "text": "Highs remain in the mid-70s, giving plenty of warmth for the coastal resorts even as the days grow shorter and rain becomes more frequent."
+    },
+    {
+     "months": [
+      11
+     ],
+     "level": "poor",
+     "text": "Highs drop back into the upper 60s, and frequent rain showers make for unreliable weather along the coast."
+    }
+   ],
+   "best": [
+    6,
+    7,
+    8,
+    9
+   ]
+  }
+ },
+ {
+  "name": "Svalbard",
+  "note": "marked not applicable; blurb kept as the N/A reason: Temperatures remain well below freezing for much of the year, and even midsummer highs peak in the 40s, making it too cold to lie out.",
+  "before": {
+   "scores": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "overview": "Svalbard is an Arctic archipelago where temperatures remain too cold to lie out in the sun. The midnight sun runs from late April to late August, but even at the height of summer afternoon highs stay in the 40s.",
+   "blurbs": [
+    {
+     "months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "level": "closed",
+     "text": "Temperatures remain well below freezing for much of the year, and even midsummer highs peak in the 40s, making it too cold to lie out."
+    }
+   ],
+   "best": [
+    7
+   ]
+  },
+  "after": {
+   "scores": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "overview": "NOT_APPLICABLE: Temperatures remain well below freezing for much of the year, and even midsummer highs peak in the 40s, making it too cold to lie out.",
+   "blurbs": [
+    {
+     "months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "level": "closed",
+     "text": "n/a"
+    }
+   ],
+   "best": []
+  }
+ },
+ {
+  "name": "Antarctic Peninsula",
+  "note": "marked not applicable; blurb kept as the N/A reason: Highs stay in the 20s and 30s, with snow and ice covering the shores.",
+  "before": {
+   "scores": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "overview": "The Antarctic Peninsula stays near or below freezing, and the extreme cold and icy shores leave no opportunity for lying out in the sun, even with long hours of daylight in December and January.",
+   "blurbs": [
+    {
+     "months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "level": "closed",
+     "text": "Highs stay in the 20s and 30s, with snow and ice covering the shores."
+    }
+   ],
+   "best": []
+  },
+  "after": {
+   "scores": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "overview": "NOT_APPLICABLE: Highs stay in the 20s and 30s, with snow and ice covering the shores.",
+   "blurbs": [
+    {
+     "months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "level": "closed",
+     "text": "n/a"
+    }
+   ],
+   "best": []
+  }
+ }
+]

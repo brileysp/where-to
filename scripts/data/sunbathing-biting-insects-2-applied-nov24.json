@@ -1,0 +1,959 @@
+[
+ {
+  "name": "Upper Peninsula",
+  "before": {
+   "scores": [
+    0,
+    0,
+    0,
+    0,
+    1.2,
+    4.2,
+    7.2,
+    6.9,
+    3.9,
+    0.2,
+    0,
+    0
+   ],
+   "overview": "The Upper Peninsula has miles of quiet, natural shoreline along three Great Lakes for lying out in the sand. Visitors find vast dunes and secluded stretches of coast. The short summer brings warm, sunny days to the lake beaches.",
+   "blurbs": [
+    {
+     "months": [
+      11,
+      12,
+      1,
+      2,
+      3,
+      4
+     ],
+     "level": "closed",
+     "text": "Highs stay well below 50 degrees, with deep snow and freezing temperatures keeping the lake shores completely covered."
+    },
+    {
+     "months": [
+      5
+     ],
+     "level": "poor",
+     "text": "Highs reach the upper 50s, bringing the first mild days to the dunes, though the sand remains cool."
+    },
+    {
+     "months": [
+      6
+     ],
+     "level": "fair",
+     "text": "Afternoon highs reach the upper 60s with over 12 hours of daily sunshine, making the lake beaches pleasant for lying out."
+    },
+    {
+     "months": [
+      7,
+      8
+     ],
+     "level": "peak",
+     "text": "The warmest weather brings highs in the mid-70s and abundant sunshine. The quiet shores along the Great Lakes give ideal conditions for relaxing on the sand."
+    },
+    {
+     "months": [
+      9
+     ],
+     "level": "fair",
+     "text": "Highs drop back to the upper 60s, providing cooler but still pleasant afternoons on the beaches before the autumn chill sets in."
+    },
+    {
+     "months": [
+      10
+     ],
+     "level": "poor",
+     "text": "Highs fall into the mid-50s, leaving the shores too cold for relaxing in the sand."
+    }
+   ],
+   "best": [
+    7,
+    8
+   ]
+  },
+  "after": {
+   "scores": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    3.4,
+    6.1,
+    6.2,
+    3.9,
+    0.2,
+    0.0,
+    0.0
+   ],
+   "overview": "The Upper Peninsula has miles of quiet, natural shoreline along three Great Lakes for lying out in the sand. Visitors find vast dunes and secluded stretches of coast. The short summer brings warm, sunny days to the lake beaches.",
+   "blurbs": [
+    {
+     "months": [
+      11,
+      12,
+      1,
+      2,
+      3,
+      4
+     ],
+     "level": "closed",
+     "text": "Highs stay well below 50 degrees, with deep snow and freezing temperatures keeping the lake shores completely covered."
+    },
+    {
+     "months": [
+      5
+     ],
+     "level": "poor",
+     "text": "Highs reach the upper 50s, bringing the first mild days to the dunes, though the sand remains cool. Black flies are starting to emerge."
+    },
+    {
+     "months": [
+      6
+     ],
+     "level": "fair",
+     "text": "Afternoon highs reach the upper 60s with over 12 hours of daily sunshine, making the lake beaches pleasant for lying out. Black flies are common near the lakes, so repellent helps."
+    },
+    {
+     "months": [
+      7,
+      8
+     ],
+     "level": "peak",
+     "text": "The warmest weather brings highs in the mid-70s and abundant sunshine. The quiet shores along the Great Lakes give ideal conditions for relaxing on the sand. Stable flies can bite on the Lake Superior beaches and mosquitoes are common inland, so repellent helps."
+    },
+    {
+     "months": [
+      9
+     ],
+     "level": "fair",
+     "text": "Highs drop back to the upper 60s, providing cooler but still pleasant afternoons on the beaches before the autumn chill sets in."
+    },
+    {
+     "months": [
+      10
+     ],
+     "level": "poor",
+     "text": "Highs fall into the mid-50s, leaving the shores too cold for relaxing in the sand."
+    }
+   ],
+   "best": [
+    7,
+    8
+   ]
+  }
+ },
+ {
+  "name": "Acadia National Park",
+  "before": {
+   "scores": [
+    0,
+    0,
+    0,
+    0.2,
+    1.5,
+    3.8,
+    4.9,
+    4.8,
+    2.9,
+    1,
+    0,
+    0
+   ],
+   "overview": "Acadia National Park holds rugged, quiet shores for lying out during the short New England summer. Visitors can spread a towel on the sand at Sand Beach or find a flat granite slab along the coastline to soak up the heat. The warmest weather arrives in July and August.",
+   "blurbs": [
+    {
+     "months": [
+      11,
+      12,
+      1,
+      2,
+      3
+     ],
+     "level": "closed",
+     "text": "Highs stay in the 30s and 40s, with freezing temperatures and snow often covering the rocky coastline."
+    },
+    {
+     "months": [
+      4
+     ],
+     "level": "poor",
+     "text": "Highs reach the 50s, and the granite shores are still cold and damp, too chilly to comfortably lie out by the water."
+    },
+    {
+     "months": [
+      5
+     ],
+     "level": "poor",
+     "text": "Highs reach the 60s and the sun warms the granite, but the air is still too chilly to comfortably lie out by the water."
+    },
+    {
+     "months": [
+      6
+     ],
+     "level": "good",
+     "text": "Afternoon highs reach the mid-70s under mostly sunny skies. The sand and rocks warm up enough for relaxing by the ocean on calmer afternoons."
+    },
+    {
+     "months": [
+      7,
+      8
+     ],
+     "level": "peak",
+     "text": "Highs near 80 degrees provide the warmest weather. Visitors spread out on Sand Beach or find quiet granite ledges along the shore to soak up the summer heat."
+    },
+    {
+     "months": [
+      9
+     ],
+     "level": "fair",
+     "text": "Highs drop back to the low 70s. The early part of the month still has pleasant, sunny afternoons for resting on the coastal rocks before the autumn chill sets in."
+    },
+    {
+     "months": [
+      10
+     ],
+     "level": "poor",
+     "text": "Highs fall into the 50s. The rocky beaches and coves are scenic, but the crisp autumn air makes it too cold to lie out."
+    }
+   ],
+   "best": [
+    7,
+    8
+   ]
+  },
+  "after": {
+   "scores": [
+    0.0,
+    0.0,
+    0.0,
+    0.2,
+    1.3,
+    3.2,
+    4.6,
+    4.8,
+    2.9,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "overview": "Acadia National Park holds rugged, quiet shores for lying out during the short New England summer. Visitors can spread a towel on the sand at Sand Beach or find a flat granite slab along the coastline to soak up the heat. The warmest weather arrives in July and August.",
+   "blurbs": [
+    {
+     "months": [
+      11,
+      12,
+      1,
+      2,
+      3
+     ],
+     "level": "closed",
+     "text": "Highs stay in the 30s and 40s, with freezing temperatures and snow often covering the rocky coastline."
+    },
+    {
+     "months": [
+      4
+     ],
+     "level": "poor",
+     "text": "Highs reach the 50s, and the granite shores are still cold and damp, too chilly to comfortably lie out by the water."
+    },
+    {
+     "months": [
+      5
+     ],
+     "level": "poor",
+     "text": "Highs reach the 60s and the sun warms the granite, but the air is still too chilly to comfortably lie out by the water."
+    },
+    {
+     "months": [
+      6
+     ],
+     "level": "fair",
+     "text": "Afternoon highs reach the mid-70s under mostly sunny skies. The sand and rocks warm up enough for relaxing by the ocean on calmer afternoons. Black flies and mosquitoes can bother visitors, though fewer reach the open shore."
+    },
+    {
+     "months": [
+      7,
+      8
+     ],
+     "level": "peak",
+     "text": "Highs near 80 degrees provide the warmest weather. Visitors spread out on Sand Beach or find quiet granite ledges along the shore to soak up the summer heat."
+    },
+    {
+     "months": [
+      9
+     ],
+     "level": "fair",
+     "text": "Highs drop back to the low 70s. The early part of the month still has pleasant, sunny afternoons for resting on the coastal rocks before the autumn chill sets in."
+    },
+    {
+     "months": [
+      10
+     ],
+     "level": "poor",
+     "text": "Highs fall into the 50s. The rocky beaches and coves are scenic, but the crisp autumn air makes it too cold to lie out."
+    }
+   ],
+   "best": [
+    7,
+    8
+   ]
+  }
+ },
+ {
+  "name": "Nova Scotia",
+  "before": {
+   "scores": [
+    0,
+    0,
+    0,
+    0,
+    0.8,
+    3.5,
+    5.5,
+    5.4,
+    3.4,
+    0.6,
+    0,
+    0
+   ],
+   "overview": "Nova Scotia features quiet, natural shores along its extensive coastline and freshwater lakes. The province is known for uncrowded sandy stretches like Martinique Beach and Melmerby Beach, where visitors lay out a towel during the short summer. July and August provide the warmest weather for relaxing by the water.",
+   "blurbs": [
+    {
+     "months": [
+      11,
+      12,
+      1,
+      2,
+      3,
+      4
+     ],
+     "level": "closed",
+     "text": "Highs remain below 50 degrees, keeping the beaches and lakeshores too cold for lounging."
+    },
+    {
+     "months": [
+      5
+     ],
+     "level": "poor",
+     "text": "Highs reach the upper 50s. The shores remain mostly empty as the air is still quite chilly."
+    },
+    {
+     "months": [
+      6
+     ],
+     "level": "fair",
+     "text": "Afternoon highs climb into the upper 60s. Warmer days begin to draw people to the sand, though a cool breeze often comes off the Atlantic."
+    },
+    {
+     "months": [
+      7,
+      8
+     ],
+     "level": "peak",
+     "text": "Highs in the mid-70s provide the warmest weather to lay out a towel. The long, sunny days are ideal for relaxing on the sand at places like Melmerby Beach or along the Northumberland Strait."
+    },
+    {
+     "months": [
+      9
+     ],
+     "level": "fair",
+     "text": "Highs drop back into the upper 60s. The early part of the month still brings pleasant afternoons on the sand before the autumn chill sets in."
+    },
+    {
+     "months": [
+      10
+     ],
+     "level": "poor",
+     "text": "Highs fall into the mid-50s. The beaches empty out as the weather turns too cool for lingering by the water."
+    }
+   ],
+   "best": [
+    7,
+    8
+   ]
+  },
+  "after": {
+   "scores": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.7,
+    3.2,
+    5.2,
+    5.1,
+    3.4,
+    0.6,
+    0.0,
+    0.0
+   ],
+   "overview": "Nova Scotia features quiet, natural shores along its extensive coastline and freshwater lakes. The province is known for uncrowded sandy stretches like Martinique Beach and Melmerby Beach, where visitors lay out a towel during the short summer. July and August provide the warmest weather for relaxing by the water.",
+   "blurbs": [
+    {
+     "months": [
+      11,
+      12,
+      1,
+      2,
+      3,
+      4
+     ],
+     "level": "closed",
+     "text": "Highs remain below 50 degrees, keeping the beaches and lakeshores too cold for lounging."
+    },
+    {
+     "months": [
+      5
+     ],
+     "level": "poor",
+     "text": "Highs reach the upper 50s. The shores remain mostly empty as the air is still quite chilly."
+    },
+    {
+     "months": [
+      6
+     ],
+     "level": "fair",
+     "text": "Afternoon highs climb into the upper 60s. Warmer days begin to draw people to the sand, though a cool breeze often comes off the Atlantic. Black flies can be a nuisance inland, though breezy beaches are less affected."
+    },
+    {
+     "months": [
+      7,
+      8
+     ],
+     "level": "peak",
+     "text": "Highs in the mid-70s provide the warmest weather to lay out a towel. The long, sunny days are ideal for relaxing on the sand at places like Melmerby Beach or along the Northumberland Strait. Deer flies and mosquitoes can find visitors, though beach breezes help."
+    },
+    {
+     "months": [
+      9
+     ],
+     "level": "fair",
+     "text": "Highs drop back into the upper 60s. The early part of the month still brings pleasant afternoons on the sand before the autumn chill sets in."
+    },
+    {
+     "months": [
+      10
+     ],
+     "level": "poor",
+     "text": "Highs fall into the mid-50s. The beaches empty out as the weather turns too cool for lingering by the water."
+    }
+   ],
+   "best": [
+    7,
+    8
+   ]
+  }
+ },
+ {
+  "name": "Churchill",
+  "before": {
+   "scores": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.2,
+    0.9,
+    0.6,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "overview": "Churchill is far too cold for traditional beach days, but the brief summer gives a few moments to sit outside under the sun. The rocky shores of Hudson Bay provide a rugged backdrop for catching some rays during the warmest afternoons.",
+   "blurbs": [
+    {
+     "months": [
+      9,
+      10,
+      11,
+      12,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "level": "closed",
+     "text": "Bitterly cold temperatures, freezing winds and snow make sitting outside impossible."
+    },
+    {
+     "months": [
+      6
+     ],
+     "level": "poor",
+     "text": "Highs reach the mid-50s, giving the first brief windows to sit outside in the sun, though the air remains quite chilly."
+    },
+    {
+     "months": [
+      7
+     ],
+     "level": "peak",
+     "text": "The warmest weather of the year brings highs in the mid-60s and long hours of daylight, allowing for short spells of sitting out by the bay on calm afternoons."
+    },
+    {
+     "months": [
+      8
+     ],
+     "level": "fair",
+     "text": "Highs slip back into the low 60s. The sun still shines frequently, but the cooling air means extra layers are usually needed even on bright afternoons."
+    }
+   ],
+   "best": [
+    7
+   ]
+  },
+  "after": {
+   "scores": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.2,
+    0.6,
+    0.6,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "overview": "Churchill is far too cold for traditional beach days, but the brief summer gives a few moments to sit outside under the sun. The rocky shores of Hudson Bay provide a rugged backdrop for catching some rays during the warmest afternoons, though biting flies are fierce.",
+   "blurbs": [
+    {
+     "months": [
+      9,
+      10,
+      11,
+      12,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "level": "closed",
+     "text": "Bitterly cold temperatures, freezing winds and snow make sitting outside impossible."
+    },
+    {
+     "months": [
+      6
+     ],
+     "level": "poor",
+     "text": "Highs reach the mid-50s, giving the first brief windows to sit outside in the sun, though the air remains quite chilly."
+    },
+    {
+     "months": [
+      7
+     ],
+     "level": "peak",
+     "text": "The warmest weather of the year brings highs in the mid-60s and long hours of daylight, allowing for short spells of sitting out by the bay on calm afternoons. Swarms of mosquitoes and black flies make even those spells hard to enjoy."
+    },
+    {
+     "months": [
+      8
+     ],
+     "level": "good",
+     "text": "Highs slip back into the low 60s. The sun still shines frequently, but the cooling air means extra layers are usually needed even on bright afternoons. Biting flies are still thick."
+    }
+   ],
+   "best": [
+    7,
+    8
+   ]
+  }
+ },
+ {
+  "name": "Lake District",
+  "before": {
+   "scores": [
+    0,
+    0,
+    0,
+    0.4,
+    1.2,
+    2.1,
+    2.6,
+    2.3,
+    1.7,
+    0.9,
+    0,
+    0
+   ],
+   "overview": "The Lake District has moments to relax by the water on clear summer days. Grassy banks along Windermere and Derwentwater offer spots to sit in the sun when the clouds break. A few upscale hotels provide outdoor pools or terraces for warmer afternoons.",
+   "blurbs": [
+    {
+     "months": [
+      11,
+      12,
+      1,
+      2,
+      3
+     ],
+     "level": "closed",
+     "text": "Cold and often wet, with highs in the 40s and low 50s."
+    },
+    {
+     "months": [
+      4
+     ],
+     "level": "poor",
+     "text": "Highs reach the mid-50s, though frequent rain keeps the lakeshores quiet."
+    },
+    {
+     "months": [
+      5
+     ],
+     "level": "fair",
+     "text": "Highs reach 60 degrees, and longer sunny spells allow for brief afternoons on the grass."
+    },
+    {
+     "months": [
+      6,
+      7,
+      8
+     ],
+     "level": "peak",
+     "text": "The warmest time of year, with highs in the mid to upper 60s. Clear days bring visitors to the grassy banks of the lakes and hotel terraces to enjoy the brief summer warmth."
+    },
+    {
+     "months": [
+      9
+     ],
+     "level": "good",
+     "text": "Highs drop back to the low 60s, with shorter days and increasing rain."
+    },
+    {
+     "months": [
+      10
+     ],
+     "level": "poor",
+     "text": "Highs stay in the mid-50s, and frequent rain makes the shores too cold to linger."
+    }
+   ],
+   "best": [
+    6,
+    7,
+    8
+   ]
+  },
+  "after": {
+   "scores": [
+    0.0,
+    0.0,
+    0.0,
+    0.4,
+    1.2,
+    2.0,
+    2.3,
+    2.1,
+    1.6,
+    0.9,
+    0.0,
+    0.0
+   ],
+   "overview": "The Lake District has moments to relax by the water on clear summer days. Grassy banks along Windermere and Derwentwater offer spots to sit in the sun when the clouds break. A few upscale hotels provide outdoor pools or terraces for warmer afternoons.",
+   "blurbs": [
+    {
+     "months": [
+      11,
+      12,
+      1,
+      2,
+      3
+     ],
+     "level": "closed",
+     "text": "Cold and often wet, with highs in the 40s and low 50s."
+    },
+    {
+     "months": [
+      4
+     ],
+     "level": "poor",
+     "text": "Highs reach the mid-50s, though frequent rain keeps the lakeshores quiet."
+    },
+    {
+     "months": [
+      5
+     ],
+     "level": "fair",
+     "text": "Highs reach 60 degrees, and longer sunny spells allow for brief afternoons on the grass."
+    },
+    {
+     "months": [
+      6,
+      7,
+      8
+     ],
+     "level": "peak",
+     "text": "The warmest time of year, with highs in the mid to upper 60s. Clear days bring visitors to the grassy banks of the lakes and hotel terraces to enjoy the brief summer warmth. Midges can bother visitors on still, damp evenings near the water."
+    },
+    {
+     "months": [
+      9
+     ],
+     "level": "fair",
+     "text": "Highs drop back to the low 60s, with shorter days and increasing rain."
+    },
+    {
+     "months": [
+      10
+     ],
+     "level": "poor",
+     "text": "Highs stay in the mid-50s, and frequent rain makes the shores too cold to linger."
+    }
+   ],
+   "best": [
+    7
+   ]
+  }
+ },
+ {
+  "name": "Pantanal",
+  "before": {
+   "scores": [
+    1,
+    1,
+    1.1,
+    1.4,
+    1.8,
+    2.1,
+    2.2,
+    2.1,
+    1.8,
+    1.4,
+    1.2,
+    1
+   ],
+   "overview": "The Pantanal is a vast wetland wilderness, so lounging in the sun is limited to the outdoor pools at remote eco-lodges. High temperatures and intense sunshine define the climate, making clear afternoons ideal for relaxing by the water between wildlife excursions. The dry season brings the most reliable skies.",
+   "blurbs": [
+    {
+     "months": [
+      12,
+      1,
+      2,
+      3
+     ],
+     "level": "poor",
+     "text": "Heavy rains define the wet season, frequently interrupting afternoons by the lodge pools. Highs remain in the low 90s, but regular downpours keep the decks wet."
+    },
+    {
+     "months": [
+      4,
+      5
+     ],
+     "level": "good",
+     "text": "The rains taper off, leaving more clear, sunny hours to relax on the pool decks. Afternoon highs sit near 90 degrees."
+    },
+    {
+     "months": [
+      6,
+      7,
+      8
+     ],
+     "level": "peak",
+     "text": "The dry season brings nearly uninterrupted sunshine and almost no rain. Highs in the low 90s make the lodge pools an ideal place to spend the warm afternoons."
+    },
+    {
+     "months": [
+      9,
+      10,
+      11
+     ],
+     "level": "good",
+     "text": "Heat peaks with highs reaching the mid-90s, though rain showers are more frequent. The intense sun makes the water especially appealing."
+    }
+   ],
+   "best": [
+    6,
+    7,
+    8
+   ]
+  },
+  "after": {
+   "scores": [
+    0.9,
+    0.9,
+    1.0,
+    1.4,
+    1.8,
+    2.1,
+    2.2,
+    2.1,
+    1.8,
+    1.4,
+    1.2,
+    0.9
+   ],
+   "overview": "The Pantanal is a vast wetland wilderness, so lounging in the sun is limited to the outdoor pools at remote eco-lodges. High temperatures and intense sunshine define the climate, making clear afternoons ideal for relaxing by the water between wildlife excursions. The dry season brings the most reliable skies.",
+   "blurbs": [
+    {
+     "months": [
+      12,
+      1,
+      2,
+      3
+     ],
+     "level": "poor",
+     "text": "Heavy rains define the wet season, frequently interrupting afternoons by the lodge pools. Highs remain in the low 90s, but regular downpours keep the decks wet. Mosquitoes are at their worst."
+    },
+    {
+     "months": [
+      4,
+      5
+     ],
+     "level": "good",
+     "text": "The rains taper off, leaving more clear, sunny hours to relax on the pool decks. Afternoon highs sit near 90 degrees."
+    },
+    {
+     "months": [
+      6,
+      7,
+      8
+     ],
+     "level": "peak",
+     "text": "The dry season brings nearly uninterrupted sunshine and almost no rain. Highs in the low 90s make the lodge pools an ideal place to spend the warm afternoons. Mosquitoes are still active at dawn and dusk, so repellent is needed even in the dry season."
+    },
+    {
+     "months": [
+      9,
+      10,
+      11
+     ],
+     "level": "good",
+     "text": "Heat peaks with highs reaching the mid-90s, though rain showers are more frequent. The intense sun makes the water especially appealing."
+    }
+   ],
+   "best": [
+    6,
+    7,
+    8
+   ]
+  }
+ },
+ {
+  "name": "Peruvian Amazon",
+  "before": {
+   "scores": [
+    1.1,
+    1,
+    1.2,
+    1.8,
+    2.1,
+    2.5,
+    2.6,
+    2.8,
+    2.4,
+    1.9,
+    1.5,
+    1.2
+   ],
+   "overview": "The Peruvian Amazon has a few chances to catch some rays between jungle excursions, primarily at the outdoor pools of upscale eco-lodges. During the drier months, receding waters also expose sandy riverbanks along the Madre de Dios and Amazon rivers.",
+   "blurbs": [
+    {
+     "months": [
+      12,
+      1,
+      2,
+      3
+     ],
+     "level": "poor",
+     "text": "Heavy daily downpours dominate the wet season, leaving few clear windows to sit by a lodge pool. The rivers run high, covering any natural sandbanks."
+    },
+    {
+     "months": [
+      4,
+      5
+     ],
+     "level": "fair",
+     "text": "Rain showers become less frequent, opening up more sunny afternoons. Lodge pools give a warm place to relax after morning wildlife walks."
+    },
+    {
+     "months": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "level": "peak",
+     "text": "The dry season brings the most reliable sunshine and the lowest river levels. Sandy banks emerge along the waterways, and lodge pools see plenty of use under clear skies."
+    },
+    {
+     "months": [
+      10,
+      11
+     ],
+     "level": "fair",
+     "text": "Clouds gather and rain showers are back in the rainforest. Warm afternoons still provide brief windows to sit by the water before the heavier wet season sets in."
+    }
+   ],
+   "best": [
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "after": {
+   "scores": [
+    1.0,
+    0.9,
+    1.1,
+    1.8,
+    2.1,
+    2.5,
+    2.6,
+    2.8,
+    2.4,
+    1.9,
+    1.5,
+    1.1
+   ],
+   "overview": "The Peruvian Amazon has a few chances to catch some rays between jungle excursions, primarily at the outdoor pools of upscale eco-lodges. During the drier months, receding waters also expose sandy riverbanks along the Madre de Dios and Amazon rivers.",
+   "blurbs": [
+    {
+     "months": [
+      12,
+      1,
+      2,
+      3
+     ],
+     "level": "poor",
+     "text": "Heavy daily downpours dominate the wet season, leaving few clear windows to sit by a lodge pool. The rivers run high, covering any natural sandbanks. Mosquitoes around Puerto Maldonado are heaviest in the wet season."
+    },
+    {
+     "months": [
+      4,
+      5
+     ],
+     "level": "good",
+     "text": "Rain showers become less frequent, opening up more sunny afternoons. Lodge pools give a warm place to relax after morning wildlife walks."
+    },
+    {
+     "months": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "level": "peak",
+     "text": "The dry season brings the most reliable sunshine and the lowest river levels. Sandy banks emerge along the waterways, and lodge pools see plenty of use under clear skies."
+    },
+    {
+     "months": [
+      10,
+      11
+     ],
+     "level": "fair",
+     "text": "Clouds gather and rain showers are back in the rainforest. Warm afternoons still provide brief windows to sit by the water before the heavier wet season sets in."
+    }
+   ],
+   "best": [
+    8
+   ]
+  }
+ }
+]

@@ -13,8 +13,8 @@ export interface TextRule {
   id: string;
   label: string;
   kind: RuleKind;
-  /** Where it applies: every interest, only the drinks interests (Wine, Beer & Spirits), only Stargazing ('sky'), or only the light interests that are implied rather than named (Sunbathing, Scenic Landscapes: 'casual'). */
-  scope: 'all' | 'drinks' | 'sky' | 'casual';
+  /** Where it applies: every interest, only the drinks interests (Wine, Beer & Spirits), only Stargazing ('sky'), or only the light interests that are implied rather than named (Sunbathing, Scenic Landscapes: 'casual'), or only Sunbathing ('sun'). */
+  scope: 'all' | 'drinks' | 'sky' | 'casual' | 'sun';
   /** JavaScript pattern source, case-insensitive. */
   source: string;
   /** The instruction sent to the copy-editing model when the pattern is found. */
@@ -47,6 +47,10 @@ export const TEXT_RULES: TextRule[] = [
   { id: 'recap', label: 'overview ends with a sentence that only recaps what it already said (3+ sentences)', kind: 'review', scope: 'all', source: '', ask: 'Remove a final sentence that only summarizes or restates the sentences before it ("The landscapes range from X to Y"). End on the last new fact.' },
   // 16 Nov 2026, owner's notes on Ladakh: say nothing about when in the evening the Milky Way can be seen (the band is up all night; only the bright core comes and goes). Stargazing only.
   { id: 'milkyWayTime', label: 'says when in the evening or night the Milky Way is visible', kind: 'fix', scope: 'sky', source: 'milky way[^.]{0,80}\\b(evening|small hours|midnight|dawn|early (in the )?night)\\b|\\b(early (in the )?(evening|night)|evening|small hours|midnight|dawn)\\b[^.]{0,60}milky way', ask: 'Mention the Milky Way only as its bright core being well placed that month or not up at night. Never say when in the evening or night it can be seen.' },
+  // 24 Nov 2026, owner's note on Lofoten: "dont mention evenings if we're talking about sunbathing, silly! any other bug mentions need this note?" Lying out is a daytime activity.
+  { id: 'daytimeOnly', label: 'mentions evenings, dusk, dawn or nights in a sunbathing text (lying out is a daytime activity)', kind: 'review', scope: 'sun', source: '\\b(evenings?|dusk|dawn|nights?|nightfall|twilight)\\b', ask: 'Lying out is a daytime activity: do not mention evenings, dusk, dawn or nights, including for insects (say how they bother visitors by day, near water, in shade or on still overcast days). Keep it only when a closure or safety fact is the point.' },
+  // 25 Nov 2026, owner's note on Madagascar: "I doubt the 2 spots you mention are the best for sunbathing, maybe best known? Ok to mention them, but hard to ever have a best in this interest."
+  { id: 'bestPlace', label: 'calls a place, beach or spot "the best" in a sunbathing text (say best known, or just name them)', kind: 'review', scope: 'sun', source: '\\b(best|finest|prime|top)\\s+(spots?|beach(es)?|places?|coves?|bays?|shores?|stretches)\\b|\\b(spots|beaches|places)\\b[^.]{0,40}\\b(are|is)\\s+(often |usually )?(the )?best\\b|\\bbest resort pool days\\b', ask: 'Nobody can say which beach or spot is the best for lying out: it is a matter of taste. Say what the places are known for, or just name them. "The best-known beaches are ..." is fine; "the best spots are ..." is not. Weather superlatives about a month are fine.' },
   // Heuristics for the drinks interests: they list candidates for a person to read.
   { id: 'rangeOpener', label: 'first sentence surveys the whole range (two or more drink families)', kind: 'review', scope: 'drinks', source: '' },
   { id: 'mixedSentence', label: 'two drink families in one sentence joined by or / while / alongside', kind: 'review', scope: 'drinks', source: '' },
@@ -70,6 +74,11 @@ export function flatAllYear(scores: number[]): boolean {
   return scores.length === 12 && scores[0] > 0 && scores.every((v) => v === scores[0]);
 }
 
+/** 25 Nov 2026 (owner, on Svalbard): "0.0 all year would be NA. ok to make this NA, and save the current blurb as the NA reason." A place that scores 0 in every month for an interest is not applicable to it. */
+export function zeroAllYear(scores: number[]): boolean {
+  return scores.length === 12 && scores.every((v) => v < 0.05);
+}
+
 export function endsWithRecap(overview: string): boolean {
   const ss = sentences(overview); if (ss.length < 3) return false;
   const last = ss[ss.length - 1]; if (RECAP_OPENER.test(last.trim())) return true;
@@ -78,10 +87,14 @@ export function endsWithRecap(overview: string): boolean {
 }
 
 /** Rule ids broken by one overview (and blurbs). Heuristic review rules look at the overview only. */
-export function scanText(overview: string, blurbs: string[], opts: { drinks?: boolean; sky?: boolean; casual?: boolean } = {}): string[] {
+/** Interests where the owner allows the word "offer" in any text (25 Nov 2026, standard W39). The scanner, the review pages and the interest status skip the rule for them. */
+export const OFFER_ALLOWED_INTERESTS = ['sunbathing', 'scenicLandscapes'];
+export const offerAllowed = (interestKey: string): boolean => OFFER_ALLOWED_INTERESTS.includes(interestKey);
+
+export function scanText(overview: string, blurbs: string[], opts: { drinks?: boolean; sky?: boolean; casual?: boolean; sun?: boolean; offerOk?: boolean } = {}): string[] {
   const hits: string[] = []; const all = [overview, ...blurbs];
   for (const r of TEXT_RULES) {
-    if (!r.source) continue; if ((r.scope === 'drinks' && !opts.drinks) || (r.scope === 'sky' && !opts.sky) || (r.scope === 'casual' && !opts.casual)) continue;
+    if (!r.source) continue; if (r.id === 'offers' && opts.offerOk) continue; if ((r.scope === 'drinks' && !opts.drinks) || (r.scope === 'sky' && !opts.sky) || (r.scope === 'casual' && !opts.casual) || (r.scope === 'sun' && !opts.sun)) continue;
     const rx = new RegExp(r.source, 'i'); if (all.some((t) => rx.test(t))) hits.push(r.id);
   }
   if (endsWithRecap(overview)) hits.push('recap');

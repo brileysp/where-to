@@ -44,12 +44,31 @@ export function describeBatchCheck(label: string, c: BatchCheck): string[] {
   return lines;
 }
 
+
+// 24 Nov 2026: the same rule at the level of PEAKS. The owner (who has said it many times) found that the heat-and-pools sweep had scored eight places at a peak of exactly 6.0, 5.0 or 4.0, and
+// that the batch's peaks were already one in five whole numbers (one in ten is even). A peak that is a target (a rescale to "6") is the easiest way to make a round number, so the peaks of a
+// batch are judged on their own: of the peaks from 0.5 up to (not including) 10, at most 13% may be whole numbers (10% is even, plus three points). Tiny batches are exempt (under 30 cells).
+export const PEAK_WHOLE_LIMIT = 0.13;
+export const PEAK_MIN_CELLS = 30;
+export interface PeakCheck { n: number; whole: number; share: number; shares: number[]; ok: boolean }
+export function checkPeaks(series: Record<string, number[]>): PeakCheck {
+  const peaks = Object.values(series).map((s) => Math.max(...s.map(r1))).filter((v) => v >= 0.5 && v < 10);
+  const shares = new Array(10).fill(0); for (const v of peaks) shares[digit(v)]++;
+  const whole = shares[0]; const share = peaks.length ? whole / peaks.length : 0;
+  return { n: peaks.length, whole, share, shares: shares.map((c) => (peaks.length ? (100 * c) / peaks.length : 0)), ok: peaks.length < PEAK_MIN_CELLS || share <= PEAK_WHOLE_LIMIT + 1e-9 };
+}
+export function describePeakCheck(label: string, c: PeakCheck): string {
+  return `${label}: peaks (${c.n} cells), last digit .0-.9 (percent): ${c.shares.map((s) => String(Math.round(s)).padStart(2)).join(' ')}  whole numbers ${c.whole} of ${c.n} (${Math.round(100 * c.share)}%, limit ${Math.round(PEAK_WHOLE_LIMIT * 100)}%): ${c.ok ? 'fine' : 'TOO MANY WHOLE PEAKS'}`;
+}
+
 export const batchIsAcceptable = (c: BatchCheck) => c.batch.even && c.clumpedCells.length === 0;
 
 /** Throws with the readable block when a batch fails either test; the gate every save path calls for the scores it is about to write. */
 export function assertBatchAcceptable(label: string, series: Record<string, number[]>): BatchCheck {
   const c = checkBatch(series);
   if (!batchIsAcceptable(c)) throw new Error(`${label}: the new scores fail the last-digit check.\n${describeBatchCheck(label, c).join('\n')}`);
+  const pk = checkPeaks(series);
+  if (!pk.ok) throw new Error(`${label}: too many peaks are whole numbers.\n${describePeakCheck(label, pk)}`);
   return c;
 }
 

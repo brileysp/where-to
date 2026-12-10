@@ -1,0 +1,876 @@
+[
+ {
+  "name": "Ecuadorian Andes",
+  "before": {
+   "scores": [
+    2.1,
+    2,
+    1.8,
+    1.9,
+    2.3,
+    3.2,
+    3.8,
+    4,
+    3.6,
+    2.2,
+    2,
+    2.1
+   ],
+   "overview": "High-altitude sun defines the experience in the Ecuadorian Andes, with lounging centered around heated hacienda pools or the shores of crater lakes like Quilotoa and San Pablo. The equatorial sun is intense, but the mountain air remains cool. The clearest, driest days fall between June and September.",
+   "blurbs": [
+    {
+     "months": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "level": "poor",
+     "text": "Frequent rain showers and heavy cloud cover limit time outside. Afternoon highs hover in the upper 60s, keeping most lounging restricted to brief sunny breaks near indoor heated pools."
+    },
+    {
+     "months": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "level": "peak",
+     "text": "The dry season brings reliable sunshine and fewer rain showers. Highs reach the low 70s, and the intense high-altitude sun makes it warm enough to relax on a lounger by a hacienda pool or along the grassy edges of Lake San Pablo."
+    },
+    {
+     "months": [
+      10,
+      11,
+      12
+     ],
+     "level": "poor",
+     "text": "Rain falls in the mountains on most days. The air stays cool in the upper 60s, keeping most visitors indoors instead of out on a terrace or lakeshore."
+    }
+   ],
+   "best": [
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "after": {
+   "scores": [
+    1.8,
+    1.7,
+    1.5,
+    1.6,
+    2.0,
+    2.7,
+    3.2,
+    3.4,
+    3.1,
+    1.9,
+    1.7,
+    1.8
+   ],
+   "overview": "High-altitude sun defines the experience in the Ecuadorian Andes, with lounging limited to a few hotel pools or the grassy shores of lakes like San Pablo. The equatorial sun is intense, but the mountain air remains cool. The clearest, driest days fall between June and September.",
+   "blurbs": [
+    {
+     "months": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "level": "fair",
+     "text": "Frequent rain showers and heavy cloud cover limit time outside. Afternoon highs hover in the upper 60s, so lounging is restricted to brief sunny breaks."
+    },
+    {
+     "months": [
+      6,
+      7,
+      8
+     ],
+     "level": "peak",
+     "text": "The dry season brings reliable sunshine and fewer rain showers. Highs reach the low 70s, and the intense high-altitude sun makes it warm enough to relax on a lounger by a hotel pool or along the grassy edges of Lake San Pablo."
+    },
+    {
+     "months": [
+      9
+     ],
+     "level": "good",
+     "text": "Sunshine is still reliable with fewer rain showers, and highs reach the low 70s, enough for a lounger by a hotel pool or along the grassy edges of Lake San Pablo."
+    },
+    {
+     "months": [
+      10,
+      11,
+      12
+     ],
+     "level": "fair",
+     "text": "Rain falls in the mountains on most days. The air stays cool in the upper 60s, keeping most visitors indoors instead of out on a terrace or lakeshore."
+    }
+   ],
+   "best": [
+    7,
+    8
+   ]
+  }
+ },
+ {
+  "name": "El Chaltén & El Calafate",
+  "before": {
+   "scores": [
+    2.6,
+    2.7,
+    1.8,
+    0.5,
+    0,
+    0,
+    0,
+    0,
+    0.3,
+    0.7,
+    1.3,
+    2.3
+   ],
+   "overview": "El Chaltén and El Calafate are known for glaciers and mountains, with weather that stays cool and windy even from December to February. A few hotels have indoor heated pools with views of the Patagonian landscape, and on the warmest days, visitors might sit outside on a terrace for a short time.",
+   "blurbs": [
+    {
+     "months": [
+      12,
+      1,
+      2
+     ],
+     "level": "peak",
+     "text": "Highs reach the mid-60s, and the sun stays up late. On calm days, visitors can sit outside on hotel terraces or by indoor pools with large windows facing the mountains."
+    },
+    {
+     "months": [
+      3
+     ],
+     "level": "fair",
+     "text": "Highs drop into the low 60s. The sun is still bright, but the wind and cooler air make sitting outside less comfortable."
+    },
+    {
+     "months": [
+      4
+     ],
+     "level": "poor",
+     "text": "Highs only reach the mid-50s. The days grow shorter and cooler, pushing most relaxation indoors to heated pools and lounges."
+    },
+    {
+     "months": [
+      5,
+      6,
+      7,
+      8
+     ],
+     "level": "closed",
+     "text": "Cold; highs stay in the 40s and low 50s. The sun is weak and sets early, keeping visitors inside."
+    },
+    {
+     "months": [
+      9,
+      10,
+      11
+     ],
+     "level": "poor",
+     "text": "Highs range from the low 50s to 60 degrees. The days lengthen, but the air remains brisk and windy."
+    }
+   ],
+   "best": [
+    1,
+    2,
+    12
+   ]
+  },
+  "splits": [],
+  "after": {
+   "scores": [
+    2.1,
+    2.1,
+    1.4,
+    0.4,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.2,
+    0.5,
+    1.0,
+    1.8
+   ],
+   "overview": "El Chaltén and El Calafate are known for glaciers and mountains, with weather that stays cool and windy even from December to February. A few hotels have indoor heated pools with views of the Patagonian landscape, and on the warmest days, visitors might sit outside on a terrace for a short time.",
+   "blurbs": [
+    {
+     "months": [
+      12,
+      1,
+      2
+     ],
+     "level": "peak",
+     "text": "Highs reach the mid-60s, and the sun stays up late. On calm days, visitors can sit outside on hotel terraces or by indoor pools with large windows facing the mountains."
+    },
+    {
+     "months": [
+      3
+     ],
+     "level": "fair",
+     "text": "Highs drop into the low 60s. The sun is still bright, but the wind and cooler air make sitting outside less comfortable."
+    },
+    {
+     "months": [
+      4
+     ],
+     "level": "poor",
+     "text": "Highs only reach the mid-50s. The days grow shorter and cooler, pushing most relaxation indoors to heated pools and lounges."
+    },
+    {
+     "months": [
+      5,
+      6,
+      7,
+      8
+     ],
+     "level": "closed",
+     "text": "Cold; highs stay in the 40s and low 50s. The sun is weak and sets early, keeping visitors inside."
+    },
+    {
+     "months": [
+      9,
+      10,
+      11
+     ],
+     "level": "poor",
+     "text": "Highs range from the low 50s to 60 degrees. The days lengthen, but the air remains brisk and windy."
+    }
+   ],
+   "best": [
+    1,
+    2
+   ]
+  }
+ },
+ {
+  "name": "Faroe Islands",
+  "before": {
+   "scores": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0.2,
+    0.4,
+    0.6,
+    0.3,
+    0,
+    0,
+    0
+   ],
+   "overview": "The Faroe Islands have dramatic cliffs and rugged coastlines. Black-sand Tjørnuvík and Sandur on the island of Sandoy have sandy stretches, but the sea stays around 50°F even in July. Highs rarely break the mid-50s in midsummer, and frequent rain and wind keep the shores cool and damp.",
+   "blurbs": [
+    {
+     "months": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "level": "closed",
+     "text": "Highs remain in the 40s with frequent rain and heavy cloud cover. The rocky shores are cold and wet."
+    },
+    {
+     "months": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "level": "poor",
+     "text": "Highs reach the low to mid-50s in midsummer. While the days are long and occasionally sunny, the wind and cool air keep the coastlines chilly."
+    },
+    {
+     "months": [
+      10,
+      11,
+      12
+     ],
+     "level": "closed",
+     "text": "Highs drop back into the 40s. Short, dark days and constant rain leave the shores cold and damp."
+    }
+   ],
+   "best": [
+    7,
+    8
+   ]
+  },
+  "after": {
+   "scores": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0.2,
+    0.4,
+    0.6,
+    0.3,
+    0,
+    0,
+    0
+   ],
+   "overview": "The Faroe Islands have dramatic cliffs and black-sand shores like Tjørnuvík, but highs rarely break the mid-50s even in midsummer, and frequent rain and wind keep the shores cool and damp.",
+   "blurbs": [
+    {
+     "months": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "level": "closed",
+     "text": "Highs remain in the 40s with frequent rain and heavy cloud cover. The rocky shores are cold and wet."
+    },
+    {
+     "months": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "level": "poor",
+     "text": "Highs reach the low to mid-50s in midsummer. While the days are long and occasionally sunny, the wind and cool air keep the coastlines chilly."
+    },
+    {
+     "months": [
+      10,
+      11,
+      12
+     ],
+     "level": "closed",
+     "text": "Highs drop back into the 40s. Short, dark days and constant rain leave the shores cold and damp."
+    }
+   ],
+   "best": [
+    7,
+    8
+   ]
+  }
+ },
+ {
+  "name": "Finnish Lapland",
+  "before": {
+   "scores": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1.9,
+    2.5,
+    1.7,
+    0,
+    0,
+    0,
+    0
+   ],
+   "overview": "Finnish Lapland's short summer brings endless daylight and mild weather. Visitors can find a few quiet lakeshores or riverbanks to relax on during the warmest afternoons.",
+   "blurbs": [
+    {
+     "months": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "level": "closed",
+     "text": "Highs stay in the 50s or below, dropping well below freezing in winter, making it too cold to sit outside."
+    },
+    {
+     "months": [
+      6,
+      7,
+      8
+     ],
+     "level": "peak",
+     "text": "Highs reach the 60s, and the midnight sun provides endless daylight. On the warmest afternoons, locals and visitors might lay out a towel by a quiet lake or river."
+    },
+    {
+     "months": [
+      9,
+      10,
+      11,
+      12
+     ],
+     "level": "closed",
+     "text": "Temperatures drop rapidly, with highs ranging from the 50s to below freezing, ending any chance to sit out."
+    }
+   ],
+   "best": [
+    7
+   ]
+  },
+  "after": {
+   "scores": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.6,
+    1.9,
+    1.6,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "overview": "Finnish Lapland's short summer brings endless daylight and mild weather. Visitors can find a few quiet lakeshores or riverbanks to relax on during the warmest afternoons, though mosquitoes and biting flies are a nuisance.",
+   "blurbs": [
+    {
+     "months": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "level": "closed",
+     "text": "Highs stay in the 50s or below, dropping well below freezing in winter, making it too cold to sit outside."
+    },
+    {
+     "months": [
+      6,
+      7,
+      8
+     ],
+     "level": "peak",
+     "text": "Highs reach the 60s, and the midnight sun provides endless daylight. On the warmest afternoons, locals and visitors might lay out a towel by a quiet lake or river. Mosquitoes and biting flies are common, so lying still outside is hard without repellent or a head net."
+    },
+    {
+     "months": [
+      9,
+      10,
+      11,
+      12
+     ],
+     "level": "closed",
+     "text": "Temperatures drop rapidly, with highs ranging from the 50s to below freezing, ending any chance to sit out."
+    }
+   ],
+   "best": [
+    7
+   ]
+  }
+ },
+ {
+  "name": "Denali & the Interior",
+  "before": {
+   "scores": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.9,
+    2.1,
+    2.2,
+    1.6,
+    0.3,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "overview": "Alaska's Interior has brief, intense summers that give a small window to sit out by the water. Visitors can catch some warmth on the shores of local lakes or soak in hot tubs at a few lodges. The best weather arrives in midsummer, when long daylight hours make up for the modest temperatures.",
+   "blurbs": [
+    {
+     "months": [
+      10,
+      11,
+      12,
+      1,
+      2,
+      3,
+      4
+     ],
+     "level": "closed",
+     "text": "Freezing temperatures and snow cover the region."
+    },
+    {
+     "months": [
+      5
+     ],
+     "level": "poor",
+     "text": "Highs reach the low 60s, bringing the first mild afternoons to sit outside."
+    },
+    {
+     "months": [
+      6,
+      7
+     ],
+     "level": "peak",
+     "text": "The warmest weather of the year brings highs in the low 70s and long hours of daylight for relaxing by a lake or in a lodge hot tub."
+    },
+    {
+     "months": [
+      8
+     ],
+     "level": "fair",
+     "text": "Temperatures slip back into the mid-60s, and frequent rain showers interrupt time outside."
+    },
+    {
+     "months": [
+      9
+     ],
+     "level": "poor",
+     "text": "Highs drop into the 50s, ending the brief window for warm afternoons."
+    }
+   ],
+   "best": [
+    6,
+    7
+   ]
+  },
+  "after": {
+   "scores": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.9,
+    1.6,
+    1.7,
+    1.6,
+    0.3,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "overview": "Alaska's Interior has brief, intense summers that give a small window to sit out by the water. Visitors can catch some warmth on the shores of local lakes or soak in hot tubs at a few lodges. The best weather arrives in midsummer, when long daylight hours make up for the modest temperatures.",
+   "blurbs": [
+    {
+     "months": [
+      10,
+      11,
+      12,
+      1,
+      2,
+      3,
+      4
+     ],
+     "level": "closed",
+     "text": "Freezing temperatures and snow cover the region."
+    },
+    {
+     "months": [
+      5
+     ],
+     "level": "fair",
+     "text": "Highs reach the low 60s, bringing the first mild afternoons to sit outside."
+    },
+    {
+     "months": [
+      6,
+      7
+     ],
+     "level": "peak",
+     "text": "The warmest weather of the year brings highs in the low 70s and long hours of daylight for relaxing by a lake or in a lodge hot tub. Mosquitoes are at their worst, so lakeshores call for repellent or a head net."
+    },
+    {
+     "months": [
+      8
+     ],
+     "level": "good",
+     "text": "Temperatures slip back into the mid-60s, and frequent rain showers interrupt time outside."
+    },
+    {
+     "months": [
+      9
+     ],
+     "level": "poor",
+     "text": "Highs drop into the 50s, ending the brief window for warm afternoons."
+    }
+   ],
+   "best": [
+    6,
+    7,
+    8
+   ]
+  }
+ },
+ {
+  "name": "Everglades National Park",
+  "before": {
+   "scores": [
+    3.5,
+    3.6,
+    3.7,
+    3.6,
+    3.1,
+    2.2,
+    2.1,
+    1.9,
+    2.3,
+    2.8,
+    3.3,
+    3.4
+   ],
+   "overview": "The park is a vast wetland, but visitors can find quiet shores along the coastal edges and nearby gateway towns. The best conditions align with the dry season, when the heat is manageable and the skies are clear.",
+   "blurbs": [
+    {
+     "months": [
+      11,
+      12,
+      1,
+      2,
+      3,
+      4
+     ],
+     "level": "peak",
+     "text": "Warm, sunny days and lower humidity make this the most comfortable time to find a quiet spot near the water. Highs range from the upper 70s to the mid-80s, with plenty of sunshine and minimal rain."
+    },
+    {
+     "months": [
+      5
+     ],
+     "level": "good",
+     "text": "Temperatures climb into the upper 80s, and the wet season begins to set in. Rain showers become more frequent, though mornings often remain clear and sunny."
+    },
+    {
+     "months": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "level": "fair",
+     "text": "Highs top 90 degrees, accompanied by intense humidity and frequent heavy rain. The wet season brings daily downpours, making it harder to find long stretches of clear weather. Hurricane season is underway, so storms are possible."
+    },
+    {
+     "months": [
+      10
+     ],
+     "level": "good",
+     "text": "The intense heat begins to break, with highs dropping back into the upper 80s. Rain showers are still common but start to taper off as the wet season ends. Hurricane season continues."
+    }
+   ],
+   "best": [
+    1,
+    2,
+    3,
+    4,
+    11,
+    12
+   ]
+  },
+  "after": {
+   "scores": [
+    3.5,
+    3.6,
+    3.7,
+    3.6,
+    2.9,
+    1.8,
+    1.7,
+    1.5,
+    1.8,
+    2.5,
+    3.3,
+    3.4
+   ],
+   "overview": "The park is a vast wetland, but visitors can find quiet shores along the coastal edges and nearby gateway towns. The best conditions align with the dry season, when the heat is manageable, the skies are clear and mosquitoes are fewest.",
+   "blurbs": [
+    {
+     "months": [
+      11,
+      12,
+      1,
+      2,
+      3,
+      4
+     ],
+     "level": "peak",
+     "text": "Warm, sunny days and lower humidity make this the most comfortable time to find a quiet spot near the water. Highs range from the upper 70s to the mid-80s, with plenty of sunshine and minimal rain."
+    },
+    {
+     "months": [
+      5
+     ],
+     "level": "good",
+     "text": "Temperatures climb into the upper 80s, and the wet season begins to set in. Rain showers become more frequent, though mornings often remain clear and sunny."
+    },
+    {
+     "months": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "level": "poor",
+     "text": "Highs top 90 degrees, accompanied by intense humidity and frequent heavy rain. The wet season brings daily downpours, making it harder to find long stretches of clear weather. Hurricane season is underway, so storms are possible. Mosquitoes are at their worst, especially on overcast days and at dusk and dawn."
+    },
+    {
+     "months": [
+      10
+     ],
+     "level": "fair",
+     "text": "The intense heat begins to break, with highs dropping back into the upper 80s. Rain showers are still common but start to taper off as the wet season ends. Hurricane season continues. Mosquitoes are still common."
+    }
+   ],
+   "best": [
+    1,
+    2,
+    3,
+    4
+   ]
+  }
+ },
+ {
+  "name": "Scottish Highlands & Isle of Skye",
+  "before": {
+   "scores": [
+    0,
+    0,
+    0,
+    0.2,
+    0.7,
+    1.3,
+    1.7,
+    1.6,
+    1.1,
+    0.4,
+    0,
+    0
+   ],
+   "overview": "The Scottish Highlands and Isle of Skye have quiet shores that give a place to sit in the sun on the rare mild days. Visitors can find remote, sandy bays along the coast or rest by inland lochs. The best chances for clear skies are in midsummer, though frequent rain and wind keep conditions cool.",
+   "blurbs": [
+    {
+     "months": [
+      11,
+      12,
+      1,
+      2,
+      3
+     ],
+     "level": "closed",
+     "text": "Highs stay in the 40s with frequent rain, wind and short daylight hours."
+    },
+    {
+     "months": [
+      4
+     ],
+     "level": "poor",
+     "text": "Highs reach the low 50s, remaining too chilly to sit out for long."
+    },
+    {
+     "months": [
+      5
+     ],
+     "level": "fair",
+     "text": "Highs approach 60 degrees, and longer days bring more sunshine to the loch shores."
+    },
+    {
+     "months": [
+      6,
+      7,
+      8
+     ],
+     "level": "peak",
+     "text": "Highs reach the mid-60s, giving the best chance to sit out on the quiet coastal bays, though rain remains common."
+    },
+    {
+     "months": [
+      9
+     ],
+     "level": "good",
+     "text": "Highs drop back to the low 60s, and the shores begin to cool as autumn approaches."
+    },
+    {
+     "months": [
+      10
+     ],
+     "level": "poor",
+     "text": "Highs fall into the mid-50s with increasing rain and wind."
+    }
+   ],
+   "best": [
+    7,
+    8
+   ]
+  },
+  "after": {
+   "scores": [
+    0.0,
+    0.0,
+    0.0,
+    0.2,
+    0.7,
+    1.2,
+    1.4,
+    1.4,
+    1.0,
+    0.4,
+    0.0,
+    0.0
+   ],
+   "overview": "The Scottish Highlands and Isle of Skye have quiet shores that give a place to sit in the sun on the rare mild days. Visitors can find remote, sandy bays along the coast or rest by inland lochs. The best chances for clear skies are in midsummer, though frequent rain and wind keep conditions cool.",
+   "blurbs": [
+    {
+     "months": [
+      11,
+      12,
+      1,
+      2,
+      3
+     ],
+     "level": "closed",
+     "text": "Highs stay in the 40s with frequent rain, wind and short daylight hours."
+    },
+    {
+     "months": [
+      4
+     ],
+     "level": "poor",
+     "text": "Highs reach the low 50s, remaining too chilly to sit out for long."
+    },
+    {
+     "months": [
+      5
+     ],
+     "level": "fair",
+     "text": "Highs approach 60 degrees, and longer days bring more sunshine to the loch shores."
+    },
+    {
+     "months": [
+      6,
+      7,
+      8
+     ],
+     "level": "peak",
+     "text": "Highs reach the mid-60s, giving the best chance to sit out on the quiet coastal bays, though rain remains common. Midges can be a nuisance on still, overcast days and at dawn and dusk."
+    },
+    {
+     "months": [
+      9
+     ],
+     "level": "fair",
+     "text": "Highs drop back to the low 60s, and the shores begin to cool as autumn approaches."
+    },
+    {
+     "months": [
+      10
+     ],
+     "level": "poor",
+     "text": "Highs fall into the mid-50s with increasing rain and wind."
+    }
+   ],
+   "best": [
+    7,
+    8
+   ]
+  }
+ }
+]

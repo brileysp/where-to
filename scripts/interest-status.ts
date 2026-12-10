@@ -20,14 +20,17 @@ let PATTERNS: Record<'filler' | 'offers' | 'promo' | 'contrast' | 'thisInterest'
   const arr = sql.raw(`ARRAY[${keys.map((k) => `'${k}'`).join(',')}]::text[]`);
   const hit = (pat: string) => `count(*) filter (where not (k = any(p.na_sliders)) and ((p.slider_overview->>k) ~* '${pat}' or exists (select 1 from jsonb_array_elements_text(case when jsonb_typeof(p.slider_monthly_weather->k)='array' then p.slider_monthly_weather->k else '[]'::jsonb end) t where t ~* '${pat}')))`;
   const any = `(p.slider_overview->>k) ~* '${Object.values(PATTERNS).join('|')}' or exists (select 1 from jsonb_array_elements_text(case when jsonb_typeof(p.slider_monthly_weather->k)='array' then p.slider_monthly_weather->k else '[]'::jsonb end) t where t ~* '${Object.values(PATTERNS).join('|')}')`;
+  const { OFFER_ALLOWED_INTERESTS } = await import('../src/lib/authoring/rules');
+  const anyNoOffer = (() => { const pats = Object.entries(PATTERNS).filter(([id]) => id !== 'offers').map(([, v]) => v).join('|'); return `(p.slider_overview->>k) ~* '${pats}' or exists (select 1 from jsonb_array_elements_text(case when jsonb_typeof(p.slider_monthly_weather->k)='array' then p.slider_monthly_weather->k else '[]'::jsonb end) t where t ~* '${pats}')`; })(); // 25 Nov 2026 (W39): "offer" does not count for the interests the owner allows it in
+  const offerOk = sql.raw(`ARRAY[${OFFER_ALLOWED_INTERESTS.map((k) => `'${k}'`).join(',')}]::text[]`);
   const places = await rows(sql`select k as key,
       count(*) filter (where not (k = any(p.na_sliders))) as applicable,
       count(*) filter (where k = any(p.na_sliders)) as na,
       count(*) filter (where k = any(p.na_sliders) and coalesce(length(p.na_reasons->k->>'reason'),0) > 0) as na_reason,
       count(*) filter (where not (k = any(p.na_sliders)) and coalesce(length(p.slider_overview->>k),0) > 0) as text,
       count(*) filter (where not (k = any(p.na_sliders)) and p.slider_overview_meta->k->>'origin' = 'gemini') as gemini,
-      ${sql.raw(hit(PATTERNS.filler))} as w_filler, ${sql.raw(hit(PATTERNS.offers))} as w_offers, ${sql.raw(hit(PATTERNS.promo))} as w_promo, ${sql.raw(hit(PATTERNS.contrast))} as w_contrast, ${sql.raw(hit(PATTERNS.thisInterest))} as w_this,
-      count(*) filter (where not (k = any(p.na_sliders)) and (${sql.raw(any)})) as w_total
+      ${sql.raw(hit(PATTERNS.filler))} as w_filler, count(*) filter (where not (k = any(p.na_sliders)) and not (k = any(${offerOk})) and ((p.slider_overview->>k) ~* ${sql.raw("'" + PATTERNS.offers + "'")} or exists (select 1 from jsonb_array_elements_text(case when jsonb_typeof(p.slider_monthly_weather->k)='array' then p.slider_monthly_weather->k else '[]'::jsonb end) t where t ~* ${sql.raw("'" + PATTERNS.offers + "'")}))) as w_offers, ${sql.raw(hit(PATTERNS.promo))} as w_promo, ${sql.raw(hit(PATTERNS.contrast))} as w_contrast, ${sql.raw(hit(PATTERNS.thisInterest))} as w_this,
+      count(*) filter (where not (k = any(p.na_sliders)) and (case when k = any(${offerOk}) then (${sql.raw(anyNoOffer)}) else (${sql.raw(any)}) end)) as w_total
     from places p cross join unnest(${arr}) as k group by k`);
   const passes = await rows(sql`select interest_key, count(*) as total, count(*) filter (where finished_at is not null) as finished from authoring_passes group by interest_key`);
   const fcNotes = await rows(sql`select interest_key, max(reviewed_on)::text as on_date from interest_reviews where place_id is null and notes ~* '^Fact check done' group by interest_key`);

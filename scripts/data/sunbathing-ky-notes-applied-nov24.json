@@ -1,0 +1,691 @@
+[
+ {
+  "name": "Galápagos Islands",
+  "before": {
+   "scores": [
+    8.2,
+    8.3,
+    8.6,
+    8.3,
+    8.1,
+    7.9,
+    7.6,
+    7.4,
+    7.4,
+    7.5,
+    7.7,
+    8
+   ],
+   "overview": "The Galápagos Islands have quiet, natural shores for lying out in the sun. Undeveloped stretches of sand give visitors places to relax between wildlife sightings. The warmest weather for lying on the sand comes early in the year.",
+   "blurbs": [
+    {
+     "months": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "level": "peak",
+     "text": "Afternoon highs in the 80s make this the best weather to lie out on the quiet, undeveloped beaches. The sun is strong, though rain showers are common."
+    },
+    {
+     "months": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "level": "good",
+     "text": "Temperatures dip into the mid-70s and low 80s. The days remain mostly sunny, but the cooler air makes lying on the sand less intense than earlier in the year."
+    }
+   ],
+   "best": [
+    2,
+    3,
+    4
+   ]
+  },
+  "note": "peak 8.6 -> 7.9",
+  "splits": [],
+  "after": {
+   "scores": [
+    7.5,
+    7.6,
+    7.9,
+    7.6,
+    7.4,
+    7.3,
+    7.0,
+    6.8,
+    6.8,
+    6.9,
+    7.1,
+    7.3
+   ],
+   "overview": "Most visitors cruise or stay in the island towns, so a full day on a beach is limited to a few spots, such as Tortuga Bay near Puerto Ayora on Santa Cruz and Playa Mann on San Cristóbal. The warmest weather for lying on the sand comes early in the year.",
+   "blurbs": [
+    {
+     "months": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "level": "peak",
+     "text": "Afternoon highs in the 80s make this the best weather to lie out on the quiet, undeveloped beaches. The sun is strong, though rain showers are common."
+    },
+    {
+     "months": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "level": "good",
+     "text": "Temperatures dip into the mid-70s and low 80s. The days remain mostly sunny, but the cooler air makes lying on the sand less intense than earlier in the year."
+    }
+   ],
+   "best": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  }
+ },
+ {
+  "name": "Guilin & Yangshuo",
+  "before": {
+   "scores": [
+    0.7,
+    0.9,
+    1.7,
+    2.1,
+    2.3,
+    2.6,
+    3.1,
+    3.1,
+    2.9,
+    2.7,
+    1.8,
+    0.8
+   ],
+   "overview": "Guilin and Yangshuo are inland regions known for karst landscapes. Visitors looking to relax in the sun can find quiet spots along the banks of the Li River or Yulong River. The warmest and sunniest weather arrives in late summer and early autumn.",
+   "blurbs": [
+    {
+     "months": [
+      12,
+      1,
+      2
+     ],
+     "level": "poor",
+     "text": "Highs drop into the 50s, bringing chilly air to the riverbanks."
+    },
+    {
+     "months": [
+      3,
+      4
+     ],
+     "level": "fair",
+     "text": "Temperatures rise into the 60s and 70s, though frequent rain limits time spent relaxing by the water."
+    },
+    {
+     "months": [
+      5,
+      6
+     ],
+     "level": "good",
+     "text": "Highs reach the 80s, but heavy rains and overcast skies persist, keeping the shores wet."
+    },
+    {
+     "months": [
+      7,
+      8,
+      9,
+      10
+     ],
+     "level": "peak",
+     "text": "The warmest and sunniest weather of the year brings highs in the 80s and low 90s, offering the best conditions to sit out by the Yulong River."
+    },
+    {
+     "months": [
+      11
+     ],
+     "level": "fair",
+     "text": "Highs fall back into the upper 60s, bringing cooler air to the riverbanks."
+    }
+   ],
+   "best": [
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  "note": "peak 3.1 -> 2.1",
+  "splits": [],
+  "after": {
+   "scores": [
+    0.5,
+    0.6,
+    1.2,
+    1.4,
+    1.6,
+    1.8,
+    2.1,
+    2.1,
+    2.0,
+    1.8,
+    1.2,
+    0.5
+   ],
+   "overview": "Guilin and Yangshuo are inland regions known for karst landscapes. Visitors looking to relax in the sun can find quiet spots along the banks of the Li River or Yulong River. The warmest and sunniest weather arrives in late summer and early autumn.",
+   "blurbs": [
+    {
+     "months": [
+      12,
+      1,
+      2
+     ],
+     "level": "poor",
+     "text": "Highs drop into the 50s, bringing chilly air to the riverbanks."
+    },
+    {
+     "months": [
+      3,
+      4
+     ],
+     "level": "fair",
+     "text": "Temperatures rise into the 60s and 70s, though frequent rain limits time spent relaxing by the water."
+    },
+    {
+     "months": [
+      5,
+      6
+     ],
+     "level": "good",
+     "text": "Highs reach the 80s, but heavy rains and overcast skies persist, keeping the shores wet."
+    },
+    {
+     "months": [
+      7,
+      8,
+      9,
+      10
+     ],
+     "level": "peak",
+     "text": "The warmest and sunniest weather of the year brings highs in the 80s and low 90s, offering the best conditions to sit out by the Yulong River."
+    },
+    {
+     "months": [
+      11
+     ],
+     "level": "fair",
+     "text": "Highs fall back into the upper 60s, bringing cooler air to the riverbanks."
+    }
+   ],
+   "best": [
+    7,
+    8,
+    9
+   ]
+  }
+ },
+ {
+  "name": "Ireland",
+  "before": {
+   "scores": [
+    0,
+    0,
+    0.1,
+    0.5,
+    1.1,
+    3.1,
+    4.8,
+    4.5,
+    2.4,
+    0.8,
+    0.3,
+    0
+   ],
+   "overview": "Ireland has quiet, scenic shores, but the cool, breezy climate limits beach days. Visitors can occasionally lie out on the sand during the warmest summer afternoons, though temperatures rarely get hot.",
+   "blurbs": [
+    {
+     "months": [
+      12,
+      1,
+      2
+     ],
+     "level": "closed",
+     "text": "Cold and often damp; highs stay in the 40s."
+    },
+    {
+     "months": [
+      3,
+      4
+     ],
+     "level": "poor",
+     "text": "Highs reach the 50s, remaining too chilly to lie out on the sand."
+    },
+    {
+     "months": [
+      5
+     ],
+     "level": "poor",
+     "text": "Highs reach 60 degrees on the warmest afternoons, though frequent breezes keep the shores cool."
+    },
+    {
+     "months": [
+      6
+     ],
+     "level": "good",
+     "text": "Highs reach the mid-60s, allowing for occasional hours on the sand when the sun breaks through."
+    },
+    {
+     "months": [
+      7,
+      8
+     ],
+     "level": "peak",
+     "text": "The warmest time of year, with highs in the upper 60s. On clear, calm afternoons, visitors can lie out on the quiet beaches."
+    },
+    {
+     "months": [
+      9
+     ],
+     "level": "fair",
+     "text": "Highs drop back to the low 60s, and the shores are mostly cool and breezy."
+    },
+    {
+     "months": [
+      10,
+      11
+     ],
+     "level": "poor",
+     "text": "Highs fall through the 50s, and the beaches are too chilly to lie out."
+    }
+   ],
+   "best": [
+    7,
+    8
+   ]
+  },
+  "note": "peak 4.8 -> 3.8",
+  "splits": [],
+  "after": {
+   "scores": [
+    0.0,
+    0.0,
+    0.1,
+    0.4,
+    0.9,
+    2.5,
+    3.8,
+    3.6,
+    1.9,
+    0.6,
+    0.2,
+    0.0
+   ],
+   "overview": "Ireland has quiet, scenic shores, but the cool, breezy climate limits beach days. Visitors can occasionally lie out on the sand during the warmest summer afternoons, though temperatures rarely get hot.",
+   "blurbs": [
+    {
+     "months": [
+      12,
+      1,
+      2
+     ],
+     "level": "closed",
+     "text": "Cold and often damp; highs stay in the 40s."
+    },
+    {
+     "months": [
+      3,
+      4
+     ],
+     "level": "poor",
+     "text": "Highs reach the 50s, remaining too chilly to lie out on the sand."
+    },
+    {
+     "months": [
+      5
+     ],
+     "level": "poor",
+     "text": "Highs reach 60 degrees on the warmest afternoons, though frequent breezes keep the shores cool."
+    },
+    {
+     "months": [
+      6
+     ],
+     "level": "fair",
+     "text": "Highs reach the mid-60s, allowing for occasional hours on the sand when the sun breaks through."
+    },
+    {
+     "months": [
+      7,
+      8
+     ],
+     "level": "peak",
+     "text": "The warmest time of year, with highs in the upper 60s. On clear, calm afternoons, visitors can lie out on the quiet beaches."
+    },
+    {
+     "months": [
+      9
+     ],
+     "level": "fair",
+     "text": "Highs drop back to the low 60s, and the shores are mostly cool and breezy."
+    },
+    {
+     "months": [
+      10,
+      11
+     ],
+     "level": "poor",
+     "text": "Highs fall through the 50s, and the beaches are too chilly to lie out."
+    }
+   ],
+   "best": [
+    7,
+    8
+   ]
+  }
+ },
+ {
+  "name": "Kruger & Sabi Sands",
+  "before": {
+   "scores": [
+    2.3,
+    2.3,
+    2.4,
+    2.5,
+    2.6,
+    2.3,
+    2.3,
+    2.7,
+    2.8,
+    2.6,
+    2.4,
+    2.3
+   ],
+   "overview": "Kruger and Sabi Sands have sunny days by the pool between safari drives. Many lodges feature private plunge pools or main swimming pools with views of the bush. The dry months from May to October provide the most reliable sunshine for lounging outdoors.",
+   "blurbs": [
+    {
+     "months": [
+      1,
+      2
+     ],
+     "level": "good",
+     "text": "Frequent rains interrupt the heat, but sunny breaks still allow for time by the lodge pools."
+    },
+    {
+     "months": [
+      3,
+      4,
+      5
+     ],
+     "level": "peak",
+     "text": "Rains taper off and afternoon highs sit comfortably in the upper 70s to low 80s, creating excellent conditions for relaxing on a sun lounger."
+    },
+    {
+     "months": [
+      6,
+      7
+     ],
+     "level": "good",
+     "text": "Dry, clear days bring afternoon highs in the low 70s, making the air slightly cooler by the pool."
+    },
+    {
+     "months": [
+      8,
+      9
+     ],
+     "level": "peak",
+     "text": "Warming temperatures in the upper 70s and low 80s and almost no rain are ideal for lounging outdoors."
+    },
+    {
+     "months": [
+      10,
+      11,
+      12
+     ],
+     "level": "good",
+     "text": "Increasing heat in the 80s comes with more frequent afternoon showers that can cut pool time short."
+    }
+   ],
+   "best": [
+    8,
+    9
+   ]
+  },
+  "note": "peak 2.8 -> 3.9",
+  "splits": [],
+  "after": {
+   "scores": [
+    3.2,
+    3.2,
+    3.3,
+    3.5,
+    3.6,
+    3.2,
+    3.2,
+    3.8,
+    3.9,
+    3.6,
+    3.3,
+    3.2
+   ],
+   "overview": "Kruger and Sabi Sands have sunny days by the pool between safari drives. Many lodges have private plunge pools, and most of Kruger's rest camps have pools too. The dry months from May to October provide the most reliable sunshine for lounging outdoors.",
+   "blurbs": [
+    {
+     "months": [
+      1,
+      2
+     ],
+     "level": "good",
+     "text": "Frequent rains interrupt the heat, but sunny breaks still allow for time by the lodge pools."
+    },
+    {
+     "months": [
+      3,
+      4,
+      5
+     ],
+     "level": "good",
+     "text": "Rains taper off and afternoon highs sit comfortably in the upper 70s to low 80s, creating excellent conditions for relaxing on a sun lounger."
+    },
+    {
+     "months": [
+      6,
+      7
+     ],
+     "level": "good",
+     "text": "Dry, clear days bring afternoon highs in the low 70s, making the air slightly cooler by the pool."
+    },
+    {
+     "months": [
+      8,
+      9
+     ],
+     "level": "peak",
+     "text": "Warming temperatures in the upper 70s and low 80s and almost no rain are ideal for lounging outdoors."
+    },
+    {
+     "months": [
+      10,
+      11,
+      12
+     ],
+     "level": "good",
+     "text": "Increasing heat in the 80s comes with more frequent afternoon showers that can cut pool time short."
+    }
+   ],
+   "best": [
+    8,
+    9
+   ]
+  }
+ },
+ {
+  "name": "Kyrgyzstan",
+  "before": {
+   "scores": [
+    0,
+    0,
+    0.3,
+    0.8,
+    1.2,
+    1.4,
+    1.7,
+    1.7,
+    1.3,
+    0.7,
+    0.3,
+    0
+   ],
+   "overview": "Lake Issyk-Kul has a brief window for lying out on its sandy and pebbly shores during the warm summer months. The northern shore of the lake has a few spots to enjoy the sun. The warmest and sunniest weather arrives between June and August.",
+   "blurbs": [
+    {
+     "months": [
+      12,
+      1,
+      2
+     ],
+     "level": "closed",
+     "text": "Cold; highs stay in the 30s and 40s."
+    },
+    {
+     "months": [
+      3,
+      4
+     ],
+     "level": "poor",
+     "text": "Highs only reach the 50s and 60s, though the days are lengthening and sunshine increases."
+    },
+    {
+     "months": [
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "level": "peak",
+     "text": "Highs reach the 70s and 80s, with the warmest, sunniest days at midsummer for relaxing by Lake Issyk-Kul."
+    },
+    {
+     "months": [
+      10,
+      11
+     ],
+     "level": "poor",
+     "text": "Temperatures drop rapidly into the 60s and 50s, making it too chilly to lie out on the lake shores."
+    }
+   ],
+   "best": [
+    6,
+    7,
+    8
+   ]
+  },
+  "note": "rescored on the Glacier temperature curve; peak 1.7 to 6.2",
+  "after": {
+   "scores": [
+    0,
+    0,
+    0.4,
+    1.6,
+    4.4,
+    5.9,
+    6.2,
+    6.1,
+    5.2,
+    1.3,
+    0.1,
+    0
+   ],
+   "overview": "Lake Issyk-Kul's north shore has beach resort towns, Cholpon-Ata and Bosteri, with sandy beaches that fill in midsummer. The warmest, sunniest weather arrives between June and August, though nights stay cool.",
+   "blurbs": [
+    {
+     "months": [
+      12,
+      1,
+      2
+     ],
+     "level": "closed",
+     "text": "Cold; highs stay in the 30s and 40s."
+    },
+    {
+     "months": [
+      3
+     ],
+     "level": "poor",
+     "text": "Highs reach the mid-50s, though the days are lengthening and sunshine increases."
+    },
+    {
+     "months": [
+      4
+     ],
+     "level": "poor",
+     "text": "Highs reach the mid-60s, still too cool for long hours on the sand."
+    },
+    {
+     "months": [
+      5
+     ],
+     "level": "fair",
+     "text": "Highs reach the mid-70s with plenty of sunshine, bringing the first warm days to the north shore beaches."
+    },
+    {
+     "months": [
+      6
+     ],
+     "level": "peak",
+     "text": "Highs reach the mid-80s under long, sunny days, and the resort beaches at Cholpon-Ata begin to fill."
+    },
+    {
+     "months": [
+      7,
+      8
+     ],
+     "level": "peak",
+     "text": "The warmest, sunniest weather of the year brings highs near 90 degrees, and the sandy beaches along the north shore are at their busiest."
+    },
+    {
+     "months": [
+      9
+     ],
+     "level": "good",
+     "text": "Highs drop to the upper 70s, and the sun still warms the shore on clear afternoons."
+    },
+    {
+     "months": [
+      10
+     ],
+     "level": "poor",
+     "text": "Highs fall to the mid-60s, making it too cool for most to lie out on the shore."
+    },
+    {
+     "months": [
+      11
+     ],
+     "level": "poor",
+     "text": "Highs only reach the low 50s, and the lakeshore is cold."
+    }
+   ],
+   "best": [
+    6,
+    7,
+    8
+   ]
+  }
+ }
+]
