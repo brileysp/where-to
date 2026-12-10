@@ -11,7 +11,7 @@ DECS.forEach(d=>{
     b.addEventListener("click",()=>write(d.id,{status:(state[d.id]&&state[d.id].status)===s?"":s}));
     bs[s]=b;btns.append(b);
   });
-  const ta=el("textarea",{placeholder:"Note (optional)",rows:"1"});
+  const ta=el("textarea",{placeholder:"Note (optional)",rows:"6"});
   ta.addEventListener("focus",()=>{editing=d.id});
   ta.addEventListener("blur",()=>{editing=null;const cur=(state[d.id]&&state[d.id].note)||"";if(ta.value!==cur)write(d.id,{note:ta.value});});
   const sv=el("div",{class:"saved"});
