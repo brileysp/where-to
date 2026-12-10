@@ -19,7 +19,7 @@ PARK = json.load(open(os.path.join(ROOT, 'scripts/data/park-outlines.json')))
 SPEC = json.load(open(os.path.join(ROOT, 'scripts/data/region-outlines-spec.json')))
 WHOLE = json.load(open(os.environ['WHOLE_OUTLINES'])) if os.environ.get('WHOLE_OUTLINES') else {}
 CITY_KM = 35
-# Places that keep circles, by slug, with the reason (two-city places get a circle round each named city).
+# Places that keep circles, by place key, with the reason (two-city places get a circle round each named city). Keyed by key since 10 Dec 2026.
 CIRCLES = SPEC.get('_circles', {})
 TWO_CITY = {'tokyo-and-kyoto': [(35.68, 139.77), (35.01, 135.77)], 'charleston-and-savannah': [(32.78, -79.93), (32.08, -81.09)],
             'douro-valley-and-porto': [(41.15, -7.8), (41.15, -8.61)]}
@@ -41,8 +41,8 @@ def place_area(pid, slug=None):
     if pid in PARK: return W.loads(PARK[pid]['wkt']), 'park outline'
     if pid in WHOLE: return W.loads(WHOLE[pid]), 'whole outline'
     if slug in TWO_CITY: return unary_union([circle(la, lo, CITY_KM) for la, lo in TWO_CITY[slug]]), 'circle round each city'
-    if P[pid]['pt'] == 'city' or slug in CIRCLES:
-        return circle(PL[pid]['lat'], PL[pid]['lon'], CITY_KM), 'circle (' + (CIRCLES.get(slug) or 'city') + ')'
+    if P[pid]['pt'] == 'city' or pid in CIRCLES:
+        return circle(PL[pid]['lat'], PL[pid]['lon'], CITY_KM), 'circle (' + (CIRCLES.get(pid) or 'city') + ')'
     raise ValueError(f"{P[pid]['name']}: no outline. Draw one (region-outlines-spec.json) or list it under _circles with the owner's reason; never fall back to a circle.")
 
 
