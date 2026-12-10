@@ -1,0 +1,568 @@
+{
+  "reason": "Owner 30 Nov 2026: fluff - flowery filler that says nothing (her 4 edits Acadia-Amsterdam)",
+  "changes": [
+    {
+      "id": "p0001",
+      "place": "Acadia National Park",
+      "where": "overview",
+      "before": "Acadia National Park and the surrounding Mount Desert Island offer a modest selection of spa and wellness options. Visitors can find day spas and massage studios in Bar Harbor, providing relaxation after hiking or exploring the coast. A few local hotels also feature small spa facilities with standard treatments.",
+      "after": "Acadia National Park and the surrounding Mount Desert Island offer a modest selection of spa and wellness options. Visitors can find day spas and massage studios in Bar Harbor, and a few local hotels also feature small spa facilities with standard treatments."
+    },
+    {
+      "id": "p0002",
+      "place": "Algarve",
+      "where": "overview",
+      "before": "The Algarve is known for its coastal wellness resorts and luxury spa hotels. Visitors can book thalassotherapy treatments, massages, and day spa packages at properties along the coast. While traditional thermal bathing culture is limited, the region excels in multi-day wellness retreats focused on fitness, detox, and relaxation by the ocean.",
+      "after": "The Algarve is known for its coastal wellness resorts and luxury spa hotels. Visitors can book thalassotherapy treatments, massages, and day spa packages at properties along the coast. The region excels in multi-day wellness retreats focused on fitness, detox, and relaxation by the ocean."
+    },
+    {
+      "id": "p0003",
+      "place": "Amalfi Coast",
+      "where": "overview",
+      "before": "The Amalfi Coast offers a modest but refined spa scene, centered mostly on the wellness facilities of its luxury resort hotels. Visitors can book day spa treatments, massages, and wellness stays that often feature Mediterranean-inspired therapies. The coastal setting provides a relaxing backdrop for treatments.",
+      "after": "The Amalfi Coast offers a modest but refined spa scene, centered mostly on the wellness facilities of its luxury resort hotels. Visitors can book day spa treatments, massages, and wellness stays that often feature Mediterranean-inspired therapies."
+    },
+    {
+      "id": "p0004",
+      "place": "Amsterdam",
+      "where": "overview",
+      "before": "Amsterdam's wellness scene centers on day spas and massage studios scattered across the city. Visitors book treatments ranging from traditional massages to modern therapies in urban settings. A few modest wellness hotels and small-scale bathhouses provide indoor relaxation spaces.",
+      "after": "Amsterdam's wellness scene centers on day spas and massage studios scattered across the city. Visitors book treatments ranging from traditional massages to modern therapies. A few modest wellness hotels and small-scale bathhouses provide indoor relaxation spaces."
+    },
+    {
+      "id": "p0008",
+      "place": "Argentine Lake District",
+      "where": "overview",
+      "before": "The Argentine Lake District offers a modest selection of spa and wellness options, primarily centered around day spas and massage services in the main towns. Visitors can also find a few wellness resorts that provide relaxation after outdoor activities. While not a major destination for thermal baths or clinical wellness, the region's spas offer a comfortable retreat.",
+      "after": "The Argentine Lake District offers a modest selection of spa and wellness options, primarily centered around day spas and massage services in the main towns. Visitors can also find a few wellness resorts that provide relaxation after outdoor activities."
+    },
+    {
+      "id": "p0008",
+      "place": "Argentine Lake District",
+      "where": "[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]",
+      "before": "Day spas and massage services are available in the main towns, providing a relaxing option after exploring the region. A few wellness resorts offer spa treatments and relaxation areas.",
+      "after": "Day spas and massage services are available in the main towns. A few wellness resorts offer spa treatments and relaxation areas."
+    },
+    {
+      "id": "p0012",
+      "place": "Atacama Desert",
+      "where": "overview",
+      "before": "The Atacama Desert features high-end wellness resorts that blend into the arid landscape, providing a base for relaxation after desert excursions. Visitors can soak in the Puritama Hot Springs, a series of geothermal pools tucked into a canyon, which form the core of the local bathing culture. Day spas in San Pedro de Atacama offer massages and treatments using local ingredients like altiplanic herbs and volcanic mud.",
+      "after": "The Atacama Desert features high-end wellness resorts that blend into the arid landscape. Visitors can soak in the Puritama Hot Springs, a series of geothermal pools tucked into a canyon, which form the core of the local bathing culture. Day spas in San Pedro de Atacama offer massages and treatments using local ingredients like altiplanic herbs and volcanic mud."
+    },
+    {
+      "id": "p0014",
+      "place": "Azores",
+      "where": "[11, 12, 1, 2, 3, 4]",
+      "before": "Cooler air temperatures in the 60s make soaking in the outdoor thermal pools of Furnas especially comforting. The frequent rain adds a moody atmosphere to the steaming volcanic baths.",
+      "after": "Cooler air temperatures in the 60s make soaking in the outdoor thermal pools of Furnas especially comforting."
+    },
+    {
+      "id": "p0015",
+      "place": "Badlands & Black Hills",
+      "where": "[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]",
+      "before": "Day spas and massage studios in towns like Rapid City and Deadwood maintain regular schedules, providing a quiet place to recover after hiking or sightseeing.",
+      "after": "Day spas and massage studios in towns like Rapid City and Deadwood maintain regular schedules."
+    },
+    {
+      "id": "p0018",
+      "place": "Banff & Jasper National Parks",
+      "where": "overview",
+      "before": "The Canadian Rockies combine alpine wellness resorts, day spas, and historic thermal bathing. Outdoor hot pools in Banff and Jasper give soaking in mineral-rich water against a mountain backdrop. Resort spas in the towns of Banff, Lake Louise, and Jasper feature massage therapies, saunas, and relaxation lounges.",
+      "after": "The Canadian Rockies combine alpine wellness resorts, day spas, and historic thermal bathing. Outdoor hot pools in Banff and Jasper give soaking in mineral-rich water. Resort spas in the towns of Banff, Lake Louise, and Jasper feature massage therapies, saunas, and relaxation lounges."
+    },
+    {
+      "id": "p0019",
+      "place": "Bangkok",
+      "where": "[11, 12, 1, 2, 3, 4]",
+      "before": "Dry weather makes it ideal for open-air pavilions and garden treatment rooms, allowing visitors to fully enjoy traditional Thai massage in outdoor settings.",
+      "after": "Dry weather makes it ideal for open-air pavilions and garden treatment rooms."
+    },
+    {
+      "id": "p0020",
+      "place": "Barbados",
+      "where": "overview",
+      "before": "Barbados offers a solid selection of day spas and wellness resorts, often set against the backdrop of the Caribbean Sea. Visitors can book massages in open-air pavilions, garden treatment rooms, or beachfront cabanas. The island's spa scene focuses on relaxation and rejuvenation, utilizing local ingredients like sugar cane and coconut in body scrubs and wraps.",
+      "after": "Barbados offers a solid selection of day spas and wellness resorts. Visitors can book massages in open-air pavilions, garden treatment rooms, or beachfront cabanas. The island's spa scene focuses on relaxation and rejuvenation, utilizing local ingredients like sugar cane and coconut in body scrubs and wraps."
+    },
+    {
+      "id": "p0020",
+      "place": "Barbados",
+      "where": "[6, 7, 8, 9, 10, 11]",
+      "before": "Frequent rain during the wet season means more time spent in indoor treatment rooms, though the sound of tropical showers can add to the relaxing atmosphere.",
+      "after": "Frequent rain during the wet season means more time spent in indoor treatment rooms."
+    },
+    {
+      "id": "p0021",
+      "place": "Barcelona",
+      "where": "[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]",
+      "before": "Indoor day spas and subterranean hammams provide a quiet escape from the busy streets.",
+      "after": "Indoor day spas and subterranean hammams are the core of the city's wellness scene."
+    },
+    {
+      "id": "p0024",
+      "place": "Beijing & Great Wall",
+      "where": "[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]",
+      "before": "Indoor day spas and clinical wellness centers provide a quiet retreat from the busy streets. Treatments focus heavily on therapeutic massage and traditional practices, offering a reliable way to unwind after a day of exploring.",
+      "after": "Treatments at indoor day spas and clinical wellness centers focus heavily on therapeutic massage and traditional practices."
+    },
+    {
+      "id": "p0025",
+      "place": "Belize",
+      "where": "[1, 2, 3, 4, 5]",
+      "before": "The dry season provides ideal conditions for open-air massages and beachfront spa treatments. Jungle eco-resorts operate at full capacity, offering outdoor relaxation without the interruption of heavy rain.",
+      "after": "The dry season provides ideal conditions for open-air massages and beachfront spa treatments. Jungle eco-resorts operate at full capacity."
+    },
+    {
+      "id": "p0033",
+      "place": "Buenos Aires",
+      "where": "[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]",
+      "before": "Indoor day spas and massage studios operate on regular schedules, providing a reliable way to unwind after exploring the city.",
+      "after": "Indoor day spas and massage studios operate on regular schedules."
+    },
+    {
+      "id": "p0039",
+      "place": "Champagne",
+      "where": "overview",
+      "before": "Champagne features a modest selection of wellness retreats and spa hotels set among the vineyards, providing a quiet escape after wine tasting. Visitors can book day spas and massage treatments in cities like Reims and Épernay. A few facilities include modern hammams and indoor pools for casual bathing.",
+      "after": "Champagne features a modest selection of wellness retreats and spa hotels set among the vineyards. Visitors can book day spas and massage treatments in cities like Reims and Épernay. A few facilities include modern hammams and indoor pools for casual bathing."
+    },
+    {
+      "id": "p0041",
+      "place": "Chiang Mai & Northern Thailand",
+      "where": "overview",
+      "before": "Chiang Mai is a major hub for traditional Thai massage and day spas, with a strong culture of wellness retreats set in the surrounding jungle and mountains. The region specializes in open-air garden pavilions for treatments, alongside multi-day wellness resorts focusing on holistic health. While built bathing traditions are less prominent, some local hot springs are incorporated into spa experiences.",
+      "after": "Chiang Mai is a major hub for traditional Thai massage and day spas, with a strong culture of wellness retreats set in the surrounding jungle and mountains. The region specializes in open-air garden pavilions for treatments, alongside multi-day wellness resorts focusing on holistic health. Some local hot springs are incorporated into spa experiences."
+    },
+    {
+      "id": "p0041",
+      "place": "Chiang Mai & Northern Thailand",
+      "where": "[5, 6, 7, 8, 9, 10]",
+      "before": "Frequent rain during the wet season limits open-air treatments, but the lush jungle setting enhances the atmosphere at indoor wellness retreats.",
+      "after": "Frequent rain during the wet season limits open-air treatments, so treatments move indoors at wellness retreats."
+    },
+    {
+      "id": "p0053",
+      "place": "Cusco & Sacred Valley",
+      "where": "overview",
+      "before": "Cusco and the Sacred Valley offer a modest but reliable spa and wellness scene, primarily focused on day spas and massage. Visitors can find treatments that incorporate Andean traditions and local ingredients like coca leaves and Maras salt. While not a major destination for thermal baths or clinical wellness, the region provides relaxing options for those looking to unwind after trekking or exploring the ruins.",
+      "after": "Cusco and the Sacred Valley offer a modest but reliable spa and wellness scene, primarily focused on day spas and massage. Visitors can find treatments that incorporate Andean traditions and local ingredients like coca leaves and Maras salt."
+    },
+    {
+      "id": "p0061",
+      "place": "Ecuadorian Andes",
+      "where": "[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]",
+      "before": "Outdoor soaking in the heated volcanic pools remains comfortable in the mild mountain air. Frequent rain showers in the wet season add a moody atmosphere to the thermal baths.",
+      "after": "Outdoor soaking in the heated volcanic pools remains comfortable in the mild mountain air."
+    },
+    {
+      "id": "p0063",
+      "place": "El Chaltén & El Calafate",
+      "where": "[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]",
+      "before": "Massage and basic spa services are available in the main towns, providing a way to unwind after long days of trekking in the Patagonian wind.",
+      "after": "Massage and basic spa services are available in the main towns."
+    },
+    {
+      "id": "p0073",
+      "place": "Glacier & Waterton Lakes",
+      "where": "overview",
+      "before": "The gateway towns around Glacier and Waterton Lakes offer a modest selection of day spas and massage services. A few lodges and resorts provide basic wellness treatments for visitors looking to unwind after hiking.",
+      "after": "The gateway towns around Glacier and Waterton Lakes offer a modest selection of day spas and massage services. A few lodges and resorts provide basic wellness treatments."
+    },
+    {
+      "id": "p0073",
+      "place": "Glacier & Waterton Lakes",
+      "where": "[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]",
+      "before": "Standard massages and simple day spa treatments are available in the surrounding communities, providing a quiet way to relax after exploring the parks.",
+      "after": "Standard massages and simple day spa treatments are available in the surrounding communities."
+    },
+    {
+      "id": "p0074",
+      "place": "Grand Canyon",
+      "where": "overview",
+      "before": "Basic massage services in the nearby town of Tusayan provide simple relief for hikers visiting the Grand Canyon. A few local lodges feature modest day spa treatments aimed at soothing sore muscles. Visitors looking for extensive wellness resorts or thermal baths will need to travel further into Arizona.",
+      "after": "Basic massage services in the nearby town of Tusayan provide simple relief for hikers visiting the Grand Canyon. A few local lodges feature modest day spa treatments. Visitors looking for extensive wellness resorts or thermal baths will need to travel further into Arizona."
+    },
+    {
+      "id": "p0074",
+      "place": "Grand Canyon",
+      "where": "[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]",
+      "before": "Basic massage services in Tusayan and at select park lodges focus on simple relief for sore muscles after a long hike. Visitors can book modest day spa treatments to unwind after exploring the canyon rim.",
+      "after": "Basic massage services in Tusayan and at select park lodges focus on simple relief for sore muscles after a long hike. Visitors can book modest day spa treatments."
+    },
+    {
+      "id": "p0081",
+      "place": "Hong Kong",
+      "where": "overview",
+      "before": "Hong Kong is a premier destination for luxury day spas and traditional reflexology. Visitors can experience high-end treatments in skyscrapers overlooking the harbor, alongside neighborhood foot massage parlors. While wellness resorts and thermal baths are less prominent, the urban spa culture features a strong mix of modern therapies and traditional Chinese medicine practices.",
+      "after": "Hong Kong is a premier destination for luxury day spas and traditional reflexology. Visitors can experience high-end treatments in skyscrapers overlooking the harbor, alongside neighborhood foot massage parlors. The urban spa culture features a strong mix of modern therapies and traditional Chinese medicine practices."
+    },
+    {
+      "id": "p0081",
+      "place": "Hong Kong",
+      "where": "[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]",
+      "before": "High-end hotel spas provide extensive treatment menus and skyline views, while local shops specialize in traditional acupressure and foot massages. Visitors can easily book a session to unwind after navigating the busy urban streets.",
+      "after": "High-end hotel spas provide extensive treatment menus and skyline views, while local shops specialize in traditional acupressure and foot massages."
+    },
+    {
+      "id": "p0082",
+      "place": "Hudson Valley",
+      "where": "overview",
+      "before": "The Hudson Valley is a regional destination for wellness retreats and day spas set among forests and historic estates. Visitors can book massages and holistic treatments at country house hotels and dedicated wellness resorts. While traditional thermal baths are rare, many properties feature indoor pools and modern sauna facilities.",
+      "after": "The Hudson Valley is a regional destination for wellness retreats and day spas set among forests and historic estates. Visitors can book massages and holistic treatments at country house hotels and dedicated wellness resorts. Many properties feature indoor pools and modern sauna facilities."
+    },
+    {
+      "id": "p0087",
+      "place": "Kerala",
+      "where": "overview",
+      "before": "Kerala is a premier global destination for Ayurveda, drawing visitors for intensive clinical wellness and rejuvenation retreats. The state specializes in multi-day cure-style programs and resort stays, alongside widespread day spas offering traditional oil massages. While thermal bathing culture is minimal, the focus remains firmly on holistic healing and natural therapies.",
+      "after": "Kerala is a premier global destination for Ayurveda, drawing visitors for intensive clinical wellness and rejuvenation retreats. The state specializes in multi-day cure-style programs and resort stays, alongside widespread day spas offering traditional oil massages. The focus remains firmly on holistic healing and natural therapies."
+    },
+    {
+      "id": "p0089",
+      "place": "Kruger & Sabi Sands",
+      "where": "[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]",
+      "before": "Lodge spas offer massages and body treatments designed to unwind after early morning safaris. Many treatments incorporate local botanical ingredients and take place in tranquil settings with views of the surrounding wilderness.",
+      "after": "Lodge spas offer massages and body treatments between game drives. Many treatments incorporate local botanical ingredients and take place with views of the surrounding wilderness."
+    },
+    {
+      "id": "p0090",
+      "place": "Kyrgyzstan",
+      "where": "[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]",
+      "before": "City banyas and hotel spas provide a reliable place to warm up or unwind. Sanatoriums around Lake Issyk-Kul offer health treatments and basic relaxation facilities.",
+      "after": "City banyas and hotel spas are a reliable place to warm up. Sanatoriums around Lake Issyk-Kul offer health treatments and basic relaxation facilities."
+    },
+    {
+      "id": "p0092",
+      "place": "Lake District",
+      "where": "overview",
+      "before": "The Lake District provides a modest selection of spa experiences, primarily found within country house hotels and dedicated wellness resorts. Visitors can book day spa packages, massages, and holistic treatments, often with views of the fells and lakes. The region's tranquil setting makes it a popular spot for a relaxing retreat.",
+      "after": "The Lake District provides a modest selection of spa experiences, primarily found within country house hotels and dedicated wellness resorts. Visitors can book day spa packages, massages, and holistic treatments, often with views of the fells and lakes."
+    },
+    {
+      "id": "p0092",
+      "place": "Lake District",
+      "where": "[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]",
+      "before": "Country house hotels and wellness resorts provide indoor pools, saunas, and treatment rooms. Day spas offer massages and facials, providing a quiet escape after time spent outdoors.",
+      "after": "Country house hotels and wellness resorts provide indoor pools, saunas, and treatment rooms. Day spas offer massages and facials."
+    },
+    {
+      "id": "p0093",
+      "place": "Laos",
+      "where": "overview",
+      "before": "Laos is known for its affordable day spas and traditional Lao massage, which uses firm pressure and stretching without oil. The country's bathing culture centers on traditional herbal saunas, where steam is infused with lemongrass, galangal, and eucalyptus in simple wooden structures. A modest selection of wellness retreats and spa hotels operates in Luang Prabang and Vientiane, offering multi-day relaxation in tropical garden settings.",
+      "after": "Laos is known for its affordable day spas and traditional Lao massage, which uses firm pressure and stretching without oil. The country's bathing culture centers on traditional herbal saunas, where steam is infused with lemongrass, galangal, and eucalyptus in simple wooden structures. A modest selection of wellness retreats and spa hotels operates in Luang Prabang and Vientiane."
+    },
+    {
+      "id": "p0093",
+      "place": "Laos",
+      "where": "[6, 7, 8, 9, 10]",
+      "before": "Frequent rain during the wet season limits open-air and garden treatments at wellness resorts. Indoor day spas and traditional herbal saunas remain a reliable way to unwind.",
+      "after": "Frequent rain during the wet season limits open-air and garden treatments at wellness resorts. Indoor day spas and traditional herbal saunas carry on indoors."
+    },
+    {
+      "id": "p0094",
+      "place": "Lisbon",
+      "where": "[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]",
+      "before": "Day spas and massage centers provide a relaxing break from navigating the city's steep hills. Many high-end hotels offer comprehensive wellness menus, including facials and body treatments.",
+      "after": "Day spas and massage centers are spread across the city, and many high-end hotels offer comprehensive wellness menus, including facials and body treatments."
+    },
+    {
+      "id": "p0096",
+      "place": "London",
+      "where": "overview",
+      "before": "London's wellness scene is anchored by its extensive network of high-end day spas and massage clinics. The city also features a modest selection of wellness-focused hotels and a few independent hammams for traditional bathing. Most facilities are located indoors, providing quiet relaxation spaces away from the busy streets.",
+      "after": "London's wellness scene is anchored by its extensive network of high-end day spas and massage clinics. The city also features a modest selection of wellness-focused hotels and a few independent hammams for traditional bathing."
+    },
+    {
+      "id": "p0097",
+      "place": "Los Cabos",
+      "where": "overview",
+      "before": "Los Cabos is a major destination for luxury wellness resorts and high-end day spas. The region specializes in treatments that incorporate local desert botanicals and marine ingredients, often delivered in open-air pavilions or beachfront cabanas. While traditional thermal baths are absent, the extensive resort spa culture provides ample opportunities for massage and relaxation.",
+      "after": "Los Cabos is a major destination for luxury wellness resorts and high-end day spas. The region specializes in treatments that incorporate local desert botanicals and marine ingredients, often delivered in open-air pavilions or beachfront cabanas. The extensive resort spa culture provides ample opportunities for massage and relaxation."
+    },
+    {
+      "id": "p0104",
+      "place": "Marlborough & Abel Tasman",
+      "where": "[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]",
+      "before": "Day spas in towns like Nelson and Blenheim provide standard massage and beauty treatments. A handful of boutique lodges near the Abel Tasman coast and in the Marlborough Sounds offer spa services for guests, providing a quiet place to unwind.",
+      "after": "Day spas in towns like Nelson and Blenheim provide standard massage and beauty treatments. A handful of boutique lodges near the Abel Tasman coast and in the Marlborough Sounds offer spa services for guests."
+    },
+    {
+      "id": "p0109",
+      "place": "Mexico City",
+      "where": "overview",
+      "before": "Mexico City's wellness scene centers on its high-end day spas and massage studios tucked into upscale neighborhoods like Polanco and Roma. Visitors can also find traditional Mexican temazcal sweat lodge ceremonies on the city's outskirts. While dedicated wellness resorts are rare within the urban core, several boutique properties offer comprehensive relaxation treatments.",
+      "after": "Mexico City's wellness scene centers on its high-end day spas and massage studios tucked into upscale neighborhoods like Polanco and Roma. Visitors can also find traditional Mexican temazcal sweat lodge ceremonies on the city's outskirts. Several boutique properties offer comprehensive relaxation treatments."
+    },
+    {
+      "id": "p0110",
+      "place": "Milford Sound & Fiordland",
+      "where": "overview",
+      "before": "Fiordland is a rugged wilderness where visitors can still find ways to unwind. A handful of lodges and hotels in the area provide basic massage and day spa treatments.",
+      "after": "A handful of lodges and hotels in the area provide basic massage and day spa treatments."
+    },
+    {
+      "id": "p0111",
+      "place": "Mongolia",
+      "where": "[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]",
+      "before": "Ulaanbaatar's day spas provide a warm retreat from the elements, while countryside ger camps with built soaking tubs offer a chance to unwind after long days of travel across the steppe.",
+      "after": "Ulaanbaatar's day spas provide a warm retreat from the elements, while countryside ger camps with built soaking tubs offer a hot soak after long days of travel across the steppe."
+    },
+    {
+      "id": "p0117",
+      "place": "New Orleans",
+      "where": "overview",
+      "before": "Day spas and massage studios provide the main wellness options in New Orleans, catering to visitors looking to unwind between city excursions. A few upscale hotels in the Central Business District and French Quarter feature standard spa amenities like facials and relaxation lounges.",
+      "after": "Day spas and massage studios provide the main wellness options in New Orleans. A few upscale hotels in the Central Business District and French Quarter feature standard spa amenities like facials and relaxation lounges."
+    },
+    {
+      "id": "p0117",
+      "place": "New Orleans",
+      "where": "[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]",
+      "before": "Indoor day spas and hotel massage rooms provide a quiet break from the busy streets. Treatments occasionally incorporate regional ingredients like citrus or coffee, and standard relaxation lounges are available in the larger downtown hotels.",
+      "after": "Treatments at indoor day spas and hotel massage rooms occasionally incorporate regional ingredients like citrus or coffee, and the larger downtown hotels have relaxation lounges."
+    },
+    {
+      "id": "p0123",
+      "place": "Northern Ireland",
+      "where": "overview",
+      "before": "Northern Ireland offers a modest selection of spa and wellness options, primarily focused on day spas and country house wellness retreats. Visitors can find relaxing massage treatments and indoor pool facilities in the region's rural estates and city centers. The available spa hotels provide a comfortable escape.",
+      "after": "Northern Ireland offers a modest selection of spa and wellness options, primarily focused on day spas and country house wellness retreats. Visitors can find relaxing massage treatments and indoor pool facilities in the region's rural estates and city centers."
+    },
+    {
+      "id": "p0129",
+      "place": "Okinawa",
+      "where": "overview",
+      "before": "Okinawa offers a tropical take on Japanese wellness, focusing on resort spas and day treatments. Wellness resorts along the coast incorporate local ingredients like sea salt and hibiscus into their therapies. While thermal baths are less prominent here, visitors can still find facilities offering ocean-view relaxation and massage.",
+      "after": "Okinawa offers a tropical take on Japanese wellness, focusing on resort spas and day treatments. Wellness resorts along the coast incorporate local ingredients like sea salt and hibiscus into their therapies. Visitors can find facilities offering ocean-view relaxation and massage."
+    },
+    {
+      "id": "p0132",
+      "place": "Palau",
+      "where": "overview",
+      "before": "Palau offers a modest selection of spa services aimed at divers and resort guests looking to unwind. Visitors can book basic day spa massages and body treatments in Koror, often featuring local coconut oil. A few resort hotels provide dedicated treatment rooms or open-air pavilions.",
+      "after": "Palau offers a modest selection of spa services aimed at divers and resort guests. Visitors can book basic day spa massages and body treatments in Koror, often featuring local coconut oil. A few resort hotels provide dedicated treatment rooms or open-air pavilions."
+    },
+    {
+      "id": "p0133",
+      "place": "Palawan",
+      "where": "overview",
+      "before": "Palawan offers a modest but relaxing spa scene centered on day spas and wellness resorts. Visitors can book traditional Philippine Hilot massages, often performed in open-air pavilions or beachfront treatment rooms. While clinical wellness and thermal baths are absent, the island's resort spas provide a tranquil setting for relaxation.",
+      "after": "Palawan offers a modest spa scene centered on day spas and wellness resorts. Visitors can book traditional Philippine Hilot massages, often performed in open-air pavilions or beachfront treatment rooms."
+    },
+    {
+      "id": "p0133",
+      "place": "Palawan",
+      "where": "[5, 6, 7, 8, 9, 10, 11, 12]",
+      "before": "Frequent rain during the wet season often moves spa treatments indoors, though resort spas remain a popular way to unwind.",
+      "after": "Frequent rain during the wet season often moves spa treatments indoors."
+    },
+    {
+      "id": "p0136",
+      "place": "Pantanal",
+      "where": "overview",
+      "before": "The Pantanal is a vast wilderness where wellness is limited to modest amenities at a few remote eco-lodges. Visitors can occasionally book basic massages to unwind after long days of wildlife viewing. There are no dedicated wellness resorts, thermal baths, or day spas in this wetland region.",
+      "after": "The Pantanal is a vast wilderness where wellness is limited to modest amenities at a few remote eco-lodges. Visitors can occasionally book basic massages. There are no dedicated wellness resorts, thermal baths, or day spas in this wetland region."
+    },
+    {
+      "id": "p0136",
+      "place": "Pantanal",
+      "where": "[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]",
+      "before": "Basic massage services are sometimes available at select wildlife lodges, offering a simple way to relax after a day of safaris.",
+      "after": "Basic massage services are sometimes available at select wildlife lodges."
+    },
+    {
+      "id": "p0138",
+      "place": "Paris",
+      "where": "[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]",
+      "before": "Indoor day spas and traditional hammams provide a quiet escape from the busy streets. The city's wellness offerings focus on beauty treatments, massages, and steam baths, making it easy to find a relaxing afternoon retreat.",
+      "after": "Indoor day spas and traditional hammams focus on beauty treatments, massages, and steam baths."
+    },
+    {
+      "id": "p0139",
+      "place": "Peruvian Amazon",
+      "where": "overview",
+      "before": "The Peruvian Amazon offers a modest spa scene focused on basic day spas in gateway towns and simple massage services at jungle lodges. Wellness retreats are rare, and there is no built bathing culture or clinical wellness presence. Treatments often incorporate local botanicals, providing a simple way to unwind after rainforest excursions.",
+      "after": "The Peruvian Amazon offers a modest spa scene focused on basic day spas in gateway towns and simple massage services at jungle lodges. Treatments often incorporate local botanicals."
+    },
+    {
+      "id": "p0144",
+      "place": "Provence",
+      "where": "overview",
+      "before": "Provence is known for its day spas and wellness resorts, often set in historic estates or surrounded by vineyards and lavender fields. Visitors can book massages and treatments that incorporate local ingredients like olive oil, honey, and herbs. While not a major destination for thermal baths or clinical wellness, the region has a solid selection of spa hotels and retreats focused on relaxation.",
+      "after": "Provence is known for its day spas and wellness resorts, often set in historic estates or surrounded by vineyards and lavender fields. Visitors can book massages and treatments that incorporate local ingredients like olive oil, honey, and herbs. The region has a solid selection of spa hotels and retreats focused on relaxation."
+    },
+    {
+      "id": "p0152",
+      "place": "Redwood National and State Parks",
+      "where": "[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]",
+      "before": "Options are limited to basic massage services and simple day spas in nearby towns, providing a modest way to unwind after exploring the redwood trails.",
+      "after": "Options are limited to basic massage services and simple day spas in nearby towns."
+    },
+    {
+      "id": "p0154",
+      "place": "Rioja",
+      "where": "overview",
+      "before": "Rioja offers a modest selection of wellness experiences, primarily focused on day spas and wellness hotels that often incorporate the region's wine culture into their treatments. Visitors can find vinotherapy sessions, massages, and indoor relaxation pools at several of the area's upscale vineyard estates and boutique hotels. While not a major thermal bath destination, the region provides comfortable spa amenities for those looking to unwind after wine tasting.",
+      "after": "Rioja offers a modest selection of wellness experiences, primarily focused on day spas and wellness hotels that often incorporate the region's wine culture into their treatments. Visitors can find vinotherapy sessions, massages, and indoor relaxation pools at several of the area's upscale vineyard estates and boutique hotels."
+    },
+    {
+      "id": "p0156",
+      "place": "Rocky Mountain National Park",
+      "where": "[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]",
+      "before": "Gateway communities like Estes Park provide straightforward massage services and day spa treatments. Local lodges feature hot tubs for post-hike soaking, catering to visitors looking to unwind after a long day on the trails.",
+      "after": "Gateway communities like Estes Park provide straightforward massage services and day spa treatments. Local lodges feature hot tubs for post-hike soaking."
+    },
+    {
+      "id": "p0157",
+      "place": "Rome",
+      "where": "overview",
+      "before": "Rome offers a solid mix of day spas, massage therapies, and modern thermal baths inspired by its ancient bathing traditions. Visitors can find high-end wellness centers tucked into historic palazzos and dedicated hammams offering steam and scrub treatments. While not a major destination for immersive wellness resorts, the city provides plenty of urban relaxation options.",
+      "after": "Rome offers a solid mix of day spas, massage therapies, and modern thermal baths inspired by its ancient bathing traditions. Visitors can find high-end wellness centers tucked into historic palazzos and dedicated hammams offering steam and scrub treatments."
+    },
+    {
+      "id": "p0159",
+      "place": "Salar de Uyuni",
+      "where": "[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]",
+      "before": "The region's few salt hotels provide modest massage services to help guests unwind. The nearby natural hot springs offer a traditional, rustic soak, providing a simple way to relax in the remote high-altitude environment.",
+      "after": "The region's few salt hotels provide modest massage services. The nearby natural hot springs offer a traditional, rustic soak."
+    },
+    {
+      "id": "p0171",
+      "place": "South Luangwa",
+      "where": "[10, 11]",
+      "before": "Afternoon highs reach near 100 degrees, making outdoor treatments and un-air-conditioned spa tents less comfortable. Many visitors still book massages to unwind, though the intense heat can be draining.",
+      "after": "Afternoon highs reach near 100 degrees, making outdoor treatments and un-air-conditioned spa tents less comfortable. Lodge massages are still on offer, though the intense heat can be draining."
+    },
+    {
+      "id": "p0172",
+      "place": "Southeast Alaska & the Inside Passage",
+      "where": "[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]",
+      "before": "Day spas in the main port towns offer standard massage therapies and body treatments. A handful of wilderness lodges feature saunas or hot tubs for unwinding after a day of hiking or fishing, though dedicated wellness resorts are rare.",
+      "after": "Day spas in the main port towns offer standard massage therapies and body treatments. A handful of wilderness lodges feature saunas or hot tubs for use after a day of hiking or fishing."
+    },
+    {
+      "id": "p0176",
+      "place": "Sydney",
+      "where": "[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]",
+      "before": "Day spas in the central business district and coastal suburbs provide an escape with massage and facial treatments. Retreats in the nearby Blue Mountains or Hawkesbury region offer longer stays focused on wellness.",
+      "after": "Day spas in the central business district and coastal suburbs offer massage and facial treatments. Retreats in the nearby Blue Mountains or Hawkesbury region offer longer stays focused on wellness."
+    },
+    {
+      "id": "p0186",
+      "place": "Uganda",
+      "where": "[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]",
+      "before": "City massage centers provide standard treatments like deep tissue and Swedish massage. Safari lodge spas offer a quiet place to unwind between game drives.",
+      "after": "City massage centers provide standard treatments like deep tissue and Swedish massage. Safari lodge spas offer treatments between game drives."
+    },
+    {
+      "id": "p0191",
+      "place": "Venice",
+      "where": "overview",
+      "before": "Venice offers a modest selection of day spas and massage therapies tucked into its historic center. Visitors can also find wellness retreats and spa facilities located on the quieter lagoon islands, providing a break from the busy canals.",
+      "after": "Venice offers a modest selection of day spas and massage therapies tucked into its historic center. Visitors can also find wellness retreats and spa facilities located on the quieter lagoon islands."
+    },
+    {
+      "id": "p0193",
+      "place": "Victoria Falls & Hwange",
+      "where": "overview",
+      "before": "Victoria Falls and Hwange offer modest wellness options centered around safari lodges and resort hotels. Visitors can book day spa treatments and massages to unwind after game drives or viewing the falls. While there is no local bathing culture or clinical wellness scene, several high-end lodges feature dedicated treatment rooms and open-air relaxation areas.",
+      "after": "Victoria Falls and Hwange offer modest wellness options centered around safari lodges and resort hotels. Visitors can book day spa treatments and massages. While there is no local bathing culture or clinical wellness scene, several high-end lodges feature dedicated treatment rooms and open-air relaxation areas."
+    },
+    {
+      "id": "p0195",
+      "place": "Vietnam",
+      "where": "overview",
+      "before": "Vietnam is known for its day spas and massage culture, with a strong focus on affordable treatments in the cities and open-air relaxation at beach resorts. Wellness resorts are also common along the coast and in the central highlands. While thermal baths are less prominent, natural hot springs like those in Alba or Binh Chau offer soaking options.",
+      "after": "Vietnam is known for its day spas and massage culture, with a strong focus on affordable treatments in the cities and open-air relaxation at beach resorts. Wellness resorts are also common along the coast and in the central highlands. Natural hot springs near Hue and at Binh Chau offer soaking options."
+    }
+  ],
+  "owner_decisions": [
+    {
+      "id": "p0001",
+      "place": "Acadia National Park",
+      "owner": "Yes, lower Acadia slightly for winter (30 Nov 2026)",
+      "before": {
+        "scores": [
+          2.4,
+          2.4,
+          2.4,
+          2.4,
+          2.4,
+          2.4,
+          2.4,
+          2.4,
+          2.4,
+          2.4,
+          2.4,
+          2.4
+        ],
+        "blurbs": [
+          {
+            "months": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ],
+            "level": "peak",
+            "text": "The area's day spas and hotel treatment rooms provide standard massages and facials."
+          }
+        ]
+      },
+      "after": {
+        "scores": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.4,
+          2.4,
+          2.4,
+          2.4,
+          2.4,
+          2.4,
+          2.0,
+          2.0
+        ],
+        "blurbs": [
+          {
+            "months": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10
+            ],
+            "text": "Day spas and massage studios in Bar Harbor and hotel treatment rooms offer standard massages and facials."
+          },
+          {
+            "months": [
+              11,
+              12,
+              1,
+              2,
+              3,
+              4
+            ],
+            "text": "Some Bar Harbor businesses close for the winter, so there are fewer spa and massage choices on the island."
+          }
+        ]
+      },
+      "sources": [
+        "https://visitmaine.com/articles/bar-harbor-in-the-off-season-and-winter/",
+        "https://www.nps.gov/acad/learn/news/seasonal-closures.htm"
+      ]
+    }
+  ]
+}

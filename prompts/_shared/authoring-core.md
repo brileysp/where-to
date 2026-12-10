@@ -56,3 +56,4 @@ When a month blurb is needed only because a little changes, keep it to one or tw
 - Say nothing about politics, security or environmental crises.
 - US units and spelling only: miles and feet, degrees Fahrenheit, American spelling. Never kilometers, meters, degrees Celsius or British spellings (color, center, neighbor).
 - Never write "for this interest" or "this interest" in the text. Name the thing itself (museums, buildings, restaurants). Say "The best time is...", not "The best time for this interest is...".
+- Drive times: never write "within two hours", "a couple of hours away", "a short drive" or "a few hours' drive". Name the actual spot and its real driving time from a named starting point ("Westhavelland Dark Sky Reserve, about 75 minutes west of Berlin"). If you do not know the real time, say where the spot is and leave the time out; do not guess it.

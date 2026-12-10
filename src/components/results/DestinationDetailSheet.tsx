@@ -38,9 +38,12 @@ function farthestMonth(root: ParentNode): HTMLElement | null {
   return best >= 0 ? bars[best] : null;
 }
 
-/** The place card's helper tips, shown the first time any card opens (owner, 2 Dec 2026: Ping style, separate from the list tips). */
-const CARD_TIPS: PingStep[] = [
-  { key: 'interest', selector: '.interest-chip-row .ichip:nth-child(2)', accept: '.interest-chip-row .ichip', text: 'Tap an interest to see how this place does for it' },
+/**
+ * The place card's helper tips, shown the first time any card opens (owner, 2 Dec 2026: Ping style, separate from the list tips). The interest
+ * tip sits above the interest buttons: below them it covered the month chart (owner, 6 Dec 2026, bug check item 9: tips never cover key info).
+ */
+export const CARD_TIPS: PingStep[] = [
+  { key: 'interest', selector: '.interest-chip-row .ichip:nth-child(2)', accept: '.interest-chip-row .ichip', text: 'Tap an interest to see how this place does for it', place: 'above' },
   { key: 'month', selector: '.detail-tab-panel.active .months-chart-bar-wrap:not(.months-chart-bar-wrap-selected)', pick: farthestMonth, accept: '.detail-tab-panel.active .months-chart-bar-wrap', text: 'Tap a month to compare', place: 'above', clear: ['.detail-tab-panel.active .interest-detail-months-title', '.detail-tab-panel.active .months-chart-labels'] },
 ];
 

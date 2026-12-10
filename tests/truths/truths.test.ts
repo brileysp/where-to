@@ -4,6 +4,7 @@ import { emptyContext, type TruthContext } from '@/lib/truths/context';
 import { UNSELECTED_CHIPS } from '@/lib/truths/decisions';
 import { QUESTION_FIT_RULES } from '@/lib/onboarding/question-fit-rules';
 import { PLACE } from '@/lib/places/keys.generated';
+import { STANDARDS } from '@/lib/authoring/standards';
 
 const byId = (id: string) => TRUTHS.find((t) => t.id === id)!;
 const ok = (id: string, ctx: TruthContext) => byId(id).check(ctx).ok;
@@ -18,6 +19,11 @@ describe('the known truths', () => {
     for (const t of TRUTHS) expect(t.says.length, t.id).toBeGreaterThan(20);
     expect(new Set(TRUTHS.map((t) => t.area)).size).toBe(6);
     expect(TRUTHS.length).toBeGreaterThanOrEqual(45);
+  });
+  // Bug check three (10 Dec 2026): standard P11 and known truth P11 were two different rules with one number.
+  it('never share an id with one of the owner\'s standards', () => {
+    const standardIds = new Set(STANDARDS.map((s) => s.id));
+    expect(TRUTHS.map((t) => t.id).filter((id) => standardIds.has(id))).toEqual([]);
   });
   it('never break on empty data', () => {
     for (const o of runTruths(emptyContext())) expect(o.detail ?? '', o.truth.id).not.toMatch(/check itself broke/);
@@ -42,10 +48,10 @@ describe('the known truths', () => {
     expect(ok('C08', { ...emptyContext(), questions: [question({ fitRule: { answers: [null] } })] })).toBe(false);
   });
   it('can fail: a removed interest still on a place, a score out of range, a missing N/A reason', () => {
-    expect(ok('P04', { ...emptyContext(), places: [place({ naSliders: ['spectatorSports'] })] })).toBe(false);
-    expect(ok('P02', { ...emptyContext(), places: [place({ baseScores: { hiking: 11 } })] })).toBe(false);
-    expect(ok('P03', { ...emptyContext(), places: [place({ naSliders: ['safari'] })] })).toBe(false);
-    expect(ok('P03', { ...emptyContext(), places: [place({ naSliders: ['safari'], naReasons: { safari: { reason: 'A city.' } } })] })).toBe(true);
+    expect(ok('PS04', { ...emptyContext(), places: [place({ naSliders: ['spectatorSports'] })] })).toBe(false);
+    expect(ok('PS02', { ...emptyContext(), places: [place({ baseScores: { hiking: 11 } })] })).toBe(false);
+    expect(ok('PS03', { ...emptyContext(), places: [place({ naSliders: ['safari'] })] })).toBe(false);
+    expect(ok('PS03', { ...emptyContext(), places: [place({ naSliders: ['safari'], naReasons: { safari: { reason: 'A city.' } } })] })).toBe(true);
   });
   it('can fail: text rules', () => {
     expect(ok('T01', { ...emptyContext(), places: [place({ overview: { birding: 'Thousands of atlantic puffin nest here.' } })] })).toBe(false);
@@ -59,14 +65,14 @@ describe('the known truths', () => {
     expect(ok('T06', { ...emptyContext(), places: [place({ overview: { birding: 'European Pied Flycatchers and Rüppell\'s Griffon Vultures.' } })] })).toBe(true);
   });
   it('can fail: the coast rule', () => {
-    expect(ok('P09', { ...emptyContext(), places: [place({ naSliders: ['beachesSwimming'] })] })).toBe(false);
-    expect(ok('P09', { ...emptyContext(), places: [place({ naSliders: ['surfing', 'diving'] })] })).toBe(false);
-    expect(ok('P09', { ...emptyContext(), places: [place({ id: PLACE.copenhagen, naSliders: ['surfing', 'diving'] })] })).toBe(true);
-    expect(ok('P09', { ...emptyContext(), places: [place({ naSliders: ['surfing'] })] })).toBe(true);
+    expect(ok('PS09', { ...emptyContext(), places: [place({ naSliders: ['beachesSwimming'] })] })).toBe(false);
+    expect(ok('PS09', { ...emptyContext(), places: [place({ naSliders: ['surfing', 'diving'] })] })).toBe(false);
+    expect(ok('PS09', { ...emptyContext(), places: [place({ id: PLACE.copenhagen, naSliders: ['surfing', 'diving'] })] })).toBe(true);
+    expect(ok('PS09', { ...emptyContext(), places: [place({ naSliders: ['surfing'] })] })).toBe(true);
   });
   it('can fail: the crowd and price tiers', () => {
-    expect(ok('P10', { ...emptyContext(), places: [place({ peakIntensity: 'mild' })] })).toBe(false);
-    expect(ok('P10', { ...emptyContext(), places: [place({ peakIntensity: 'mild', priceSwing: 'extreme' })] })).toBe(true);
+    expect(ok('PS10', { ...emptyContext(), places: [place({ peakIntensity: 'mild' })] })).toBe(false);
+    expect(ok('PS10', { ...emptyContext(), places: [place({ peakIntensity: 'mild', priceSwing: 'extreme' })] })).toBe(true);
   });
   it('can fail: a saved rule that differs from the code, but not when only the key order differs', () => {
     const rule = QUESTION_FIT_RULES['hiking.q3'];

@@ -1,0 +1,49 @@
+{
+ "lead": "Set on 8 Dec 2026 for the area inside the place's outline, from official figures (owner approved: use the grower or government vineyard area where the map has none; answer aud-vine).",
+ "about": "aud-vine",
+ "changes": [
+  {
+   "label": "Vineyards and wine regions",
+   "interest": "wineSpirits",
+   "pid": "p0104",
+   "col": "wineRegion",
+   "before": 6,
+   "after": 10,
+   "how": "set",
+   "note": "The map data gives no usable vineyard area here, so the official figure is used: Marlborough had 32,042 ha (320 km2) of vines planted in 2025 (New Zealand Winegrowers, Vineyard Report 2026, https://www.nzwine.com/media/5fzng52v/vineyard-report-2026-final.pdf, confidence high). Vineyard area tiers: none 0, under 1 km2 0, 1-5 2, 5-20 4, 20-60 6, 60-200 8, over 200 10. Also 114 listed wineries with a website; the highest tier counts."
+  },
+  {
+   "label": "Vineyards and wine regions",
+   "interest": "wineSpirits",
+   "pid": "p0112",
+   "col": "wineRegion",
+   "before": 6,
+   "after": 8,
+   "how": "set",
+   "note": "The map data gives no usable vineyard area here, so the official figure is used: Monterey County had 39,600 bearing acres (160 km2) of wine grapes in 2024 (Monterey County Crop Report 2024, https://montereycfb.com/wp-content/uploads/2025/07/Crop-Report-Monterey-2024.pdf, confidence high). Vineyard area tiers: none 0, under 1 km2 0, 1-5 2, 5-20 4, 20-60 6, 60-200 8, over 200 10. Also 133 listed wineries with a website; the highest tier counts."
+  },
+  {
+   "label": "Vineyards and wine regions",
+   "interest": "wineSpirits",
+   "pid": "p0115",
+   "col": "wineRegion",
+   "before": 10,
+   "after": 10,
+   "how": "set",
+   "note": "The map data gives no usable vineyard area here (it read 0 km2, which is wrong for Napa and Sonoma). The 10 comes from 2,160 listed wineries with a website (1,000 or more gives 10); notable wine items Castello di Amorosa (9 pages); the highest tier counts."
+  },
+  {
+   "label": "Vineyards and wine regions",
+   "interest": "wineSpirits",
+   "pid": "p0036",
+   "col": "wineRegion",
+   "before": 4,
+   "after": 4,
+   "how": "set",
+   "note": "The map data shows no vineyard land, and no official vineyard figure for Cape Cod and the Islands was found; the vineyards here are few and small. The 4 comes from 23 listed wineries with a website (20-49 gives 4); notable wine items none."
+  }
+ ],
+ "holds": [],
+ "kept": [],
+ "geoKept": []
+}

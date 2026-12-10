@@ -1,0 +1,2122 @@
+[
+ {
+  "id": "p0040",
+  "name": "Charleston & Savannah",
+  "cap": 7.5,
+  "changed": [
+   [
+    10,
+    7.7,
+    7.5
+   ]
+  ],
+  "before": {
+   "scores": [
+    1.1,
+    2.1,
+    4.5,
+    7.5,
+    8.2,
+    7.8,
+    7.6,
+    6.9,
+    7.3,
+    7.7,
+    4,
+    1.6
+   ],
+   "overview": "The barrier islands of the Lowcountry have wide, flat sands for stretching out under the sun. Visitors head to spots like Folly Beach, Isle of Palms, and Tybee Island for long afternoons by the Atlantic. Spring and fall bring the most comfortable heat, and hurricane season runs from June through November.",
+   "blurbs": [
+    {
+     "months": [
+      12,
+      1,
+      2
+     ],
+     "level": "poor",
+     "text": "Highs sit in the low 60s, keeping the sands mostly empty."
+    },
+    {
+     "months": [
+      3
+     ],
+     "level": "fair",
+     "text": "Highs reach the 70s, bringing the first warm afternoons to the barrier islands."
+    },
+    {
+     "months": [
+      4,
+      5
+     ],
+     "level": "peak",
+     "text": "Clear skies and highs in the upper 70s and 80s make for ideal afternoons on the sand."
+    },
+    {
+     "months": [
+      6,
+      7,
+      8
+     ],
+     "level": "good",
+     "text": "Highs push into the 90s with frequent afternoon thunderstorms and high humidity. Hurricane season is underway, so a passing storm can cut a beach day short."
+    },
+    {
+     "months": [
+      9
+     ],
+     "level": "good",
+     "text": "Highs reach the mid-80s and the water is still warm, but this is the peak of hurricane season, when a storm can close the beaches."
+    },
+    {
+     "months": [
+      10
+     ],
+     "level": "peak",
+     "text": "The intense summer heat breaks, leaving highs in the upper 70s with plenty of sunshine, though hurricane season continues."
+    },
+    {
+     "months": [
+      11
+     ],
+     "level": "fair",
+     "text": "Highs drop into the upper 60s, giving cooler, quieter afternoons on the coast."
+    }
+   ],
+   "best": [
+    4,
+    5,
+    10
+   ]
+  },
+  "after": {
+   "scores": [
+    1.1,
+    2.1,
+    4.5,
+    7.5,
+    8.2,
+    7.8,
+    7.6,
+    6.9,
+    7.3,
+    7.5,
+    4,
+    1.6
+   ],
+   "overview": "The barrier islands of the Lowcountry have wide, flat sands for stretching out under the sun. Visitors head to spots like Folly Beach, Isle of Palms, and Tybee Island for long afternoons by the Atlantic. Spring and fall bring the most comfortable heat, and hurricane season runs from June through November.",
+   "blurbs": [
+    {
+     "months": [
+      12,
+      1
+     ],
+     "level": "poor",
+     "text": "Highs sit in the low 60s, keeping the sands mostly empty."
+    },
+    {
+     "months": [
+      2
+     ],
+     "level": "poor",
+     "text": "Highs sit in the low to mid-60s, keeping the sands mostly empty."
+    },
+    {
+     "months": [
+      3
+     ],
+     "level": "fair",
+     "text": "Highs reach the 70s, bringing the first warm afternoons to the barrier islands."
+    },
+    {
+     "months": [
+      4,
+      5
+     ],
+     "level": "peak",
+     "text": "Clear skies and highs in the upper 70s and 80s make for ideal afternoons on the sand."
+    },
+    {
+     "months": [
+      6,
+      7
+     ],
+     "level": "peak",
+     "text": "Highs push into the 90s with frequent afternoon thunderstorms and high humidity."
+    },
+    {
+     "months": [
+      8
+     ],
+     "level": "good",
+     "text": "Highs reach the 90s with frequent afternoon thunderstorms and high humidity, and hurricane season is ramping up, so a passing storm can cut a beach day short."
+    },
+    {
+     "months": [
+      9
+     ],
+     "level": "good",
+     "text": "Highs reach the mid-80s and the water is still warm, but this is the peak of hurricane season, when a storm can close the beaches."
+    },
+    {
+     "months": [
+      10
+     ],
+     "level": "good",
+     "text": "The intense summer heat breaks, leaving highs in the upper 70s with plenty of sunshine, though hurricane season continues."
+    },
+    {
+     "months": [
+      11
+     ],
+     "level": "poor",
+     "text": "Highs drop into the upper 60s, giving cooler, quieter afternoons on the coast."
+    }
+   ],
+   "best": [
+    5,
+    6
+   ]
+  }
+ },
+ {
+  "id": "p0016",
+  "name": "Bahamas",
+  "cap": 8.9,
+  "changed": [],
+  "before": {
+   "scores": [
+    9.6,
+    9.3,
+    9.7,
+    9.4,
+    8.9,
+    7.9,
+    7.8,
+    7.7,
+    7.6,
+    7.9,
+    8.7,
+    9.3
+   ],
+   "overview": "The Bahamas is known for its warm weather and hundreds of islands with soft white and pink sands. Visitors can choose between lively resort pools with cabanas and quiet, secluded shores that see little foot traffic. The dry winter and spring offer the most reliable conditions for relaxing by the water.",
+   "blurbs": [
+    {
+     "months": [
+      12,
+      1,
+      2,
+      3,
+      4
+     ],
+     "level": "peak",
+     "text": "Warm, dry days with highs in the upper 70s and low 80s create ideal conditions on the sand or by the resort pools."
+    },
+    {
+     "months": [
+      5
+     ],
+     "level": "good",
+     "text": "Highs reach the mid-80s as the wet season begins, bringing more frequent rain showers that can briefly interrupt time on the loungers."
+    },
+    {
+     "months": [
+      6,
+      7,
+      8,
+      9,
+      10
+     ],
+     "level": "good",
+     "text": "Heat peaks near 90 degrees, and the risk of storms and passing showers is highest, though mornings often remain bright enough for the shore."
+    },
+    {
+     "months": [
+      11
+     ],
+     "level": "good",
+     "text": "The storm risk fades and humidity drops, leaving warm, comfortable afternoons in the low 80s for relaxing by the water."
+    }
+   ],
+   "best": [
+    12,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  "after": {
+   "scores": [
+    9.6,
+    9.3,
+    9.7,
+    9.4,
+    8.9,
+    7.9,
+    7.8,
+    7.7,
+    7.6,
+    7.9,
+    8.7,
+    9.3
+   ],
+   "overview": "The Bahamas is known for its warm weather and hundreds of islands with soft white and pink sands. Visitors can choose between lively resort pools with cabanas and quiet, secluded shores that see little foot traffic. The dry winter and spring offer the most reliable conditions for relaxing by the water.",
+   "blurbs": [
+    {
+     "months": [
+      12,
+      1,
+      2,
+      3,
+      4
+     ],
+     "level": "peak",
+     "text": "Warm, dry days with highs in the upper 70s and low 80s create ideal conditions on the sand or by the resort pools."
+    },
+    {
+     "months": [
+      5
+     ],
+     "level": "good",
+     "text": "Highs reach the mid-80s as the wet season begins, bringing more frequent rain showers that can briefly interrupt time on the loungers."
+    },
+    {
+     "months": [
+      6,
+      7,
+      8,
+      9,
+      10
+     ],
+     "level": "good",
+     "text": "Heat peaks near 90 degrees, and hurricane season brings the highest risk of storms and passing showers, though mornings often remain bright enough for the shore."
+    },
+    {
+     "months": [
+      11
+     ],
+     "level": "good",
+     "text": "The storm risk fades and humidity drops, leaving warm, comfortable afternoons in the low 80s for relaxing by the water."
+    }
+   ],
+   "best": [
+    12,
+    1,
+    2,
+    3,
+    4
+   ]
+  }
+ },
+ {
+  "id": "p0052",
+  "name": "Cuba",
+  "cap": 9.0,
+  "changed": [],
+  "before": {
+   "scores": [
+    9.5,
+    9.6,
+    9.8,
+    9.7,
+    8.4,
+    7.6,
+    7.9,
+    7.6,
+    7.4,
+    7.8,
+    8.8,
+    9.4
+   ],
+   "overview": "Cuba's northern coast has long stretches of white sand and clear shallows along the Hicacos Peninsula and the Jardines del Rey archipelago. Large all-inclusive resorts add expansive pool decks and private beach clubs with rows of loungers. The dry winter and spring months are the most reliable for heat and clear skies.",
+   "blurbs": [
+    {
+     "months": [
+      12,
+      1,
+      2,
+      3,
+      4
+     ],
+     "level": "peak",
+     "text": "The dry season brings steady, comfortable heat in the 80s and mostly clear skies. Resort pools and the sands of Varadero and Cayo Coco see their best conditions, with low humidity and minimal rain interrupting the afternoons."
+    },
+    {
+     "months": [
+      5
+     ],
+     "level": "good",
+     "text": "Humidity rises and rain showers become more frequent as the wet season begins. Afternoon highs reach the upper 80s, keeping the resort decks and beaches warm, though clouds often build by late afternoon."
+    },
+    {
+     "months": [
+      6,
+      7,
+      8,
+      9,
+      10
+     ],
+     "level": "good",
+     "text": "Highs sit around 90 degrees with intense tropical humidity and frequent heavy downpours. The hurricane season brings occasional strong winds, but mornings often remain clear enough to sit by the resort pools before the afternoon storms."
+    },
+    {
+     "months": [
+      11
+     ],
+     "level": "good",
+     "text": "The heavy rains taper off and the intense summer heat begins to break. Highs settle back into the low 80s, clearing the skies over the northern cays and returning the resort decks to steady, comfortable conditions."
+    }
+   ],
+   "best": [
+    12,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  "after": {
+   "scores": [
+    9.5,
+    9.6,
+    9.8,
+    9.7,
+    8.4,
+    7.6,
+    7.9,
+    7.6,
+    7.4,
+    7.8,
+    8.8,
+    9.4
+   ],
+   "overview": "Cuba's northern coast has long stretches of white sand and clear shallows along the Hicacos Peninsula and the Jardines del Rey archipelago. Large all-inclusive resorts add expansive pool decks and private beach clubs with rows of loungers. The dry winter and spring months are the most reliable for heat and clear skies.",
+   "blurbs": [
+    {
+     "months": [
+      12,
+      1,
+      2,
+      3,
+      4
+     ],
+     "level": "peak",
+     "text": "The dry season brings steady, comfortable heat in the 80s and mostly clear skies. Resort pools and the sands of Varadero and Cayo Coco see their best conditions, with low humidity and minimal rain interrupting the afternoons."
+    },
+    {
+     "months": [
+      5
+     ],
+     "level": "good",
+     "text": "Humidity rises and rain showers become more frequent as the wet season begins. Afternoon highs reach the upper 80s, keeping the resort decks and beaches warm, though clouds often build by late afternoon."
+    },
+    {
+     "months": [
+      6,
+      7,
+      8,
+      9,
+      10
+     ],
+     "level": "good",
+     "text": "Highs sit around 90 degrees with intense tropical humidity and frequent heavy downpours. The hurricane season brings occasional strong winds, but mornings often remain clear enough to sit by the resort pools before the afternoon storms."
+    },
+    {
+     "months": [
+      11
+     ],
+     "level": "good",
+     "text": "The heavy rains taper off and the intense summer heat begins to break. Highs settle back into the low 80s, clearing the skies over the northern cays and returning the resort decks to steady, comfortable conditions."
+    }
+   ],
+   "best": [
+    12,
+    1,
+    2,
+    3,
+    4
+   ]
+  }
+ },
+ {
+  "id": "p0086",
+  "name": "Jamaica",
+  "cap": 8.8,
+  "changed": [],
+  "before": {
+   "scores": [
+    9.5,
+    9.4,
+    9.3,
+    9.1,
+    8.8,
+    8.7,
+    8.6,
+    8.5,
+    8.4,
+    8,
+    8.9,
+    9.6
+   ],
+   "overview": "Jamaica has a strong culture of beach clubs, and it is easy to find a spot on the sand. Extensive resort pool decks give another easy option, under long, sunny days and warm temperatures. The best conditions align with the drier months from December to April.",
+   "blurbs": [
+    {
+     "months": [
+      11,
+      12,
+      1,
+      2,
+      3,
+      4
+     ],
+     "level": "peak",
+     "text": "Warm, sunny days with highs in the upper 80s make for ideal conditions on the sand or by the resort pools. Rain is less frequent, leaving long stretches of clear skies for relaxing by the water."
+    },
+    {
+     "months": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ],
+     "level": "good",
+     "text": "Highs reach the low 90s, and the humidity rises. Rain showers are more common, especially in the afternoons, but mornings usually give plenty of sunshine for time at the beach clubs or pool decks."
+    }
+   ],
+   "best": [
+    12,
+    1,
+    2
+   ]
+  },
+  "after": {
+   "scores": [
+    9.5,
+    9.4,
+    9.3,
+    9.1,
+    8.8,
+    8.7,
+    8.6,
+    8.5,
+    8.4,
+    8,
+    8.9,
+    9.6
+   ],
+   "overview": "Jamaica has a strong culture of beach clubs, and it is easy to find a spot on the sand. Extensive resort pool decks give another easy option, under long, sunny days and warm temperatures. The best conditions align with the drier months from December to April.",
+   "blurbs": [
+    {
+     "months": [
+      11,
+      12,
+      1,
+      2,
+      3,
+      4
+     ],
+     "level": "peak",
+     "text": "Warm, sunny days with highs in the upper 80s make for ideal conditions on the sand or by the resort pools. Rain is less frequent, leaving long stretches of clear skies for relaxing by the water."
+    },
+    {
+     "months": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ],
+     "level": "good",
+     "text": "Highs reach the low 90s, and the humidity rises. Rain showers are more common, especially in the afternoons, but mornings usually give plenty of sunshine for time at the beach clubs or pool decks. Hurricane season is underway, so storms are possible."
+    }
+   ],
+   "best": [
+    12,
+    1,
+    2
+   ]
+  }
+ },
+ {
+  "id": "p0145",
+  "name": "Puerto Rico",
+  "cap": 8.3,
+  "changed": [],
+  "before": {
+   "scores": [
+    8.8,
+    8.9,
+    9,
+    9.1,
+    8.9,
+    8.5,
+    8.3,
+    7.9,
+    7.3,
+    7.7,
+    8.1,
+    8.6
+   ],
+   "overview": "Puerto Rico has expansive sandy shores under a strong tropical sun, from the busy loungers of Isla Verde to quiet, undeveloped stretches of sand on the smaller island of Culebra. Luxury resort pools are another way to lie out. The best conditions arrive in the drier winter and spring months.",
+   "blurbs": [
+    {
+     "months": [
+      12,
+      1,
+      2,
+      3,
+      4
+     ],
+     "level": "peak",
+     "text": "Highs in the mid-80s provide ideal heat for lying out on the sands of Isla Verde or by a San Juan hotel pool. Rain is relatively infrequent, leaving long stretches of clear, bright skies."
+    },
+    {
+     "months": [
+      5,
+      6
+     ],
+     "level": "peak",
+     "text": "Afternoon temperatures push into the upper 80s, keeping the resort pools and coastal loungers busy. Rain showers become slightly more common but usually pass quickly."
+    },
+    {
+     "months": [
+      7,
+      8
+     ],
+     "level": "good",
+     "text": "Heat peaks near 90 degrees, making shaded cabanas and cool poolside decks essential during the long afternoons. Humidity is high, and the chance of tropical storms rises."
+    },
+    {
+     "months": [
+      9,
+      10
+     ],
+     "level": "good",
+     "text": "Frequent rain showers and the peak of hurricane season often interrupt time on the sand. Mornings still offer pockets of strong sunshine before the afternoon clouds build."
+    },
+    {
+     "months": [
+      11
+     ],
+     "level": "good",
+     "text": "The heavy late-summer rains begin to taper off, bringing more reliable sunshine back to the coastal resorts and quiet island shores."
+    }
+   ],
+   "best": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  "after": {
+   "scores": [
+    8.8,
+    8.9,
+    9,
+    9.1,
+    8.9,
+    8.5,
+    8.3,
+    7.9,
+    7.3,
+    7.7,
+    8.1,
+    8.6
+   ],
+   "overview": "Puerto Rico has expansive sandy shores under a strong tropical sun, from the busy loungers of Isla Verde to quiet, undeveloped stretches of sand on the smaller island of Culebra. Luxury resort pools are another way to lie out. The best conditions arrive in the drier winter and spring months.",
+   "blurbs": [
+    {
+     "months": [
+      12,
+      1,
+      2,
+      3,
+      4
+     ],
+     "level": "peak",
+     "text": "Highs in the mid-80s provide ideal heat for lying out on the sands of Isla Verde or by a San Juan hotel pool. Rain is relatively infrequent, leaving long stretches of clear, bright skies."
+    },
+    {
+     "months": [
+      5,
+      6
+     ],
+     "level": "peak",
+     "text": "Afternoon temperatures push into the upper 80s, keeping the resort pools and coastal loungers busy. Rain showers become slightly more common but usually pass quickly."
+    },
+    {
+     "months": [
+      7,
+      8
+     ],
+     "level": "good",
+     "text": "Heat peaks near 90 degrees, making shaded cabanas and cool poolside decks essential during the long afternoons. Humidity is high, and the chance of tropical storms rises."
+    },
+    {
+     "months": [
+      9,
+      10
+     ],
+     "level": "good",
+     "text": "Frequent rain showers and the peak of hurricane season often interrupt time on the sand. Mornings still offer pockets of strong sunshine before the afternoon clouds build."
+    },
+    {
+     "months": [
+      11
+     ],
+     "level": "good",
+     "text": "The heavy late-summer rains begin to taper off, bringing more reliable sunshine back to the coastal resorts and quiet island shores."
+    }
+   ],
+   "best": [
+    1,
+    2,
+    3,
+    4
+   ]
+  }
+ },
+ {
+  "id": "p0058",
+  "name": "Dominican Republic",
+  "cap": 9.0,
+  "changed": [
+   [
+    10,
+    9.1,
+    9.0
+   ]
+  ],
+  "before": {
+   "scores": [
+    9.8,
+    9.8,
+    9.8,
+    9.7,
+    9.4,
+    9.1,
+    8.8,
+    8.6,
+    8.9,
+    9.1,
+    9.3,
+    9.6
+   ],
+   "overview": "The Dominican Republic is known for its long stretches of sand, with high-end beach clubs and shores on both the Caribbean Sea and the Atlantic Ocean. Expansive resort pools are the other main draw. The weather is reliably warm, with the most comfortable conditions in the early months of the year.",
+   "blurbs": [
+    {
+     "months": [
+      1,
+      2,
+      3
+     ],
+     "level": "peak",
+     "text": "Afternoon highs sit comfortably in the low to mid-80s, providing ideal conditions for lounging by the resort pools or on the sand. The days are bright and sunny, with a gentle breeze off the water."
+    },
+    {
+     "months": [
+      4,
+      5,
+      6
+     ],
+     "level": "good",
+     "text": "Temperatures climb into the upper 80s, making the shade of a cabana or a dip in the pool more appealing. The sun remains strong, though brief tropical showers become slightly more common."
+    },
+    {
+     "months": [
+      7,
+      8,
+      9,
+      10
+     ],
+     "level": "good",
+     "text": "Highs hover around 90 degrees, and the humidity is noticeable. Rain showers are more frequent and passing storms are possible, but the mornings are often clear and bright for time on the loungers."
+    },
+    {
+     "months": [
+      11,
+      12
+     ],
+     "level": "peak",
+     "text": "Highs settle back into the mid-80s, and the skies are clearer, offering long, warm days perfect for relaxing by the water."
+    }
+   ],
+   "best": [
+    1,
+    2,
+    3
+   ]
+  },
+  "after": {
+   "scores": [
+    9.8,
+    9.8,
+    9.8,
+    9.7,
+    9.4,
+    9.1,
+    8.8,
+    8.6,
+    8.9,
+    9.0,
+    9.3,
+    9.6
+   ],
+   "overview": "The Dominican Republic is known for its long stretches of sand, with high-end beach clubs and shores on both the Caribbean Sea and the Atlantic Ocean. Expansive resort pools are the other main draw. The weather is reliably warm, with the most comfortable conditions in the early months of the year.",
+   "blurbs": [
+    {
+     "months": [
+      1,
+      2,
+      3
+     ],
+     "level": "peak",
+     "text": "Afternoon highs sit comfortably in the low to mid-80s, providing ideal conditions for lounging by the resort pools or on the sand. The days are bright and sunny, with a gentle breeze off the water."
+    },
+    {
+     "months": [
+      4,
+      5,
+      6
+     ],
+     "level": "peak",
+     "text": "Temperatures climb into the upper 80s, making the shade of a cabana or a dip in the pool more appealing. The sun remains strong, though brief tropical showers become slightly more common."
+    },
+    {
+     "months": [
+      7,
+      8,
+      9,
+      10
+     ],
+     "level": "good",
+     "text": "Highs hover around 90 degrees, and the humidity is noticeable. Rain showers are more frequent and hurricane season brings a real chance of tropical storms, but the mornings are often clear and bright for time on the loungers."
+    },
+    {
+     "months": [
+      11,
+      12
+     ],
+     "level": "peak",
+     "text": "Highs settle back into the mid-80s, and the skies are clearer, offering long, warm days perfect for relaxing by the water."
+    }
+   ],
+   "best": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    11,
+    12
+   ]
+  }
+ },
+ {
+  "id": "p0184",
+  "name": "Turks & Caicos",
+  "cap": 8.9,
+  "changed": [
+   [
+    8,
+    9.4,
+    8.9
+   ]
+  ],
+  "before": {
+   "scores": [
+    9.3,
+    9.4,
+    9.5,
+    9.6,
+    9.3,
+    9.4,
+    9.7,
+    9.4,
+    8.8,
+    8.9,
+    9,
+    9.2
+   ],
+   "overview": "Turks & Caicos is known for its exceptionally calm shores, with days spent on the soft sands of Grace Bay or at luxury beach clubs. A reef about a mile offshore shelters the bay, keeping the water calm and shallow. High-end resort pools are the other main draw.",
+   "blurbs": [
+    {
+     "months": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "level": "peak",
+     "text": "Warm, sunny days with highs in the upper 70s make for comfortable lounging on the sand or by the resort pools. Rain is rare, and the calm shores offer ideal conditions for relaxing by the water."
+    },
+    {
+     "months": [
+      5,
+      6,
+      7,
+      8
+     ],
+     "level": "peak",
+     "text": "Highs climb into the low to mid-80s, bringing stronger heat for pool days and beach clubs. Sunshine remains abundant, though brief tropical showers are slightly more common."
+    },
+    {
+     "months": [
+      9,
+      10,
+      11
+     ],
+     "level": "good",
+     "text": "Rain showers are more frequent, and late-season storms are possible. Highs stay in the low to mid-80s, and there is still plenty of sunshine between the clouds for time on the sand."
+    },
+    {
+     "months": [
+      12
+     ],
+     "level": "peak",
+     "text": "The rain tapers off and highs settle back into the upper 70s. The clear, sunny skies return, giving excellent conditions for relaxing at the beach clubs along Grace Bay."
+    }
+   ],
+   "best": [
+    2,
+    3,
+    4,
+    6,
+    7,
+    8
+   ]
+  },
+  "after": {
+   "scores": [
+    9.3,
+    9.4,
+    9.5,
+    9.6,
+    9.3,
+    9.4,
+    9.7,
+    8.9,
+    8.8,
+    8.9,
+    9,
+    9.2
+   ],
+   "overview": "Turks & Caicos is known for its exceptionally calm shores, with days spent on the soft sands of Grace Bay or at luxury beach clubs. A reef about a mile offshore shelters the bay, keeping the water calm and shallow. High-end resort pools are the other main draw.",
+   "blurbs": [
+    {
+     "months": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "level": "peak",
+     "text": "Warm, sunny days with highs in the upper 70s make for comfortable lounging on the sand or by the resort pools. Rain is rare, and the calm shores offer ideal conditions for relaxing by the water."
+    },
+    {
+     "months": [
+      5,
+      6,
+      7
+     ],
+     "level": "peak",
+     "text": "Highs climb into the low to mid-80s, bringing stronger heat for pool days and beach clubs. Sunshine remains abundant, though brief tropical showers are slightly more common."
+    },
+    {
+     "months": [
+      8
+     ],
+     "level": "good",
+     "text": "Highs stay in the mid-80s with plenty of sunshine, but hurricane season is building, so storms and brief tropical showers are more likely."
+    },
+    {
+     "months": [
+      9,
+      10,
+      11
+     ],
+     "level": "good",
+     "text": "Rain showers are more frequent, and late-season storms are possible. Highs stay in the low to mid-80s, and there is still plenty of sunshine between the clouds for time on the sand."
+    },
+    {
+     "months": [
+      12
+     ],
+     "level": "peak",
+     "text": "The rain tapers off and highs settle back into the upper 70s. The clear, sunny skies return, giving excellent conditions for relaxing at the beach clubs along Grace Bay."
+    }
+   ],
+   "best": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    12
+   ]
+  }
+ },
+ {
+  "id": "p0155",
+  "name": "Riviera Maya",
+  "cap": 9.2,
+  "changed": [],
+  "before": {
+   "scores": [
+    9.4,
+    9.7,
+    9.9,
+    10,
+    8.9,
+    8.4,
+    8.6,
+    8.2,
+    7.6,
+    7.9,
+    8.7,
+    9.1
+   ],
+   "overview": "The Riviera Maya is known for its white-sand shores along the Caribbean coast, with high-end beach clubs for lounging. Expansive resort pools and the decks of coastal hotels are the other places to spend the day. The dry season brings the most reliable heat and clear skies for lying out by the water.",
+   "blurbs": [
+    {
+     "months": [
+      12,
+      1,
+      2,
+      3,
+      4
+     ],
+     "level": "peak",
+     "text": "The dry season brings clear, sunny skies and afternoon highs in the 80s, ideal for long days on the sand or by the resort pools."
+    },
+    {
+     "months": [
+      5,
+      6,
+      7,
+      8
+     ],
+     "level": "good",
+     "text": "Heat and humidity rise, with highs reaching the low 90s and rain showers becoming more frequent. The resort pools provide a reliable place to cool off between passing clouds."
+    },
+    {
+     "months": [
+      9,
+      10,
+      11
+     ],
+     "level": "good",
+     "text": "The peak of the wet season brings the highest chance of rain and overcast skies, along with the risk of tropical storms. Warm temperatures remain, allowing for time on the loungers when the sun comes out."
+    }
+   ],
+   "best": [
+    2,
+    3,
+    4
+   ]
+  },
+  "after": {
+   "scores": [
+    9.4,
+    9.7,
+    9.9,
+    10,
+    8.9,
+    8.4,
+    8.6,
+    8.2,
+    7.6,
+    7.9,
+    8.7,
+    9.1
+   ],
+   "overview": "The Riviera Maya is known for its white-sand shores along the Caribbean coast, with high-end beach clubs for lounging. Expansive resort pools and the decks of coastal hotels are the other places to spend the day. The dry season brings the most reliable heat and clear skies for lying out by the water.",
+   "blurbs": [
+    {
+     "months": [
+      12,
+      1,
+      2,
+      3,
+      4
+     ],
+     "level": "peak",
+     "text": "The dry season brings clear, sunny skies and afternoon highs in the 80s, ideal for long days on the sand or by the resort pools."
+    },
+    {
+     "months": [
+      5,
+      6,
+      7,
+      8
+     ],
+     "level": "good",
+     "text": "Heat and humidity rise, with highs reaching the low 90s and rain showers becoming more frequent. The resort pools provide a reliable place to cool off between passing clouds."
+    },
+    {
+     "months": [
+      9,
+      10,
+      11
+     ],
+     "level": "good",
+     "text": "The peak of the wet season brings the highest chance of rain and overcast skies, along with the risk of tropical storms. Warm temperatures remain, allowing for time on the loungers when the sun comes out."
+    }
+   ],
+   "best": [
+    2,
+    3,
+    4
+   ]
+  }
+ },
+ {
+  "id": "p0025",
+  "name": "Belize",
+  "cap": 8.0,
+  "changed": [],
+  "before": {
+   "scores": [
+    8.2,
+    8.4,
+    8.6,
+    8.8,
+    8.7,
+    7.7,
+    7.2,
+    7.4,
+    7,
+    7.3,
+    7.8,
+    8
+   ],
+   "overview": "Belize has warm, sunny days along the Caribbean coast and on its offshore cayes. Visitors can lie out on quiet sandy shores or relax by resort pools. The country is known for its relaxed, low-key coastal towns, with the best conditions during the drier spring months.",
+   "blurbs": [
+    {
+     "months": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "level": "peak",
+     "text": "The driest and sunniest weather brings afternoon highs in the 80s. The offshore cayes and coastal towns offer plenty of sunshine for relaxing on the sand or by a resort pool, with calm shores and clear skies."
+    },
+    {
+     "months": [
+      6,
+      7,
+      8,
+      9,
+      10
+     ],
+     "level": "good",
+     "text": "The wet season brings frequent rain showers and more cloud cover, though temperatures remain warm, with highs near 90 degrees. Sunny breaks still allow for time on the sand or by the pool between showers."
+    },
+    {
+     "months": [
+      11,
+      12
+     ],
+     "level": "good",
+     "text": "Rain showers are fewer, and the days remain warm with highs in the mid-80s. Sunshine hours are slightly lower than in the driest weather, but the coastal areas and cayes still provide good conditions for relaxing by the water."
+    }
+   ],
+   "best": [
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  "after": {
+   "scores": [
+    8.2,
+    8.4,
+    8.6,
+    8.8,
+    8.7,
+    7.7,
+    7.2,
+    7.4,
+    7,
+    7.3,
+    7.8,
+    8
+   ],
+   "overview": "Belize has warm, sunny days along the Caribbean coast and on its offshore cayes. Visitors can lie out on quiet sandy shores or relax by resort pools. The country is known for its relaxed, low-key coastal towns, with the best conditions during the drier spring months.",
+   "blurbs": [
+    {
+     "months": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "level": "peak",
+     "text": "The driest and sunniest weather brings afternoon highs in the 80s. The offshore cayes and coastal towns offer plenty of sunshine for relaxing on the sand or by a resort pool, with calm shores and clear skies."
+    },
+    {
+     "months": [
+      6,
+      7,
+      8,
+      9,
+      10
+     ],
+     "level": "good",
+     "text": "The wet season brings frequent rain showers and more cloud cover, though temperatures remain warm, with highs near 90 degrees. Sunny breaks still allow for time on the sand or by the pool between showers. Hurricane season is underway, so storms are possible."
+    },
+    {
+     "months": [
+      11,
+      12
+     ],
+     "level": "good",
+     "text": "Rain showers are fewer, and the days remain warm with highs in the mid-80s. Sunshine hours are slightly lower than in the driest weather, but the coastal areas and cayes still provide good conditions for relaxing by the water."
+    }
+   ],
+   "best": [
+    2,
+    3,
+    4,
+    5
+   ]
+  }
+ },
+ {
+  "id": "p0117",
+  "name": "New Orleans",
+  "cap": 2.7,
+  "changed": [
+   [
+    9,
+    2.8,
+    2.7
+   ],
+   [
+    10,
+    3,
+    2.7
+   ]
+  ],
+  "before": {
+   "scores": [
+    1.1,
+    1.4,
+    2.3,
+    2.9,
+    3,
+    2.9,
+    2.4,
+    2.6,
+    2.8,
+    3,
+    2.3,
+    1.3
+   ],
+   "overview": "Visitors to New Orleans can find spots to lie out by hotel rooftop pools or along the grassy shores of Lake Pontchartrain. The city's warm climate brings long seasons for lounging outdoors. The best weather for sitting by the water comes in spring and fall, avoiding the intense heat and frequent rain of summer.",
+   "blurbs": [
+    {
+     "months": [
+      12,
+      1,
+      2
+     ],
+     "level": "poor",
+     "text": "Highs in the 60s are generally too cool for lounging by a pool, though sunny afternoons can still be pleasant outdoors."
+    },
+    {
+     "months": [
+      3
+     ],
+     "level": "good",
+     "text": "Spring warms up quickly, with highs in the low 70s making it comfortable to sit by the water on clear days."
+    },
+    {
+     "months": [
+      4,
+      5
+     ],
+     "level": "peak",
+     "text": "Warm, sunny days with highs in the 70s and 80s are ideal for relaxing on a hotel pool deck or by the lake."
+    },
+    {
+     "months": [
+      6,
+      7,
+      8
+     ],
+     "level": "good",
+     "text": "Highs reach the 90s with intense humidity and frequent heavy rain showers, though mornings often stay clear enough for time by the pool."
+    },
+    {
+     "months": [
+      9,
+      10
+     ],
+     "level": "peak",
+     "text": "Warm, sunny days in the 80s are perfect for lounging outside."
+    },
+    {
+     "months": [
+      11
+     ],
+     "level": "good",
+     "text": "Temperatures drop back into the 70s, offering mild and comfortable conditions for sitting in the sun before winter sets in."
+    }
+   ],
+   "best": [
+    4,
+    5,
+    9,
+    10
+   ]
+  },
+  "after": {
+   "scores": [
+    1.1,
+    1.4,
+    2.3,
+    2.9,
+    3,
+    2.9,
+    2.4,
+    2.6,
+    2.7,
+    2.7,
+    2.3,
+    1.3
+   ],
+   "overview": "Visitors to New Orleans can find spots to lie out by hotel rooftop pools or along the grassy shores of Lake Pontchartrain. The city's warm climate brings long seasons for lounging outdoors. The best weather for sitting by the water comes in spring and fall, avoiding the intense heat and frequent rain of summer.",
+   "blurbs": [
+    {
+     "months": [
+      12,
+      1,
+      2
+     ],
+     "level": "poor",
+     "text": "Highs in the 60s are generally too cool for lounging by a pool, though sunny afternoons can still be pleasant outdoors."
+    },
+    {
+     "months": [
+      3
+     ],
+     "level": "good",
+     "text": "Spring warms up quickly, with highs in the low 70s making it comfortable to sit by the water on clear days."
+    },
+    {
+     "months": [
+      4,
+      5
+     ],
+     "level": "peak",
+     "text": "Warm, sunny days with highs in the 70s and 80s are ideal for relaxing on a hotel pool deck or by the lake."
+    },
+    {
+     "months": [
+      6,
+      7
+     ],
+     "level": "peak",
+     "text": "Highs reach the 90s with intense humidity and frequent heavy rain showers, though mornings often stay clear enough for time by the pool."
+    },
+    {
+     "months": [
+      8
+     ],
+     "level": "good",
+     "text": "Highs reach the 90s with intense humidity and frequent heavy rain showers, and hurricane season is underway, though mornings often stay clear enough for time by the pool."
+    },
+    {
+     "months": [
+      9,
+      10
+     ],
+     "level": "good",
+     "text": "Warm days in the 80s are pleasant for lounging, though this is the heart of hurricane season on the Gulf coast."
+    },
+    {
+     "months": [
+      11
+     ],
+     "level": "good",
+     "text": "Temperatures drop back into the 70s, offering mild and comfortable conditions for sitting in the sun before winter sets in."
+    }
+   ],
+   "best": [
+    4,
+    5,
+    6
+   ]
+  }
+ },
+ {
+  "id": "p0065",
+  "name": "Everglades National Park",
+  "cap": 3.4,
+  "changed": [],
+  "before": {
+   "scores": [
+    3.5,
+    3.6,
+    3.7,
+    3.6,
+    3.1,
+    2.2,
+    2.1,
+    1.9,
+    2.3,
+    2.8,
+    3.3,
+    3.4
+   ],
+   "overview": "The park is a vast wetland, but visitors can find quiet shores along the coastal edges and nearby gateway towns. The best conditions align with the dry season, when the heat is manageable and the skies are clear.",
+   "blurbs": [
+    {
+     "months": [
+      11,
+      12,
+      1,
+      2,
+      3,
+      4
+     ],
+     "level": "peak",
+     "text": "Warm, sunny days and lower humidity make this the most comfortable time to find a quiet spot near the water. Highs range from the upper 70s to the mid-80s, with plenty of sunshine and minimal rain."
+    },
+    {
+     "months": [
+      5
+     ],
+     "level": "good",
+     "text": "Temperatures climb into the upper 80s, and the wet season begins to set in. Rain showers become more frequent, though mornings often remain clear and sunny."
+    },
+    {
+     "months": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "level": "fair",
+     "text": "Highs top 90 degrees, accompanied by intense humidity and frequent heavy rain. The wet season brings daily downpours, making it harder to find long stretches of clear weather."
+    },
+    {
+     "months": [
+      10
+     ],
+     "level": "good",
+     "text": "The intense heat begins to break, with highs dropping back into the upper 80s. Rain showers are still common but start to taper off as the wet season ends."
+    }
+   ],
+   "best": [
+    1,
+    2,
+    3,
+    4,
+    11,
+    12
+   ]
+  },
+  "after": {
+   "scores": [
+    3.5,
+    3.6,
+    3.7,
+    3.6,
+    3.1,
+    2.2,
+    2.1,
+    1.9,
+    2.3,
+    2.8,
+    3.3,
+    3.4
+   ],
+   "overview": "The park is a vast wetland, but visitors can find quiet shores along the coastal edges and nearby gateway towns. The best conditions align with the dry season, when the heat is manageable and the skies are clear.",
+   "blurbs": [
+    {
+     "months": [
+      11,
+      12,
+      1,
+      2,
+      3,
+      4
+     ],
+     "level": "peak",
+     "text": "Warm, sunny days and lower humidity make this the most comfortable time to find a quiet spot near the water. Highs range from the upper 70s to the mid-80s, with plenty of sunshine and minimal rain."
+    },
+    {
+     "months": [
+      5
+     ],
+     "level": "good",
+     "text": "Temperatures climb into the upper 80s, and the wet season begins to set in. Rain showers become more frequent, though mornings often remain clear and sunny."
+    },
+    {
+     "months": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "level": "fair",
+     "text": "Highs top 90 degrees, accompanied by intense humidity and frequent heavy rain. The wet season brings daily downpours, making it harder to find long stretches of clear weather. Hurricane season is underway, so storms are possible."
+    },
+    {
+     "months": [
+      10
+     ],
+     "level": "good",
+     "text": "The intense heat begins to break, with highs dropping back into the upper 80s. Rain showers are still common but start to taper off as the wet season ends. Hurricane season continues."
+    }
+   ],
+   "best": [
+    1,
+    2,
+    3,
+    4,
+    11,
+    12
+   ]
+  }
+ },
+ {
+  "id": "p0129",
+  "name": "Okinawa",
+  "cap": 7.6,
+  "changed": [
+   [
+    6,
+    8.7,
+    7.7
+   ],
+   [
+    7,
+    9.1,
+    7.6
+   ],
+   [
+    8,
+    9.1,
+    7.6
+   ],
+   [
+    9,
+    8.8,
+    7.6
+   ]
+  ],
+  "before": {
+   "scores": [
+    4.3,
+    4.6,
+    5.3,
+    7.2,
+    8.1,
+    8.7,
+    9.1,
+    9.1,
+    8.8,
+    8.3,
+    7.4,
+    5.2
+   ],
+   "overview": "Okinawa has some of Japan's best coastal lounging, with white-sand shores and clear, calm waters. Visitors can relax on quiet beaches or spend the day at resort pools overlooking the East China Sea. The warmest and sunniest days arrive in midsummer, though the subtropical climate keeps the islands mild through the winter.",
+   "blurbs": [
+    {
+     "months": [
+      1,
+      2,
+      3
+     ],
+     "level": "fair",
+     "text": "Afternoon highs sit in the upper 60s and low 70s. The weather is mild but often too cool for lying out on the sand, though resort pools and sheltered spots give some warmth on sunny days."
+    },
+    {
+     "months": [
+      4
+     ],
+     "level": "good",
+     "text": "Temperatures climb into the upper 70s, bringing comfortable beach weather. Sunny breaks allow plenty of time by the water."
+    },
+    {
+     "months": [
+      5
+     ],
+     "level": "good",
+     "text": "Highs reach the low 80s, bringing comfortable beach weather. Rain is more frequent with the wet season, but sunny breaks still allow time by the water."
+    },
+    {
+     "months": [
+      6
+     ],
+     "level": "good",
+     "text": "Highs reach the mid-80s, but this is often the wettest time of the year. Frequent rain showers interrupt time on the sand, though the warm air keeps resort pools appealing between the clouds."
+    },
+    {
+     "months": [
+      7,
+      8,
+      9,
+      10
+     ],
+     "level": "peak",
+     "text": "The heat peaks with highs in the upper 80s, and the sun shines for up to ten hours a day. The beaches and resort pools are at their best, though late summer brings the risk of passing typhoons."
+    },
+    {
+     "months": [
+      11
+     ],
+     "level": "fair",
+     "text": "Highs drop back into the upper 70s. The days grow shorter and the weather is changeable, but there is still time on the beach and by the resort pools."
+    },
+    {
+     "months": [
+      12
+     ],
+     "level": "fair",
+     "text": "Highs drop to the low 70s. The days are short and often cloudy, making the beaches quieter and less reliable for catching the sun."
+    }
+   ],
+   "best": [
+    7,
+    8
+   ]
+  },
+  "after": {
+   "scores": [
+    4.3,
+    4.6,
+    5.3,
+    7.2,
+    8.1,
+    7.7,
+    7.6,
+    7.6,
+    7.6,
+    8.3,
+    7.4,
+    5.2
+   ],
+   "overview": "Okinawa has some of Japan's best coastal lounging, with white-sand shores and clear, calm waters. Visitors can relax on quiet beaches or spend the day at resort pools overlooking the East China Sea. The warmest, sunniest days arrive in summer, with typhoon season running from July into October, and the subtropical climate keeps the islands mild through the winter.",
+   "blurbs": [
+    {
+     "months": [
+      1,
+      2,
+      3
+     ],
+     "level": "fair",
+     "text": "Afternoon highs sit in the upper 60s and low 70s. The weather is mild but often too cool for lying out on the sand, though resort pools and sheltered spots give some warmth on sunny days."
+    },
+    {
+     "months": [
+      4
+     ],
+     "level": "good",
+     "text": "Temperatures climb into the upper 70s, bringing comfortable beach weather. Sunny breaks allow plenty of time by the water."
+    },
+    {
+     "months": [
+      5
+     ],
+     "level": "peak",
+     "text": "Highs reach the low 80s, bringing comfortable beach weather. Rain is more frequent with the wet season, but sunny breaks still allow time by the water."
+    },
+    {
+     "months": [
+      6
+     ],
+     "level": "good",
+     "text": "Highs reach the mid-80s, but this is often the wettest time of the year. Frequent rain showers interrupt time on the sand, though the warm air keeps resort pools appealing between the clouds."
+    },
+    {
+     "months": [
+      7,
+      8,
+      9
+     ],
+     "level": "good",
+     "text": "The heat peaks with highs in the upper 80s, and the sun shines for up to ten hours a day. The beaches and resort pools are busy, but this is the heart of typhoon season, when a passing storm can close beaches and cancel flights."
+    },
+    {
+     "months": [
+      10
+     ],
+     "level": "peak",
+     "text": "Highs ease into the low 80s and the sea is still warm, with plenty of sunny days and fewer typhoons than in late summer, though one can still pass."
+    },
+    {
+     "months": [
+      11
+     ],
+     "level": "good",
+     "text": "Highs drop back into the upper 70s. The days grow shorter and the weather is changeable, but there is still time on the beach and by the resort pools."
+    },
+    {
+     "months": [
+      12
+     ],
+     "level": "fair",
+     "text": "Highs drop to the low 70s. The days are short and often cloudy, making the beaches quieter and less reliable for catching the sun."
+    }
+   ],
+   "best": [
+    5,
+    10
+   ]
+  }
+ },
+ {
+  "id": "p0081",
+  "name": "Hong Kong",
+  "cap": 6.8,
+  "changed": [],
+  "before": {
+   "scores": [
+    1.6,
+    1.8,
+    3.3,
+    6.5,
+    6,
+    5.5,
+    5.8,
+    5.6,
+    6.2,
+    7.4,
+    6.8,
+    2.5
+   ],
+   "overview": "Hong Kong has a mix of sandy bays and high-end hotel pools for catching the sun. The best spots are the beaches on the southern side of Hong Kong Island, such as Repulse Bay and Shek O, where visitors lay out towels on the sand. The city's luxury hotels also provide rooftop and terrace pools, though beach clubs with loungers are rare.",
+   "blurbs": [
+    {
+     "months": [
+      1,
+      2
+     ],
+     "level": "poor",
+     "text": "Afternoon highs in the upper 60s make it too cool to lie out on the sand or by a pool, though the skies are often sunny."
+    },
+    {
+     "months": [
+      3
+     ],
+     "level": "fair",
+     "text": "Temperatures begin to rise into the low 70s. It is still on the cool side for a full day on the sand at Shek O, and rain showers become more frequent."
+    },
+    {
+     "months": [
+      4
+     ],
+     "level": "good",
+     "text": "Highs reach the upper 70s, bringing comfortable warmth for laying out a towel at Repulse Bay or relaxing by a hotel pool, though rain is common."
+    },
+    {
+     "months": [
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "level": "good",
+     "text": "The heat is intense, with highs in the upper 80s, and heavy rains are frequent. Sunny breaks are hot and humid, driving visitors to the water at the southern beaches or shaded loungers at hotel pools."
+    },
+    {
+     "months": [
+      10,
+      11
+     ],
+     "level": "peak",
+     "text": "The heavy summer rains fade, leaving sunny skies and highs in the upper 70s to low 80s. These are the most comfortable days to lie out on the sand at the southern bays or spend an afternoon by a terrace pool."
+    },
+    {
+     "months": [
+      12
+     ],
+     "level": "poor",
+     "text": "Highs drop back into the upper 60s. The weather is mostly dry and sunny, but it is generally too cool to lie out comfortably."
+    }
+   ],
+   "best": [
+    10
+   ]
+  },
+  "after": {
+   "scores": [
+    1.6,
+    1.8,
+    3.3,
+    6.5,
+    6,
+    5.5,
+    5.8,
+    5.6,
+    6.2,
+    7.4,
+    6.8,
+    2.5
+   ],
+   "overview": "Hong Kong has a mix of sandy bays and high-end hotel pools for catching the sun. The best spots are the beaches on the southern side of Hong Kong Island, such as Repulse Bay and Shek O, where visitors lay out towels on the sand. The city's luxury hotels also provide rooftop and terrace pools, though beach clubs with loungers are rare.",
+   "blurbs": [
+    {
+     "months": [
+      1,
+      2
+     ],
+     "level": "poor",
+     "text": "Afternoon highs in the upper 60s make it too cool to lie out on the sand or by a pool, though the skies are often sunny."
+    },
+    {
+     "months": [
+      3
+     ],
+     "level": "poor",
+     "text": "Temperatures begin to rise into the low 70s. It is still on the cool side for a full day on the sand at Shek O, and rain showers become more frequent."
+    },
+    {
+     "months": [
+      4
+     ],
+     "level": "good",
+     "text": "Highs reach the upper 70s, bringing comfortable warmth for laying out a towel at Repulse Bay or relaxing by a hotel pool, though rain is common."
+    },
+    {
+     "months": [
+      5,
+      6
+     ],
+     "level": "good",
+     "text": "The heat is intense, with highs in the upper 80s, and heavy rains are frequent. Sunny breaks are hot and humid, driving visitors to the water at the southern beaches or shaded loungers at hotel pools."
+    },
+    {
+     "months": [
+      7,
+      8
+     ],
+     "level": "good",
+     "text": "The heat is intense, with highs in the upper 80s, and heavy rains are frequent. This is the heart of typhoon season, when a storm can shut the beaches for a day or more. Sunny breaks are hot and humid, driving visitors to the water at the southern beaches or shaded loungers at hotel pools."
+    },
+    {
+     "months": [
+      9
+     ],
+     "level": "good",
+     "text": "Highs stay in the upper 80s with frequent heavy rain, and typhoons remain a risk, though sunny, humid days still draw visitors to the southern beaches and hotel pools."
+    },
+    {
+     "months": [
+      10,
+      11
+     ],
+     "level": "peak",
+     "text": "The heavy summer rains fade, leaving sunny skies and highs in the upper 70s to low 80s. These are the most comfortable days to lie out on the sand at the southern bays or spend an afternoon by a terrace pool."
+    },
+    {
+     "months": [
+      12
+     ],
+     "level": "poor",
+     "text": "Highs drop back into the upper 60s. The weather is mostly dry and sunny, but it is generally too cool to lie out comfortably."
+    }
+   ],
+   "best": [
+    10
+   ]
+  }
+ },
+ {
+  "id": "p0177",
+  "name": "Taiwan",
+  "cap": 6.0,
+  "changed": [],
+  "before": {
+   "scores": [
+    3.2,
+    3.9,
+    5.2,
+    6.6,
+    6.1,
+    5.2,
+    5,
+    5,
+    5.5,
+    6.5,
+    5.9,
+    4.5
+   ],
+   "overview": "Taiwan has modest options for lying out, mostly along its southern and eastern coasts where quiet shores and national park beaches provide space to relax. The island has enough sandy stretches and coastal parks to catch some sun. The most comfortable weather comes in spring and autumn, avoiding the intense heat and heavy rains of summer.",
+   "blurbs": [
+    {
+     "months": [
+      1,
+      2
+     ],
+     "level": "fair",
+     "text": "Afternoon highs sit in the upper 60s, making the beaches and coastal parks too cool for lying out. Cloud cover is common, and the shores are mostly empty."
+    },
+    {
+     "months": [
+      3,
+      4
+     ],
+     "level": "peak",
+     "text": "Temperatures climb into the 70s and low 80s, bringing comfortable warmth to the southern beaches. Sunshine increases, making this a pleasant time to relax on the sand before the heavy rains."
+    },
+    {
+     "months": [
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "level": "good",
+     "text": "Highs push into the 90s with intense humidity and frequent rain showers. The heat is strong, and the wet season brings regular downpours, though sunny breaks still allow for time on the sand or by a hotel pool."
+    },
+    {
+     "months": [
+      10,
+      11
+     ],
+     "level": "peak",
+     "text": "Highs in the upper 70s and low 80s and less rain leave clear, warm days that are ideal for finding a quiet spot along the eastern or southern shores."
+    },
+    {
+     "months": [
+      12
+     ],
+     "level": "fair",
+     "text": "Temperatures drop back to around 70 degrees, and sunshine becomes scarce. The coastal areas are quiet, with conditions generally too cool and gray for spending time on the sand."
+    }
+   ],
+   "best": [
+    4,
+    10
+   ]
+  },
+  "after": {
+   "scores": [
+    3.2,
+    3.9,
+    5.2,
+    6.6,
+    6.1,
+    5.2,
+    5,
+    5,
+    5.5,
+    6.5,
+    5.9,
+    4.5
+   ],
+   "overview": "Taiwan has modest options for lying out, mostly along its southern and eastern coasts where quiet shores and national park beaches provide space to relax. The island has enough sandy stretches and coastal parks to catch some sun. The most comfortable weather comes in spring and autumn, avoiding the intense heat and heavy rains of summer.",
+   "blurbs": [
+    {
+     "months": [
+      1,
+      2
+     ],
+     "level": "fair",
+     "text": "Afternoon highs sit in the upper 60s, making the beaches and coastal parks too cool for lying out. Cloud cover is common, and the shores are mostly empty."
+    },
+    {
+     "months": [
+      3,
+      4
+     ],
+     "level": "peak",
+     "text": "Temperatures climb into the 70s and low 80s, bringing comfortable warmth to the southern beaches. Sunshine increases, making this a pleasant time to relax on the sand before the heavy rains."
+    },
+    {
+     "months": [
+      5,
+      6
+     ],
+     "level": "good",
+     "text": "Highs push into the 90s with intense humidity and frequent rain showers. The heat is strong, and the wet season brings regular downpours, though sunny breaks still allow for time on the sand or by a hotel pool."
+    },
+    {
+     "months": [
+      7,
+      8,
+      9
+     ],
+     "level": "good",
+     "text": "Highs push into the 90s with intense humidity and frequent rain showers, and this is typhoon season, when a storm can close beaches for days. Sunny breaks still allow time on the sand or by a hotel pool."
+    },
+    {
+     "months": [
+      10,
+      11
+     ],
+     "level": "peak",
+     "text": "Highs in the upper 70s and low 80s and less rain leave clear, warm days that are ideal for finding a quiet spot along the eastern or southern shores."
+    },
+    {
+     "months": [
+      12
+     ],
+     "level": "fair",
+     "text": "Temperatures drop back to around 70 degrees, and sunshine becomes scarce. The coastal areas are quiet, with conditions generally too cool and gray for spending time on the sand."
+    }
+   ],
+   "best": [
+    4,
+    10
+   ]
+  }
+ },
+ {
+  "id": "p0097",
+  "name": "Los Cabos",
+  "cap": 8.9,
+  "changed": [],
+  "before": {
+   "scores": [
+    9.5,
+    9.6,
+    9.7,
+    9.6,
+    9.4,
+    9.1,
+    8.4,
+    7.2,
+    7.7,
+    8.1,
+    9,
+    9.3
+   ],
+   "overview": "Los Cabos is known for lively beach clubs at the southern tip of Baja California, where visitors spend days lounging on the sand at Medano Beach. Luxury resort pools, including infinity pools overlooking the ocean, are the other draw. The most comfortable heat and clearest skies run from winter through spring.",
+   "blurbs": [
+    {
+     "months": [
+      12,
+      1,
+      2,
+      3,
+      4
+     ],
+     "level": "peak",
+     "text": "Clear, sunny skies and comfortable highs in the 80s make for perfect days lounging by the resort pools or on the sand."
+    },
+    {
+     "months": [
+      5,
+      6
+     ],
+     "level": "peak",
+     "text": "Highs reach the low 90s under intense sunshine, ideal for cooling off in an infinity pool or relaxing under a beach umbrella."
+    },
+    {
+     "months": [
+      7
+     ],
+     "level": "good",
+     "text": "Heat builds into the mid-90s with increasing humidity and a few passing showers, though mornings remain bright for the beach."
+    },
+    {
+     "months": [
+      8,
+      9
+     ],
+     "level": "fair",
+     "text": "The late summer brings the highest chance of rain and tropical storms, with heavy clouds often interrupting time on the loungers."
+    },
+    {
+     "months": [
+      10,
+      11
+     ],
+     "level": "good",
+     "text": "Rain is rare and the heat is more comfortable, leaving the shores and pool decks in prime lounging conditions."
+    }
+   ],
+   "best": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  "after": {
+   "scores": [
+    9.5,
+    9.6,
+    9.7,
+    9.6,
+    9.4,
+    9.1,
+    8.4,
+    7.2,
+    7.7,
+    8.1,
+    9,
+    9.3
+   ],
+   "overview": "Los Cabos is known for lively beach clubs at the southern tip of Baja California, where visitors spend days lounging on the sand at Medano Beach. Luxury resort pools, including infinity pools overlooking the ocean, are the other draw. The most comfortable heat and clearest skies run from winter through spring.",
+   "blurbs": [
+    {
+     "months": [
+      12,
+      1,
+      2,
+      3,
+      4
+     ],
+     "level": "peak",
+     "text": "Clear, sunny skies and comfortable highs in the 80s make for perfect days lounging by the resort pools or on the sand."
+    },
+    {
+     "months": [
+      5,
+      6
+     ],
+     "level": "peak",
+     "text": "Highs reach the low 90s under intense sunshine, ideal for cooling off in an infinity pool or relaxing under a beach umbrella."
+    },
+    {
+     "months": [
+      7
+     ],
+     "level": "good",
+     "text": "Heat builds into the mid-90s with increasing humidity and a few passing showers, though mornings remain bright for the beach."
+    },
+    {
+     "months": [
+      8,
+      9
+     ],
+     "level": "fair",
+     "text": "The late summer brings the highest chance of rain and tropical storms, with heavy clouds often interrupting time on the loungers."
+    },
+    {
+     "months": [
+      10,
+      11
+     ],
+     "level": "good",
+     "text": "Rain is rare and the heat is more comfortable, leaving the shores and pool decks in prime lounging conditions."
+    }
+   ],
+   "best": [
+    1,
+    2,
+    3,
+    4
+   ]
+  }
+ }
+]

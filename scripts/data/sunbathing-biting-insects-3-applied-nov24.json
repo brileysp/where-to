@@ -1,0 +1,798 @@
+[
+ {
+  "name": "Lofoten Islands",
+  "before": {
+   "scores": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0.6,
+    1.1,
+    0.9,
+    0.5,
+    0,
+    0,
+    0
+   ],
+   "overview": "The Lofoten Islands feature striking white sand beaches like Haukland and Rambergstranda, but the Arctic climate keeps temperatures low. Visitors might catch a few hours of warmth on the sand during the brightest summer afternoons, though the air rarely gets truly warm.",
+   "blurbs": [
+    {
+     "months": [
+      10,
+      11,
+      12,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "level": "closed",
+     "text": "Highs stay in the 30s and 40s, keeping the shores too cold to linger."
+    },
+    {
+     "months": [
+      6
+     ],
+     "level": "poor",
+     "text": "Highs reach the mid-50s. The midnight sun brings long hours of daylight, but the air remains chilly."
+    },
+    {
+     "months": [
+      7,
+      8
+     ],
+     "level": "peak",
+     "text": "The warmest time of year sees highs around 60 degrees. On clear, calm afternoons, the white sands of Haukland Beach offer a brief window to lie out."
+    },
+    {
+     "months": [
+      9
+     ],
+     "level": "poor",
+     "text": "Temperatures drop back into the 50s as the days shorten and the autumn chill sets in."
+    }
+   ],
+   "best": [
+    7,
+    8
+   ]
+  },
+  "after": {
+   "scores": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.6,
+    0.9,
+    0.8,
+    0.6,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "overview": "The Lofoten Islands feature striking white sand beaches like Haukland and Rambergstranda, but the Arctic climate keeps temperatures low. Visitors might catch a few hours of warmth on the sand during the brightest summer afternoons, though the air rarely gets truly warm.",
+   "blurbs": [
+    {
+     "months": [
+      10,
+      11,
+      12,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "level": "closed",
+     "text": "Highs stay in the 30s and 40s, keeping the shores too cold to linger."
+    },
+    {
+     "months": [
+      6
+     ],
+     "level": "fair",
+     "text": "Highs reach the mid-50s. The midnight sun brings long hours of daylight, but the air remains chilly."
+    },
+    {
+     "months": [
+      7,
+      8
+     ],
+     "level": "peak",
+     "text": "The warmest time of year sees highs around 60 degrees. On clear, calm afternoons, the white sands of Haukland Beach offer a brief window to lie out. Midges and mosquitoes can be a nuisance on warm, calm evenings."
+    },
+    {
+     "months": [
+      9
+     ],
+     "level": "fair",
+     "text": "Temperatures drop back into the 50s as the days shorten and the autumn chill sets in."
+    }
+   ],
+   "best": [
+    7
+   ]
+  }
+ },
+ {
+  "name": "Norwegian Fjords",
+  "before": {
+   "scores": [
+    0,
+    0,
+    0,
+    0.2,
+    0.9,
+    2.1,
+    2.5,
+    2.4,
+    1,
+    0.4,
+    0,
+    0
+   ],
+   "overview": "The Norwegian Fjords have long summer days that give a chance to sit out by the water. Quiet, rocky shores and grassy banks along the fjords provide spots to relax when the sun breaks through. The warmest weather arrives in midsummer, though temperatures remain mild.",
+   "blurbs": [
+    {
+     "months": [
+      11,
+      12,
+      1,
+      2,
+      3
+     ],
+     "level": "closed",
+     "text": "Cold and dark; highs stay in the 40s or below, with very little daylight in midwinter."
+    },
+    {
+     "months": [
+      4,
+      5
+     ],
+     "level": "poor",
+     "text": "Highs reach the 50s as the days lengthen. It remains too chilly to sit out by the water for long."
+    },
+    {
+     "months": [
+      6,
+      7,
+      8
+     ],
+     "level": "peak",
+     "text": "The warmest time of year, with highs in the mid-60s and long hours of daylight. On clear days, the rocky shores and grassy banks along the fjords offer quiet spots to sit in the sun."
+    },
+    {
+     "months": [
+      9,
+      10
+     ],
+     "level": "poor",
+     "text": "Highs drop back into the 50s and low 60s. The weather cools quickly, and frequent rain limits time spent sitting outside."
+    }
+   ],
+   "best": [
+    7,
+    8
+   ]
+  },
+  "after": {
+   "scores": [
+    0.0,
+    0.0,
+    0.0,
+    0.2,
+    0.9,
+    1.9,
+    2.3,
+    2.3,
+    1.0,
+    0.4,
+    0.0,
+    0.0
+   ],
+   "overview": "The Norwegian Fjords have long summer days that give a chance to sit out by the water. Quiet, rocky shores and grassy banks along the fjords provide spots to relax when the sun breaks through. The warmest weather arrives in midsummer, though temperatures remain mild.",
+   "blurbs": [
+    {
+     "months": [
+      11,
+      12,
+      1,
+      2,
+      3
+     ],
+     "level": "closed",
+     "text": "Cold and dark; highs stay in the 40s or below, with very little daylight in midwinter."
+    },
+    {
+     "months": [
+      4,
+      5
+     ],
+     "level": "poor",
+     "text": "Highs reach the 50s as the days lengthen. It remains too chilly to sit out by the water for long."
+    },
+    {
+     "months": [
+      6,
+      7,
+      8
+     ],
+     "level": "peak",
+     "text": "The warmest time of year, with highs in the mid-60s and long hours of daylight. On clear days, the rocky shores and grassy banks along the fjords offer quiet spots to sit in the sun. Midges and mosquitoes can bother visitors on still evenings, especially in sheltered valleys."
+    },
+    {
+     "months": [
+      9,
+      10
+     ],
+     "level": "poor",
+     "text": "Highs drop back into the 50s and low 60s. The weather cools quickly, and frequent rain limits time spent sitting outside."
+    }
+   ],
+   "best": [
+    7,
+    8
+   ]
+  }
+ },
+ {
+  "name": "Banff & Jasper National Parks",
+  "before": {
+   "scores": [
+    0,
+    0,
+    0,
+    0,
+    0.6,
+    1.1,
+    1.9,
+    1.9,
+    0.7,
+    0,
+    0,
+    0
+   ],
+   "overview": "A few warm summer afternoons in the Canadian Rockies give a chance to relax by the water. Visitors can find a spot on the rocky shores of glacier-fed lakes or lounge by the heated outdoor pools at the larger resort hotels. The window for warm weather is brief, peaking in July and August.",
+   "blurbs": [
+    {
+     "months": [
+      10,
+      11,
+      12,
+      1,
+      2,
+      3,
+      4
+     ],
+     "level": "closed",
+     "text": "Highs stay in the 20s to 40s, with snow covering the ground and lakes freezing over. Heated outdoor pools at the resorts are good for a warm soak, but the air is far too cold to lie out."
+    },
+    {
+     "months": [
+      5,
+      6
+     ],
+     "level": "fair",
+     "text": "Temperatures climb into the 50s and 60s. The sun is strong, but the air remains cool, making it better for a quick rest on a lakeshore bench than a full afternoon by the water."
+    },
+    {
+     "months": [
+      7,
+      8
+     ],
+     "level": "peak",
+     "text": "Highs reach the low 70s on sunny afternoons. Visitors can lay a towel on the rocky shores of Two Jack Lake or Johnson Lake, or spend a few hours by the outdoor pools at the major resorts."
+    },
+    {
+     "months": [
+      9
+     ],
+     "level": "fair",
+     "text": "The brief summer warmth fades quickly, with highs dropping back into the low 60s. Sunny days still offer a chance to sit by the lakes, but the air is crisp."
+    }
+   ],
+   "best": [
+    7,
+    8
+   ]
+  },
+  "after": {
+   "scores": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.6,
+    1.1,
+    1.6,
+    1.8,
+    0.7,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "overview": "A few warm summer afternoons in the Canadian Rockies give a chance to relax by the water. Visitors can find a spot on the rocky shores of glacier-fed lakes or lounge by the heated outdoor pools at the larger resort hotels. The window for warm weather is brief, peaking in July and August.",
+   "blurbs": [
+    {
+     "months": [
+      10,
+      11,
+      12,
+      1,
+      2,
+      3,
+      4
+     ],
+     "level": "closed",
+     "text": "Highs stay in the 20s to 40s, with snow covering the ground and lakes freezing over. Heated outdoor pools at the resorts are good for a warm soak, but the air is far too cold to lie out."
+    },
+    {
+     "months": [
+      5,
+      6
+     ],
+     "level": "fair",
+     "text": "Temperatures climb into the 50s and 60s. The sun is strong, but the air remains cool, making it better for a quick rest on a lakeshore bench than a full afternoon by the water. Mosquitoes can bother visitors near the lakes."
+    },
+    {
+     "months": [
+      7,
+      8
+     ],
+     "level": "peak",
+     "text": "Highs reach the low 70s on sunny afternoons. Visitors can lay a towel on the rocky shores of Two Jack Lake or Johnson Lake, or spend a few hours by the outdoor pools at the major resorts. Mosquitoes and the occasional deer fly can bother visitors near the lakes."
+    },
+    {
+     "months": [
+      9
+     ],
+     "level": "poor",
+     "text": "The brief summer warmth fades quickly, with highs dropping back into the low 60s. Sunny days still offer a chance to sit by the lakes, but the air is crisp."
+    }
+   ],
+   "best": [
+    8
+   ]
+  }
+ },
+ {
+  "name": "Yellowstone National Park",
+  "before": {
+   "scores": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.9,
+    1.7,
+    3.4,
+    3.2,
+    1.6,
+    0.2,
+    0.0,
+    0.0
+   ],
+   "overview": "Yellowstone is far from a traditional beach destination, but the short summer brings warm enough days to relax in the sun. Visitors can find a few lodge pools or sit along the shores of Yellowstone Lake and the park's rivers. The warmest weather arrives in July and August.",
+   "blurbs": [
+    {
+     "months": [
+      11,
+      12,
+      1,
+      2,
+      3,
+      4
+     ],
+     "level": "closed",
+     "text": "Cold and snowy; highs stay in the 20s to 40s."
+    },
+    {
+     "months": [
+      5
+     ],
+     "level": "poor",
+     "text": "Highs reach the upper 50s, though the air remains chilly for sitting out."
+    },
+    {
+     "months": [
+      6
+     ],
+     "level": "fair",
+     "text": "Highs reach the upper 60s, giving mild afternoons for relaxing by the water."
+    },
+    {
+     "months": [
+      7,
+      8
+     ],
+     "level": "peak",
+     "text": "The warmest weather of the year brings highs near 80 degrees, suitable for sitting by a lodge pool or along a lakeshore."
+    },
+    {
+     "months": [
+      9
+     ],
+     "level": "poor",
+     "text": "Highs drop back to the upper 60s, with cooler air returning."
+    },
+    {
+     "months": [
+      10
+     ],
+     "level": "poor",
+     "text": "Highs only reach the low 50s, with crisp autumn air setting in."
+    }
+   ],
+   "best": [
+    7,
+    8
+   ]
+  },
+  "after": {
+   "scores": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.9,
+    1.6,
+    2.9,
+    2.9,
+    1.6,
+    0.2,
+    0.0,
+    0.0
+   ],
+   "overview": "Yellowstone is far from a traditional beach destination, but the short summer brings warm enough days to relax in the sun. Visitors can find a few lodge pools or sit along the shores of Yellowstone Lake and the park's rivers. The warmest weather arrives in July and August.",
+   "blurbs": [
+    {
+     "months": [
+      11,
+      12,
+      1,
+      2,
+      3,
+      4
+     ],
+     "level": "closed",
+     "text": "Cold and snowy; highs stay in the 20s to 40s."
+    },
+    {
+     "months": [
+      5
+     ],
+     "level": "poor",
+     "text": "Highs reach the upper 50s, though the air remains chilly for sitting out."
+    },
+    {
+     "months": [
+      6
+     ],
+     "level": "fair",
+     "text": "Highs reach the upper 60s, giving mild afternoons for relaxing by the water. Mosquitoes start to appear near the water."
+    },
+    {
+     "months": [
+      7,
+      8
+     ],
+     "level": "peak",
+     "text": "The warmest weather of the year brings highs near 80 degrees, suitable for sitting by a lodge pool or along a lakeshore. Mosquitoes and horse flies can be thick near the lakes and rivers, so repellent helps."
+    },
+    {
+     "months": [
+      9
+     ],
+     "level": "fair",
+     "text": "Highs drop back to the upper 60s, with cooler air returning."
+    },
+    {
+     "months": [
+      10
+     ],
+     "level": "poor",
+     "text": "Highs only reach the low 50s, with crisp autumn air setting in."
+    }
+   ],
+   "best": [
+    7,
+    8
+   ]
+  }
+ },
+ {
+  "name": "Vermont",
+  "before": {
+   "scores": [
+    0.0,
+    0.0,
+    0.0,
+    0.7,
+    2.9,
+    5.3,
+    5.9,
+    5.7,
+    4.2,
+    1.3,
+    0.0,
+    0.0
+   ],
+   "overview": "Vermont's short, warm summers draw visitors to the grassy banks and sandy stretches of Lake Champlain and smaller inland lakes. State parks and quiet shores provide spots to lie out by the water during the warmest months.",
+   "blurbs": [
+    {
+     "months": [
+      11,
+      12,
+      1,
+      2,
+      3
+     ],
+     "level": "closed",
+     "text": "Highs stay in the 30s and 40s, with snow covering the ground for much of the winter."
+    },
+    {
+     "months": [
+      4
+     ],
+     "level": "poor",
+     "text": "Highs reach the mid-50s, but the ground remains damp and the air is too brisk to lie out."
+    },
+    {
+     "months": [
+      5
+     ],
+     "level": "poor",
+     "text": "Afternoon temperatures approach 70 degrees, bringing the first comfortable days to sit by the water."
+    },
+    {
+     "months": [
+      6,
+      7
+     ],
+     "level": "peak",
+     "text": "Highs reach the upper 70s to low 80s with long, sunny days, making this a prime time to relax on the shores of Lake Champlain."
+    },
+    {
+     "months": [
+      8
+     ],
+     "level": "peak",
+     "text": "Highs sit around 80 degrees with long, sunny days, and the lake is at its warmest, making it a prime time to relax on the shores of Lake Champlain."
+    },
+    {
+     "months": [
+      9
+     ],
+     "level": "fair",
+     "text": "Highs drop into the low 70s, offering pleasant but fading warmth along the lakeshores."
+    },
+    {
+     "months": [
+      10
+     ],
+     "level": "poor",
+     "text": "Crisp autumn air sets in, with highs in the upper 50s and cooling ground temperatures."
+    }
+   ],
+   "best": [
+    7,
+    8
+   ]
+  },
+  "after": {
+   "scores": [
+    0.0,
+    0.0,
+    0.0,
+    0.7,
+    2.7,
+    4.7,
+    5.4,
+    5.2,
+    4.2,
+    1.3,
+    0.0,
+    0.0
+   ],
+   "overview": "Vermont's short, warm summers draw visitors to the grassy banks and sandy stretches of Lake Champlain and smaller inland lakes. State parks and quiet shores provide spots to lie out by the water during the warmest months.",
+   "blurbs": [
+    {
+     "months": [
+      11,
+      12,
+      1,
+      2,
+      3
+     ],
+     "level": "closed",
+     "text": "Highs stay in the 30s and 40s, with snow covering the ground for much of the winter."
+    },
+    {
+     "months": [
+      4
+     ],
+     "level": "poor",
+     "text": "Highs reach the mid-50s, but the ground remains damp and the air is too brisk to lie out."
+    },
+    {
+     "months": [
+      5
+     ],
+     "level": "fair",
+     "text": "Afternoon temperatures approach 70 degrees, bringing the first comfortable days to sit by the water."
+    },
+    {
+     "months": [
+      6,
+      7
+     ],
+     "level": "peak",
+     "text": "Highs reach the upper 70s to low 80s with long, sunny days, making this a prime time to relax on the shores of Lake Champlain. Mosquitoes can bother visitors near the water, and deer flies can bite on hot days."
+    },
+    {
+     "months": [
+      8
+     ],
+     "level": "peak",
+     "text": "Highs sit around 80 degrees with long, sunny days, and the lake is at its warmest, making it a prime time to relax on the shores of Lake Champlain. Mosquitoes can bother visitors near the water, and deer flies can bite on hot days."
+    },
+    {
+     "months": [
+      9
+     ],
+     "level": "good",
+     "text": "Highs drop into the low 70s, offering pleasant but fading warmth along the lakeshores."
+    },
+    {
+     "months": [
+      10
+     ],
+     "level": "poor",
+     "text": "Crisp autumn air sets in, with highs in the upper 50s and cooling ground temperatures."
+    }
+   ],
+   "best": [
+    7,
+    8
+   ]
+  }
+ },
+ {
+  "name": "Northern Ireland",
+  "before": {
+   "scores": [
+    0,
+    0,
+    0,
+    0.3,
+    1.2,
+    1.9,
+    2.5,
+    2.4,
+    1.6,
+    0.7,
+    0,
+    0
+   ],
+   "overview": "Northern Ireland's wide, quiet sandy shores like Portstewart Strand and Benone Beach provide scenic spots to lay out a towel on the rare hot summer days. The climate is mostly cool and rainy, so warm afternoons on the sand are brief and rely on breaks in the clouds. The best chances to catch the heat are in July and August.",
+   "blurbs": [
+    {
+     "months": [
+      11,
+      12,
+      1,
+      2,
+      3
+     ],
+     "level": "closed",
+     "text": "Cold, gray, and often wet weather, with highs in the 40s and low 50s, keeps the coastal sands empty."
+    },
+    {
+     "months": [
+      4,
+      5
+     ],
+     "level": "poor",
+     "text": "Highs reach the 50s and low 60s. The shores remain chilly, though late spring brings more sunshine for a quick rest in the dunes."
+    },
+    {
+     "months": [
+      6
+     ],
+     "level": "good",
+     "text": "Long daylight hours and highs in the low 60s make the sand more inviting when the wind is calm."
+    },
+    {
+     "months": [
+      7,
+      8
+     ],
+     "level": "peak",
+     "text": "The warmest time of year brings highs in the upper 60s. On clear, sunny afternoons, locals head to the North Coast beaches to lay out on the sand."
+    },
+    {
+     "months": [
+      9,
+      10
+     ],
+     "level": "fair",
+     "text": "Temperatures drop back through the 60s and 50s, and frequent rain leaves few dry, warm afternoons for the coast."
+    }
+   ],
+   "best": [
+    7,
+    8
+   ]
+  },
+  "after": {
+   "scores": [
+    0.0,
+    0.0,
+    0.0,
+    0.3,
+    1.2,
+    1.8,
+    2.4,
+    2.3,
+    1.6,
+    0.7,
+    0.0,
+    0.0
+   ],
+   "overview": "Northern Ireland's wide, quiet sandy shores like Portstewart Strand and Benone Beach provide scenic spots to lay out a towel on the rare hot summer days. The climate is mostly cool and rainy, so warm afternoons on the sand are brief and rely on breaks in the clouds. The best chances to catch the heat are in July and August.",
+   "blurbs": [
+    {
+     "months": [
+      11,
+      12,
+      1,
+      2,
+      3
+     ],
+     "level": "closed",
+     "text": "Cold, gray, and often wet weather, with highs in the 40s and low 50s, keeps the coastal sands empty."
+    },
+    {
+     "months": [
+      4,
+      5
+     ],
+     "level": "fair",
+     "text": "Highs reach the 50s and low 60s. The shores remain chilly, though late spring brings more sunshine for a quick rest in the dunes."
+    },
+    {
+     "months": [
+      6
+     ],
+     "level": "good",
+     "text": "Long daylight hours and highs in the low 60s make the sand more inviting when the wind is calm."
+    },
+    {
+     "months": [
+      7,
+      8
+     ],
+     "level": "peak",
+     "text": "The warmest time of year brings highs in the upper 60s. On clear, sunny afternoons, locals head to the North Coast beaches to lay out on the sand. Midges can bother visitors on still, overcast evenings, less so on the breezy north coast."
+    },
+    {
+     "months": [
+      9,
+      10
+     ],
+     "level": "fair",
+     "text": "Temperatures drop back through the 60s and 50s, and frequent rain leaves few dry, warm afternoons for the coast."
+    }
+   ],
+   "best": [
+    7,
+    8
+   ]
+  }
+ }
+]

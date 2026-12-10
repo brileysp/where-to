@@ -41,6 +41,12 @@ export interface InterestFacts {
   questionsApproved: number;
   planningApproved: boolean;
   wording: WordingHits;
+  /** Ideas on the interest's Future places list (interest_place_ideas). */
+  futurePlaces: number;
+  /** Date (YYYY-MM-DD) of the latest work on the interest: the last finished authoring pass or applied Gemini text. */
+  lastWorkOn: string;
+  /** Date (YYYY-MM-DD) the interest's to-do list was last changed (any row added or updated); '' when it has none. */
+  todosUpdatedOn: string;
 }
 
 export interface StepResult {
@@ -69,6 +75,10 @@ export function evaluateInterest(f: InterestFacts): StepResult[] {
   add('columns', 'Interest columns designed', 'claude', f.defs > 0 ? 'done' : 'gap', `${f.defs} columns`);
   add('chips', 'Chips and questions approved and live', 'claude', f.chips > 0 && f.chipsLive === f.chips && f.questions > 0 && f.questionsApproved === f.questions ? 'done' : 'gap', `${f.chipsLive} of ${f.chips} chips live, ${f.questionsApproved} of ${f.questions} questions approved`);
   add('planning', 'Planning scores approved', 'claude', f.planningApproved ? 'done' : 'gap', f.planningApproved ? 'approved' : 'not approved');
+  // P08 (28 Nov 2026): every interest Gemini wrote has a Future places list and a to-do list brought up to date after its last work.
+  add('futurePlaces', 'Future places list on the interest page', 'claude', f.futurePlaces > 0 ? 'done' : 'gap', `${f.futurePlaces} future places`);
+  add('todos', 'To-do list updated after the last work', 'claude', f.todosUpdatedOn && f.todosUpdatedOn >= f.lastWorkOn ? 'done' : 'gap',
+    f.todosUpdatedOn ? `last changed ${f.todosUpdatedOn}, last work ${f.lastWorkOn || 'unknown'}` : 'no to-dos');
   add('ownerReview', 'Your review recorded on the interest page', 'owner', f.ownerReviews > 0 ? 'done' : 'gap', f.ownerReviews > 0 ? `${f.ownerReviews} recorded` : 'not recorded in the app (the tracker has it)');
   add('ownerMarks', 'Reviewed mark and both rank checks', 'owner', 'unknown', 'kept in the tracker for now; moves into the app with step 2 of the plan');
   return out;

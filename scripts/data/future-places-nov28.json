@@ -1,0 +1,981 @@
+{
+ "_note": "28 Nov 2026: first Future places lists for the nine Gemini-written interests that had none (owner: 'every gemini-authored place should have a future places list'). Drafts from general knowledge, stage idea, not source-checked. Checked against the old Catalog Wishlist artifact and every interest_place_ideas list (P07). Seeded by scripts/seed-future-places-nov28.ts.",
+ "stargazing": [
+  {
+   "name": "Big Bend & West Texas",
+   "region": "Texas, USA",
+   "nearestExisting": "Texas Hill Country",
+   "settingTags": [
+    "desert",
+    "mountains"
+   ],
+   "why": "Big Bend National Park is a certified International Dark Sky Park with some of the darkest skies in the lower 48 states, and the McDonald Observatory near Fort Davis runs public star parties."
+  },
+  {
+   "name": "Great Basin National Park",
+   "region": "Nevada, USA",
+   "nearestExisting": "Death Valley National Park",
+   "settingTags": [
+    "mountains",
+    "desert"
+   ],
+   "why": "A certified International Dark Sky Park far from any city, with high, dry air and a long-running ranger astronomy program."
+  },
+  {
+   "name": "Lake Tekapo & Aoraki Mackenzie",
+   "region": "South Island, New Zealand",
+   "nearestExisting": "Queenstown",
+   "settingTags": [
+    "mountains",
+    "town-countryside"
+   ],
+   "why": "The Aoraki Mackenzie International Dark Sky Reserve, one of the largest in the world, with the Mount John Observatory above Lake Tekapo. ↳ Also on the Aurora list in the old Catalog Wishlist (same name); the hiking list has Aoraki / Mount Cook nearby."
+  },
+  {
+   "name": "Stewart Island",
+   "region": "New Zealand",
+   "nearestExisting": "Milford Sound & Fiordland",
+   "settingTags": [
+    "island",
+    "jungle-forest"
+   ],
+   "why": "Rakiura is a certified International Dark Sky Sanctuary, with southern skies and the chance of the aurora australis. ↳ Also on the Aurora list in the old Catalog Wishlist (same name)."
+  },
+  {
+   "name": "Elqui Valley",
+   "region": "Coquimbo, Chile",
+   "nearestExisting": "Atacama Desert",
+   "settingTags": [
+    "mountains",
+    "desert"
+   ],
+   "why": "Home of the Gabriela Mistral Dark Sky Sanctuary and several public observatories, under some of the clearest skies in South America."
+  },
+  {
+   "name": "Sutherland & the Karoo",
+   "region": "Northern Cape, South Africa",
+   "nearestExisting": "Cape Town",
+   "settingTags": [
+    "desert",
+    "town-countryside"
+   ],
+   "why": "The South African Astronomical Observatory and the Southern African Large Telescope sit outside Sutherland, in dry, dark Karoo country with public night tours."
+  },
+  {
+   "name": "Northumberland & Kielder",
+   "region": "England",
+   "nearestExisting": "Lake District",
+   "settingTags": [
+    "jungle-forest",
+    "town-countryside"
+   ],
+   "why": "Northumberland International Dark Sky Reserve, among the largest dark-sky areas in Europe, with the Kielder Observatory running public nights. The Farne Islands on the wildlife list are on the same county's coast but are a separate place."
+  },
+  {
+   "name": "Galloway Forest Park",
+   "region": "Scotland",
+   "nearestExisting": "Edinburgh",
+   "settingTags": [
+    "jungle-forest",
+    "mountains"
+   ],
+   "why": "The first International Dark Sky Park in the UK, with the Scottish Dark Sky Observatory nearby."
+  },
+  {
+   "name": "Pic du Midi & the French Pyrenees",
+   "region": "Hautes-Pyrénées, France",
+   "nearestExisting": "Basque Country",
+   "settingTags": [
+    "mountains"
+   ],
+   "why": "The Pic du Midi International Dark Sky Reserve, with a working observatory on the summit that runs evening visits and nights for the public. The hiking list's Aragonese Pyrenees is the Spanish side, a separate place."
+  },
+  {
+   "name": "Alqueva & the Alentejo",
+   "region": "Portugal",
+   "nearestExisting": "Lisbon",
+   "settingTags": [
+    "town-countryside"
+   ],
+   "why": "Dark Sky Alqueva, a certified Starlight Tourism Destination around the Alqueva lake, with mostly clear summer nights and an observatory at Cumeada."
+  },
+  {
+   "name": "Merzouga & the Moroccan Sahara",
+   "region": "Morocco",
+   "nearestExisting": "Marrakech & Atlas",
+   "settingTags": [
+    "desert"
+   ],
+   "why": "Desert camps in the Erg Chebbi dunes, far from towns, with dry air and very dark skies."
+  },
+  {
+   "name": "Warrumbungle & Coonabarabran",
+   "region": "New South Wales, Australia",
+   "nearestExisting": "Sydney",
+   "settingTags": [
+    "mountains"
+   ],
+   "why": "Warrumbungle National Park was Australia's first International Dark Sky Park, beside the Siding Spring Observatory."
+  },
+  {
+   "name": "Cherry Springs State Park",
+   "region": "Pennsylvania, USA",
+   "nearestExisting": "Hudson Valley",
+   "settingTags": [
+    "jungle-forest",
+    "mountains"
+   ],
+   "why": "A certified International Dark Sky Park known as one of the darkest places in the eastern United States, with a dedicated stargazing field."
+  },
+  {
+   "name": "Chaco Culture & Northern New Mexico",
+   "region": "New Mexico, USA",
+   "nearestExisting": "Sedona",
+   "settingTags": [
+    "desert"
+   ],
+   "why": "Chaco Culture National Historical Park is a certified International Dark Sky Park with an observatory and night-sky programs among ancient Puebloan sites."
+  }
+ ],
+ "sunbathing": [
+  {
+   "name": "Anguilla",
+   "region": "Eastern Caribbean",
+   "nearestExisting": "Turks & Caicos",
+   "settingTags": [
+    "island",
+    "beach-coast"
+   ],
+   "why": "Long, quiet white-sand beaches such as Shoal Bay and Meads Bay, little development and calm water. ↳ Also on the Beaches list in the old Catalog Wishlist (same name)."
+  },
+  {
+   "name": "Cayman Islands",
+   "region": "Caribbean",
+   "nearestExisting": "Jamaica",
+   "settingTags": [
+    "island",
+    "beach-coast"
+   ],
+   "why": "Seven Mile Beach on Grand Cayman, calm, clear water and resort pools. ↳ Called Grand Cayman on the Beaches list in the old Catalog Wishlist."
+  },
+  {
+   "name": "Formentera",
+   "region": "Balearic Islands, Spain",
+   "nearestExisting": "Mallorca",
+   "settingTags": [
+    "island",
+    "beach-coast"
+   ],
+   "why": "Ses Illetes and other pale-sand beaches with very clear, shallow water, and no airport, so it stays quieter than Ibiza. ↳ Also on the Beaches list in the old Catalog Wishlist (same name)."
+  },
+  {
+   "name": "Boracay",
+   "region": "Philippines",
+   "nearestExisting": "Palawan",
+   "settingTags": [
+    "island",
+    "beach-coast"
+   ],
+   "why": "White Beach, about 4 km of powdery sand, with the dry season the main draw. ↳ Also on the Beaches list in the old Catalog Wishlist (same name)."
+  },
+  {
+   "name": "Oahu",
+   "region": "Hawaii, USA",
+   "nearestExisting": "Maui",
+   "settingTags": [
+    "island",
+    "beach-coast",
+    "city"
+   ],
+   "why": "Waikiki and calmer beaches such as Lanikai and Kailua, with warm weather all year."
+  },
+  {
+   "name": "Gold Coast & Byron Bay",
+   "region": "Queensland and New South Wales, Australia",
+   "nearestExisting": "Sydney",
+   "settingTags": [
+    "beach-coast",
+    "city"
+   ],
+   "why": "Long patrolled surf beaches and a classic Australian beach-holiday strip."
+  },
+  {
+   "name": "Koh Samui & Gulf Islands",
+   "region": "Thailand",
+   "nearestExisting": "Phuket & the Andaman Coast",
+   "settingTags": [
+    "island",
+    "beach-coast"
+   ],
+   "why": "Chaweng and Lamai beaches and the quieter islands nearby, with a dry season that differs from the Andaman coast, so they work when Phuket is wet."
+  },
+  {
+   "name": "Langkawi",
+   "region": "Malaysia",
+   "nearestExisting": "Malaysian Borneo",
+   "settingTags": [
+    "island",
+    "beach-coast",
+    "jungle-forest"
+   ],
+   "why": "Duty-free island resorts on calm, warm water; the drier months are roughly December to March."
+  },
+  {
+   "name": "Antigua",
+   "region": "Eastern Caribbean",
+   "nearestExisting": "Barbados",
+   "settingTags": [
+    "island",
+    "beach-coast"
+   ],
+   "why": "Many white-sand beaches and resort pools, with steady trade winds and a dry season from about December to April."
+  },
+  {
+   "name": "Crete",
+   "region": "Greece",
+   "nearestExisting": "Santorini & Cyclades",
+   "settingTags": [
+    "island",
+    "beach-coast",
+    "mountains"
+   ],
+   "why": "Long sunny season and well-known beaches such as Elafonissi and Balos, plus resort coasts in the north."
+  },
+  {
+   "name": "Cook Islands",
+   "region": "South Pacific",
+   "nearestExisting": "French Polynesia",
+   "settingTags": [
+    "island",
+    "beach-coast"
+   ],
+   "why": "Aitutaki and Rarotonga lagoons, calm, shallow water and small resorts."
+  }
+ ],
+ "scenicLandscapes": [
+  {
+   "name": "Grand Teton & Jackson Hole",
+   "region": "Wyoming, USA",
+   "nearestExisting": "Yellowstone National Park",
+   "settingTags": [
+    "mountains"
+   ],
+   "why": "The Teton Range rising straight out of the valley, with Schwabacher Landing, Oxbow Bend and Mormon Row as classic viewpoints."
+  },
+  {
+   "name": "Kauai",
+   "region": "Hawaii, USA",
+   "nearestExisting": "Maui",
+   "settingTags": [
+    "island",
+    "beach-coast",
+    "mountains"
+   ],
+   "why": "The Na Pali Coast cliffs and Waimea Canyon."
+  },
+  {
+   "name": "Carretera Austral",
+   "region": "Aysén, Chile",
+   "nearestExisting": "El Chaltén & El Calafate",
+   "settingTags": [
+    "mountains",
+    "jungle-forest"
+   ],
+   "why": "A remote road through glaciers, fjords and forest, with the Marble Caves on General Carrera Lake."
+  },
+  {
+   "name": "Drakensberg",
+   "region": "South Africa and Lesotho",
+   "nearestExisting": "Kruger & Sabi Sands",
+   "settingTags": [
+    "mountains"
+   ],
+   "why": "The Amphitheatre wall and the high basalt escarpment of the uKhahlamba-Drakensberg Park, a World Heritage site."
+  },
+  {
+   "name": "Cordillera Blanca & Huaraz",
+   "region": "Ancash, Peru",
+   "nearestExisting": "Cusco & Sacred Valley",
+   "settingTags": [
+    "mountains"
+   ],
+   "why": "The highest tropical mountain range in the world, with turquoise lakes such as Laguna 69 below glaciated peaks."
+  },
+  {
+   "name": "Julian Alps & Primorska",
+   "region": "Slovenia",
+   "nearestExisting": "Dolomites",
+   "settingTags": [
+    "mountains"
+   ],
+   "why": "Lake Bled, Lake Bohinj, the emerald Soča valley and Triglav National Park."
+  },
+  {
+   "name": "Chapada Diamantina",
+   "region": "Bahia, Brazil",
+   "nearestExisting": "Pantanal",
+   "settingTags": [
+    "mountains",
+    "jungle-forest"
+   ],
+   "why": "Table mountains, waterfalls and caves, including Morro do Pai Inácio and the Fumaça falls."
+  },
+  {
+   "name": "Albanian Alps & Montenegro",
+   "region": "Albania and Montenegro",
+   "nearestExisting": "Dalmatian Coast",
+   "settingTags": [
+    "mountains"
+   ],
+   "why": "The Accursed Mountains, the Valbona and Theth valleys, and the Bay of Kotor."
+  },
+  {
+   "name": "Zhangjiajie",
+   "region": "Hunan, China",
+   "nearestExisting": "Guilin & Yangshuo",
+   "settingTags": [
+    "mountains",
+    "jungle-forest"
+   ],
+   "why": "Thousands of sandstone pillars in the Wulingyuan World Heritage area."
+  },
+  {
+   "name": "Cappadocia",
+   "region": "Turkey",
+   "nearestExisting": "Istanbul",
+   "settingTags": [
+    "desert",
+    "town-countryside"
+   ],
+   "why": "Fairy-chimney valleys and the dawn hot-air balloon flights."
+  },
+  {
+   "name": "Lençóis Maranhenses",
+   "region": "Maranhão, Brazil",
+   "nearestExisting": "Pantanal",
+   "settingTags": [
+    "desert",
+    "beach-coast"
+   ],
+   "why": "White dunes with blue rainwater lagoons between them, fullest from about June to September."
+  },
+  {
+   "name": "Plitvice Lakes",
+   "region": "Croatia",
+   "nearestExisting": "Dalmatian Coast",
+   "settingTags": [
+    "jungle-forest"
+   ],
+   "why": "Sixteen terraced lakes joined by waterfalls, a World Heritage national park."
+  },
+  {
+   "name": "Page & Lake Powell",
+   "region": "Arizona and Utah, USA",
+   "nearestExisting": "Grand Canyon",
+   "settingTags": [
+    "desert"
+   ],
+   "why": "Antelope Canyon's slot canyons and Horseshoe Bend on the Colorado River."
+  },
+  {
+   "name": "Lake Tekapo & Aoraki Mackenzie",
+   "region": "South Island, New Zealand",
+   "nearestExisting": "Queenstown",
+   "settingTags": [
+    "mountains",
+    "town-countryside"
+   ],
+   "why": "Turquoise glacial lakes below Aoraki / Mount Cook and, in late spring, lupin fields. ↳ Also on the Aurora list in the old Catalog Wishlist (same name)."
+  }
+ ],
+ "museumsArt": [
+  {
+   "name": "Madrid",
+   "region": "Spain",
+   "nearestExisting": "Andalucía",
+   "settingTags": [
+    "city"
+   ],
+   "why": "The Prado, the Reina Sofía (Guernica) and the Thyssen-Bornemisza within a short walk of each other."
+  },
+  {
+   "name": "Washington, D.C.",
+   "region": "USA",
+   "nearestExisting": "New York City",
+   "settingTags": [
+    "city"
+   ],
+   "why": "The Smithsonian museums and the National Gallery of Art on the National Mall, most of them free."
+  },
+  {
+   "name": "Brussels & Flanders",
+   "region": "Belgium",
+   "nearestExisting": "Amsterdam",
+   "settingTags": [
+    "city",
+    "town-countryside"
+   ],
+   "why": "The Royal Museums of Fine Arts in Brussels, the Ghent Altarpiece, the Flemish Primitives in Bruges and Rubens in Antwerp."
+  },
+  {
+   "name": "Milan",
+   "region": "Lombardy, Italy",
+   "nearestExisting": "Piedmont",
+   "settingTags": [
+    "city"
+   ],
+   "why": "Leonardo's Last Supper, the Pinacoteca di Brera and the Museo del Novecento."
+  },
+  {
+   "name": "Naples",
+   "region": "Campania, Italy",
+   "nearestExisting": "Amalfi Coast",
+   "settingTags": [
+    "city"
+   ],
+   "why": "The National Archaeological Museum, with the finds from Pompeii and Herculaneum, and Capodimonte."
+  },
+  {
+   "name": "Philadelphia",
+   "region": "Pennsylvania, USA",
+   "nearestExisting": "New York City",
+   "settingTags": [
+    "city"
+   ],
+   "why": "The Philadelphia Museum of Art and the Barnes Foundation."
+  },
+  {
+   "name": "Abu Dhabi",
+   "region": "United Arab Emirates",
+   "nearestExisting": "Dubai",
+   "settingTags": [
+    "city",
+    "desert"
+   ],
+   "why": "The Louvre Abu Dhabi on Saadiyat Island, with more museums being built in the same district."
+  },
+  {
+   "name": "Doha",
+   "region": "Qatar",
+   "nearestExisting": "Dubai",
+   "settingTags": [
+    "city",
+    "desert"
+   ],
+   "why": "The Museum of Islamic Art and the National Museum of Qatar."
+  },
+  {
+   "name": "Stockholm",
+   "region": "Sweden",
+   "nearestExisting": "Copenhagen",
+   "settingTags": [
+    "city"
+   ],
+   "why": "The Vasa Museum, Moderna Museet and the Nationalmuseum."
+  },
+  {
+   "name": "Oslo",
+   "region": "Norway",
+   "nearestExisting": "Norwegian Fjords",
+   "settingTags": [
+    "city"
+   ],
+   "why": "The MUNCH museum, the National Museum and the Viking-age collections."
+  },
+  {
+   "name": "Southern California",
+   "region": "California, USA",
+   "nearestExisting": "Palm Springs & Joshua Tree",
+   "settingTags": [
+    "city",
+    "beach-coast"
+   ],
+   "why": "The Getty Center and Getty Villa, LACMA and The Broad in Los Angeles. ↳ Also on the theme parks and surfing lists (same name)."
+  }
+ ],
+ "architecture": [
+  {
+   "name": "Brussels & Flanders",
+   "region": "Belgium",
+   "nearestExisting": "Amsterdam",
+   "settingTags": [
+    "city",
+    "town-countryside"
+   ],
+   "why": "Brussels' Grand-Place and Art Nouveau houses by Victor Horta, and medieval Bruges and Ghent."
+  },
+  {
+   "name": "Abu Dhabi",
+   "region": "United Arab Emirates",
+   "nearestExisting": "Dubai",
+   "settingTags": [
+    "city",
+    "desert"
+   ],
+   "why": "The Sheikh Zayed Grand Mosque and Jean Nouvel's Louvre Abu Dhabi dome."
+  },
+  {
+   "name": "Kraków",
+   "region": "Poland",
+   "nearestExisting": "Prague",
+   "settingTags": [
+    "city"
+   ],
+   "why": "A medieval Old Town and Wawel Castle that came through the Second World War largely intact, a World Heritage site."
+  },
+  {
+   "name": "Brasília",
+   "region": "Brazil",
+   "nearestExisting": "Rio de Janeiro",
+   "settingTags": [
+    "city"
+   ],
+   "why": "A planned modernist capital by Lúcio Costa and Oscar Niemeyer, a World Heritage site."
+  },
+  {
+   "name": "Ouro Preto & Minas Gerais",
+   "region": "Brazil",
+   "nearestExisting": "Rio de Janeiro",
+   "settingTags": [
+    "town-countryside",
+    "mountains"
+   ],
+   "why": "Baroque gold-rush towns and churches by Aleijadinho."
+  },
+  {
+   "name": "Hampi",
+   "region": "Karnataka, India",
+   "nearestExisting": "Kerala",
+   "settingTags": [
+    "town-countryside"
+   ],
+   "why": "The ruins of the Vijayanagara capital among granite boulders, a World Heritage site. ↳ Also on the Mountaineering & climbing list in the old Catalog Wishlist (same name)."
+  },
+  {
+   "name": "Malta & Gozo",
+   "region": "Malta",
+   "nearestExisting": "Sicily",
+   "settingTags": [
+    "island",
+    "city"
+   ],
+   "why": "Valletta's fortified Baroque capital and some of the oldest free-standing temples in the world. ↳ Also on the diving list (same name)."
+  },
+  {
+   "name": "Shanghai",
+   "region": "China",
+   "nearestExisting": "Beijing & Great Wall",
+   "settingTags": [
+    "city"
+   ],
+   "why": "The Bund's colonial-era waterfront facing Pudong's skyscrapers, and the shikumen lane houses."
+  },
+  {
+   "name": "Doha",
+   "region": "Qatar",
+   "nearestExisting": "Dubai",
+   "settingTags": [
+    "city",
+    "desert"
+   ],
+   "why": "I. M. Pei's Museum of Islamic Art and Jean Nouvel's National Museum of Qatar."
+  },
+  {
+   "name": "Bath",
+   "region": "England",
+   "nearestExisting": "Cotswolds",
+   "settingTags": [
+    "city"
+   ],
+   "why": "Georgian crescents and terraces in honey-colored stone, and the Roman Baths; the whole city is a World Heritage site."
+  },
+  {
+   "name": "Cappadocia",
+   "region": "Turkey",
+   "nearestExisting": "Istanbul",
+   "settingTags": [
+    "desert",
+    "town-countryside"
+   ],
+   "why": "Rock-cut churches, cave houses and underground cities."
+  }
+ ],
+ "streetFood": [
+  {
+   "name": "Penang",
+   "region": "Malaysia",
+   "nearestExisting": "Singapore",
+   "settingTags": [
+    "island",
+    "city"
+   ],
+   "why": "George Town's hawker centers and street stalls: char kway teow, assam laksa and nasi kandar."
+  },
+  {
+   "name": "Osaka",
+   "region": "Japan",
+   "nearestExisting": "Tokyo & Kyoto",
+   "settingTags": [
+    "city"
+   ],
+   "why": "Dotonbori and Kuromon Market, takoyaki and okonomiyaki; known in Japan as the nation's kitchen."
+  },
+  {
+   "name": "Mumbai",
+   "region": "India",
+   "nearestExisting": "Rajasthan & the Golden Triangle",
+   "settingTags": [
+    "city",
+    "beach-coast"
+   ],
+   "why": "Vada pav, pav bhaji and the evening food stalls along the beaches and markets."
+  },
+  {
+   "name": "Kolkata",
+   "region": "India",
+   "nearestExisting": "Assam & Northeast India",
+   "settingTags": [
+    "city"
+   ],
+   "why": "Kati rolls, puchka and the sweet shops."
+  },
+  {
+   "name": "Lima",
+   "region": "Peru",
+   "nearestExisting": "Cusco & Sacred Valley",
+   "settingTags": [
+    "city",
+    "beach-coast"
+   ],
+   "why": "Cevicherías, anticucho stalls and the Surquillo market."
+  },
+  {
+   "name": "Chengdu",
+   "region": "Sichuan, China",
+   "nearestExisting": "Guilin & Yangshuo",
+   "settingTags": [
+    "city"
+   ],
+   "why": "Sichuan street snacks, hot pot and dan dan noodles; a UNESCO City of Gastronomy."
+  },
+  {
+   "name": "Xi'an",
+   "region": "Shaanxi, China",
+   "nearestExisting": "Beijing & Great Wall",
+   "settingTags": [
+    "city"
+   ],
+   "why": "The Muslim Quarter's night food streets: roujiamo, biangbiang noodles and lamb skewers."
+  },
+  {
+   "name": "Shanghai",
+   "region": "China",
+   "nearestExisting": "Beijing & Great Wall",
+   "settingTags": [
+    "city"
+   ],
+   "why": "Shengjian bao, xiaolongbao and breakfast stalls in the old lanes."
+  },
+  {
+   "name": "Kuala Lumpur",
+   "region": "Malaysia",
+   "nearestExisting": "Singapore",
+   "settingTags": [
+    "city"
+   ],
+   "why": "Jalan Alor's night food street and the city's Malay, Chinese and Indian hawker stalls."
+  },
+  {
+   "name": "Gaziantep",
+   "region": "Turkey",
+   "nearestExisting": "Istanbul",
+   "settingTags": [
+    "city"
+   ],
+   "why": "Baklava and kebab country; a UNESCO City of Gastronomy."
+  }
+ ],
+ "fineDining": [
+  {
+   "name": "Lyon",
+   "region": "France",
+   "nearestExisting": "Provence",
+   "settingTags": [
+    "city"
+   ],
+   "why": "France's traditional food capital: Paul Bocuse's restaurant, the bouchons and Les Halles."
+  },
+  {
+   "name": "Melbourne",
+   "region": "Victoria, Australia",
+   "nearestExisting": "Sydney",
+   "settingTags": [
+    "city"
+   ],
+   "why": "Australia's restaurant capital, with a deep fine-dining scene and nearby wine regions."
+  },
+  {
+   "name": "San Francisco",
+   "region": "California, USA",
+   "nearestExisting": "Napa & Sonoma",
+   "settingTags": [
+    "city"
+   ],
+   "why": "One of the densest Michelin-starred cities in the United States."
+  },
+  {
+   "name": "Madrid",
+   "region": "Spain",
+   "nearestExisting": "Andalucía",
+   "settingTags": [
+    "city"
+   ],
+   "why": "DiverXO and a strong tasting-menu scene beside the tapas bars."
+  },
+  {
+   "name": "Milan",
+   "region": "Lombardy, Italy",
+   "nearestExisting": "Piedmont",
+   "settingTags": [
+    "city"
+   ],
+   "why": "Italy's busiest fine-dining city."
+  },
+  {
+   "name": "Stockholm",
+   "region": "Sweden",
+   "nearestExisting": "Copenhagen",
+   "settingTags": [
+    "city"
+   ],
+   "why": "New Nordic tasting menus and several starred restaurants."
+  },
+  {
+   "name": "Osaka",
+   "region": "Japan",
+   "nearestExisting": "Tokyo & Kyoto",
+   "settingTags": [
+    "city"
+   ],
+   "why": "Kaiseki and sushi counters alongside the street food."
+  },
+  {
+   "name": "Shanghai",
+   "region": "China",
+   "nearestExisting": "Beijing & Great Wall",
+   "settingTags": [
+    "city"
+   ],
+   "why": "Ultraviolet by Paul Pairet and a large Michelin guide."
+  },
+  {
+   "name": "Lima",
+   "region": "Peru",
+   "nearestExisting": "Cusco & Sacred Valley",
+   "settingTags": [
+    "city",
+    "beach-coast"
+   ],
+   "why": "Central and Maido, both ranked at the top of the World's 50 Best lists in recent years."
+  },
+  {
+   "name": "Modena & Emilia-Romagna",
+   "region": "Italy",
+   "nearestExisting": "Tuscany",
+   "settingTags": [
+    "town-countryside",
+    "city"
+   ],
+   "why": "Massimo Bottura's Osteria Francescana, plus Parmigiano, prosciutto and balsamic producers."
+  },
+  {
+   "name": "Southern California",
+   "region": "California, USA",
+   "nearestExisting": "Palm Springs & Joshua Tree",
+   "settingTags": [
+    "city",
+    "beach-coast"
+   ],
+   "why": "Los Angeles' starred restaurants and tasting counters. ↳ Also on the theme parks and surfing lists (same name)."
+  }
+ ],
+ "wineSpirits": [
+  {
+   "name": "Burgundy",
+   "region": "France",
+   "nearestExisting": "Champagne",
+   "settingTags": [
+    "town-countryside"
+   ],
+   "why": "The Côte d'Or's Pinot Noir and Chardonnay villages; the Climats are a World Heritage site."
+  },
+  {
+   "name": "Mosel & Rheingau",
+   "region": "Germany",
+   "nearestExisting": "Black Forest",
+   "settingTags": [
+    "town-countryside"
+   ],
+   "why": "Riesling on steep slate river slopes, with wine villages along the Mosel and the Rhine."
+  },
+  {
+   "name": "Loire Valley",
+   "region": "France",
+   "nearestExisting": "Bordeaux",
+   "settingTags": [
+    "town-countryside"
+   ],
+   "why": "Sancerre, Vouvray and Chinon wines among the châteaux."
+  },
+  {
+   "name": "Willamette Valley",
+   "region": "Oregon, USA",
+   "nearestExisting": "Bend & Crater Lake",
+   "settingTags": [
+    "town-countryside"
+   ],
+   "why": "Oregon's Pinot Noir country, with hundreds of small wineries."
+  },
+  {
+   "name": "Barossa & McLaren Vale",
+   "region": "South Australia",
+   "nearestExisting": "Uluru & the Outback",
+   "settingTags": [
+    "town-countryside"
+   ],
+   "why": "Australia's best-known Shiraz regions, near Adelaide."
+  },
+  {
+   "name": "Kentucky Bourbon Trail",
+   "region": "Kentucky, USA",
+   "nearestExisting": "Great Smoky Mountains National Park",
+   "settingTags": [
+    "town-countryside"
+   ],
+   "why": "The home of bourbon, with distillery tours around Louisville and Bardstown."
+  },
+  {
+   "name": "Islay",
+   "region": "Scotland",
+   "nearestExisting": "Scottish Highlands & Isle of Skye",
+   "settingTags": [
+    "island"
+   ],
+   "why": "Peated single malts from about nine working distilleries on one island."
+  },
+  {
+   "name": "Tokaj",
+   "region": "Hungary",
+   "nearestExisting": "Budapest",
+   "settingTags": [
+    "town-countryside"
+   ],
+   "why": "Tokaji Aszú sweet wines; the wine region is a World Heritage site."
+  },
+  {
+   "name": "Jalisco & Tequila",
+   "region": "Mexico",
+   "nearestExisting": "Mexico City",
+   "settingTags": [
+    "town-countryside"
+   ],
+   "why": "The blue-agave landscape and the tequila distilleries around the town of Tequila, a World Heritage site."
+  },
+  {
+   "name": "Okanagan Valley",
+   "region": "British Columbia, Canada",
+   "nearestExisting": "Vancouver & Whistler",
+   "settingTags": [
+    "town-countryside"
+   ],
+   "why": "Canada's main wine region, with lakeside wineries."
+  },
+  {
+   "name": "Brussels & Flanders",
+   "region": "Belgium",
+   "nearestExisting": "Amsterdam",
+   "settingTags": [
+    "city",
+    "town-countryside"
+   ],
+   "why": "Belgian beer culture is on UNESCO's intangible heritage list, with Trappist and lambic breweries and old beer cafés."
+  },
+  {
+   "name": "Cognac",
+   "region": "France",
+   "nearestExisting": "Bordeaux",
+   "settingTags": [
+    "town-countryside"
+   ],
+   "why": "The brandy houses and cellars of the Charente."
+  }
+ ],
+ "coffeeTea": [
+  {
+   "name": "Darjeeling",
+   "region": "West Bengal, India",
+   "nearestExisting": "Assam & Northeast India",
+   "settingTags": [
+    "mountains",
+    "town-countryside"
+   ],
+   "why": "Hillside tea estates, many open for visits and tastings, and the first-flush harvest in spring."
+  },
+  {
+   "name": "Hangzhou",
+   "region": "Zhejiang, China",
+   "nearestExisting": "Beijing & Great Wall",
+   "settingTags": [
+    "city",
+    "town-countryside"
+   ],
+   "why": "Longjing (Dragon Well) tea villages beside West Lake, and the China National Tea Museum."
+  },
+  {
+   "name": "Fujian & the Wuyi Mountains",
+   "region": "China",
+   "nearestExisting": "Taiwan",
+   "settingTags": [
+    "mountains"
+   ],
+   "why": "The home of rock oolong and lapsang, in a World Heritage mountain area."
+  },
+  {
+   "name": "Yunnan & Pu'er",
+   "region": "China",
+   "nearestExisting": "Guilin & Yangshuo",
+   "settingTags": [
+    "mountains",
+    "jungle-forest"
+   ],
+   "why": "Ancient tea forests and pu'er tea towns."
+  },
+  {
+   "name": "Seattle",
+   "region": "Washington, USA",
+   "nearestExisting": "Olympic National Park",
+   "settingTags": [
+    "city"
+   ],
+   "why": "The city that took espresso bars mainstream in the United States, with a deep independent roaster scene."
+  },
+  {
+   "name": "Melbourne",
+   "region": "Victoria, Australia",
+   "nearestExisting": "Sydney",
+   "settingTags": [
+    "city"
+   ],
+   "why": "Australia's café capital, with laneway espresso bars and specialty roasters."
+  },
+  {
+   "name": "Oslo",
+   "region": "Norway",
+   "nearestExisting": "Norwegian Fjords",
+   "settingTags": [
+    "city"
+   ],
+   "why": "Nordic light-roast coffee and well-known specialty roasters."
+  }
+ ]
+}

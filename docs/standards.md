@@ -14,9 +14,9 @@ Judged on each cell separately. A batch total can look fine while a single cell 
 
 ### S01. Last digits are used evenly, in each cell and in each batch on its own
 
-Owner: "Each last digit should turn up about 10%... a string of .5s followed by a different string of .5s is what looks artificial" (3 Oct, 11 Oct 2026); "UGH why am I having to explain this over and over" (13 Nov 2026). A cell is clumped when more than 40% of its distinct runs end in .0 or .5 (confirmed 14 Nov 2026); a flat stretch is fine at any value; zeros and 10s do not count. Scope (14 Nov 2026): judge new Gemini batches; do not go repairing other live scores, especially for interests Gemini has not authored.
+Owner: "Each last digit should turn up about 10%... a string of .5s followed by a different string of .5s is what looks artificial" (3 Oct, 11 Oct 2026); "UGH why am I having to explain this over and over" (13 Nov 2026). A cell is clumped when more than 40% of its distinct runs end in .0 or .5 (confirmed 14 Nov 2026); a flat stretch is fine at any value; zeros and 10s do not count. Scope (14 Nov 2026): judge new Gemini batches; do not go repairing other live scores, especially for interests Gemini has not authored. Peaks (24 Nov 2026): "you cant figure out that i have told you dozens of times to stop giving me/allowing an excess of whole, round numbers, and then you go and turn a whole bunch of peaks into exclusively whole, round numbers?" A sweep had rescaled eight cells to a peak of exactly 6.0, 5.0 or 4.0, in a batch whose peaks were already one in five whole. Never set a peak, a target or a rating-driven score to a round number; the peaks of a batch are judged on their own (at most 13% whole, from 0.5 up to 10).
 
-Enforced by checks: `src/lib/gemini/clump.ts::checkBatch`, `src/lib/gemini/clump.ts::cellClump`, `scripts/apply-family-text.ts::assertBatchAcceptable`, `tests/gemini/clump.test.ts::DOLOMITES`.
+Enforced by checks: `src/lib/gemini/clump.ts::checkPeaks`, `tests/gemini/peak-digits.test.ts::peaks of a batch are not clumped on whole numbers`, `src/lib/gemini/clump.ts::checkBatch`, `src/lib/gemini/clump.ts::cellClump`, `scripts/apply-family-text.ts::assertBatchAcceptable`, `tests/gemini/clump.test.ts::DOLOMITES`.
 
 Story and reasons: memory note `feedback_even_tenths_and_liveaboard`.
 
@@ -109,6 +109,16 @@ Enforced by checks: `src/lib/places/climate-highs.ts::bandHighs`, `scripts/data/
 Judgement: For a new place, name the station its highs come from and say whether most visitors stay near it.
 
 Story and reasons: memory note `feedback_booking_and_station_highs`.
+
+### S16. Lush green earns a slight Scenic boost only in the dry months right after the rains, never in the rainy season itself
+
+Owner: "i dont want the actual rainy season to score higher if its considered a worse time to be there. def no monsoons. im really talking about right after the rainy season ... when the landscape is lush but its not very rainy ... would be only a slight score boost" (6 Dec 2026). The first proposal raised Myanmar in August (182 mm at Bagan) by a full point.
+
+Enforced by checks: `src/lib/authoring/green-after-rain.ts::greenBoostProblems`, `scripts/check-green-after-rain.ts`, `tests/data/green-after-rain.test.ts`.
+
+Judgement: For a boosted month, name the climate table and its rainfall, and say why the landscape is green that month. Dry and dusty months are not cut for being brown unless something else makes them worse.
+
+Story and reasons: memory note `feedback_green_after_rain`.
 
 ### W01. No filler about the year being even ("year-round", "all year", "every season")
 
@@ -268,11 +278,221 @@ Story and reasons: memory note `feedback_place_is_the_subject`.
 
 ### W34. A month with real typhoon or hurricane risk is not described as a clear-sky peak month, and a text never claims something the place does not do (the Amazon flood does not reach the canopy)
 
-Owner: On Okinawa: "Typhoon season is still pretty high, still a pretty good Time to enjoy the landscapes?" and on the Peruvian Amazon: "Reword Dec - Apr - it doesn't flood to the canopy lol. But it allows easier navigation by boat on channels through the flooded forest." (19 Nov 2026). The Japan Meteorological Agency's 1991 to 2020 averages for typhoons within 300 km of Okinawa are 2.2 in August, 1.9 in September, 1.1 in October and 0.3 in November, so October is not a clear-sky month.
+Owner: On Okinawa: "Typhoon season is still pretty high, still a pretty good Time to enjoy the landscapes?" and on the Peruvian Amazon: "Reword Dec - Apr - it doesn't flood to the canopy lol. But it allows easier navigation by boat on channels through the flooded forest." (19 Nov 2026). The Japan Meteorological Agency's 1991 to 2020 averages for typhoons within 300 km of Okinawa are 2.2 in August, 1.9 in September, 1.1 in October and 0.3 in November, so October is not a clear-sky month. On Charleston in the Sunbathing batch: "what about hurricane season? do we not need to worry about that here?" (24 Nov 2026): September and October were a peak group with no storm wording. Applied to every storm place in the batch: a month with more than half the worst month's storm frequency scores at most 92 percent of the best month without a storm, is not in a group that reads as peak, and its blurb names the storm season (weights are stored on each place as hazard.weights).
 
-Judgement: For every place with a storm season (typhoon, hurricane, cyclone, monsoon), give the agency's monthly frequency, say which months the text groups as clear or peak, and list any month in a peak group that has more than half the frequency of the worst month. For any physical claim about water, ice or weather, say what the source says.
+Enforced by checks: `tests/authoring/storm-months.test.ts::storm months are not clear peak months (W34)`.
+
+Judgement: For every place with a storm season (typhoon, hurricane, cyclone, monsoon), give the agency's monthly frequency, say which months the text groups as clear or peak, and list any month in a peak group that has more than half the frequency of the worst month. For any physical claim about water, ice or weather, say what the source says. Say which monthly figures were estimated because the agency table could not be retrieved.
 
 Story and reasons: memory note `feedback_storm_months_not_clear`.
+
+### W35. A month with heavy smoke, haze or dust is not described as a clear, sunny or peak month, and its score is lowered for it (sunbathing and any other outdoor interest)
+
+Owner: On the B places of the Sunbathing batch she asked about Beijing and its smog, and whether haze should count (24 Nov 2026). Chiang Mai was the clear case: the text called February clear and sunny and said rain showers arrive in March and April, but the burning season runs from about February to April and peaks in March (IQAir: February averaged 47.7 and March 83.3 micrograms of fine particles per cubic metre, against a World Health Organization daily guideline of 15). Hazy months are stored in scripts/data/sunbathing-haze-nov24.json with the evidence, and the score is lowered by a stated amount.
+
+Judgement: For every place with a smoke, haze or dust season (crop or forest burning, winter inversion smog, peat fires, Saharan dust), name the hazy months and the measured monthly average that shows it, say which months the text groups as clear or peak, and list any hazy month in a clear or peak group. Say how much the score was lowered and why that amount.
+
+Story and reasons: memory note `feedback_haze_months`.
+
+### W36. A month of heavy mosquitoes, midges or black flies is not described as pleasant for lying still outdoors, and its score is lowered for it
+
+Owner: On Finnish Lapland in the Sunbathing batch: "is it buggy in summer? too buggy for sunbathing? might also be true in alaska, everglades or scotland?" (24 Nov 2026). It was, and in all four places: Lapland mosquitoes from about midsummer to the end of July, Denali mosquitoes from June to the end of July, the Everglades wet season (May to November, NPS), Scottish midges from late May to early September, worst in July and August. Biting-insect months are stored in scripts/data/sunbathing-biting-insects-nov24.json with the evidence. Lofoten (24 Nov 2026): "dont mention evenings if we're talking about sunbathing, silly! any other bug mentions need this note?" Lying out is a daytime activity, so only insects that bite by day count, and no sunbathing text mentions evenings, dusk, dawn or nights; seven of my own insect sentences had.
+
+Enforced by scanner rules: `daytimeOnly`; checks: `tests/authoring/rules.test.ts::sunbathing texts are about daytime`.
+
+Judgement: For every place with a biting-insect season (northern summers, wetlands, wet seasons, the Scottish west), name the months and the source that shows them, say which months the text groups as pleasant, and say how much the score was cut and why that amount. Say what is unchecked.
+
+Story and reasons: memory note `feedback_biting_insects`.
+
+### W37. A sunbathing text never calls a beach or spot "the best"; best known is fine, and a month can still have the best weather
+
+Owner: On Madagascar: "I doubt the 2 spots you mention are the best for sunbathing, maybe best known? Ok to mention them, but hard to ever have a best in this interest" (25 Nov 2026). Found six: Madagascar, Hong Kong, Guatemala, Maui and Santorini said the best spots or best pool days; all reworded.
+
+Enforced by scanner rules: `bestPlace`; checks: `tests/authoring/rules.test.ts::sunbathing texts do not name a "best" beach`.
+
+Story and reasons: memory note `feedback_no_best_beach`.
+
+### W38. A place that scores 0.0 in every month for an interest is not applicable to it; the blurb becomes the N/A reason
+
+Owner: On Svalbard: "0.0 all year would be NA. ok to make this NA, and save the current blurb as the NA reason." (25 Nov 2026). Svalbard and the Antarctic Peninsula both scored zero in all twelve months of the Sunbathing batch; both are now N/A with their blurb as the reason. Greenland (0.2 at its peak) stays applicable.
+
+Enforced by checks: `src/lib/authoring/rules.ts::zeroAllYear`, `tests/authoring/rules.test.ts::a place that scores 0.0 in every month is not applicable`.
+
+Story and reasons: memory note `feedback_zero_all_year_is_na`.
+
+### W39. The word "offer" is allowed in Sunbathing and Scenic Landscapes texts; it is not counted as a wording problem for them
+
+Owner: On the completeness page, where 68 Sunbathing and 77 Scenic places were listed as using "offer": "mark offer as ok everywhere it's used for this interest" (25 Nov 2026). The general rule (an occasional "offer" is fine, but do not lean on it) stays for every other interest.
+
+Enforced by checks: `src/lib/authoring/rules.ts::OFFER_ALLOWED_INTERESTS`, `tests/authoring/rules.test.ts::offer is allowed in sunbathing and scenic texts`, `scripts/interest-status.ts::OFFER_ALLOWED_INTERESTS`.
+
+Story and reasons: memory note `feedback_offer_ok_sunbathing_scenic`.
+
+### W40. A Stargazing text mentions the bright core of the Milky Way only for a real stargazing place: best month 6 or higher, and not called modest when under 6.5
+
+Owner: On Amsterdam: "if the score is below a 6, it's not really a big stargazing place. so don't mention the milky way's bright core. this blurb feels too long for a peak of 3.1. fix this on any other place that mentions the milky way's bright core but scores below a 6." On Aruba: "'A fair number of stars' and 'the milky way's bright core' don't really go well together... mentioning the bright core suggests you are getting mind blowing amazing stargazing. if not, weird to mention it at all." (26 Nov 2026). Found 52 places under 6, and 5 more just over it that Gemini itself calls modest (Amalfi Coast, Aruba, Barbados, Charleston & Savannah, Colombian Caribbean); every core sentence came out of the overview and the blurbs.
+
+Enforced by checks: `src/lib/authoring/rules.ts::coreNotWelcome`, `tests/authoring/rules.test.ts::does not mention the bright core of the Milky Way for a place whose best month scores under 6`, `tests/authoring/rules.test.ts::also leaves the core out where the overview itself calls the stargazing modest and the best month is under 6.5`, `scripts/standards-report.ts::scanSky`.
+
+Story and reasons: memory note `feedback_stargazing_core_and_connectors`.
+
+### W41. A good thing and a bad thing about the sky are said in one sentence, joined naturally ("..., but ..."), never as two separate sentences
+
+Owner: On the Argentine Lake District: "When you say a good thing and a bad thing together, find a way to connect them naturally. For example: The Milky Way's bright core is well placed in the night sky, but clear nights are uncommon." (26 Nov 2026). The cleaned blurbs now join the core sentence and the cloud sentence when they point opposite ways (79 blurbs); two good or two bad sentences stay separate.
+
+Enforced by checks: `src/lib/authoring/rules.ts::goodBadApart`, `tests/authoring/rules.test.ts::says a good and a bad thing about the sky in one sentence, never as two`.
+
+Story and reasons: memory note `feedback_stargazing_core_and_connectors`.
+
+### W42. A Stargazing overview never claims clear skies where fewer than 55 percent of the nights in the best months are clear; it agrees with the month blurbs
+
+Owner: On Acadia: "the overview blurb suggests fall skies are mostly clear, but the fall blurb says clouds hide the stars half of the nights." (26 Nov 2026). Found 14 overviews with that claim over cloudier best months; 13 were reworded (London's "mostly clear views" is about open sky, reworded too).
+
+Enforced by checks: `src/lib/authoring/rules.ts::peakMonthsClearPct`, `tests/authoring/rules.test.ts::never lets an overview claim clear skies where fewer than 55 percent of the nights in the best months are clear`.
+
+Story and reasons: memory note `feedback_stargazing_core_and_connectors`.
+
+### W43. When the overview says when the Milky Way's bright core is well placed, the month blurbs say it too, and a month where it is well placed is not grouped with months where it is not
+
+Owner: On the Atacama Desert: "weird that you mentioned the seasonality of the milky way in the overview blurb but not in the month blurbs. why did you make that change from gemini? redo." (26 Nov 2026). The first cleaning wrote core sentences only for months that were uniformly well placed or not up, so months with the core partly up lost the detail Gemini had given.
+
+Enforced by checks: `src/lib/authoring/rules.ts::coreOnlyInOverview`, `tests/authoring/rules.test.ts::mentions the core in the month blurbs when the overview says when it is well placed (owner, Atacama)`.
+
+Story and reasons: memory note `feedback_stargazing_core_and_connectors`.
+
+### W44. The bright core is never claimed for months when the sky stays in twilight all night
+
+Owner: On Banff & Jasper: "summer months: when it's all-night twilight, can you really see the 'bright core of the milky way'? my guess is no." (26 Nov 2026). Right: the core is washed out when the sun is less than 18 degrees below the horizon at its lowest, so only fully dark months can carry a core sentence.
+
+Enforced by checks: `src/lib/authoring/rules.ts::coreInTwilight`, `tests/authoring/rules.test.ts::does not claim the bright core for months when the sky stays in twilight all night (owner, Banff)`.
+
+Story and reasons: memory note `feedback_stargazing_core_and_connectors`.
+
+### W47. A change word such as "begin to increase" or "start to clear" is fine in a month that stands alone in Gemini's draft and is kept as Gemini wrote it; it is not allowed only where several months share one text, and a bare comparison ("Clouds are heavier") is never used
+
+Owner: On the Chilean Lake District: "March: gemini said 'clouds begin to increase' but you said 'clouds are heavier' - yours is worse. heavier than what? 'clouds begin to increase' is a perfectly great thing to say. My rule was just that we should not say the same 'clouds begin to increase' blurb across multiple months, because 'begin' is a finite thing that happens at a specific moment... you did the same thing in oct. gemini said 'skies start to clear' - great, since it's just 1 month. but you changed it to 'skies are clearer' which is worse. ... applies to all." (27 Nov 2026). Gemini wording put back for 35 single months; about 150 shared blurbs lost their bare comparisons for a plain statement of the sky, written by hand (an automatic rewrite was tried and was worse).
+
+Enforced by checks: `src/lib/authoring/rules.ts::bareComparative`, `tests/authoring/rules.test.ts::catches broken wording a word-matching scanner cannot see, each one taken from a draft that shipped`, `tests/authoring/rules.test.ts::leaves well written blurbs alone`.
+
+Story and reasons: memory note `feedback_stargazing_core_and_connectors`.
+
+### W48. For a place that is not a single city, a drive time starts from a named place, or the text says where the dark skies are
+
+Owner: On the Colombian Andes: "don't say 'within a few hours drive' if we're talking about a REGION. within a few hours drive from what? a few hours drive away from the colombian andes? only makes sense when the place is one single city eg paris." On the Colombian Caribbean: "say WHERE the good dark skies are. within a couple hours drive of the coast is confusing and too broad. is it the santa marta mountains, around minca or higher? somewhere else? what about tayrona NP?" (27 Nov 2026). Found four unanchored in the batch (Colombian Andes, Colombian Caribbean, Basque Country, Vancouver & Whistler); the Basque Country now names Izki and Valderejo (Euskadi tourism page), the Colombian Caribbean names Tayrona and Cabo de la Vela (colombia.travel and El Espectador; Minca and the Sierra Nevada as a place were not found in any source and are not named), Vancouver & Whistler names the mountains around Whistler.
+
+Enforced by checks: `src/lib/authoring/rules.ts::driveTimeNeedsAnchor`, `tests/authoring/rules.test.ts::flags a drive time with no starting point for a region, country or coast`, `tests/authoring/rules.test.ts::accepts a named starting point, and any drive time for a single city`, `scripts/standards-report.ts::driveTimeNeedsAnchor`.
+
+Judgement: When a text names where the dark skies are, say what source shows it and say plainly when a place the owner asked about was not found in any source. Tourism pages are promotional and give no measured darkness: say so.
+
+Story and reasons: memory note `feedback_stargazing_core_and_connectors`.
+
+### W49. No text reads as machine-written: no brochure verbs (provides, offering), "reveals", "look up", "window of full darkness", "a clear night is a bonus", "hit and miss", "gets in the way", "dominates", hype words, "a strong destination", "when the weather cooperates", "excellent conditions for"; no sentence repeated across many places
+
+Owner: After the Chiapas and Cusco reads: "your 'would a human with a brain find this odd or confusing' test did not catch that, so it seems it was not as thorough as I would like. Do another test and read it as a skeptical human snooping for signs of ai writing. see how many odd phrases you can find and fix." (27 Nov 2026). Found in the Stargazing batch: 13 families of phrase across 177 overviews and 1315 blurbs (provide/offer/offering 130+, "a clear night is a bonus" 30, "dominates" 36, "gets in the way" 27, "hit and miss"/"patchy" 29, "look up" 12, "window of full darkness" 10, "making it a strong destination" 12, hype words, "visitors can"), and stock sentences repeated 10 to 17 times. All were rewritten by hand into plain wording with the same facts; the repeated stock sentences now rotate through 2 or 3 wordings.
+
+Enforced by checks: `src/lib/authoring/rules.ts::aiTellPhrases`, `tests/authoring/rules.test.ts::catches the phrases that make a text read as machine-written`, `tests/authoring/rules.test.ts::leaves plain wording alone`, `scripts/standards-report.ts::aiTellPhrases`.
+
+Judgement: Before showing any text, read it as a skeptical stranger looking for machine-written phrasing. Say how many odd phrases you found and of what kinds, how many you fixed, and which you left (her own pasted wording is never changed). Name any context hole: a word like "the region" or "the resorts" with nothing before it, or an overview that names no place where the dark skies are, and say what source would fix it.
+
+Story and reasons: memory note `feedback_stargazing_core_and_connectors`.
+
+### W50. A text that says a place has "a certified dark-sky place, park or reserve" names it; a sky is never called rural ("dark rural skies", "the sky is dark and rural")
+
+Owner: On the Dalmatian Coast: "what is the dark sky place? if there is just 1, but you don't name it, that leaves me wanting." On the Dolomites: "'dark rural skies' is an odd phrase for the dolomites since 'rural' implies 'not urban' but nobody thinks of the dolomites as urban in the first place."  Then, on Puerto Rico: "'where the sky is dark and rural' is a WILD phrase, please find and fix if there are any more of those" (27 Nov 2026). A sky is not rural; the land under it is. Found: 5 texts (Puerto Rico, Guilin & Yangshuo, and her own pasted Cambodia, Colombian Andes and Chiapas).
+
+Enforced by checks: `src/lib/authoring/rules.ts::darkSkyUnnamed`, `tests/authoring/rules.test.ts::catches "dark rural skies" and a certified dark-sky place that is not named`, `scripts/standards-report.ts::darkSkyUnnamed`.
+
+Judgement: When the report lists a text that names no dark-sky place, name it only from a source I have read (say which); if I cannot find one, leave the claim in the fact-check list (F01) and say so. Her own pasted wording is never changed.
+
+Story and reasons: memory note `feedback_stargazing_core_and_connectors`.
+
+### W51. A drive time names the real spot and gives its real driving time; never "within two hours", "a short drive" or "a few hours' drive"
+
+Owner: "you always just say there are dark skies 'within 2 hours away' - so unhelpful vs saying how far away the spots really are. figure out why that happened and then for each, fix it by figuring out how far the nearby places mentioned actually are." (27 Nov 2026). Cause: all 200 Stargazing fact sheets said "sky darkness Bortle class N for the best sky within about two hours' drive" (our rating's definition) and Gemini repeated it: 52 of 200 raw overviews carried a vague drive time.
+
+Enforced by checks: `src/lib/authoring/rules.ts::vagueDriveTime`, `tests/authoring/rules.test.ts::catches a drive time that gives no real distance`, `scripts/standards-report.ts::vagueDriveTime`, `scripts/build-stargazing-facts-nov25.ts::never write`, `prompts/_shared/authoring-core.md::Drive times`.
+
+Judgement: For each text I fix, say which spot I named, the driving time I gave, and the source I read for it (a search result or map page, not memory). Say when the real distance is longer than the two hours our rating assumes, because then the score may be too high for that place.
+
+Story and reasons: memory note `feedback_real_distances_not_stock_phrases`.
+
+### W52. A travel time or distance is given only for a city, or another place whose dark skies are clearly outside it (the French Riviera); a region or country never gives one for a spot inside it
+
+Owner: "jaisalmer is IN rajasthan so it is NOT one of these places. if the region is a REGION and the place mentioned in IN that region, there is no reason to ever say how far that place is away from anything else. cambodia, for example would never have any reason to give a drive time. this drive times check only applies where the place is a city or some other defined geography where the stargazing is clearly outside that (french riviera for example)." (27 Nov 2026). Follows W51.
+
+Enforced by checks: `src/lib/authoring/rules.ts::travelMeasure`, `tests/authoring/rules.test.ts::finds a measured travel time or distance, and not the length of the dark`, `scripts/standards-report.ts::travelMeasure`, `scripts/data/stargazing-drive-time-outside-nov27.json::Mercantour`.
+
+Judgement: Before adding a travel time, check the place's scope: if the named spot is inside it (Mont-Mégantic is in the Quebec scope, the Atlas is in Marrakech & Atlas, the Sierra Norte is in Oaxaca), give no time. A place that is not a city goes on the exception list only with the owner's agreement and a reason.
+
+Story and reasons: memory note `feedback_real_distances_not_stock_phrases`.
+
+### W53. A city whose own sky is washed out scores lower the farther its dark skies are: two hours or more never above 5.0, an hour and a half a bit lower, an hour a hair lower, thirty minutes unchanged
+
+Owner: On Rome: "lower the peak. any time the answer is "sky is washed out in this city, but 2 hours away you can get to dark skies" the peak score should not be above 5." (28 Nov 2026). Applies to cities and to the places on the drive-time exception list (the French Riviera, Tokyo & Kyoto). Earlier the ceiling covered only Bortle 4 and 5 cities and excluded ten places. Then on Cape Town: "does it take 2 hours to get to a place you can see stars, from cape town? if so, you did good. if not, you misinterpreted my instructions." The line is about two hours (a place the text puts under two hours away, such as Athens or Dubai, is not capped); the Cederberg is about 2.5 hours from Cape Town, so Cape Town is capped." Then: "if it's 1.5 hours, lower the score a bit. if it's 1 hours away, lower the score a hair. if it's 30 mins away, leave the score as is." Factors: 1.00 at 30 minutes, 0.97 at 1 hour, 0.90 at 1.5 hours (straight lines between), applied to every month on top of the current score. Travel times with their sources are in scripts/data/stargazing-dark-sky-travel-hours-nov28.json.
+
+Enforced by checks: `src/lib/authoring/rules.ts::cityOutsideSkyPeakTooHigh`, `tests/authoring/rules.test.ts::flags a city whose dark skies are somewhere else when its peak is above 5`, `scripts/standards-report.ts::cityOutsideSkyPeakTooHigh`, `scripts/data/stargazing-cleaning-nov25/sg_round3_final.py::peak ceiling (W53)`.
+
+Judgement: When a new city is added, or a text starts saying its own sky is washed out, its peak is scaled to 5.0 (every month by the same factor) and the id goes into scripts/data/stargazing-city-peak-cap-nov28.json. List every place lowered with its old and new peak, and say which drops are large so she can veto them.
+
+Story and reasons: memory note `feedback_real_distances_not_stock_phrases`.
+
+### W54. A sky term that reads as something else is explained: the Magellanic Clouds are named as two small neighboring galaxies, never left to read as weather
+
+Owner: On Uluru: "magellanic clouds? is that a type of cloud? why would we want to see clouds?" (28 Nov 2026). Found in Uluru & the Outback and the Falkland Islands.
+
+Enforced by checks: `src/lib/authoring/rules.ts::unexplainedAstroTerm`, `tests/authoring/rules.test.ts::asks for an explanation when the Magellanic Clouds are named`, `scripts/standards-report.ts::unexplainedAstroTerm`.
+
+Judgement: When I read a text as the traveler, any name of a sky object or a place that could be taken for something else (a cloud, a bridge, a dark-sky park in another region) gets an explanation or is replaced. Say which terms I looked for and which texts had them.
+
+Story and reasons: memory note `feedback_real_distances_not_stock_phrases`.
+
+### W55. No flowery filler: cut words that only say a place is relaxing, peaceful or a nice setting, and lead-ins about what it lacks; keep what can be booked and where
+
+Owner: "Ok, reviewed thru Amsterdam, and 4 of 4 had a fluff problem with too many words saying just flowery filler words. Review my edits and fix the whole set of place blurbs accordingly." (30 Nov 2026, Spa & Wellness). Her edits cut "providing relaxation after hiking or exploring the coast" (Acadia), "While traditional thermal bathing culture is limited," (Algarve), "The coastal setting provides a relaxing backdrop for treatments." (Amalfi Coast) and "in urban settings" (Amsterdam). Fixed in 65 texts across 55 places.
+
+Enforced by scanner rules: `fluffFiller`; checks: `tests/authoring/rules.test.ts::catches flowery filler`.
+
+Judgement: Read every flagged sentence: cut the filler words, delete a sentence that was only filler, and keep any fact in it (a real treatment, place or season reason). Report flagged vs changed (H11).
+
+Story and reasons: memory note `feedback_no_fluff`.
+
+### W56. "Retreat" means an organized multi-day program: never a hotel, a place, an option or "a quiet retreat from X"
+
+Owner: On Arches & Canyonlands: "what do you mean by 'A few local hotels operate modest wellness retreats'? I think you just mean a few local hotels offer massage and wellness treatments. retreats implies a multi-day thing, it's not a thing hotels 'offer'." On Aspen Snowmass: "same thing with the word 'retreat' - especially odd usage here: As the towns quiet down before winter, several spa hotels shut their doors, limiting the available retreat and massage options. Some hotels might host a wellness retreat / serve as base for a wellness retreat a few times a year. that's not the same as 'the hotel offers wellness retreats'" (1-2 Dec 2026, Spa & Wellness). Found 139 uses in the batch; 135 texts rewritten, 3 real multi-day programs kept (Algarve, Sedona).
+
+Enforced by scanner rules: `retreatWord`; checks: `tests/authoring/rules.test.ts::catches retreat used for a hotel or a place`.
+
+Judgement: For each hit, say what is really there (spa hotel, wellness resort, day spa, treatment); keep "retreat" only for a named multi-day program. Report flagged vs changed (H11).
+
+Story and reasons: memory note `feedback_retreat_word`.
+
+### W57. Every sentence adds something: no two sentences say the same thing in different words, and no closing line restates the text
+
+Owner: On Athens: "lines 1 and 2 are just saying the same thing in 2 ways. condense into 1 sentence. then check all the other blurbs for similar paragraph structures and fix anywhere needed." (2 Dec 2026, Spa & Wellness). Athens said "a modest selection of spa and wellness options, primarily focused on day spas and massage therapies in the city center" and then "the capital's modern wellness scene is centered around hotel spas and independent wellness centers providing relaxation treatments". Found by reading all 194 overviews and 152 multi-sentence blurbs: 51 overviews and 11 blurbs fixed.
+
+Enforced by scanner rules: `focusRestate`; checks: `tests/authoring/rules.test.ts::catches a closing line that restates the text`.
+
+Judgement: Word overlap does not catch it (Athens repeats an idea in different words), so read every overview and multi-sentence blurb as a traveler and ask of each sentence: does it add a fact the others did not? Condense or delete the ones that do not; list each change.
+
+Story and reasons: memory note `feedback_no_repeated_sentences`.
+
+### W58. Read every text as a careful human editor: no broken grammar, no awkward or confusing phrasing
+
+Owner: On Banff & Jasper (Spa & Wellness): "you used this line: "Outdoor hot pools in Banff and Jasper give soaking in mineral-rich water." this makes me think you haven't read and thought critically about what's written here. please do another pass and pretend you are a human looking for bad grammar or awkward, confusing phrasing." (2 Dec 2026). Also on Bangkok: "I thought you knew not to call out what a region does NOT have." (W06, now a must-fix rule, absentThings).
+
+Judgement: No rule can catch a verb that does not fit ("give soaking"), especially in my own rewrites. Before showing a batch, read every overview and blurb aloud in your head as a stranger would, sentence by sentence; fix any sentence you would stumble on, and list each change.
+
+Story and reasons: memory note `feedback_read_as_editor`.
+
+### W59. Proportion words to what there is to say: state a condition once, plainly; no second sentence that restates the first, no padding
+
+Owner: On Bavaria & Munich (Spa & Wellness): "the first month blurb was bad: way too long and full of filler words for saying not very much. 1st and 2nd line repeated the same information. This is a big ai slop theme that I want to you root out every time. ... You should always proportion your words to how much there is to say." (9 Dec 2026). The blurb was "Cold weather makes the outdoor heated thermal pools and traditional saunas especially appealing. Highs stay in the 30s and 40s, providing a sharp, refreshing contrast to the hot mineral water." Her fix: "Highs in the 30s and 40s add to the draw of the outdoor heated thermal pools and traditional saunas."
+
+Enforced by scanner rules: `paddingPhrase`, `weatherTwice`, `longBlurb`; checks: `src/lib/authoring/rules.ts::paddingPhrase`, `tests/authoring/rules.test.ts::catches a baggy blurb that says the weather twice and pads it`.
+
+Judgement: The checks catch padding words, the weather said twice and blurbs over 30 words, but not every restatement. Read every blurb and overview and ask: how much is there to say here, and is this the fewest words that say it? One condition and its effect is one sentence. List each change, and report flagged vs changed (H11).
+
+Story and reasons: memory note `feedback_proportion_words`.
 
 ### W05. Never write "this interest" in a text
 
@@ -284,7 +504,7 @@ Enforced by scanner rules: `thisInterest`.
 
 Owner: (13 Nov 2026) Say the one thing that changes.
 
-Enforced by scanner rules: `lacks`, `accessibleFiller`, `negativeFraming`.
+Enforced by scanner rules: `lacks`, `absentThings`, `accessibleFiller`, `negativeFraming`; checks: `tests/authoring/rules.test.ts::catches what a place does not have (W06)`.
 
 Story and reasons: memory note `feedback_month_blurb_rules`.
 
@@ -412,6 +632,16 @@ Judgement: Name any 10 outside the interest's anchor list and say whether I move
 
 Story and reasons: memory note `feedback_tens_in_every_column`.
 
+### S11. A rank check ranks each kind of place on its own first, and when two places are out of order it asks which one is wrong before moving either
+
+Owner: "seems like the rank check was incomplete. isnt the problem joshua tree is too low? rank based on each place type (cities vs cities, tropical islands vs tropical islands etc) and see if anything else needs to move." (28 Nov 2026). My first Stargazing pass moved Dubai and the Azores down because they outranked Joshua Tree, when Joshua Tree itself sat below five weaker regions.
+
+Enforced by checks: `src/lib/authoring/rank-inversions.ts::rankInversions`, `tests/authoring/rank-inversions.test.ts::finds Joshua Tree too low among the regions, not the places above it too high`.
+
+Judgement: Go through every kind of place on the rank page, run rankInversions on the evidence, and for each flagged pair say which side I moved and why. Say which flags I left because an owner rule decides the score (the city distance and ceiling rules) and which evidence columns are still drafts.
+
+Story and reasons: memory note `feedback_rank_within_kind`.
+
 ### S08. Places named for a whole country, island or state count their whole outline, not a 100 km circle
 
 Owner: (28 Oct 2026) A 100 km circle makes sense for Paris, not for Costa Rica or Nepal.
@@ -427,6 +657,16 @@ Owner: (17 Oct 2026) Lofoten scenic text may mention the hikes.
 Judgement: When a text mentions another interest's topic, do not strip it; keep each interest's scope table in the prompt.
 
 Story and reasons: memory note `feedback_overlap_is_good`.
+
+### P08. Every interest Gemini wrote has a Future places list, and its to-do list is updated after each round of work
+
+Owner: "every gemini-authored place should have a future places list and update to do list." (28 Nov 2026). Found: 9 of the 16 Gemini interests (Scenic, Museums, Architecture, Street Food, Fine Dining, Wine, Coffee & Tea, Sunbathing, Stargazing) had no future places at all.
+
+Enforced by checks: `src/lib/interests/definition-of-done.ts::futurePlaces`, `tests/interests/definition-of-done.test.ts::needs a future places list for every interest written by Gemini`, `tests/interests/definition-of-done.test.ts::needs the to-do list updated after the last work on the interest`.
+
+Judgement: At the end of each round of work on an interest (a fact check, a save, a rank check), say which to-dos I added, changed and closed. New future places are drafts from general knowledge until source-checked, and each list gets a to-do saying so.
+
+Story and reasons: memory note `feedback_future_places_and_todos`.
 
 ## A review page
 
@@ -514,6 +754,22 @@ Enforced by checks: `src/lib/onboarding/trips.ts::rankedForLabel`, `tests/onboar
 
 Story and reasons: memory note `feedback_photo_picks_top`.
 
+### P09. Note and edit boxes on review pages start three times taller (6 lines), so nothing has to be stretched by hand
+
+Owner: "Redo the spa artifact with triple height for the edits/comment boxes. For every authoring artifact going forward, do this. Otherwise I have to manually expand every one and it's a pain." (30 Nov 2026).
+
+Enforced by checks: `tests/authoring/note-box-height.test.ts::shortNoteBoxes`, `scripts/data/review-page-compare-template.html::rows="6"`.
+
+Judgement: Any new page builder or hand-written review page gives its note boxes at least 6 rows (or 3 where the old box was one line, 162px where it was 54px); add the builder to tests/authoring/note-box-height.test.ts.
+
+### P10. Month bars on review pages line up with their numbers: each month's value sits in the same column as its bar, under it
+
+Owner: Sending a screenshot of the Spa & Wellness review page (twelve 1.7 bars over a looser row of "1.7 1.7 …"): "fix the spa batch review artifact so that the month bars line up with the numbers. save this as a rule in the template for all future review artifacts." (1 Dec 2026). Cause: the bars were 12.5 px apart in the chart while the numbers were plain text underneath, so they drifted apart.
+
+Enforced by checks: `tests/authoring/month-bars-aligned.test.ts::misalignedMonthValues`, `scripts/data/review-page-compare-template.html::P10`.
+
+Judgement: Any new page that draws month bars puts each value inside the same chart, centred on its bar, never as a separate line of text; add the template to tests/authoring/month-bars-aligned.test.ts.
+
 ## How we work
 
 Not about any one cell: the habits that stop the same mistakes coming back.
@@ -526,6 +782,36 @@ Enforced by checks: `src/lib/scoring/active-interests.ts::getActiveInterests`, `
 
 Story and reasons: memory note `feedback_retired_interests`.
 
+### W45. A cleaned Gemini text keeps everything that passes the rules: nothing is reworded or removed unless a rule says so, a bad clause is removed and not the whole sentence, and a place's blurbs never all sound the same
+
+Owner: Azores, picking Gemini's overview over one where every "offer" had become "give". Buenos Aires: "WHY did you remove all the good monthly detail in the gemini batch and reduce it down to this one sad blurb?" Bali, Budapest and Barbados: the cleaned months said cloud hides the stars on half the nights where Gemini described the clearest months. Canary Islands: "every single month blurb in the cleaned text sounds the same, cloudy nights outnumber clear, basically. what a depressing and unhelpful way to frame that. the gemini blurb said it much better... why did you rewrite it the way you did? Im not going any further until you figure out what's going on and what went wrong" (26-27 Nov 2026). What went wrong: round 3 threw away Gemini's blurbs and wrote every month from templates and one measured number, the share of clear nights at a single point, which is the wrong evidence for a place whose best sites sit above the clouds and is gloomy as an absolute count. Round 4 starts from Gemini's own blurbs again and removes only the clause that breaks a rule.
+
+Enforced by checks: `scripts/standards-report.ts::Sameness`.
+
+Judgement: For every cleaned place, say what changed from Gemini's draft and which rule required each change (share of Gemini sentences kept as written, edited, and written by me). Never replace Gemini's month text with a template or a statistic. Read the batch's most repeated sentences from the report and say why each one is needed.
+
+Story and reasons: memory note `feedback_stargazing_core_and_connectors`.
+
+### D06. A check never asks the owner about a case any reader can judge: the old-name check decides from the sentence whether an old name stands for the whole place, and only reports when it does
+
+Owner: After four old-name questions on Stargazing (Bora Bora in "islands like Moorea and Bora Bora", Luang Prabang in "centers like Vientiane or Luang Prabang", and two places whose new name contains the old one): "of course they are fine. can you make a new, smarter checker that stops wasting my time with silly questions? any model should be able to identify that 'islands like tahiti and bora bora' is in no way problematic or suggestive of a wrong scope. please use your reasoning more to stop wasting my time." (26 Nov 2026). The check now passes an old name that sits in a list of places, is given as an example, or is part of the current name, and still reports one that is the only place its sentence names.
+
+Enforced by checks: `src/lib/gemini/renamed-places.ts::oldNameStandsAlone`, `tests/gemini/renamed-places.test.ts::does not flag an old name that is one item among other places, as in "islands like Moorea and Bora Bora"`, `tests/gemini/renamed-places.test.ts::still flags an old name that stands alone for the place`.
+
+Judgement: Before putting any flag in front of the owner, read the flagged sentence and decide it yourself; list only what you could not decide, with the sentence and why. A scanner hit is a candidate for me, not a question for her.
+
+Story and reasons: memory note `feedback_dont_waste_my_time`.
+
+### W46. Every blurb and overview is read as a human editor would read it (logic, awkward wording, odd pairings, excess words) before the owner sees it; no draft reaches her with broken grammar, fragments or contradictions
+
+Owner: After Chiapas: "i want you to pretend that you are a human editor looking for logical fallacies, awkward wording, weird juxtapositions, excess words, and just generally any poor writing in any of the blurbs. See every blurb that I changed and see if you can understand why i changed it. Then apply that same lens to every place, and clean up all the other blurbs until none are as bad as chiapas just was. tell me when you feel confident every single blurb reads well. dont cut corners, check every one." (27 Nov 2026). What her Chiapas and Chiang Mai edits taught: a core-of-the-Milky-Way line is dropped when cloud is the story (a well-placed core under overcast skies, a "not up" line in anything but a best month); a clarity superlative never sits next to haze; a sentence that repeats the one before it is cut ("obscure the stars" then "difficult to see clearly"); fluff goes ("The stars are brilliant"); typos are fixed.
+
+Enforced by checks: `src/lib/authoring/rules.ts::editorialGlitches`, `tests/authoring/rules.test.ts::catches broken wording a word-matching scanner cannot see, each one taken from a draft that shipped`, `tests/authoring/rules.test.ts::leaves well written blurbs alone`, `scripts/standards-report.ts::editorialGlitches`.
+
+Judgement: Before showing any text, read every blurb and overview in full, one place at a time. Say how many were changed and what kinds of problem you found (list the kinds, with one example each), what you could not judge, and that you read every one. A clean scanner run is not a read.
+
+Story and reasons: memory note `feedback_stargazing_core_and_connectors`.
+
 ### D05. A renamed or widened place is never sent to Gemini with ratings, signature views or facts written for its old name or narrower scope; its scope is confirmed first
 
 Owner: "you repeatedly used the old names, then told me you'd solved the problem, and then made the same mistake again. Over and over. So you once again using the old names, this time to draft the signature views, is yet another example of this." (20 Nov 2026). Found: all 20 renames were already in docs/renamed-places.json on 14 Oct 2026, the Scenic ratings and signature views were written for the old names on 23 Oct, and the 16 Nov Scenic batch went through gemini-batch.ts, which had no check for renamed places (only gemini-author-batch.ts did). Quebec City & Montreal was sent facts that named only Old Quebec; Piedmont was sent mountains 2 and no Alps.
@@ -535,6 +821,16 @@ Enforced by checks: `tests/places/gemini-scope-guard.test.ts::renamed and widene
 Judgement: Before any Gemini batch or any facts, ratings or signature views are written, list every place in it that was renamed or widened, say whether its scope is confirmed, and say what name and scope each fact was written for. Never say the old-name problem is solved; say which checks ran and on what.
 
 Story and reasons: memory note `feedback_old_names_again`.
+
+### D07. A place is measured inside its official boundary, never a circle around its centre point; a circle only where no official area exists, with the reason listed
+
+Owner: "Why would you be measuring from a Center point instead of a boundary? ??????!" (7 Dec 2026). Found: since 28 Oct countries, islands and states used their outlines, but the 53 regions and 13 coastal areas kept a 60 km circle round one point; Andalucía's golf counted 9 courses near Seville and missed the Costa del Sol. Remeasured inside 44 official outlines the same day (216 cells in golf, camping, mountain biking, sea kayaking, wine and geology). Then the folk boundary (same day): "gateway cities should still count. st george is not IN zion but its where people stay ... if the place is excluded on a border technically, keep it in, but if it's excluded because it really doesn't belong or belongs to a different place, take it out." Added back on her answers: Pucón and Villarrica (Chilean Lake District), Freiburg, Kaiserstuhl and Markgräflerland (Black Forest), Rioja Alavesa, Carnoustie and Dundee, Matera, Cozumel, Sorrento and Capri, and others; Edinburgh, Salzburg, Aosta and Sanremo stay out.
+
+Enforced by checks: `tests/data/no-circle-areas.test.ts::has no 60 km region or coast radius outside the remeasure helper`, `src/lib/truths/truths.ts::id: 'FA05'`, `.claude/skills/research-a-column/scripts/geo.py::raise ValueError`, `tests/data/region-outlines.test.ts::every region or coastal place has an outline or a listed reason for a circle`, `src/lib/truths/truths.ts::id: 'PS14'`, `scripts/data/region-outlines.json::MULTIPOLYGON`, `tests/data/region-outlines.test.ts::gateway towns people treat as part of the place are inside`, `tests/data/region-outlines.test.ts::towns that belong to another place stay outside`.
+
+Judgement: When an outline changes, every score and text for the place is checked against it (geology features, named towns and sights in texts, event venues, theme parks, operators): the 7 Dec 2026 audit found Austrian gorges, caves and salt mines in Bavaria and Procida e-bike shops in the Amalfi Coast. Before counting anything inside a place, say which area was used (outline, park outline plus gateway towns, or a circle and why). Use scripts/data/region-outlines.json for regions and coasts. Where a place has no single official area, name the official areas chosen and put them to the owner. Folk boundary: list the towns an outline leaves out that were counted before, and propose adding back each one people treat as part of the place (a gateway town where visitors stay, a wine village cut off by a county line, a stop on the standard route); towns that belong to another region, another country or another place in the app stay out.
+
+Story and reasons: memory note `feedback_measure_inside_boundary`.
 
 ### D03. A place has an unchanging key, an editable label and a tracked scope; nothing is identified by a word that can go out of date
 
@@ -667,3 +963,19 @@ Judgement: Paste the acceptance report and answer each judgement standard it lis
 Owner: "We should start over in how we work together because these things keep happening over and over" (14 Nov 2026).
 
 Judgement: Show the standard, the test that fails on the owner's example, and the fix.
+
+### H11. A bulk pass changes only the texts a named rule flags; text the owner has already read and not changed is left alone; the report says how many were flagged and how many were changed
+
+Owner: "you changed 175? what did you do in the last overview that missed 175 problems? Or are you now just changing things for the sake of changing them to appease me?" (27 Nov 2026). Found: the skeptical read rewrote all 175 overviews, but only 113 had a phrase the new check flags; 62 were churn, some in places she had already read and accepted.
+
+Enforced by checks: `scripts/data/stargazing-cleaning-nov25/sg_freeze.py::frozen`.
+
+Judgement: Before any bulk rewrite, write the test that decides what counts as a problem, run it on the old text and say how many texts it flags. Change only those. After, report flagged against changed (they must match, or each extra change is listed with its reason). Since 27 Nov 2026 the Stargazing pipeline ends with sg_freeze.py, which puts back the month blurbs and scores of every place not named in that pass (stock-sentence rotation had shifted blurbs of places she had finished). Texts she has read and left unchanged, and her own pasted wording, are never touched unless a rule flags them, and then she is told which. Her pasted wording is used exactly except for plain typos and grammar slips (a missing word, a wrong verb ending), which are fixed and listed in the report: "why would you leave in an obvious typo?" (27 Nov 2026).
+
+### H12. Never say the owner decided something unless her recorded answer says so; cite the answer
+
+Owner: "i dont think i ever decided to keep san tropez out of french riviera. why would i do that?" (8 Dec 2026, after a page said "as you decided").
+
+Enforced by checks: `.claude/skills/review-artifact/scripts/build_review_page.py::owner_claims`, `tests/scripts/review-page-owner-decisions.test.ts`.
+
+Judgement: Before writing that she decided, chose or agreed, find the recorded answer (review-page decisions or her chat words) and cite it; an open question stays an open question.

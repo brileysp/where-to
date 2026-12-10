@@ -58,7 +58,7 @@ const WHALE_COLUMNS = ['humpback', 'sperm', 'minke', 'orca', 'blue', 'fin', 'gra
 
 export const QUESTION_FIT_RULES: Record<string, QuestionFitRule> = {
   // ---- Hiking ----
-  'hiking.q2': R(all({ type: 'count', column: 'crowdIndicators', atMost: 1 }), all({ type: 'count', column: 'crowdIndicators', atMost: 3 }), null, null),
+  'hiking.q2': R(all({ type: 'count', column: 'crowdIndicators', atMost: 1 }), all({ type: 'count', column: 'crowdIndicators', atMost: 3 }), null), // three answers (an extra empty slot removed, bug check two, 7 Dec 2026)
   'hiking.q3': R(within('altitude', ALTITUDE, 'low'), within('altitude', ALTITUDE, 'moderate'), within('altitude', ALTITUDE, 'high'), null),
   // Booking counts only in the months it matters (owner, 5 Dec 2026: Glacier said "Needs booking ahead" in December). Like every rule that
   // reads the month, no month chosen asks for nothing (the list always ranks for a month: the one picked, else the current one).

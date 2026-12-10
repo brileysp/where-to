@@ -1,0 +1,181 @@
+{
+ "_about": "Hazy (smoke, haze or dust) months per place for outdoor interests. Standard W35. status 'applied' means the score cut and text are already in the sunbathing results file; 'proposed' means evidence found, nothing changed, waiting on the owner. Amounts are points off the monthly score. Written 24 Nov 2026.",
+ "places": [
+  {
+   "id": "p0041",
+   "name": "Chiang Mai & Northern Thailand",
+   "status": "applied",
+   "hazyMonths": [
+    2,
+    3,
+    4
+   ],
+   "penalty": {
+    "2": 0.4,
+    "3": 0.9,
+    "4": 0.7
+   },
+   "evidence": "IQAir: Feb average 47.7, Mar 83.3 micrograms per cubic metre; burning season about Jan-Apr, peak March; sometimes up to 400 on bad days.",
+   "source": "https://www.iqair.com/newsroom/thailand-2021-burning-season"
+  },
+  {
+   "id": "p0093",
+   "name": "Laos",
+   "status": "applied",
+   "hazyMonths": [
+    2,
+    3,
+    4
+   ],
+   "penalty": {
+    "2": 0.4,
+    "3": 0.9,
+    "4": 0.9
+   },
+   "evidence": "WHO: fine-particle pollution peaks in the March-April burning season, building from December. Luang Prabang sits in an enclosed valley that traps smoke; in 2023 smog from February reached the hazardous range for over two months.",
+   "source": "https://www.who.int/laos/news/spotlights/addressing-lao-pdrs-complex-air-pollution-situation"
+  },
+  {
+   "id": "p0150",
+   "name": "Rajasthan & the Golden Triangle",
+   "status": "applied",
+   "hazyMonths": [
+    11,
+    12,
+    1
+   ],
+   "penalty": {
+    "11": 0.8,
+    "12": 0.8,
+    "1": 0.7
+   },
+   "evidence": "Delhi (part of the Golden Triangle): November 2024 average 249 and January 2026 average 169 micrograms per cubic metre; winter 2025-26 average 163. Jaipur and the rest of Rajasthan also exceed the standard in winter but less than Delhi.",
+   "source": "https://energyandcleanair.org/wp/wp-content/uploads/2026/02/Monthly-ambient-air-quality-snapshot-for-India-January-2026.pdf"
+  },
+  {
+   "id": "p0101",
+   "name": "Malaysian Borneo",
+   "status": "applied",
+   "hazyMonths": [
+    8,
+    9,
+    10
+   ],
+   "penalty": {
+    "8": 0.4,
+    "9": 0.5,
+    "10": 0.5
+   },
+   "evidence": "Haze season is August to October (peat fires in Kalimantan and Sumatra); it reaches Sarawak in bad years, not every year. Smaller cut because it is episodic.",
+   "source": "https://en.wikipedia.org/wiki/Southeast_Asian_haze"
+  },
+  {
+   "id": "p0170",
+   "name": "Singapore",
+   "status": "applied",
+   "hazyMonths": [
+    9,
+    10
+   ],
+   "penalty": {
+    "9": 0.4,
+    "10": 0.4
+   },
+   "evidence": "Regional haze mostly reaches Singapore in September and October (bad years such as 2015 and 2019 alternate with clear years). Small cut.",
+   "source": "https://en.wikipedia.org/wiki/Southeast_Asian_haze"
+  },
+  {
+   "id": "p0131",
+   "name": "Pakistan",
+   "status": "applied",
+   "hazyMonths": [
+    10,
+    11,
+    12,
+    1,
+    2
+   ],
+   "penalty": {
+    "10": 0.3,
+    "11": 0.5,
+    "12": 0.5,
+    "1": 0.5,
+    "2": 0.3
+   },
+   "evidence": "Lahore: October 2025 to February 2026 monthly averages ranged 124 to 183 micrograms per cubic metre (November 2025 average 181); cleanest month June at 40. Pakistan covers more than Lahore, so the cut is moderate.",
+   "source": "https://dawn.com/news/2042329"
+  },
+  {
+   "id": "p0116",
+   "name": "Nepal",
+   "status": "applied",
+   "hazyMonths": [
+    3,
+    4,
+    5
+   ],
+   "penalty": {
+    "3": 0.3,
+    "4": 0.5,
+    "5": 0.3
+   },
+   "evidence": "ICIMOD: pre-monsoon March-May combines forest-fire smoke and pollution; Kathmandu seasonal mean fine particles 60.6 in pre-monsoon vs 52.5 in winter. Mostly matters for mountain views, so the cut is small for sunbathing. 25 Nov 2026 (owner asked forest fire or crop burning): ICIMOD describes a double burden of forest-fire smoke and air pollution in March to May, with trajectories showing air from fire-affected regions outside the valley, says crop burning also adds and coincides with the peak forest-fire season, and a 2020 study of the valley's April 2015 air found garbage burning and biomass burning large locally. No source gives the split, so the text says forest fires and crop burning.",
+   "source": "https://www.icimod.org/press-release/kathmandu-choked-on-polluted-air-for-75-of-the-last-90-days/"
+  },
+  {
+   "id": "p0035",
+   "name": "Canary Islands",
+   "status": "applied",
+   "hazyMonths": [
+    1,
+    2,
+    3
+   ],
+   "penalty": {
+    "1": 0.2,
+    "2": 0.3,
+    "3": 0.2
+   },
+   "evidence": "Saharan dust (calima) is most common in winter and early spring; one agency count had only 12 days without calima in a whole winter. Dust haze, not unhealthy smoke; small cut.",
+   "source": "https://www.guidetocanaryislands.com/calima-canary-islands/"
+  },
+  {
+   "id": "p0195",
+   "name": "Vietnam",
+   "status": "proposed-weak",
+   "hazyMonths": [
+    12,
+    1,
+    2
+   ],
+   "penalty": {},
+   "evidence": "Hanoi is worst November-March (winter inversion, crop burning); January the worst month in one aggregator. Vietnam is a long country and its sunbathing months already lean on the south and coast, so I would only add a note, not a cut.",
+   "source": "https://www.iqair.com/newsroom/hanoi-among-top-10-most-polluted-cities-in-the-world-1-16-2026"
+  },
+  {
+   "id": "p0024",
+   "name": "Beijing & Great Wall",
+   "status": "note-only",
+   "hazyMonths": [
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "penalty": {},
+   "evidence": "Winter heating season worst, spring dust from Mongolia; late summer and autumn cleanest. Its sunbathing months already coincide with the clean months, so scores are about right.",
+   "source": ""
+  },
+  {
+   "id": "p0109",
+   "name": "Mexico City",
+   "status": "not-enough-evidence",
+   "hazyMonths": [],
+   "penalty": {},
+   "evidence": "Spring ozone season is reported but I found no monthly figures; its scores are already 1-2.",
+   "source": ""
+  }
+ ]
+}

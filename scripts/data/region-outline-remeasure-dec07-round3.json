@@ -1,0 +1,45 @@
+{
+ "changes": [
+  {
+   "label": "Golf courses",
+   "interest": "golf",
+   "pid": "p0125",
+   "col": "golfCourses",
+   "before": 40,
+   "after": 38,
+   "how": "recount",
+   "old": 40,
+   "new": 38,
+   "note": "38 golf courses in the place's area: 30 mapped course areas, 7 courses known only as map points, 1 more from OpenStreetMap; driving ranges, putting greens, par-3 and pitch-and-putt, indoor and park golf removed; entries within about 1 km of each other merged. Sources: Overture Maps land use and places, OpenStreetMap."
+  },
+  {
+   "label": "Backcountry camping",
+   "interest": "campingBackcountry",
+   "pid": "p0125",
+   "col": "backcountry",
+   "before": 6,
+   "after": 10,
+   "how": "recount",
+   "old": 6,
+   "new": 10,
+   "note": "31 backcountry camp sites mapped (OpenStreetMap camp_site with backcountry=yes), e.g. Bodal, Gramstad, Røssdalen. Gives 10, same tiers. How much is mapped differs by country, so a blank or low figure does not rule out walk-in camping."
+  },
+  {
+   "label": "Easy flow trails",
+   "interest": "cyclingRoad",
+   "pid": "p0125",
+   "col": "easyFlowTrails",
+   "before": 10,
+   "after": 8,
+   "how": "recount",
+   "old": 10,
+   "new": 8,
+   "note": "392 km of easy (green) trail mapped inside the outline (earlier area 558 km), OpenStreetMap mtb:scale; none 0, under 20 km 2, 20-50 4, 50-150 6, 150-400 8, over 400 10."
+  }
+ ],
+ "holds": [],
+ "kept": [],
+ "geoKept": [],
+ "lead": "Remeasured on 7 Dec 2026 inside the Western Fjords outline the owner approved (Vestland, Sunnmøre, Rauma, Stavanger and the Ryfylke fjords).",
+ "about": "Round 3 of the 7 Dec 2026 remeasure (standard D07): Western Fjords only. 'old' = Vestland plus all of Møre og Romsdal, 'new' = the approved outline."
+}

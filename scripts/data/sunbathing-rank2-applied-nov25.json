@@ -1,0 +1,1771 @@
+[
+ {
+  "name": "Rio de Janeiro",
+  "note": "force rank 2: peak 9.2 -> 8.8",
+  "before": {
+   "scores": [
+    9.2,
+    8.8,
+    9.1,
+    8.9,
+    8.5,
+    8.3,
+    8.4,
+    8.3,
+    8.4,
+    8.7,
+    8.8,
+    9
+   ],
+   "overview": "Rio de Janeiro is known for its long, wide stretches of sand, where lying out is a daily ritual. The city's beaches, from the famous curves of Copacabana and Ipanema to quieter stretches further west, offer ample space to spread a towel.",
+   "blurbs": [
+    {
+     "months": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "level": "peak",
+     "text": "The heat is intense, with highs in the upper 80s and low 90s. The sun is strong, and the beaches are packed with locals and visitors. Frequent rain showers break up the afternoons, but the mornings give long hours of bright sunshine for lying on the sand."
+    },
+    {
+     "months": [
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "level": "good",
+     "text": "Highs settle comfortably into the low 80s, providing warm, pleasant days on the sand without the extreme heat. The skies remain mostly sunny, and the beaches are slightly less crowded, making it easier to find a spot at Ipanema or Leblon."
+    },
+    {
+     "months": [
+      10,
+      11,
+      12
+     ],
+     "level": "peak",
+     "text": "Temperatures climb back into the mid to upper 80s as the days lengthen. The sun is bright and the sand heats up quickly, though rain showers become more frequent in the afternoons. Resort pools and the main beaches are popular for catching the morning rays."
+    }
+   ],
+   "best": [
+    1,
+    3
+   ]
+  },
+  "after": {
+   "scores": [
+    8.8,
+    8.4,
+    8.7,
+    8.5,
+    8.1,
+    7.9,
+    8.0,
+    7.9,
+    8.0,
+    8.3,
+    8.4,
+    8.6
+   ],
+   "overview": "Rio de Janeiro is known for its long, wide stretches of sand, where lying out is a daily ritual. The city's beaches, from the famous curves of Copacabana and Ipanema to quieter stretches further west, offer ample space to spread a towel.",
+   "blurbs": [
+    {
+     "months": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "level": "peak",
+     "text": "The heat is intense, with highs in the upper 80s and low 90s. The sun is strong, and the beaches are packed with locals and visitors. Frequent rain showers break up the afternoons, but the mornings give long hours of bright sunshine for lying on the sand."
+    },
+    {
+     "months": [
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "level": "good",
+     "text": "Highs settle comfortably into the low 80s, providing warm, pleasant days on the sand without the extreme heat. The skies remain mostly sunny, and the beaches are slightly less crowded, making it easier to find a spot at Ipanema or Leblon."
+    },
+    {
+     "months": [
+      10,
+      11,
+      12
+     ],
+     "level": "peak",
+     "text": "Temperatures climb back into the mid to upper 80s as the days lengthen. The sun is bright and the sand heats up quickly, though rain showers become more frequent in the afternoons. Resort pools and the main beaches are popular for catching the morning rays."
+    }
+   ],
+   "best": [
+    1,
+    2,
+    3,
+    4,
+    10,
+    11,
+    12
+   ]
+  }
+ },
+ {
+  "name": "Cape Town",
+  "note": "force rank 2: peak 8.3 -> 7.7",
+  "before": {
+   "scores": [
+    8.3,
+    7.9,
+    7.7,
+    6.1,
+    4.6,
+    3.3,
+    2.8,
+    2.9,
+    3.9,
+    5.8,
+    6.8,
+    7.8
+   ],
+   "overview": "Cape Town has long, sunny days along its Atlantic and False Bay coastlines, where visitors lie out on white sands beneath the mountains. The beaches are wide and scenic, and many hotels provide sheltered pool decks. The best weather for lying in the sun runs from December through February.",
+   "blurbs": [
+    {
+     "months": [
+      12,
+      1,
+      2
+     ],
+     "level": "peak",
+     "text": "Long, sunny days with highs near 80 degrees make this the prime time to lie out on the sands of Camps Bay or Clifton. The sun shines for up to 13 hours a day, though the famous Cape Doctor wind can sometimes blow across the exposed beaches."
+    },
+    {
+     "months": [
+      3
+     ],
+     "level": "good",
+     "text": "Highs in the upper 70s give comfortable afternoons by a hotel pool or in a sheltered spot on the beach, and sunshine is plentiful as the days grow shorter."
+    },
+    {
+     "months": [
+      4
+     ],
+     "level": "good",
+     "text": "Highs in the mid-70s give warm afternoons for a pool deck or a sheltered beach spot, though occasional rain showers appear."
+    },
+    {
+     "months": [
+      5
+     ],
+     "level": "fair",
+     "text": "Highs in the upper 60s still give bright afternoons suitable for a few hours on a pool deck, but the weather is less reliable and rain is more frequent."
+    },
+    {
+     "months": [
+      6,
+      7,
+      8
+     ],
+     "level": "poor",
+     "text": "The coolest and wettest weather brings highs in the mid-60s and frequent rain showers. The beaches are mostly empty, and outdoor pool decks see little use."
+    },
+    {
+     "months": [
+      9
+     ],
+     "level": "poor",
+     "text": "Highs in the upper 60s bring a few sunny afternoons for a pool deck, but the weather is changeable and rain is still common."
+    },
+    {
+     "months": [
+      10
+     ],
+     "level": "fair",
+     "text": "Highs in the low 70s and longer days bring bright afternoons for a pool deck or a sheltered beach spot, though showers still appear."
+    },
+    {
+     "months": [
+      11
+     ],
+     "level": "good",
+     "text": "Highs in the mid-70s give warm afternoons for a hotel pool or a sheltered spot on the beach, with plentiful sunshine and occasional showers."
+    }
+   ],
+   "best": [
+    1,
+    2,
+    12
+   ]
+  },
+  "after": {
+   "scores": [
+    7.7,
+    7.3,
+    7.1,
+    5.7,
+    4.3,
+    3.1,
+    2.6,
+    2.7,
+    3.6,
+    5.4,
+    6.3,
+    7.2
+   ],
+   "overview": "Cape Town has long, sunny days along its Atlantic and False Bay coastlines, where visitors lie out on white sands beneath the mountains. The beaches are wide and scenic, and many hotels provide sheltered pool decks. The best weather for lying in the sun runs from December through February.",
+   "blurbs": [
+    {
+     "months": [
+      12,
+      1,
+      2
+     ],
+     "level": "peak",
+     "text": "Long, sunny days with highs near 80 degrees make this the prime time to lie out on the sands of Camps Bay or Clifton. The sun shines for up to 13 hours a day, though the famous Cape Doctor wind can sometimes blow across the exposed beaches."
+    },
+    {
+     "months": [
+      3
+     ],
+     "level": "good",
+     "text": "Highs in the upper 70s give comfortable afternoons by a hotel pool or in a sheltered spot on the beach, and sunshine is plentiful as the days grow shorter."
+    },
+    {
+     "months": [
+      4
+     ],
+     "level": "fair",
+     "text": "Highs in the mid-70s give warm afternoons for a pool deck or a sheltered beach spot, though occasional rain showers appear."
+    },
+    {
+     "months": [
+      5
+     ],
+     "level": "fair",
+     "text": "Highs in the upper 60s still give bright afternoons suitable for a few hours on a pool deck, but the weather is less reliable and rain is more frequent."
+    },
+    {
+     "months": [
+      6,
+      7,
+      8
+     ],
+     "level": "poor",
+     "text": "The coolest and wettest weather brings highs in the mid-60s and frequent rain showers. The beaches are mostly empty, and outdoor pool decks see little use."
+    },
+    {
+     "months": [
+      9
+     ],
+     "level": "poor",
+     "text": "Highs in the upper 60s bring a few sunny afternoons for a pool deck, but the weather is changeable and rain is still common."
+    },
+    {
+     "months": [
+      10
+     ],
+     "level": "fair",
+     "text": "Highs in the low 70s and longer days bring bright afternoons for a pool deck or a sheltered beach spot, though showers still appear."
+    },
+    {
+     "months": [
+      11
+     ],
+     "level": "good",
+     "text": "Highs in the mid-70s give warm afternoons for a hotel pool or a sheltered spot on the beach, with plentiful sunshine and occasional showers."
+    }
+   ],
+   "best": [
+    1,
+    2,
+    12
+   ]
+  }
+ },
+ {
+  "name": "Amalfi Coast",
+  "note": "force rank 2: peak 9 -> 8.4",
+  "before": {
+   "scores": [
+    0.7,
+    1.1,
+    2.7,
+    4.9,
+    7.7,
+    8.3,
+    9,
+    9,
+    8.3,
+    7,
+    4,
+    1
+   ],
+   "overview": "The Amalfi Coast has small pebble beaches and rocky coves along the Tyrrhenian Sea, with loungers to rent at beach clubs in towns like Positano and Amalfi. Cliffside resort pools overlooking the sea offer another way to spend the day relaxing. The warmest weather and longest days arrive in midsummer.",
+   "blurbs": [
+    {
+     "months": [
+      12,
+      1,
+      2
+     ],
+     "level": "poor",
+     "text": "Highs stay in the 50s, with frequent rain. Beach clubs are closed and the weather is too chilly to lie out."
+    },
+    {
+     "months": [
+      3
+     ],
+     "level": "poor",
+     "text": "Highs reach the low 60s, and sunny afternoons feel pleasant out of the wind, though the air is still cool for long days by the water."
+    },
+    {
+     "months": [
+      4
+     ],
+     "level": "fair",
+     "text": "Highs reach the upper 60s and it is often sunny, but the air is still cool for long days by the water."
+    },
+    {
+     "months": [
+      5,
+      6
+     ],
+     "level": "good",
+     "text": "Warm, sunny days bring highs in the 70s and low 80s. Beach clubs have their loungers out, and resort pools are comfortable as the days lengthen."
+    },
+    {
+     "months": [
+      7,
+      8,
+      9
+     ],
+     "level": "peak",
+     "text": "Highs in the 80s and abundant sunshine make this the prime weather for renting a lounger at a rocky cove or spending the day by a cliffside pool."
+    },
+    {
+     "months": [
+      10
+     ],
+     "level": "good",
+     "text": "Highs in the mid-70s keep afternoons warm, and many beach clubs and pools are still in use, though the days are shorter."
+    },
+    {
+     "months": [
+      11
+     ],
+     "level": "poor",
+     "text": "Highs drop into the 60s and rain is more frequent. Most beach clubs have packed up their loungers for the season."
+    }
+   ],
+   "best": [
+    7,
+    8
+   ]
+  },
+  "after": {
+   "scores": [
+    0.7,
+    1.0,
+    2.5,
+    4.6,
+    7.2,
+    7.7,
+    8.4,
+    8.4,
+    7.7,
+    6.5,
+    3.7,
+    0.9
+   ],
+   "overview": "The Amalfi Coast has small pebble beaches and rocky coves along the Tyrrhenian Sea, with loungers to rent at beach clubs in towns like Positano and Amalfi. Cliffside resort pools overlooking the sea offer another way to spend the day relaxing. The warmest weather and longest days arrive in midsummer.",
+   "blurbs": [
+    {
+     "months": [
+      12,
+      1,
+      2
+     ],
+     "level": "poor",
+     "text": "Highs stay in the 50s, with frequent rain. Beach clubs are closed and the weather is too chilly to lie out."
+    },
+    {
+     "months": [
+      3
+     ],
+     "level": "poor",
+     "text": "Highs reach the low 60s, and sunny afternoons feel pleasant out of the wind, though the air is still cool for long days by the water."
+    },
+    {
+     "months": [
+      4
+     ],
+     "level": "fair",
+     "text": "Highs reach the upper 60s and it is often sunny, but the air is still cool for long days by the water."
+    },
+    {
+     "months": [
+      5,
+      6
+     ],
+     "level": "good",
+     "text": "Warm, sunny days bring highs in the 70s and low 80s. Beach clubs have their loungers out, and resort pools are comfortable as the days lengthen."
+    },
+    {
+     "months": [
+      7,
+      8,
+      9
+     ],
+     "level": "peak",
+     "text": "Highs in the 80s and abundant sunshine make this the prime weather for renting a lounger at a rocky cove or spending the day by a cliffside pool."
+    },
+    {
+     "months": [
+      10
+     ],
+     "level": "good",
+     "text": "Highs in the mid-70s keep afternoons warm, and many beach clubs and pools are still in use, though the days are shorter."
+    },
+    {
+     "months": [
+      11
+     ],
+     "level": "poor",
+     "text": "Highs drop into the 60s and rain is more frequent. Most beach clubs have packed up their loungers for the season."
+    }
+   ],
+   "best": [
+    7,
+    8
+   ]
+  }
+ },
+ {
+  "name": "Charleston & Savannah",
+  "note": "force rank 2: peak 8.2 -> 7.2",
+  "before": {
+   "scores": [
+    1.1,
+    2.1,
+    4.5,
+    7.5,
+    8.2,
+    7.8,
+    7.6,
+    6.9,
+    7.3,
+    7.5,
+    4,
+    1.6
+   ],
+   "overview": "The barrier islands of the Lowcountry have wide, flat sands for stretching out under the sun. Visitors head to spots like Folly Beach, Isle of Palms, and Tybee Island for long afternoons by the Atlantic. Spring and fall bring the most comfortable heat, and hurricane season runs from June through November.",
+   "blurbs": [
+    {
+     "months": [
+      12,
+      1
+     ],
+     "level": "poor",
+     "text": "Highs sit in the low 60s, keeping the sands mostly empty."
+    },
+    {
+     "months": [
+      2
+     ],
+     "level": "poor",
+     "text": "Highs sit in the low to mid-60s, keeping the sands mostly empty."
+    },
+    {
+     "months": [
+      3
+     ],
+     "level": "fair",
+     "text": "Highs reach the 70s, bringing the first warm afternoons to the barrier islands."
+    },
+    {
+     "months": [
+      4,
+      5
+     ],
+     "level": "peak",
+     "text": "Clear skies and highs in the upper 70s and 80s make for ideal afternoons on the sand."
+    },
+    {
+     "months": [
+      6,
+      7
+     ],
+     "level": "peak",
+     "text": "Highs push into the 90s with frequent afternoon thunderstorms and high humidity."
+    },
+    {
+     "months": [
+      8
+     ],
+     "level": "good",
+     "text": "Highs reach the 90s with frequent afternoon thunderstorms and high humidity, and hurricane season is ramping up, so a passing storm can cut a beach day short."
+    },
+    {
+     "months": [
+      9
+     ],
+     "level": "good",
+     "text": "Highs reach the mid-80s and the water is still warm, but this is the peak of hurricane season, when a storm can close the beaches."
+    },
+    {
+     "months": [
+      10
+     ],
+     "level": "good",
+     "text": "The intense summer heat breaks, leaving highs in the upper 70s with plenty of sunshine, though hurricane season continues."
+    },
+    {
+     "months": [
+      11
+     ],
+     "level": "poor",
+     "text": "Highs drop into the upper 60s, giving cooler, quieter afternoons on the coast."
+    }
+   ],
+   "best": [
+    5,
+    6
+   ]
+  },
+  "after": {
+   "scores": [
+    1.0,
+    1.8,
+    4.0,
+    6.6,
+    7.2,
+    6.8,
+    6.7,
+    6.1,
+    6.4,
+    6.6,
+    3.5,
+    1.4
+   ],
+   "overview": "The barrier islands of the Lowcountry have wide, flat sands for stretching out under the sun. Visitors head to spots like Folly Beach, Isle of Palms, and Tybee Island for long afternoons by the Atlantic. Spring and fall bring the most comfortable heat, and hurricane season runs from June through November.",
+   "blurbs": [
+    {
+     "months": [
+      12,
+      1
+     ],
+     "level": "poor",
+     "text": "Highs sit in the low 60s, keeping the sands mostly empty."
+    },
+    {
+     "months": [
+      2
+     ],
+     "level": "poor",
+     "text": "Highs sit in the low to mid-60s, keeping the sands mostly empty."
+    },
+    {
+     "months": [
+      3
+     ],
+     "level": "fair",
+     "text": "Highs reach the 70s, bringing the first warm afternoons to the barrier islands."
+    },
+    {
+     "months": [
+      4,
+      5
+     ],
+     "level": "peak",
+     "text": "Clear skies and highs in the upper 70s and 80s make for ideal afternoons on the sand."
+    },
+    {
+     "months": [
+      6,
+      7
+     ],
+     "level": "peak",
+     "text": "Highs push into the 90s with frequent afternoon thunderstorms and high humidity."
+    },
+    {
+     "months": [
+      8
+     ],
+     "level": "good",
+     "text": "Highs reach the 90s with frequent afternoon thunderstorms and high humidity, and hurricane season is ramping up, so a passing storm can cut a beach day short."
+    },
+    {
+     "months": [
+      9
+     ],
+     "level": "good",
+     "text": "Highs reach the mid-80s and the water is still warm, but this is the peak of hurricane season, when a storm can close the beaches."
+    },
+    {
+     "months": [
+      10
+     ],
+     "level": "good",
+     "text": "The intense summer heat breaks, leaving highs in the upper 70s with plenty of sunshine, though hurricane season continues."
+    },
+    {
+     "months": [
+      11
+     ],
+     "level": "poor",
+     "text": "Highs drop into the upper 60s, giving cooler, quieter afternoons on the coast."
+    }
+   ],
+   "best": [
+    5,
+    6,
+    7
+   ]
+  }
+ },
+ {
+  "name": "Cape Cod & the Islands",
+  "note": "force rank 2: peak 7.7 -> 7.4",
+  "before": {
+   "scores": [
+    0,
+    0,
+    0,
+    0.7,
+    1.2,
+    3.8,
+    7.7,
+    7.3,
+    3.7,
+    0.7,
+    0.1,
+    0
+   ],
+   "overview": "Cape Cod and the Islands have miles of sandy coastline, from the calm shores of Cape Cod Bay to the beaches of Nantucket and Martha's Vineyard. Beach clubs with loungers are rare, so most visitors relax on the dunes near the water. The season is short, peaking in July and August with highs in the upper 70s.",
+   "blurbs": [
+    {
+     "months": [
+      12,
+      1,
+      2,
+      3
+     ],
+     "level": "closed",
+     "text": "Cold; highs stay in the 30s and 40s."
+    },
+    {
+     "months": [
+      4,
+      5
+     ],
+     "level": "poor",
+     "text": "Highs only reach the 50s and low 60s, though the days are lengthening."
+    },
+    {
+     "months": [
+      6
+     ],
+     "level": "fair",
+     "text": "June warms up to the low 70s. The beaches are sunny, but the air can still feel brisk."
+    },
+    {
+     "months": [
+      7,
+      8
+     ],
+     "level": "peak",
+     "text": "Afternoon highs are in the upper 70s and the days are long and sunny. This is the prime time to lay a towel on the sand at places like the Cape Cod National Seashore."
+    },
+    {
+     "months": [
+      9
+     ],
+     "level": "fair",
+     "text": "September still sees highs in the low 70s, offering a few warm afternoons on the quieter beaches, though the sun sets earlier."
+    },
+    {
+     "months": [
+      10,
+      11
+     ],
+     "level": "poor",
+     "text": "Temperatures drop into the 60s and 50s. It is generally too chilly to lie out on the sand, though a rare warm afternoon might allow a brief sit in the sun."
+    }
+   ],
+   "best": [
+    7,
+    8
+   ]
+  },
+  "after": {
+   "scores": [
+    0.0,
+    0.0,
+    0.0,
+    0.7,
+    1.2,
+    3.7,
+    7.4,
+    7.0,
+    3.6,
+    0.7,
+    0.1,
+    0.0
+   ],
+   "overview": "Cape Cod and the Islands have miles of sandy coastline, from the calm shores of Cape Cod Bay to the beaches of Nantucket and Martha's Vineyard. Beach clubs with loungers are rare, so most visitors relax on the dunes near the water. The season is short, peaking in July and August with highs in the upper 70s.",
+   "blurbs": [
+    {
+     "months": [
+      12,
+      1,
+      2,
+      3
+     ],
+     "level": "closed",
+     "text": "Cold; highs stay in the 30s and 40s."
+    },
+    {
+     "months": [
+      4,
+      5
+     ],
+     "level": "poor",
+     "text": "Highs only reach the 50s and low 60s, though the days are lengthening."
+    },
+    {
+     "months": [
+      6
+     ],
+     "level": "fair",
+     "text": "June warms up to the low 70s. The beaches are sunny, but the air can still feel brisk."
+    },
+    {
+     "months": [
+      7,
+      8
+     ],
+     "level": "peak",
+     "text": "Afternoon highs are in the upper 70s and the days are long and sunny. This is the prime time to lay a towel on the sand at places like the Cape Cod National Seashore."
+    },
+    {
+     "months": [
+      9
+     ],
+     "level": "poor",
+     "text": "September still sees highs in the low 70s, offering a few warm afternoons on the quieter beaches, though the sun sets earlier."
+    },
+    {
+     "months": [
+      10,
+      11
+     ],
+     "level": "poor",
+     "text": "Temperatures drop into the 60s and 50s. It is generally too chilly to lie out on the sand, though a rare warm afternoon might allow a brief sit in the sun."
+    }
+   ],
+   "best": [
+    7,
+    8
+   ]
+  }
+ },
+ {
+  "name": "Madeira",
+  "note": "force rank 2: peak 7.7 -> 7.0",
+  "before": {
+   "scores": [
+    3.7,
+    3.4,
+    3.8,
+    4.3,
+    5.1,
+    5.9,
+    7.1,
+    7.7,
+    6.8,
+    6.1,
+    4.8,
+    4.1
+   ],
+   "overview": "Madeira's mild climate makes it a reliable spot for lounging by resort pools and on rocky coastal terraces. While natural sandy shores are rare, man-made beaches like Calheta and Machico provide sheltered spots to lay out by the water. The warmest, sunniest days arrive in late summer.",
+   "blurbs": [
+    {
+     "months": [
+      1,
+      2
+     ],
+     "level": "poor",
+     "text": "Highs sit in the upper 60s. The air is generally too cool for lounging outside, and rain showers pass through regularly."
+    },
+    {
+     "months": [
+      3,
+      4
+     ],
+     "level": "fair",
+     "text": "Highs hover around 70 degrees. Clear days bring some warmth to sheltered terraces, but frequent rain and clouds persist."
+    },
+    {
+     "months": [
+      5,
+      6
+     ],
+     "level": "good",
+     "text": "Highs climb into the low to mid-70s as the days lengthen. The weather is reliably warm for afternoons by the pool, though some rain passes through."
+    },
+    {
+     "months": [
+      7,
+      8
+     ],
+     "level": "peak",
+     "text": "Highs reach the upper 70s and low 80s with plenty of sunshine and very little rain. Resort pools and coastal terraces are at their warmest."
+    },
+    {
+     "months": [
+      9,
+      10
+     ],
+     "level": "good",
+     "text": "Temperatures stay in the upper 70s, keeping the coastal terraces warm, though rain showers become more frequent."
+    },
+    {
+     "months": [
+      11,
+      12
+     ],
+     "level": "fair",
+     "text": "Highs drop into the low 70s. The weather is mild enough for sheltered resort pools on clear days, but clouds and rain are common."
+    }
+   ],
+   "best": [
+    7,
+    8
+   ]
+  },
+  "after": {
+   "scores": [
+    3.4,
+    3.1,
+    3.5,
+    3.9,
+    4.6,
+    5.4,
+    6.5,
+    7.0,
+    6.2,
+    5.5,
+    4.4,
+    3.7
+   ],
+   "overview": "Madeira's mild climate makes it a reliable spot for lounging by resort pools and on rocky coastal terraces. While natural sandy shores are rare, man-made beaches like Calheta and Machico provide sheltered spots to lay out by the water. The warmest, sunniest days arrive in late summer.",
+   "blurbs": [
+    {
+     "months": [
+      1,
+      2
+     ],
+     "level": "poor",
+     "text": "Highs sit in the upper 60s. The air is generally too cool for lounging outside, and rain showers pass through regularly."
+    },
+    {
+     "months": [
+      3,
+      4
+     ],
+     "level": "fair",
+     "text": "Highs hover around 70 degrees. Clear days bring some warmth to sheltered terraces, but frequent rain and clouds persist."
+    },
+    {
+     "months": [
+      5,
+      6
+     ],
+     "level": "good",
+     "text": "Highs climb into the low to mid-70s as the days lengthen. The weather is reliably warm for afternoons by the pool, though some rain passes through."
+    },
+    {
+     "months": [
+      7,
+      8
+     ],
+     "level": "peak",
+     "text": "Highs reach the upper 70s and low 80s with plenty of sunshine and very little rain. Resort pools and coastal terraces are at their warmest."
+    },
+    {
+     "months": [
+      9,
+      10
+     ],
+     "level": "good",
+     "text": "Temperatures stay in the upper 70s, keeping the coastal terraces warm, though rain showers become more frequent."
+    },
+    {
+     "months": [
+      11,
+      12
+     ],
+     "level": "fair",
+     "text": "Highs drop into the low 70s. The weather is mild enough for sheltered resort pools on clear days, but clouds and rain are common."
+    }
+   ],
+   "best": [
+    8
+   ]
+  }
+ },
+ {
+  "name": "Cambodia",
+  "note": "force rank 2: peak 8.7 -> 7.9",
+  "before": {
+   "scores": [
+    8.7,
+    8.4,
+    8.1,
+    6.9,
+    5.9,
+    5.6,
+    5,
+    4.5,
+    4,
+    5.5,
+    7.7,
+    8.7
+   ],
+   "overview": "Cambodia's southern coast and islands like Koh Rong have quiet stretches of sand and calm waters for relaxing in the heat. Inland, hotel pools in Siem Reap and Phnom Penh are the place to cool off after exploring. The dry season brings the most reliable sunshine.",
+   "blurbs": [
+    {
+     "months": [
+      12,
+      1,
+      2,
+      3
+     ],
+     "level": "peak",
+     "text": "The dry season brings long, sunny days. Highs reach the mid-80s on the southern coast, where the islands and beaches have calm waters and clear skies, and the upper 80s to mid-90s inland, where resort pools are a reliable retreat from the heat."
+    },
+    {
+     "months": [
+      4,
+      5,
+      6
+     ],
+     "level": "good",
+     "text": "Heat peaks inland with highs in the low 90s, while the coast stays in the upper 80s, and rain showers become more frequent as the wet season nears. Resort pools are essential for cooling off inland, though coastal areas still see plenty of sunshine between downpours."
+    },
+    {
+     "months": [
+      7,
+      8,
+      9,
+      10
+     ],
+     "level": "fair",
+     "text": "The monsoon brings heavy, frequent rain and increased cloud cover. Highs are around 90 inland and in the mid-80s on the coast. Resort pools stay warm, but beach days on the coast are often interrupted by storms."
+    },
+    {
+     "months": [
+      11
+     ],
+     "level": "good",
+     "text": "The rains begin to taper off, and sunshine hours increase as the dry season approaches. Highs in the upper 80s make for comfortable days by the pool or on the recovering coastal beaches."
+    }
+   ],
+   "best": [
+    1,
+    2,
+    12
+   ]
+  },
+  "after": {
+   "scores": [
+    7.9,
+    7.6,
+    7.4,
+    6.3,
+    5.4,
+    5.1,
+    4.5,
+    4.1,
+    3.6,
+    5.0,
+    7.0,
+    7.9
+   ],
+   "overview": "Cambodia's southern coast and islands like Koh Rong have quiet stretches of sand and calm waters for relaxing in the heat. Inland, hotel pools in Siem Reap and Phnom Penh are the place to cool off after exploring. The dry season brings the most reliable sunshine.",
+   "blurbs": [
+    {
+     "months": [
+      12,
+      1,
+      2,
+      3
+     ],
+     "level": "peak",
+     "text": "The dry season brings long, sunny days. Highs reach the mid-80s on the southern coast, where the islands and beaches have calm waters and clear skies, and the upper 80s to mid-90s inland, where resort pools are a reliable retreat from the heat."
+    },
+    {
+     "months": [
+      4,
+      5
+     ],
+     "level": "good",
+     "text": "Heat peaks inland with highs in the low 90s, while the coast stays in the upper 80s, and rain showers become more frequent as the wet season nears. Resort pools are essential for cooling off inland, though coastal areas still see plenty of sunshine between downpours."
+    },
+    {
+     "months": [
+      6
+     ],
+     "level": "fair",
+     "text": "Highs stay in the low 90s inland and the upper 80s on the coast, with rain showers more frequent as the wet season arrives. Resort pools are essential for cooling off inland, and the coast still gets sunshine between downpours."
+    },
+    {
+     "months": [
+      7,
+      8,
+      9
+     ],
+     "level": "fair",
+     "text": "The monsoon brings heavy, frequent rain and increased cloud cover. Highs are around 90 inland and in the mid-80s on the coast. Resort pools stay warm, but beach days on the coast are often interrupted by storms."
+    },
+    {
+     "months": [
+      10
+     ],
+     "level": "fair",
+     "text": "Heavy, frequent rain and cloud continue, with highs around 90 inland and in the mid-80s on the coast, though resort pools stay warm and some sunny breaks come between storms."
+    },
+    {
+     "months": [
+      11
+     ],
+     "level": "good",
+     "text": "The rains begin to taper off, and sunshine hours increase as the dry season approaches. Highs in the upper 80s make for comfortable days by the pool or on the recovering coastal beaches."
+    }
+   ],
+   "best": [
+    1,
+    2,
+    3,
+    12
+   ]
+  }
+ },
+ {
+  "name": "Dolomites",
+  "note": "force rank 2: peak 4.7 -> 3.9",
+  "before": {
+   "scores": [
+    0,
+    0,
+    0,
+    0.1,
+    1.2,
+    3.2,
+    4.7,
+    4.2,
+    1.5,
+    0.3,
+    0,
+    0
+   ],
+   "overview": "The Dolomites have a modest version of lounging in the sun, centered on alpine lakes and wellness resort pools. High-altitude lakes like Lago di Braies and Lago di Carezza provide scenic shores, while luxury mountain hotels feature outdoor heated pools and sun terraces. The short summer provides the only real warmth.",
+   "blurbs": [
+    {
+     "months": [
+      11,
+      12,
+      1,
+      2,
+      3
+     ],
+     "level": "closed",
+     "text": "Cold; highs stay in the 30s and 40s."
+    },
+    {
+     "months": [
+      4,
+      5
+     ],
+     "level": "poor",
+     "text": "Highs reach the 50s and 60s, though frequent rain limits time on the hotel terraces."
+    },
+    {
+     "months": [
+      6
+     ],
+     "level": "good",
+     "text": "Highs approach 70 degrees, bringing enough warmth to relax by the mountain lakes, though rain is common."
+    },
+    {
+     "months": [
+      7,
+      8
+     ],
+     "level": "peak",
+     "text": "The warmest weather of the year pushes highs into the low 70s. Visitors can lay out by the alpine lakes or on the resort pool decks, though afternoon showers are frequent."
+    },
+    {
+     "months": [
+      9,
+      10
+     ],
+     "level": "poor",
+     "text": "Temperatures drop quickly back into the 50s and low 60s, ending the short window for lounging outside."
+    }
+   ],
+   "best": [
+    7,
+    8
+   ]
+  },
+  "after": {
+   "scores": [
+    0.0,
+    0.0,
+    0.0,
+    0.1,
+    1.1,
+    2.7,
+    3.9,
+    3.5,
+    1.2,
+    0.2,
+    0.0,
+    0.0
+   ],
+   "overview": "The Dolomites have a modest version of lounging in the sun, centered on alpine lakes and wellness resort pools. High-altitude lakes like Lago di Braies and Lago di Carezza provide scenic shores, while luxury mountain hotels feature outdoor heated pools and sun terraces. The short summer provides the only real warmth.",
+   "blurbs": [
+    {
+     "months": [
+      11,
+      12,
+      1,
+      2,
+      3
+     ],
+     "level": "closed",
+     "text": "Cold; highs stay in the 30s and 40s."
+    },
+    {
+     "months": [
+      4,
+      5
+     ],
+     "level": "poor",
+     "text": "Highs reach the 50s and 60s, though frequent rain limits time on the hotel terraces."
+    },
+    {
+     "months": [
+      6
+     ],
+     "level": "fair",
+     "text": "Highs approach 70 degrees, bringing enough warmth to relax by the mountain lakes, though rain is common."
+    },
+    {
+     "months": [
+      7,
+      8
+     ],
+     "level": "peak",
+     "text": "The warmest weather of the year pushes highs into the low 70s. Visitors can lay out by the alpine lakes or on the resort pool decks, though afternoon showers are frequent."
+    },
+    {
+     "months": [
+      9,
+      10
+     ],
+     "level": "poor",
+     "text": "Temperatures drop quickly back into the 50s and low 60s, ending the short window for lounging outside."
+    }
+   ],
+   "best": [
+    7
+   ]
+  }
+ },
+ {
+  "name": "Hokkaido",
+  "note": "force rank 2: peak 5.8 -> 5.4",
+  "before": {
+   "scores": [
+    0,
+    0,
+    0,
+    0,
+    1.4,
+    3.6,
+    5.5,
+    5.8,
+    4.2,
+    1,
+    0,
+    0
+   ],
+   "overview": "Hokkaido has a short window for lying out by the water, mostly along its quiet lakeshores and rugged coastlines. The brief summer brings warm enough days to relax on the sand or grass, peaking in July and August.",
+   "blurbs": [
+    {
+     "months": [
+      11,
+      12,
+      1,
+      2,
+      3,
+      4
+     ],
+     "level": "closed",
+     "text": "Cold and often snowy; highs stay in the 30s to low 50s."
+    },
+    {
+     "months": [
+      5
+     ],
+     "level": "poor",
+     "text": "Highs reach the mid-60s, but it remains too cool to lie out comfortably."
+    },
+    {
+     "months": [
+      6
+     ],
+     "level": "fair",
+     "text": "Days warm into the low 70s, offering the first mild afternoons by the lakeshores."
+    },
+    {
+     "months": [
+      7,
+      8
+     ],
+     "level": "peak",
+     "text": "The warmest time of year, with highs near 80 degrees. Quiet shores along the lakes and coast give pleasant spots to relax in the sun."
+    },
+    {
+     "months": [
+      9
+     ],
+     "level": "good",
+     "text": "Highs drop back into the low 70s, with cooler breezes returning to the shores."
+    },
+    {
+     "months": [
+      10
+     ],
+     "level": "poor",
+     "text": "Highs fall into the low 60s, ending the season for relaxing by the water."
+    }
+   ],
+   "best": [
+    7,
+    8
+   ]
+  },
+  "after": {
+   "scores": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.3,
+    3.4,
+    5.1,
+    5.4,
+    3.9,
+    0.9,
+    0.0,
+    0.0
+   ],
+   "overview": "Hokkaido has a short window for lying out by the water, mostly along its quiet lakeshores and rugged coastlines. The brief summer brings warm enough days to relax on the sand or grass, peaking in July and August.",
+   "blurbs": [
+    {
+     "months": [
+      11,
+      12,
+      1,
+      2,
+      3,
+      4
+     ],
+     "level": "closed",
+     "text": "Cold and often snowy; highs stay in the 30s to low 50s."
+    },
+    {
+     "months": [
+      5
+     ],
+     "level": "poor",
+     "text": "Highs reach the mid-60s, but it remains too cool to lie out comfortably."
+    },
+    {
+     "months": [
+      6
+     ],
+     "level": "fair",
+     "text": "Days warm into the low 70s, offering the first mild afternoons by the lakeshores."
+    },
+    {
+     "months": [
+      7,
+      8
+     ],
+     "level": "peak",
+     "text": "The warmest time of year, with highs near 80 degrees. Quiet shores along the lakes and coast give pleasant spots to relax in the sun."
+    },
+    {
+     "months": [
+      9
+     ],
+     "level": "fair",
+     "text": "Highs drop back into the low 70s, with cooler breezes returning to the shores."
+    },
+    {
+     "months": [
+      10
+     ],
+     "level": "poor",
+     "text": "Highs fall into the low 60s, ending the season for relaxing by the water."
+    }
+   ],
+   "best": [
+    7,
+    8
+   ]
+  }
+ },
+ {
+  "name": "Papua New Guinea",
+  "note": "force rank 2: peak 7.9 -> 8.1",
+  "before": {
+   "scores": [
+    6.5,
+    6.9,
+    6.4,
+    6.8,
+    7.1,
+    7.4,
+    7.8,
+    7.9,
+    7.5,
+    7.3,
+    7,
+    6.7
+   ],
+   "overview": "Papua New Guinea has remote, quiet shores along its coastal areas and islands, with stretches of sand where visitors can lie out in a tropical climate. The best conditions align with the drier months, when the skies are clearest and the rain is less frequent.",
+   "blurbs": [
+    {
+     "months": [
+      12,
+      1,
+      2,
+      3
+     ],
+     "level": "fair",
+     "text": "The wettest weather brings frequent rain showers that interrupt the days. Highs remain around 90 degrees, and while the sun still shines for several hours, the frequent rain makes lying out less reliable."
+    },
+    {
+     "months": [
+      4,
+      5
+     ],
+     "level": "good",
+     "text": "The rains lessen and the days are slightly drier. Highs stay in the upper 80s, providing warm, sunny conditions for spending time on the quiet coastal sands."
+    },
+    {
+     "months": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "level": "peak",
+     "text": "The dry season brings the most reliable weather for the coast. Rain is at its lowest, and sunshine hours peak. Highs in the upper 80s make for excellent, warm days on the remote beaches."
+    },
+    {
+     "months": [
+      10,
+      11
+     ],
+     "level": "good",
+     "text": "Rain showers increase again, with highs around 90 degrees. The days remain mostly sunny, though afternoon clouds and rain become more common."
+    }
+   ],
+   "best": [
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "after": {
+   "scores": [
+    6.7,
+    7.1,
+    6.6,
+    7.0,
+    7.3,
+    7.6,
+    8.0,
+    8.1,
+    7.7,
+    7.5,
+    7.2,
+    6.9
+   ],
+   "overview": "Papua New Guinea has remote, quiet shores along its coastal areas and islands, with stretches of sand where visitors can lie out in a tropical climate. The best conditions align with the drier months, when the skies are clearest and the rain is less frequent.",
+   "blurbs": [
+    {
+     "months": [
+      12,
+      1,
+      2,
+      3
+     ],
+     "level": "good",
+     "text": "The wettest weather brings frequent rain showers that interrupt the days. Highs remain around 90 degrees, and while the sun still shines for several hours, the frequent rain makes lying out less reliable."
+    },
+    {
+     "months": [
+      4,
+      5
+     ],
+     "level": "good",
+     "text": "The rains lessen and the days are slightly drier. Highs stay in the upper 80s, providing warm, sunny conditions for spending time on the quiet coastal sands."
+    },
+    {
+     "months": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "level": "peak",
+     "text": "The dry season brings the most reliable weather for the coast. Rain is at its lowest, and sunshine hours peak. Highs in the upper 80s make for excellent, warm days on the remote beaches."
+    },
+    {
+     "months": [
+      10,
+      11
+     ],
+     "level": "good",
+     "text": "Rain showers increase again, with highs around 90 degrees. The days remain mostly sunny, though afternoon clouds and rain become more common."
+    }
+   ],
+   "best": [
+    6,
+    7,
+    8,
+    9
+   ]
+  }
+ },
+ {
+  "name": "Azores",
+  "note": "force rank 2: peak 6.9 -> 6.4",
+  "before": {
+   "scores": [
+    1.3,
+    1.2,
+    1.7,
+    2,
+    3,
+    4.9,
+    6,
+    6.9,
+    6.3,
+    4.3,
+    3,
+    1.8
+   ],
+   "overview": "The Azores are a quiet place for lying out, with natural pools and uncrowded shores along a volcanic coastline. Small sandy coves and rocky platforms give visitors spots to relax in the sun. The best conditions arrive in late summer, when the weather is warmest and the skies are clearest.",
+   "blurbs": [
+    {
+     "months": [
+      12,
+      1,
+      2,
+      3,
+      4
+     ],
+     "level": "poor",
+     "text": "Highs stay in the 60s, and frequent rain makes it difficult to spend time on the shores. The rocky coves and small beaches are mostly empty."
+    },
+    {
+     "months": [
+      11
+     ],
+     "level": "poor",
+     "text": "Highs in the upper 60s and frequent rain make it difficult to spend time on the shores, though a dry afternoon can still work at the natural pools."
+    },
+    {
+     "months": [
+      5
+     ],
+     "level": "fair",
+     "text": "Highs reach the upper 60s, and the days are long and increasingly sunny. The natural pools and quiet coves are more inviting for an afternoon outside."
+    },
+    {
+     "months": [
+      6
+     ],
+     "level": "fair",
+     "text": "Highs reach the low 70s, with long, sunny days. The natural pools and quiet coves are inviting for an afternoon outside."
+    },
+    {
+     "months": [
+      7,
+      8,
+      9
+     ],
+     "level": "peak",
+     "text": "Highs reach the upper 70s, the most reliable warmth of the year. The volcanic rock platforms and small sandy beaches see the most use, and the skies are at their clearest."
+    },
+    {
+     "months": [
+      10
+     ],
+     "level": "fair",
+     "text": "Highs drop back into the low 70s, and rainy days are more common again. The shores are quieter, but clear afternoons still give a chance to relax by the water."
+    }
+   ],
+   "best": [
+    8
+   ]
+  },
+  "after": {
+   "scores": [
+    1.2,
+    1.1,
+    1.6,
+    1.9,
+    2.8,
+    4.5,
+    5.6,
+    6.4,
+    5.8,
+    4.0,
+    2.8,
+    1.7
+   ],
+   "overview": "The Azores are a quiet place for lying out, with natural pools and uncrowded shores along a volcanic coastline. Small sandy coves and rocky platforms give visitors spots to relax in the sun. The best conditions arrive in late summer, when the weather is warmest and the skies are clearest.",
+   "blurbs": [
+    {
+     "months": [
+      12,
+      1,
+      2
+     ],
+     "level": "poor",
+     "text": "Highs stay in the 60s, and frequent rain makes it difficult to spend time on the shores. The rocky coves and small beaches are mostly empty."
+    },
+    {
+     "months": [
+      3,
+      4
+     ],
+     "level": "poor",
+     "text": "Highs reach the mid-60s and frequent rain still makes it difficult to spend time on the shores, though the days are getting longer."
+    },
+    {
+     "months": [
+      11
+     ],
+     "level": "poor",
+     "text": "Highs in the upper 60s and frequent rain make it difficult to spend time on the shores, though a dry afternoon can still work at the natural pools."
+    },
+    {
+     "months": [
+      5
+     ],
+     "level": "poor",
+     "text": "Highs reach the upper 60s, and the days are long and increasingly sunny. The natural pools and quiet coves are more inviting for an afternoon outside."
+    },
+    {
+     "months": [
+      6
+     ],
+     "level": "fair",
+     "text": "Highs reach the low 70s, with long, sunny days. The natural pools and quiet coves are inviting for an afternoon outside."
+    },
+    {
+     "months": [
+      7,
+      8
+     ],
+     "level": "peak",
+     "text": "Highs reach the upper 70s, the most reliable warmth of the year. The volcanic rock platforms and small sandy beaches see the most use, and the skies are at their clearest."
+    },
+    {
+     "months": [
+      9
+     ],
+     "level": "good",
+     "text": "Highs stay in the upper 70s and the volcanic rock platforms and small sandy beaches are still in use, with the skies mostly clear."
+    },
+    {
+     "months": [
+      10
+     ],
+     "level": "fair",
+     "text": "Highs drop back into the low 70s, and rainy days are more common again. The shores are quieter, but clear afternoons still give a chance to relax by the water."
+    }
+   ],
+   "best": [
+    8
+   ]
+  }
+ },
+ {
+  "name": "Berlin",
+  "note": "force rank 2: peak 7.6 -> 7.1",
+  "before": {
+   "scores": [
+    0,
+    0,
+    0,
+    1.2,
+    3.7,
+    6.2,
+    7.6,
+    7.4,
+    3.8,
+    0.8,
+    0,
+    0
+   ],
+   "overview": "Berlin's summer draws locals to the shores of its many lakes, such as the Wannsee and Müggelsee, and along the grassy banks of the Spree. The city's parks and sandy lake beaches provide plenty of space to lie out on warm, sunny days. The most reliable heat arrives in midsummer.",
+   "blurbs": [
+    {
+     "months": [
+      11,
+      12,
+      1,
+      2,
+      3
+     ],
+     "level": "closed",
+     "text": "Cold; highs stay in the 30s and 40s, keeping the lake shores and riverbanks empty."
+    },
+    {
+     "months": [
+      4
+     ],
+     "level": "poor",
+     "text": "Highs reach the upper 50s, with occasional sunny days hinting at the season to come, but it remains too chilly to lie out by the water."
+    },
+    {
+     "months": [
+      5
+     ],
+     "level": "fair",
+     "text": "Highs reach the upper 60s. On the warmest afternoons, the grassy banks of the Spree and the city's parks start to see visitors laying out towels."
+    },
+    {
+     "months": [
+      6,
+      7,
+      8
+     ],
+     "level": "peak",
+     "text": "Highs in the 70s make for the best weather at the sandy shores of the Wannsee or Müggelsee. Long, sunny days provide plenty of time to relax by the water."
+    },
+    {
+     "months": [
+      9
+     ],
+     "level": "fair",
+     "text": "Highs drop back to the upper 60s. Early in the month, warm afternoons still allow for time by the lakes, but the weather cools quickly."
+    },
+    {
+     "months": [
+      10
+     ],
+     "level": "poor",
+     "text": "Highs fall into the 50s, and the lake shores empty out as the autumn chill sets in."
+    }
+   ],
+   "best": [
+    7,
+    8
+   ]
+  },
+  "after": {
+   "scores": [
+    0.0,
+    0.0,
+    0.0,
+    1.1,
+    3.5,
+    5.8,
+    7.1,
+    6.9,
+    3.6,
+    0.7,
+    0.0,
+    0.0
+   ],
+   "overview": "Berlin's summer draws locals to the shores of its many lakes, such as the Wannsee and Müggelsee, and along the grassy banks of the Spree. The city's parks and sandy lake beaches provide plenty of space to lie out on warm, sunny days. The most reliable heat arrives in midsummer.",
+   "blurbs": [
+    {
+     "months": [
+      11,
+      12,
+      1,
+      2,
+      3
+     ],
+     "level": "closed",
+     "text": "Cold; highs stay in the 30s and 40s, keeping the lake shores and riverbanks empty."
+    },
+    {
+     "months": [
+      4
+     ],
+     "level": "poor",
+     "text": "Highs reach the upper 50s, with occasional sunny days hinting at the season to come, but it remains too chilly to lie out by the water."
+    },
+    {
+     "months": [
+      5
+     ],
+     "level": "poor",
+     "text": "Highs reach the upper 60s. On the warmest afternoons, the grassy banks of the Spree and the city's parks start to see visitors laying out towels."
+    },
+    {
+     "months": [
+      6
+     ],
+     "level": "good",
+     "text": "Highs in the 70s make for the best weather at the sandy shores of the Wannsee or Müggelsee. Long, sunny days provide plenty of time to relax by the water."
+    },
+    {
+     "months": [
+      7,
+      8
+     ],
+     "level": "peak",
+     "text": "Highs reach the upper 70s, the warmest weather of the year, and the sandy shores of the Wannsee and Müggelsee are at their busiest on long, sunny days."
+    },
+    {
+     "months": [
+      9
+     ],
+     "level": "fair",
+     "text": "Highs drop back to the upper 60s. Early in the month, warm afternoons still allow for time by the lakes, but the weather cools quickly."
+    },
+    {
+     "months": [
+      10
+     ],
+     "level": "poor",
+     "text": "Highs fall into the 50s, and the lake shores empty out as the autumn chill sets in."
+    }
+   ],
+   "best": [
+    7,
+    8
+   ]
+  }
+ }
+]

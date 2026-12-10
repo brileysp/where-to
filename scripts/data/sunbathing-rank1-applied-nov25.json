@@ -1,0 +1,1878 @@
+[
+ {
+  "name": "Glacier & Waterton Lakes",
+  "note": "force rank 1: peak 6.8 -> 4.4",
+  "before": {
+   "scores": [
+    0,
+    0,
+    0,
+    0.7,
+    1.3,
+    3.2,
+    6.8,
+    6.7,
+    3.4,
+    0.4,
+    0,
+    0
+   ],
+   "overview": "The rocky shores of the region's glacial lakes give quiet spots to lie out during the short, warm summer. Visitors spread towels on the pebble beaches of Lake McDonald or Waterton Lake, though the mountain winds often keep the air brisk.",
+   "blurbs": [
+    {
+     "months": [
+      11,
+      12,
+      1,
+      2,
+      3
+     ],
+     "level": "closed",
+     "text": "Temperatures stay well below 50 degrees, with snow covering the lakeshores."
+    },
+    {
+     "months": [
+      4,
+      5
+     ],
+     "level": "poor",
+     "text": "Spring brings more sunshine, but afternoon highs only reach the 50s and mid-60s. The shores remain too chilly to lie out comfortably."
+    },
+    {
+     "months": [
+      6
+     ],
+     "level": "fair",
+     "text": "Highs reach the low 70s under long, sunny days. The pebble beaches begin to warm up, though the mountain air can still feel crisp."
+    },
+    {
+     "months": [
+      7,
+      8
+     ],
+     "level": "peak",
+     "text": "The warmest weather brings highs in the low 80s and plenty of sunshine. Visitors find spots along the lakeshores to relax in the heat, though afternoon winds are common."
+    },
+    {
+     "months": [
+      9
+     ],
+     "level": "fair",
+     "text": "Temperatures drop back to the low 70s. The sun still warms the shores on clear afternoons, but the heat fades quickly."
+    },
+    {
+     "months": [
+      10
+     ],
+     "level": "poor",
+     "text": "Highs fall into the 50s as the mountain autumn sets in, leaving the lakeshores too cold to linger."
+    }
+   ],
+   "best": [
+    7,
+    8
+   ]
+  },
+  "after": {
+   "scores": [
+    0.0,
+    0.0,
+    0.0,
+    0.5,
+    0.8,
+    2.1,
+    4.4,
+    4.3,
+    2.2,
+    0.3,
+    0.0,
+    0.0
+   ],
+   "overview": "The rocky shores of the region's glacial lakes give quiet spots to lie out during the short, warm summer. Visitors spread towels on the pebble beaches of Lake McDonald or Waterton Lake, though the mountain winds often keep the air brisk.",
+   "blurbs": [
+    {
+     "months": [
+      11,
+      12,
+      1,
+      2,
+      3
+     ],
+     "level": "closed",
+     "text": "Temperatures stay well below 50 degrees, with snow covering the lakeshores."
+    },
+    {
+     "months": [
+      4,
+      5
+     ],
+     "level": "poor",
+     "text": "Spring brings more sunshine, but afternoon highs only reach the 50s and mid-60s. The shores remain too chilly to lie out comfortably."
+    },
+    {
+     "months": [
+      6
+     ],
+     "level": "poor",
+     "text": "Highs reach the low 70s under long, sunny days. The pebble beaches begin to warm up, though the mountain air can still feel crisp."
+    },
+    {
+     "months": [
+      7,
+      8
+     ],
+     "level": "peak",
+     "text": "The warmest weather brings highs in the low 80s and plenty of sunshine. Visitors find spots along the lakeshores to relax in the heat, though afternoon winds are common."
+    },
+    {
+     "months": [
+      9
+     ],
+     "level": "fair",
+     "text": "Temperatures drop back to the low 70s. The sun still warms the shores on clear afternoons, but the heat fades quickly."
+    },
+    {
+     "months": [
+      10
+     ],
+     "level": "poor",
+     "text": "Highs fall into the 50s as the mountain autumn sets in, leaving the lakeshores too cold to linger."
+    }
+   ],
+   "best": [
+    7,
+    8
+   ]
+  }
+ },
+ {
+  "name": "Kyrgyzstan",
+  "note": "force rank 1: peak 6.2 -> 4.7",
+  "before": {
+   "scores": [
+    0,
+    0,
+    0.4,
+    1.6,
+    4.4,
+    5.9,
+    6.2,
+    6.1,
+    5.2,
+    1.3,
+    0.1,
+    0
+   ],
+   "overview": "Lake Issyk-Kul's north shore has beach resort towns, Cholpon-Ata and Bosteri, with sandy beaches that fill in midsummer. The warmest, sunniest weather arrives between June and August.",
+   "blurbs": [
+    {
+     "months": [
+      12,
+      1,
+      2
+     ],
+     "level": "closed",
+     "text": "Cold; highs stay in the 30s and 40s."
+    },
+    {
+     "months": [
+      3
+     ],
+     "level": "poor",
+     "text": "Highs reach the mid-50s, though the days are lengthening and sunshine increases."
+    },
+    {
+     "months": [
+      4
+     ],
+     "level": "poor",
+     "text": "Highs reach the mid-60s, still too cool for long hours on the sand."
+    },
+    {
+     "months": [
+      5
+     ],
+     "level": "fair",
+     "text": "Highs reach the mid-70s with plenty of sunshine, bringing the first warm days to the north shore beaches."
+    },
+    {
+     "months": [
+      6
+     ],
+     "level": "peak",
+     "text": "Highs reach the mid-80s under long, sunny days, and the resort beaches at Cholpon-Ata begin to fill."
+    },
+    {
+     "months": [
+      7,
+      8
+     ],
+     "level": "peak",
+     "text": "The warmest, sunniest weather of the year brings highs near 90 degrees, and the sandy beaches along the north shore are at their busiest."
+    },
+    {
+     "months": [
+      9
+     ],
+     "level": "good",
+     "text": "Highs drop to the upper 70s, and the sun still warms the shore on clear afternoons."
+    },
+    {
+     "months": [
+      10
+     ],
+     "level": "poor",
+     "text": "Highs fall to the mid-60s, making it too cool for most to lie out on the shore."
+    },
+    {
+     "months": [
+      11
+     ],
+     "level": "poor",
+     "text": "Highs only reach the low 50s, and the lakeshore is cold."
+    }
+   ],
+   "best": [
+    6,
+    7,
+    8
+   ]
+  },
+  "after": {
+   "scores": [
+    0.0,
+    0.0,
+    0.3,
+    1.2,
+    3.3,
+    4.5,
+    4.7,
+    4.6,
+    3.9,
+    1.0,
+    0.1,
+    0.0
+   ],
+   "overview": "Lake Issyk-Kul's north shore has beach resort towns, Cholpon-Ata and Bosteri, with sandy beaches that fill in midsummer. The warmest, sunniest weather arrives between June and August.",
+   "blurbs": [
+    {
+     "months": [
+      12,
+      1,
+      2
+     ],
+     "level": "closed",
+     "text": "Cold; highs stay in the 30s and 40s."
+    },
+    {
+     "months": [
+      3
+     ],
+     "level": "poor",
+     "text": "Highs reach the mid-50s, though the days are lengthening and sunshine increases."
+    },
+    {
+     "months": [
+      4
+     ],
+     "level": "poor",
+     "text": "Highs reach the mid-60s, still too cool for long hours on the sand."
+    },
+    {
+     "months": [
+      5
+     ],
+     "level": "fair",
+     "text": "Highs reach the mid-70s with plenty of sunshine, bringing the first warm days to the north shore beaches."
+    },
+    {
+     "months": [
+      6
+     ],
+     "level": "peak",
+     "text": "Highs reach the mid-80s under long, sunny days, and the resort beaches at Cholpon-Ata begin to fill."
+    },
+    {
+     "months": [
+      7,
+      8
+     ],
+     "level": "peak",
+     "text": "The warmest, sunniest weather of the year brings highs near 90 degrees, and the sandy beaches along the north shore are at their busiest."
+    },
+    {
+     "months": [
+      9
+     ],
+     "level": "good",
+     "text": "Highs drop to the upper 70s, and the sun still warms the shore on clear afternoons."
+    },
+    {
+     "months": [
+      10
+     ],
+     "level": "poor",
+     "text": "Highs fall to the mid-60s, making it too cool for most to lie out on the shore."
+    },
+    {
+     "months": [
+      11
+     ],
+     "level": "poor",
+     "text": "Highs only reach the low 50s, and the lakeshore is cold."
+    }
+   ],
+   "best": [
+    6,
+    7,
+    8
+   ]
+  }
+ },
+ {
+  "name": "Zion & Bryce Canyon",
+  "note": "force rank 1: peak 5.4 -> 4.1",
+  "before": {
+   "scores": [
+    0.6,
+    1.0,
+    2.5,
+    4.0,
+    4.8,
+    5.4,
+    4.8,
+    4.8,
+    4.8,
+    3.8,
+    2.2,
+    0.6
+   ],
+   "overview": "Visitors can find a few places to lie out in the sun at gateway towns like Springdale, where a handful of hotels and lodges have outdoor pools. Late spring through early fall has the best conditions.",
+   "blurbs": [
+    {
+     "months": [
+      12,
+      1,
+      2
+     ],
+     "level": "poor",
+     "text": "Winter brings cold temperatures, with afternoon highs in the 50s. Outdoor pools are generally closed or too chilly for lying out, though the skies remain mostly sunny."
+    },
+    {
+     "months": [
+      3
+     ],
+     "level": "poor",
+     "text": "Highs reach the mid-60s. Lengthening days bring more sunshine, but only the milder afternoons make it comfortable to sit by a heated hotel pool."
+    },
+    {
+     "months": [
+      4
+     ],
+     "level": "fair",
+     "text": "Highs reach the low 70s. The lengthening days give more sunshine, making it possible to sit by a heated hotel pool on milder afternoons."
+    },
+    {
+     "months": [
+      5,
+      6
+     ],
+     "level": "peak",
+     "text": "Highs reach the 80s and 90s with strong sun and long days, making the hotel pools in Springdale a welcome retreat for a few hours of relaxation."
+    },
+    {
+     "months": [
+      7,
+      8,
+      9
+     ],
+     "level": "good",
+     "text": "Summer heat sets in, with highs climbing into the 90s and occasionally reaching 100 degrees. The intense sun and long days make the hotel pools in Springdale a welcome retreat for a few hours of relaxation."
+    },
+    {
+     "months": [
+      10
+     ],
+     "level": "fair",
+     "text": "Highs reach the upper 70s with plenty of sun, giving a comfortable window for afternoons by the pool before the cold arrives."
+    },
+    {
+     "months": [
+      11
+     ],
+     "level": "poor",
+     "text": "Highs drop into the 60s, so the pool is only comfortable for a short spell in the middle of the day."
+    }
+   ],
+   "best": [
+    6
+   ]
+  },
+  "after": {
+   "scores": [
+    0.5,
+    0.8,
+    1.9,
+    3.0,
+    3.6,
+    4.1,
+    3.6,
+    3.6,
+    3.6,
+    2.9,
+    1.7,
+    0.5
+   ],
+   "overview": "Visitors can find a few places to lie out in the sun at gateway towns like Springdale, where a handful of hotels and lodges have outdoor pools. Late spring through early fall has the best conditions.",
+   "blurbs": [
+    {
+     "months": [
+      12,
+      1,
+      2
+     ],
+     "level": "poor",
+     "text": "Winter brings cold temperatures, with afternoon highs in the 50s. Outdoor pools are generally closed or too chilly for lying out, though the skies remain mostly sunny."
+    },
+    {
+     "months": [
+      3
+     ],
+     "level": "poor",
+     "text": "Highs reach the mid-60s. Lengthening days bring more sunshine, but only the milder afternoons make it comfortable to sit by a heated hotel pool."
+    },
+    {
+     "months": [
+      4
+     ],
+     "level": "fair",
+     "text": "Highs reach the low 70s. The lengthening days give more sunshine, making it possible to sit by a heated hotel pool on milder afternoons."
+    },
+    {
+     "months": [
+      5,
+      6
+     ],
+     "level": "peak",
+     "text": "Highs reach the 80s and 90s with strong sun and long days, making the hotel pools in Springdale a welcome retreat for a few hours of relaxation."
+    },
+    {
+     "months": [
+      7,
+      8,
+      9
+     ],
+     "level": "good",
+     "text": "Summer heat sets in, with highs climbing into the 90s and occasionally reaching 100 degrees. The intense sun and long days make the hotel pools in Springdale a welcome retreat for a few hours of relaxation."
+    },
+    {
+     "months": [
+      10
+     ],
+     "level": "fair",
+     "text": "Highs reach the upper 70s with plenty of sun, giving a comfortable window for afternoons by the pool before the cold arrives."
+    },
+    {
+     "months": [
+      11
+     ],
+     "level": "poor",
+     "text": "Highs drop into the 60s, so the pool is only comfortable for a short spell in the middle of the day."
+    }
+   ],
+   "best": [
+    6
+   ]
+  }
+ },
+ {
+  "name": "Olympic National Park",
+  "note": "force rank 1: peak 5 -> 3.9",
+  "before": {
+   "scores": [
+    0,
+    0,
+    0,
+    0.4,
+    1.2,
+    2.5,
+    4.6,
+    5,
+    3.7,
+    0.9,
+    0,
+    0
+   ],
+   "overview": "Olympic National Park has rugged, driftwood-strewn Pacific beaches and clear lakeshores for catching some sun during the brief summer. Visitors can lay out a towel on the sand at Ruby Beach or along the shores of Lake Crescent. The weather remains cool and breezy even at its warmest.",
+   "blurbs": [
+    {
+     "months": [
+      11,
+      12,
+      1,
+      2,
+      3
+     ],
+     "level": "closed",
+     "text": "Cold, wet, and often stormy; highs stay in the 40s and low 50s, with frequent rain and heavy cloud cover."
+    },
+    {
+     "months": [
+      4,
+      5
+     ],
+     "level": "poor",
+     "text": "Highs reach the 50s and low 60s. The sun appears more often, but the beaches and lakeshores remain too chilly for lying out."
+    },
+    {
+     "months": [
+      6
+     ],
+     "level": "fair",
+     "text": "Highs reach the low 60s. Sunny afternoons give a chance to relax on the shores of Lake Crescent, though the Pacific coast stays breezy and cool."
+    },
+    {
+     "months": [
+      7,
+      8
+     ],
+     "level": "peak",
+     "text": "The warmest and sunniest weather brings highs around 70 degrees. Clear skies make it possible to lay out on the sand at Ruby Beach or Rialto Beach, though ocean breezes keep the air cool."
+    },
+    {
+     "months": [
+      9
+     ],
+     "level": "good",
+     "text": "Highs drop back into the mid-60s. Early autumn brings crisp, sunny days, but the warmth fades quickly in the afternoon."
+    },
+    {
+     "months": [
+      10
+     ],
+     "level": "poor",
+     "text": "Highs fall into the 50s as the rainy season returns, bringing heavy clouds and damp conditions to the coast and lakes."
+    }
+   ],
+   "best": [
+    7,
+    8
+   ]
+  },
+  "after": {
+   "scores": [
+    0.0,
+    0.0,
+    0.0,
+    0.3,
+    0.9,
+    2.0,
+    3.6,
+    3.9,
+    2.9,
+    0.7,
+    0.0,
+    0.0
+   ],
+   "overview": "Olympic National Park has rugged, driftwood-strewn Pacific beaches and clear lakeshores for catching some sun during the brief summer. Visitors can lay out a towel on the sand at Ruby Beach or along the shores of Lake Crescent. The weather remains cool and breezy even at its warmest.",
+   "blurbs": [
+    {
+     "months": [
+      11,
+      12,
+      1,
+      2,
+      3
+     ],
+     "level": "closed",
+     "text": "Cold, wet, and often stormy; highs stay in the 40s and low 50s, with frequent rain and heavy cloud cover."
+    },
+    {
+     "months": [
+      4,
+      5
+     ],
+     "level": "poor",
+     "text": "Highs reach the 50s and low 60s. The sun appears more often, but the beaches and lakeshores remain too chilly for lying out."
+    },
+    {
+     "months": [
+      6
+     ],
+     "level": "fair",
+     "text": "Highs reach the low 60s. Sunny afternoons give a chance to relax on the shores of Lake Crescent, though the Pacific coast stays breezy and cool."
+    },
+    {
+     "months": [
+      7,
+      8
+     ],
+     "level": "peak",
+     "text": "The warmest and sunniest weather brings highs around 70 degrees. Clear skies make it possible to lay out on the sand at Ruby Beach or Rialto Beach, though ocean breezes keep the air cool."
+    },
+    {
+     "months": [
+      9
+     ],
+     "level": "fair",
+     "text": "Highs drop back into the mid-60s. Early autumn brings crisp, sunny days, but the warmth fades quickly in the afternoon."
+    },
+    {
+     "months": [
+      10
+     ],
+     "level": "poor",
+     "text": "Highs fall into the 50s as the rainy season returns, bringing heavy clouds and damp conditions to the coast and lakes."
+    }
+   ],
+   "best": [
+    8
+   ]
+  }
+ },
+ {
+  "name": "Chilean Lake District",
+  "note": "force rank 1: peak 1.8 -> 3.1",
+  "before": {
+   "scores": [
+    1.8,
+    1.7,
+    1.1,
+    0.9,
+    0.6,
+    0,
+    0,
+    0,
+    0.4,
+    0.8,
+    1.2,
+    1.3
+   ],
+   "overview": "The Chilean Lake District has modest opportunities to lie out by the water from December to February. Visitors can find quiet volcanic sand shores along Lake Llanquihue and Lake Villarrica, as well as a few resort pools in towns like Pucón. The warmest weather arrives between December and February.",
+   "blurbs": [
+    {
+     "months": [
+      12,
+      1,
+      2
+     ],
+     "level": "peak",
+     "text": "The warmest weather of the year brings highs in the upper 60s and long, sunny days. Visitors lay out on the dark sand shores of Lake Villarrica and Lake Llanquihue, or relax by hotel pools in Pucón."
+    },
+    {
+     "months": [
+      3,
+      4,
+      5
+     ],
+     "level": "fair",
+     "text": "Temperatures drop from the mid-60s into the 50s. Sunshine hours decrease and rain becomes more frequent, leaving fewer comfortable afternoons to sit by the lakes."
+    },
+    {
+     "months": [
+      6,
+      7,
+      8
+     ],
+     "level": "closed",
+     "text": "Highs in the low 50s and frequent rain leave the lakeshores and outdoor pools too cold and wet to lie out."
+    },
+    {
+     "months": [
+      9,
+      10,
+      11
+     ],
+     "level": "fair",
+     "text": "Highs climb from the mid-50s into the low 60s. Sunny days are more frequent, but the air remains brisk for sitting by the water."
+    }
+   ],
+   "best": [
+    12,
+    1,
+    2
+   ]
+  },
+  "after": {
+   "scores": [
+    3.1,
+    2.9,
+    1.9,
+    1.6,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.7,
+    1.4,
+    2.1,
+    2.2
+   ],
+   "overview": "The Chilean Lake District has modest opportunities to lie out by the water from December to February. Visitors can find quiet volcanic sand shores along Lake Llanquihue and Lake Villarrica, as well as a few resort pools in towns like Pucón. The warmest weather arrives between December and February.",
+   "blurbs": [
+    {
+     "months": [
+      12,
+      1
+     ],
+     "level": "peak",
+     "text": "The warmest weather of the year brings highs in the upper 60s and long, sunny days. Visitors lay out on the dark sand shores of Lake Villarrica and Lake Llanquihue, or relax by hotel pools in Pucón."
+    },
+    {
+     "months": [
+      2
+     ],
+     "level": "peak",
+     "text": "Highs stay in the upper 60s with long, sunny days, and the lake shores and hotel pools in Pucón are still in use."
+    },
+    {
+     "months": [
+      3,
+      4,
+      5
+     ],
+     "level": "fair",
+     "text": "Temperatures drop from the mid-60s into the 50s. Sunshine hours decrease and rain becomes more frequent, leaving fewer comfortable afternoons to sit by the lakes."
+    },
+    {
+     "months": [
+      6,
+      7,
+      8
+     ],
+     "level": "closed",
+     "text": "Highs in the low 50s and frequent rain leave the lakeshores and outdoor pools too cold and wet to lie out."
+    },
+    {
+     "months": [
+      9,
+      10
+     ],
+     "level": "poor",
+     "text": "Highs sit in the mid to upper 50s. Sunny days are more frequent, but the air remains brisk for sitting by the water."
+    },
+    {
+     "months": [
+      11
+     ],
+     "level": "fair",
+     "text": "Highs reach the low 60s with more sunny days, though the air is still brisk for sitting by the water."
+    }
+   ],
+   "best": [
+    1,
+    2
+   ]
+  }
+ },
+ {
+  "name": "Athens",
+  "note": "force rank 1: peak 5.5 -> 6.9",
+  "before": {
+   "scores": [
+    0.4,
+    0.9,
+    1.5,
+    3.2,
+    5.1,
+    5.5,
+    5.4,
+    5.4,
+    5.2,
+    4.2,
+    1.9,
+    0.9
+   ],
+   "overview": "The Athenian Riviera provides a quick escape from the city, with beach clubs and sandy stretches lining the coast. The most popular spots sit along the shores of Glyfada and Vouliagmeni. Visitors can also find rooftop hotel pools within the capital.",
+   "blurbs": [
+    {
+     "months": [
+      12,
+      1,
+      2
+     ],
+     "level": "poor",
+     "text": "Cold; afternoon highs stay in the 50s."
+    },
+    {
+     "months": [
+      3
+     ],
+     "level": "poor",
+     "text": "Highs reach the low 60s, still too chilly to lie out by the water."
+    },
+    {
+     "months": [
+      4
+     ],
+     "level": "fair",
+     "text": "Highs reach the 70s, bringing the first mild days to the coast and rooftop pools."
+    },
+    {
+     "months": [
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "level": "peak",
+     "text": "Highs range from the 80s into the 90s, with long, sunny days perfect for the beach clubs and hotel pools."
+    },
+    {
+     "months": [
+      10
+     ],
+     "level": "good",
+     "text": "Highs in the mid-70s keep the coastal loungers inviting before the autumn chill sets in."
+    },
+    {
+     "months": [
+      11
+     ],
+     "level": "poor",
+     "text": "Highs drop into the 60s, largely ending the season for the Riviera."
+    }
+   ],
+   "best": [
+    6,
+    7,
+    8
+   ]
+  },
+  "after": {
+   "scores": [
+    0.5,
+    1.1,
+    1.9,
+    4.0,
+    6.4,
+    6.9,
+    6.8,
+    6.8,
+    6.5,
+    5.3,
+    2.4,
+    1.1
+   ],
+   "overview": "The Athenian Riviera provides a quick escape from the city, with beach clubs and sandy stretches lining the coast. The most popular spots sit along the shores of Glyfada and Vouliagmeni. Visitors can also find rooftop hotel pools within the capital.",
+   "blurbs": [
+    {
+     "months": [
+      12,
+      1
+     ],
+     "level": "poor",
+     "text": "Cold; afternoon highs stay in the 50s."
+    },
+    {
+     "months": [
+      2
+     ],
+     "level": "poor",
+     "text": "Highs stay in the upper 50s, still too cold to lie out, though sunny days become more frequent."
+    },
+    {
+     "months": [
+      3
+     ],
+     "level": "poor",
+     "text": "Highs reach the low 60s, still too chilly to lie out by the water."
+    },
+    {
+     "months": [
+      4
+     ],
+     "level": "fair",
+     "text": "Highs reach the 70s, bringing the first mild days to the coast and rooftop pools."
+    },
+    {
+     "months": [
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "level": "peak",
+     "text": "Highs range from the 80s into the 90s, with long, sunny days perfect for the beach clubs and hotel pools."
+    },
+    {
+     "months": [
+      10
+     ],
+     "level": "good",
+     "text": "Highs in the mid-70s keep the coastal loungers inviting before the autumn chill sets in."
+    },
+    {
+     "months": [
+      11
+     ],
+     "level": "poor",
+     "text": "Highs drop into the 60s, largely ending the season for the Riviera."
+    }
+   ],
+   "best": [
+    6,
+    7,
+    8,
+    9
+   ]
+  }
+ },
+ {
+  "name": "Venice",
+  "note": "force rank 1: peak 5.6 -> 6.1",
+  "before": {
+   "scores": [
+    0,
+    0,
+    0.5,
+    1.5,
+    3.7,
+    5.2,
+    5.6,
+    5.1,
+    4.4,
+    2.1,
+    0.5,
+    0
+   ],
+   "overview": "The Lido di Venezia provides a long stretch of sand and sea just a short vaporetto ride from the historic center. Visitors can rent loungers and cabanas at established beach clubs along the Adriatic coast. A few luxury hotels on Giudecca and the Lido also feature private resort pools.",
+   "blurbs": [
+    {
+     "months": [
+      12,
+      1,
+      2
+     ],
+     "level": "closed",
+     "text": "Highs stay in the 40s, too cold to lie out by the water."
+    },
+    {
+     "months": [
+      3,
+      4
+     ],
+     "level": "poor",
+     "text": "Highs reach the 50s and low 60s, keeping the sand and hotel pools mostly empty."
+    },
+    {
+     "months": [
+      5
+     ],
+     "level": "fair",
+     "text": "Afternoon highs climb into the low 70s, bringing the first warm days to the Lido's beach clubs."
+    },
+    {
+     "months": [
+      6,
+      7,
+      8
+     ],
+     "level": "peak",
+     "text": "Highs in the 80s and long hours of sunshine make for ideal days on the Adriatic sand or by a hotel pool."
+    },
+    {
+     "months": [
+      9
+     ],
+     "level": "good",
+     "text": "Highs in the mid-70s keep the loungers comfortable, though the days begin to shorten."
+    },
+    {
+     "months": [
+      10
+     ],
+     "level": "poor",
+     "text": "Highs drop into the 60s, and the beach clubs pack up their cabanas for the season."
+    },
+    {
+     "months": [
+      11
+     ],
+     "level": "poor",
+     "text": "Highs only reach the mid-50s, leaving the shores quiet and chilly."
+    }
+   ],
+   "best": [
+    6,
+    7,
+    8
+   ]
+  },
+  "after": {
+   "scores": [
+    0.0,
+    0.0,
+    0.6,
+    1.6,
+    4.0,
+    5.7,
+    6.1,
+    5.6,
+    4.8,
+    2.3,
+    0.5,
+    0.0
+   ],
+   "overview": "The Lido di Venezia provides a long stretch of sand and sea just a short vaporetto ride from the historic center. Visitors can rent loungers and cabanas at established beach clubs along the Adriatic coast. A few luxury hotels on Giudecca and the Lido also feature private resort pools.",
+   "blurbs": [
+    {
+     "months": [
+      12,
+      1,
+      2
+     ],
+     "level": "closed",
+     "text": "Highs stay in the 40s, too cold to lie out by the water."
+    },
+    {
+     "months": [
+      3
+     ],
+     "level": "poor",
+     "text": "Highs reach the mid-50s, keeping the sand and hotel pools empty."
+    },
+    {
+     "months": [
+      4
+     ],
+     "level": "poor",
+     "text": "Highs reach the low 60s, with the sand and hotel pools still mostly empty."
+    },
+    {
+     "months": [
+      5
+     ],
+     "level": "fair",
+     "text": "Afternoon highs climb into the low 70s, bringing the first warm days to the Lido's beach clubs."
+    },
+    {
+     "months": [
+      6,
+      7,
+      8
+     ],
+     "level": "peak",
+     "text": "Highs in the 80s and long hours of sunshine make for ideal days on the Adriatic sand or by a hotel pool."
+    },
+    {
+     "months": [
+      9
+     ],
+     "level": "good",
+     "text": "Highs in the mid-70s keep the loungers comfortable, though the days begin to shorten."
+    },
+    {
+     "months": [
+      10
+     ],
+     "level": "poor",
+     "text": "Highs drop into the 60s, and the beach clubs pack up their cabanas for the season."
+    },
+    {
+     "months": [
+      11
+     ],
+     "level": "poor",
+     "text": "Highs only reach the mid-50s, leaving the shores quiet and chilly."
+    }
+   ],
+   "best": [
+    6,
+    7
+   ]
+  }
+ },
+ {
+  "name": "Rome",
+  "note": "force rank 1: peak 4.4 -> 5.8",
+  "before": {
+   "scores": [
+    0.3,
+    0.6,
+    1,
+    1.9,
+    3.2,
+    4.1,
+    4.4,
+    4.3,
+    3.8,
+    2.5,
+    1.3,
+    0.3
+   ],
+   "overview": "Rome has a few options for lying out in the sun, mainly at the coast outside the city, such as the dark sands of Ostia, a short train ride away. Within the city, the terraces of luxury resorts and hotel pools are the main option. The warmest weather arrives in the summer months.",
+   "blurbs": [
+    {
+     "months": [
+      12,
+      1,
+      2
+     ],
+     "level": "poor",
+     "text": "Cold; highs stay in the 50s, with limited sunshine."
+    },
+    {
+     "months": [
+      3,
+      4
+     ],
+     "level": "poor",
+     "text": "Highs reach the 60s, bringing milder afternoons, though it remains too cool to lie out comfortably."
+    },
+    {
+     "months": [
+      5
+     ],
+     "level": "good",
+     "text": "Highs reach the upper 70s, and hotel pools begin to see more use on sunny afternoons."
+    },
+    {
+     "months": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "level": "peak",
+     "text": "The heat peaks in the 80s and low 90s, making this the best time to visit the coastal clubs at Ostia or relax by a resort pool."
+    },
+    {
+     "months": [
+      10
+     ],
+     "level": "fair",
+     "text": "Highs drop into the 70s, giving pleasant but cooler afternoons as the season winds down."
+    },
+    {
+     "months": [
+      11
+     ],
+     "level": "poor",
+     "text": "Highs fall into the low 60s, and the weather turns noticeably cooler and wetter."
+    }
+   ],
+   "best": [
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "after": {
+   "scores": [
+    0.4,
+    0.8,
+    1.3,
+    2.5,
+    4.2,
+    5.4,
+    5.8,
+    5.7,
+    5.0,
+    3.3,
+    1.7,
+    0.4
+   ],
+   "overview": "Rome has a few options for lying out in the sun, mainly at the coast outside the city, such as the dark sands of Ostia, a short train ride away. Within the city, the terraces of luxury resorts and hotel pools are the main option. The warmest weather arrives in the summer months.",
+   "blurbs": [
+    {
+     "months": [
+      12,
+      1,
+      2
+     ],
+     "level": "poor",
+     "text": "Cold; highs stay in the 50s, with limited sunshine."
+    },
+    {
+     "months": [
+      3
+     ],
+     "level": "poor",
+     "text": "Highs reach the low 60s, still too cool to lie out comfortably."
+    },
+    {
+     "months": [
+      4
+     ],
+     "level": "poor",
+     "text": "Highs reach the upper 60s, bringing milder afternoons, though it remains a little too cool to lie out comfortably."
+    },
+    {
+     "months": [
+      5
+     ],
+     "level": "fair",
+     "text": "Highs reach the upper 70s, and hotel pools begin to see more use on sunny afternoons."
+    },
+    {
+     "months": [
+      6,
+      7,
+      8
+     ],
+     "level": "peak",
+     "text": "The heat peaks in the 80s and low 90s, making this the best time to visit the coastal clubs at Ostia or relax by a resort pool."
+    },
+    {
+     "months": [
+      9
+     ],
+     "level": "good",
+     "text": "Highs are in the low 80s, still hot enough for the coastal clubs at Ostia or a resort pool, with the days growing shorter."
+    },
+    {
+     "months": [
+      10
+     ],
+     "level": "fair",
+     "text": "Highs drop into the 70s, giving pleasant but cooler afternoons as the season winds down."
+    },
+    {
+     "months": [
+      11
+     ],
+     "level": "poor",
+     "text": "Highs fall into the low 60s, and the weather turns noticeably cooler and wetter."
+    }
+   ],
+   "best": [
+    6,
+    7,
+    8
+   ]
+  }
+ },
+ {
+  "name": "Chicago",
+  "note": "force rank 1: peak 7.8 -> 6.7",
+  "before": {
+   "scores": [
+    0,
+    0,
+    0,
+    0.4,
+    3.5,
+    6.6,
+    7.8,
+    7.3,
+    5.5,
+    1.3,
+    0,
+    0
+   ],
+   "overview": "Chicago's Lake Michigan shoreline provides a surprising urban beach experience during the warm summer months. Visitors lay out on the sand at spots like Oak Street Beach and North Avenue Beach, with the city skyline as a backdrop. A few downtown hotels also feature rooftop pools for catching some rays.",
+   "blurbs": [
+    {
+     "months": [
+      11,
+      12,
+      1,
+      2,
+      3
+     ],
+     "level": "closed",
+     "text": "Cold weather and freezing temperatures keep the lakefront beaches empty."
+    },
+    {
+     "months": [
+      4
+     ],
+     "level": "poor",
+     "text": "Highs in the 50s mean the beaches remain too chilly for laying out."
+    },
+    {
+     "months": [
+      5
+     ],
+     "level": "fair",
+     "text": "As temperatures reach the upper 60s, the first warm days draw people to the sand, though the breeze off the lake is often cool."
+    },
+    {
+     "months": [
+      6,
+      7,
+      8
+     ],
+     "level": "peak",
+     "text": "Warm, sunny days in the 70s and 80s make this the prime time to lay out on the lakefront sand or by a rooftop pool."
+    },
+    {
+     "months": [
+      9
+     ],
+     "level": "good",
+     "text": "Highs in the 70s keep the beaches pleasant and warm, though the days grow shorter."
+    },
+    {
+     "months": [
+      10
+     ],
+     "level": "poor",
+     "text": "Highs drop into the low 60s, ending the season for laying out by the water."
+    }
+   ],
+   "best": [
+    7,
+    8
+   ]
+  },
+  "after": {
+   "scores": [
+    0.0,
+    0.0,
+    0.0,
+    0.3,
+    3.0,
+    5.7,
+    6.7,
+    6.3,
+    4.7,
+    1.1,
+    0.0,
+    0.0
+   ],
+   "overview": "Chicago's Lake Michigan shoreline provides a surprising urban beach experience during the warm summer months. Visitors lay out on the sand at spots like Oak Street Beach and North Avenue Beach, with the city skyline as a backdrop. A few downtown hotels also feature rooftop pools for catching some rays.",
+   "blurbs": [
+    {
+     "months": [
+      11,
+      12,
+      1,
+      2,
+      3
+     ],
+     "level": "closed",
+     "text": "Cold weather and freezing temperatures keep the lakefront beaches empty."
+    },
+    {
+     "months": [
+      4
+     ],
+     "level": "poor",
+     "text": "Highs in the 50s mean the beaches remain too chilly for laying out."
+    },
+    {
+     "months": [
+      5
+     ],
+     "level": "poor",
+     "text": "As temperatures reach the upper 60s, the first warm days draw people to the sand, though the breeze off the lake is often cool."
+    },
+    {
+     "months": [
+      6,
+      7
+     ],
+     "level": "peak",
+     "text": "Warm, sunny days in the 70s and 80s make this the prime time to lay out on the lakefront sand or by a rooftop pool."
+    },
+    {
+     "months": [
+      8
+     ],
+     "level": "peak",
+     "text": "Highs stay near 80 and the lake is at its warmest, with sunny days drawing crowds to the lakefront sand and rooftop pools."
+    },
+    {
+     "months": [
+      9
+     ],
+     "level": "fair",
+     "text": "Highs in the 70s keep the beaches pleasant and warm, though the days grow shorter."
+    },
+    {
+     "months": [
+      10
+     ],
+     "level": "poor",
+     "text": "Highs drop into the low 60s, ending the season for laying out by the water."
+    }
+   ],
+   "best": [
+    7,
+    8
+   ]
+  }
+ },
+ {
+  "name": "North Island",
+  "note": "force rank 1: peak 7.8 -> 6.9",
+  "before": {
+   "scores": [
+    7.2,
+    7.8,
+    6.5,
+    4.4,
+    2.5,
+    1.2,
+    0.8,
+    1,
+    1.9,
+    2.6,
+    3.9,
+    6
+   ],
+   "overview": "The North Island has quiet, natural shores for lying out on the sand, especially along the Coromandel Peninsula and the Bay of Islands. Undeveloped coves and long stretches of coastline give plenty of room. Warm, sunny days peak in the early months of the year.",
+   "blurbs": [
+    {
+     "months": [
+      1,
+      2
+     ],
+     "level": "peak",
+     "text": "Highs reach the mid-70s, bringing the warmest and sunniest days to the beaches of the Coromandel and Northland."
+    },
+    {
+     "months": [
+      3
+     ],
+     "level": "good",
+     "text": "Highs in the low 70s keep the sand warm, with plenty of bright afternoons along the coast."
+    },
+    {
+     "months": [
+      4
+     ],
+     "level": "fair",
+     "text": "Highs drop into the upper 60s, providing mild afternoons on the sand before the cooler weather sets in."
+    },
+    {
+     "months": [
+      5
+     ],
+     "level": "poor",
+     "text": "Highs in the mid-60s make the beaches too cool for lying out, though the skies remain relatively bright."
+    },
+    {
+     "months": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "level": "poor",
+     "text": "Highs hover around 60 degrees, bringing chilly, breezy conditions to the coast."
+    },
+    {
+     "months": [
+      10,
+      11
+     ],
+     "level": "fair",
+     "text": "Highs climb from the mid-60s to the upper 60s, bringing milder afternoons back to the shores."
+    },
+    {
+     "months": [
+      12
+     ],
+     "level": "good",
+     "text": "Highs reach the low 70s, and long, sunny days return to the northern bays and coves."
+    }
+   ],
+   "best": [
+    1,
+    2
+   ]
+  },
+  "after": {
+   "scores": [
+    6.4,
+    6.9,
+    5.8,
+    3.9,
+    2.2,
+    1.1,
+    0.7,
+    0.9,
+    1.7,
+    2.3,
+    3.5,
+    5.3
+   ],
+   "overview": "The North Island has quiet, natural shores for lying out on the sand, especially along the Coromandel Peninsula and the Bay of Islands. Undeveloped coves and long stretches of coastline give plenty of room. Warm, sunny days peak in the early months of the year.",
+   "blurbs": [
+    {
+     "months": [
+      1,
+      2
+     ],
+     "level": "peak",
+     "text": "Highs reach the mid-70s, bringing the warmest and sunniest days to the beaches of the Coromandel and Northland."
+    },
+    {
+     "months": [
+      3
+     ],
+     "level": "good",
+     "text": "Highs in the low 70s keep the sand warm, with plenty of bright afternoons along the coast."
+    },
+    {
+     "months": [
+      4
+     ],
+     "level": "fair",
+     "text": "Highs drop into the upper 60s, providing mild afternoons on the sand before the cooler weather sets in."
+    },
+    {
+     "months": [
+      5
+     ],
+     "level": "poor",
+     "text": "Highs in the mid-60s make the beaches too cool for lying out, though the skies remain relatively bright."
+    },
+    {
+     "months": [
+      6,
+      7,
+      8
+     ],
+     "level": "poor",
+     "text": "Highs hover around 60 degrees, bringing chilly, breezy conditions to the coast."
+    },
+    {
+     "months": [
+      9
+     ],
+     "level": "poor",
+     "text": "Highs reach the low 60s, still chilly and breezy on the coast, though the days are getting longer."
+    },
+    {
+     "months": [
+      10
+     ],
+     "level": "poor",
+     "text": "Highs reach the mid-60s, bringing milder afternoons back to the shores."
+    },
+    {
+     "months": [
+      11
+     ],
+     "level": "fair",
+     "text": "Highs reach the upper 60s, with brighter afternoons on the shores and the first warm days of spring."
+    },
+    {
+     "months": [
+      12
+     ],
+     "level": "good",
+     "text": "Highs reach the low 70s, and long, sunny days return to the northern bays and coves."
+    }
+   ],
+   "best": [
+    2
+   ]
+  }
+ },
+ {
+  "name": "Komodo & Flores",
+  "note": "force rank 1: peak 9.8 -> 9.2",
+  "before": {
+   "scores": [
+    4.5,
+    4.2,
+    4.8,
+    7.5,
+    9.5,
+    9.7,
+    9.8,
+    9.8,
+    9.6,
+    9.4,
+    7.1,
+    5.1
+   ],
+   "overview": "Komodo and Flores have pristine, undeveloped beaches with striking pink and white sands. Visitors can lay out on quiet shores like Pink Beach on Komodo Island or the remote stretches of the 17 Islands Marine Park. The best weather for lying by the water runs from May to October.",
+   "blurbs": [
+    {
+     "months": [
+      1,
+      2,
+      3
+     ],
+     "level": "poor",
+     "text": "Heavy rains and frequent storms leave the beaches wet and overcast, with very few clear hours."
+    },
+    {
+     "months": [
+      4
+     ],
+     "level": "good",
+     "text": "Showers begin to clear, leaving warm, sunny afternoons on the sand."
+    },
+    {
+     "months": [
+      5,
+      6
+     ],
+     "level": "peak",
+     "text": "Clear skies and steady heat create excellent beach weather."
+    },
+    {
+     "months": [
+      7,
+      8
+     ],
+     "level": "peak",
+     "text": "The dry season peaks with long, sunny days and perfect heat for lying on the pink sands."
+    },
+    {
+     "months": [
+      9,
+      10
+     ],
+     "level": "peak",
+     "text": "The heat remains steady and the skies stay mostly clear before the rains."
+    },
+    {
+     "months": [
+      11
+     ],
+     "level": "fair",
+     "text": "Clouds gather and rain becomes frequent, though sunny breaks still allow for time on the sand."
+    },
+    {
+     "months": [
+      12
+     ],
+     "level": "poor",
+     "text": "The wet season sets in with heavy daily downpours and overcast skies."
+    }
+   ],
+   "best": [
+    7,
+    8
+   ]
+  },
+  "after": {
+   "scores": [
+    4.2,
+    3.9,
+    4.5,
+    7.0,
+    8.9,
+    9.1,
+    9.2,
+    9.2,
+    9.0,
+    8.8,
+    6.7,
+    4.8
+   ],
+   "overview": "Komodo and Flores have pristine, undeveloped beaches with striking pink and white sands. Visitors can lay out on quiet shores like Pink Beach on Komodo Island or the remote stretches of the 17 Islands Marine Park. The best weather for lying by the water runs from May to October.",
+   "blurbs": [
+    {
+     "months": [
+      1,
+      2
+     ],
+     "level": "poor",
+     "text": "Heavy rains and frequent storms leave the beaches wet and overcast, with very few clear hours."
+    },
+    {
+     "months": [
+      3
+     ],
+     "level": "poor",
+     "text": "Rain and storms are still frequent, though the clear spells between them are longer."
+    },
+    {
+     "months": [
+      4
+     ],
+     "level": "good",
+     "text": "Showers begin to clear, leaving warm, sunny afternoons on the sand."
+    },
+    {
+     "months": [
+      5,
+      6
+     ],
+     "level": "peak",
+     "text": "Clear skies and steady heat create excellent beach weather."
+    },
+    {
+     "months": [
+      7,
+      8
+     ],
+     "level": "peak",
+     "text": "The dry season peaks with long, sunny days and perfect heat for lying on the pink sands."
+    },
+    {
+     "months": [
+      9,
+      10
+     ],
+     "level": "peak",
+     "text": "The heat remains steady and the skies stay mostly clear before the rains."
+    },
+    {
+     "months": [
+      11
+     ],
+     "level": "fair",
+     "text": "Clouds gather and rain becomes frequent, though sunny breaks still allow for time on the sand."
+    },
+    {
+     "months": [
+      12
+     ],
+     "level": "fair",
+     "text": "The wet season sets in with heavy daily downpours and overcast skies."
+    }
+   ],
+   "best": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  }
+ },
+ {
+  "name": "Chiapas",
+  "note": "force rank 1: peak 5.5 -> 5.0",
+  "before": {
+   "scores": [
+    4.6,
+    4.9,
+    5.3,
+    5.5,
+    4.4,
+    3.4,
+    3.9,
+    3.3,
+    3.1,
+    3.7,
+    4.2,
+    4.4
+   ],
+   "overview": "Chiapas has quiet, undeveloped Pacific shores like Puerto Arista and Boca del Cielo for laying out by the water. Inland, visitors can relax by resort pools or along the banks of the Lagos de Montebello. The best conditions arrive in the dry spring months before the heavy summer rains begin.",
+   "blurbs": [
+    {
+     "months": [
+      12,
+      1,
+      2
+     ],
+     "level": "good",
+     "text": "Clear, dry days provide plenty of sunshine for the coast or inland lakes. Afternoon highs in the upper 60s to low 70s are slightly cooler but still pleasant for relaxing outside."
+    },
+    {
+     "months": [
+      3,
+      4
+     ],
+     "level": "peak",
+     "text": "The warmest and driest weather of the year makes this the best time to lay out on the Pacific sands or by an inland pool. Highs reach the mid-70s with almost no rain."
+    },
+    {
+     "months": [
+      5
+     ],
+     "level": "good",
+     "text": "The rainy season begins to set in, bringing frequent showers that interrupt time outside. Afternoon highs remain comfortable in the mid-70s."
+    },
+    {
+     "months": [
+      6,
+      7,
+      8,
+      9,
+      10
+     ],
+     "level": "fair",
+     "text": "Heavy and frequent rains dominate the wet season, leaving fewer clear hours for the beach or pool. Highs hover in the low 70s."
+    },
+    {
+     "months": [
+      11
+     ],
+     "level": "good",
+     "text": "The rains taper off significantly, leaving mostly sunny skies. Highs sit around 70 degrees, giving mild conditions for relaxing by the water."
+    }
+   ],
+   "best": [
+    3,
+    4
+   ]
+  },
+  "after": {
+   "scores": [
+    4.2,
+    4.6,
+    4.8,
+    5.0,
+    3.9,
+    3.1,
+    3.5,
+    3.0,
+    2.8,
+    3.4,
+    3.8,
+    4.0
+   ],
+   "overview": "Chiapas has quiet, undeveloped Pacific shores like Puerto Arista and Boca del Cielo for laying out by the water. Inland, visitors can relax by resort pools or along the banks of the Lagos de Montebello. The best conditions arrive in the dry spring months before the heavy summer rains begin.",
+   "blurbs": [
+    {
+     "months": [
+      12,
+      1,
+      2
+     ],
+     "level": "good",
+     "text": "Clear, dry days provide plenty of sunshine for the coast or inland lakes. Afternoon highs in the upper 60s to low 70s are slightly cooler but still pleasant for relaxing outside."
+    },
+    {
+     "months": [
+      3,
+      4
+     ],
+     "level": "peak",
+     "text": "The warmest and driest weather of the year makes this the best time to lay out on the Pacific sands or by an inland pool. Highs reach the mid-70s with almost no rain."
+    },
+    {
+     "months": [
+      5
+     ],
+     "level": "good",
+     "text": "The rainy season begins to set in, bringing frequent showers that interrupt time outside. Afternoon highs remain comfortable in the mid-70s."
+    },
+    {
+     "months": [
+      6,
+      7,
+      8
+     ],
+     "level": "fair",
+     "text": "Heavy and frequent rains dominate the wet season, leaving fewer clear hours for the beach or pool. Highs hover in the low 70s."
+    },
+    {
+     "months": [
+      9,
+      10
+     ],
+     "level": "fair",
+     "text": "Heavy rain continues, leaving few clear hours for the beach or pool, though highs stay around 70 degrees."
+    },
+    {
+     "months": [
+      11
+     ],
+     "level": "good",
+     "text": "The rains taper off significantly, leaving mostly sunny skies. Highs sit around 70 degrees, giving mild conditions for relaxing by the water."
+    }
+   ],
+   "best": [
+    3,
+    4
+   ]
+  }
+ }
+]

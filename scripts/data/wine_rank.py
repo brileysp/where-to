@@ -49,7 +49,7 @@ let cur='kinds'; const NOTES={}; let col=null;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const id=p=>'wineSpirits__'+p.id; const v=x=>x==null?'-':x;
 function row(p){const n=NOTES[id(p)]||{};const mv=p.mv;
-  const m=mv?`<tr class="mv"><td colspan="9"><div class="mvbox"><b>Suggested: ${p.peak.toFixed(1)} to ${mv.to.toFixed(1)}.</b> ${esc(mv.why)}<div class="rul" data-id="${id(p)}"><button data-c="accept" aria-pressed="${n.choice==='accept'}">Accept</button><button data-c="decline" aria-pressed="${n.choice==='decline'}">Decline</button></div><textarea data-n="${id(p)}" rows="1" placeholder="Note">${esc(n.note||'')}</textarea><span class="saved"></span></div></td></tr>`:'';
+  const m=mv?`<tr class="mv"><td colspan="9"><div class="mvbox"><b>Suggested: ${p.peak.toFixed(1)} to ${mv.to.toFixed(1)}.</b> ${esc(mv.why)}<div class="rul" data-id="${id(p)}"><button data-c="accept" aria-pressed="${n.choice==='accept'}">Accept</button><button data-c="decline" aria-pressed="${n.choice==='decline'}">Decline</button></div><textarea data-n="${id(p)}" rows="3" placeholder="Note">${esc(n.note||'')}</textarea><span class="saved"></span></div></td></tr>`:'';
   return `<tr class="${mv?'mv':''}"><td>${esc(p.name)}</td><td class="n"><b>${p.peak.toFixed(1)}</b></td><td class="n">${p.low.toFixed(1)}</td><td class="n">${v(p.a)}</td><td class="n">${v(p.b)}</td><td class="n">${v(p.c)}</td><td class="n">${v(p.d)}</td><td class="n">${p.old.toFixed(1)}</td><td class="n">${p.gem.toFixed(1)}</td></tr>`+m;}
 const head='<tr><th>Place</th><th>Peak</th><th>Lowest</th><th>Wine</th><th>Beer</th><th>Spirits</th><th>Whisky</th><th>Old</th><th>Gemini</th></tr>';
 function render(){

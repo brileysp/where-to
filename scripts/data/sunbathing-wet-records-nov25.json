@@ -1,0 +1,158 @@
+{
+ "p0050": {
+  "name": "Costa Rica",
+  "wet_from": [
+   9,
+   10
+  ],
+  "wet_to": [
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "dry_from": [
+   12,
+   1,
+   2,
+   3,
+   4
+  ],
+  "dry_to": [
+   12,
+   1,
+   2,
+   3,
+   4
+  ],
+  "why": "Liberia (the Pacific beach side), 1991-2020: rain of 194, 246, 153, 209, 346 and 310 mm in May to October against 1 to 24 mm in December to April; November is a shoulder month (98 mm, 6 rainy days). The record lists only September and October, which is the Pacific peak. On the Caribbean side (Limon) rain falls all year, and September (142 mm) is the driest month, which the blurb already says.",
+  "source": "Wikipedia climate tables for Liberia and Limon (national weather institute data)"
+ },
+ "p0087": {
+  "name": "Kerala",
+  "wet_from": [
+   6,
+   7,
+   8,
+   9
+  ],
+  "wet_to": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "dry_from": [
+   12,
+   1,
+   2,
+   3
+  ],
+  "dry_to": [
+   12,
+   1,
+   2,
+   3
+  ],
+  "why": "Kochi airport, 1991-2020: October 343 mm on 13.8 rainy days, almost as wet as September (359 mm); Thiruvananthapuram October 297 mm, third wettest month. October is the northeast monsoon peak and our October score (4.2) already reflects it. November is a shoulder month (176 and 213 mm).",
+  "source": "Wikipedia climate tables for Kochi and Thiruvananthapuram; IMD (northeast monsoon is strongest in October)"
+ },
+ "p0133": {
+  "name": "Palawan",
+  "wet_from": [
+   6,
+   7,
+   8,
+   9
+  ],
+  "wet_to": [
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "dry_from": [
+   1,
+   2,
+   3,
+   4,
+   11,
+   12
+  ],
+  "dry_to": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "why": "Puerto Princesa, 1991-2020: October 213 mm and November 196 mm are the two wettest months (15 and 12 rainy days); December still 175 mm. January to April are the dry months (31 to 56 mm). The record puts November and December in the dry list and leaves October out of both lists. May (126 mm) and December (175 mm, only 9 rainy days) are left as shoulder months.",
+  "source": "Wikipedia climate table for Puerto Princesa City (PAGASA data)"
+ },
+ "p0173": {
+  "name": "Sri Lanka",
+  "wet_from": [
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "wet_to": [
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "dry_from": [
+   12,
+   1,
+   2,
+   3
+  ],
+  "dry_to": [
+   12,
+   1,
+   2,
+   3
+  ],
+  "why": "Colombo and Galle (the south-west beach coast): April 249 and 202 mm, October 359 and 345 mm, November 346 and 283 mm, against 77 to 103 mm in January to March. Trincomalee on the east coast has its peak in November and December (376 and 339 mm). So October and November are the wettest months nationally and April is wet on the west. December stays in the dry list because the south-west beaches are in their dry season, but the east is not; that is a judgement.",
+  "source": "Wikipedia climate tables for Colombo, Galle and Trincomalee (Department of Meteorology Sri Lanka, 1991-2020)"
+ },
+ "p0100": {
+  "name": "Madeira",
+  "wet_from": [],
+  "wet_to": [
+   10,
+   11,
+   12,
+   1,
+   2,
+   3
+  ],
+  "dry_from": [],
+  "dry_to": [
+   6,
+   7,
+   8,
+   9
+  ],
+  "why": "Funchal Observatory, 1991-2020: 91, 80 and 95 mm in October to December and 62 to 72 mm in January to March (5.5 to 8.6 rainy days), against 8, 2 and 1 mm in June to August and 23 mm in September. Nothing is recorded for Madeira at present.",
+  "source": "Wikipedia climate table for Funchal Observatory (IPMA data)"
+ },
+ "_wales": {
+  "id": "p0196",
+  "from_": "34,35,38,43,48,53,55,54,51,46,39,36",
+  "to": "48,49,52,58,63,68,71,70,66,60,53,48",
+  "why": "Cardiff Bute Park 1991-2020 normals (coastal south Wales). The current stored highs run 34 to 55F, but the texts say mid-40s in winter and mid-60s in summer. The texts already agree with Cardiff within the usual tolerance; the Pembrokeshire coast is a degree or two cooler in summer, which matches how the July text is worded.",
+  "source": "Wikipedia climate table for Cardiff (Bute Park), Met Office 1991-2020"
+ }
+}

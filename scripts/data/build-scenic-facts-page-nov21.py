@@ -35,7 +35,7 @@ for key, v in d.items():
 <p class="gaps"><b>What I could not confirm:</b> {e(v["gaps"])}</p>
 <details><summary>Sources ({len(v["sources"])})</summary><ul>{srcs}</ul></details>
 <div class="rul" data-id="{key}"><button data-c="ok">Approve</button><button data-c="chg">Approve with my changes</button><button data-c="hold">Hold, not yet</button></div>
-<textarea data-n="{key}" rows="2" placeholder="Your note, or the number you want instead (for example: Lakes 9)"></textarea><div class="saved"></div>
+<textarea data-n="{key}" rows="6" placeholder="Your note, or the number you want instead (for example: Lakes 9)"></textarea><div class="saved"></div>
 </section>''')
 total = sum(1 for v in d.values() for k in K if v['old'][k] != v['new'][k])
 page = '''<title>Scenic Ratings Rebuild</title>

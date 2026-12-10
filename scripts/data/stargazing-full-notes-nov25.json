@@ -1,0 +1,143 @@
+{
+ "p0128": {
+  "why": "Gemini scored May to September exactly 10, but 10s are limited to the anchor list. Now 9.7, 9.8, 9.9, 9.8, 9.7 with the same shape."
+ },
+ "p0125": {
+  "why": "Sky caps from the instructions: June scored 0.7 with no star showing, now 0.0; July scored 0.7 with only the brightest stars showing, now 0.4. May and August nudged by 0.1 so the peak digits are not clumped (0.9 and 2.1)."
+ },
+ "p0077": {
+  "why": "August scored 1.6 where the instructions cap a month with only the brightest stars at 1.5; now 1.5."
+ },
+ "p0073": {
+  "why": "QUESTION: June scores 7.1 with the sun at -17.9 degrees at midnight, a hair above the -18 line, so the instructions would cap it at 3.0. Left at 7.1 because the sky is practically fully dark; your call. June lowered from 7.1 to 5.9 (owner: my call). The sun's lowest height in June is -17.9 degrees, 0.1 short of fully dark, so the cap for a month where most stars still show (3.0) would be a cliff; 5.9 sits below May (7.3) and well below July (9.4)."
+ },
+ "p0018": {
+  "why": "OLD NAME PROMPT: the text says 'Banff and Jasper', which includes the old name Banff as one item of a list."
+ },
+ "p0070": {
+  "why": "OLD NAME PROMPT: 'islands like Moorea and Bora Bora' (Bora Bora is the old name; here one item in a list)."
+ },
+ "p0093": {
+  "why": "OLD NAME PROMPT: 'centers like Vientiane or Luang Prabang' (Luang Prabang is the old name; here one item in a list)."
+ },
+ "p0141": {
+  "why": "OLD NAME PROMPT: 'Phuket and the Andaman Coast' (Phuket is the old name and is also the start of the new name)."
+ },
+ "p0147": {
+  "why": "OLD NAME PROMPT: 'Montreal and Quebec City' (Quebec City is the old name and is also part of the new name)."
+ },
+ "p0013": {
+  "why": "City ceiling (owner, on Bordeaux): peak 6.4 lowered to 5.6; every month scaled by the same factor, order unchanged."
+ },
+ "p0021": {
+  "why": "City ceiling (owner, on Bordeaux): peak 6.2 lowered to 5.5; every month scaled by the same factor, order unchanged."
+ },
+ "p0031": {
+  "why": "City ceiling (owner, on Bordeaux): peak 5.7 lowered to 5.3; every month scaled by the same factor, order unchanged."
+ },
+ "p0032": {
+  "why": "City ceiling (owner, on Bordeaux): peak 5.8 lowered to 5.3; every month scaled by the same factor, order unchanged."
+ },
+ "p0033": {
+  "why": "City ceiling (owner, on Bordeaux): peak 5.8 lowered to 5.3; every month scaled by the same factor, order unchanged."
+ },
+ "p0109": {
+  "why": "City ceiling (owner, on Bordeaux): peak 6.8 lowered to 5.7; every month scaled by the same factor, order unchanged."
+ },
+ "p0153": {
+  "why": "City ceiling (owner, on Bordeaux): peak 6.2 lowered to 5.5; every month scaled by the same factor, order unchanged."
+ },
+ "p0157": {
+  "why": "City ceiling (owner, on Bordeaux): peak 6.2 lowered to 5.5; every month scaled by the same factor, order unchanged."
+ },
+ "p0182": {
+  "why": "City ceiling (owner, on Bordeaux): peak 6.2 lowered to 5.5; every month scaled by the same factor, order unchanged."
+ },
+ "p0191": {
+  "why": "City ceiling (owner, on Bordeaux): peak 5.9 lowered to 5.4; every month scaled by the same factor, order unchanged."
+ },
+ "p0194": {
+  "why": "City ceiling (owner, on Bordeaux): peak 5.7 lowered to 5.3; every month scaled by the same factor, order unchanged."
+ },
+ "p0028": {
+  "why": "Re-ranked (owner: yes): peak 7.1 lowered to 6.1. Fewer than 30 percent of its nights are clear, and places with that darkness and that much cloud score lower across the batch. Every month scaled by the same factor, order unchanged."
+ },
+ "p0049": {
+  "why": "Re-ranked (owner: yes): peak 6.8 lowered to 6.1. Fewer than 30 percent of its nights are clear, and places with that darkness and that much cloud score lower across the batch. Every month scaled by the same factor, order unchanged."
+ },
+ "p0063": {
+  "why": "Re-ranked (owner: yes): peak 8.3 lowered to 6.7. Fewer than 30 percent of its nights are clear, and places with that darkness and that much cloud score lower across the batch. Every month scaled by the same factor, order unchanged."
+ },
+ "p0068": {
+  "why": "Re-ranked (owner: yes): peak 7.9 lowered to 6.9. Fewer than 30 percent of its nights are clear, and places with that darkness and that much cloud score lower across the batch. Every month scaled by the same factor, order unchanged."
+ },
+ "p0071": {
+  "why": "Re-ranked (owner: yes): peak 8.6 lowered to 7.1. Fewer than 30 percent of its nights are clear, and places with that darkness and that much cloud score lower across the batch. Every month scaled by the same factor, order unchanged."
+ },
+ "p0080": {
+  "why": "Re-ranked (owner: yes): peak 6.8 lowered to 6.0. Fewer than 30 percent of its nights are clear, and places with that darkness and that much cloud score lower across the batch. Every month scaled by the same factor, order unchanged."
+ },
+ "p0095": {
+  "why": "Re-ranked (owner: yes): peak 6.6 lowered to 5.7. Fewer than 30 percent of its nights are clear, and places with that darkness and that much cloud score lower across the batch. Every month scaled by the same factor, order unchanged."
+ },
+ "p0098": {
+  "why": "Re-ranked (owner: yes): peak 8.2 lowered to 7.2. Fewer than 30 percent of its nights are clear, and places with that darkness and that much cloud score lower across the batch. Every month scaled by the same factor, order unchanged."
+ },
+ "p0104": {
+  "why": "Re-ranked (owner: yes): peak 7.5 lowered to 6.2. Fewer than 30 percent of its nights are clear, and places with that darkness and that much cloud score lower across the batch. Every month scaled by the same factor, order unchanged."
+ },
+ "p0148": {
+  "why": "Re-ranked (owner: yes): peak 7.6 lowered to 7.3. Fewer than 30 percent of its nights are clear, and places with that darkness and that much cloud score lower across the batch. Every month scaled by the same factor, order unchanged."
+ },
+ "p0174": {
+  "why": "Re-ranked (owner: yes): peak 6.3 lowered to 5.7. Fewer than 30 percent of its nights are clear, and places with that darkness and that much cloud score lower across the batch. Every month scaled by the same factor, order unchanged."
+ },
+ "p0177": {
+  "why": "Re-ranked (owner: yes): peak 6.7 lowered to 6.2. Fewer than 30 percent of its nights are clear, and places with that darkness and that much cloud score lower across the batch. Every month scaled by the same factor, order unchanged."
+ },
+ "p0178": {
+  "why": "Re-ranked (owner: yes): peak 8.5 lowered to 7.1. Fewer than 30 percent of its nights are clear, and places with that darkness and that much cloud score lower across the batch. Every month scaled by the same factor, order unchanged."
+ },
+ "p0186": {
+  "why": "Re-ranked (owner: yes): peak 7.5 lowered to 7.1. Fewer than 30 percent of its nights are clear, and places with that darkness and that much cloud score lower across the batch. Every month scaled by the same factor, order unchanged."
+ },
+ "p0195": {
+  "why": "Re-ranked (owner: yes): peak 6.9 lowered to 5.8. Fewer than 30 percent of its nights are clear, and places with that darkness and that much cloud score lower across the batch. Every month scaled by the same factor, order unchanged."
+ },
+ "p0196": {
+  "why": "Re-ranked (owner: yes): peak 6.7 lowered to 5.8. Fewer than 30 percent of its nights are clear, and places with that darkness and that much cloud score lower across the batch. Every month scaled by the same factor, order unchanged."
+ },
+ "p0004": {
+  "why": "City ceiling (owner, on Chicago: score too high): peak 3.1 lowered to 2.7; every month scaled by the same factor, order unchanged."
+ },
+ "p0019": {
+  "why": "City ceiling (owner, on Chicago: score too high): peak 3 lowered to 2.7; every month scaled by the same factor, order unchanged."
+ },
+ "p0043": {
+  "why": "City ceiling (owner, on Chicago: score too high): peak 3.6 lowered to 2.9; every month scaled by the same factor, order unchanged."
+ },
+ "p0048": {
+  "why": "City ceiling (owner, on Chicago: score too high): peak 3.2 lowered to 2.8; every month scaled by the same factor, order unchanged."
+ },
+ "p0085": {
+  "why": "City ceiling (owner, on Chicago: score too high): peak 4.1 lowered to 3.1; every month scaled by the same factor, order unchanged."
+ },
+ "p0117": {
+  "why": "City ceiling (owner, on Chicago: score too high): peak 4.9 lowered to 3.5; every month scaled by the same factor, order unchanged."
+ },
+ "p0118": {
+  "why": "City ceiling (owner, on Chicago: score too high): peak 4.7 lowered to 3.4; every month scaled by the same factor, order unchanged."
+ },
+ "p0138": {
+  "why": "City ceiling (owner, on Chicago: score too high): peak 4.2 lowered to 3.2; every month scaled by the same factor, order unchanged."
+ },
+ "p0166": {
+  "why": "City ceiling (owner, on Chicago: score too high): peak 4.6 lowered to 3.3; every month scaled by the same factor, order unchanged."
+ },
+ "p0024": {
+  "why": "City ceiling (owner, on Chicago: score too high): peak 4.8 lowered to 3.4; every month scaled by the same factor, order unchanged."
+ },
+ "p0081": {
+  "why": "City ceiling (owner, on Chicago: score too high): peak 4.6 lowered to 3.3; every month scaled by the same factor, order unchanged."
+ }
+}

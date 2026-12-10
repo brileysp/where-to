@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { matchInterest, personalScore, bonusKey } from '@/lib/scoring/personalMatch';
-import { barLine, barLineText } from '@/components/results/ForYouTab';
+import { barLine, barLineFor, barLineText } from '@/components/results/ForYouTab';
 import { hiddenLineText } from '@/lib/onboarding/hidden-why';
 import { basicsHint } from '@/components/onboarding-v2/screens/EssentialsScreen';
 import { MAX_TRIP_PILLS, tripPills } from '@/lib/scoring/matchExplainer';
@@ -66,6 +66,19 @@ describe('the marks inside an interest bar (owner, 4 Dec 2026: chips by their ow
   });
   it('with no chips, the answer that lowered it', () => {
     expect(barLineText(barLine({ factor: 0.7, reasons: [{ source: 'limit', message: 'Few easy trails', cost: 0.3 }], matches: [], marks: [] }, 0))).toBe('Few easy trails');
+  });
+});
+
+describe('a bar that did not move still shows the chips the place matches (owner, 6 Dec 2026, bug check item 4)', () => {
+  const certified = (rating: number) => ({ label: 'Certified dark-sky places', rating, role: 'defines' as const });
+  const text = (l: ReturnType<typeof barLineFor>) => (l ? barLineText(l) : '');
+  it('Namibia at 100%: shows ✓ Certified dark-sky places although the bar stayed at 100', () => {
+    const m = matchInterest({ ticked: [certified(10)], chipsOffered: 4, definesOffered: 4, peak: 10, answers: [] });
+    expect(text(barLineFor(note(m), 0, false))).toBe('✓ Certified dark-sky places');
+  });
+  it('a miss on an unmoved bar still shows nothing', () => {
+    const m = matchInterest({ ticked: [certified(2)], chipsOffered: 4, definesOffered: 4, peak: 10, answers: [] });
+    expect(barLineFor(note(m), 0, false)).toBeNull();
   });
 });
 

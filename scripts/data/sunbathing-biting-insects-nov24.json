@@ -1,0 +1,243 @@
+{
+ "_about": "Biting-insect months per place for outdoor interests (standard W36). status 'applied' means the score cut and text are in the sunbathing results file; 'unchecked' means no evidence gathered yet. Cuts are fractions taken off the month's score. Written 24 Nov 2026.",
+ "places": [
+  {
+   "name": "Finnish Lapland",
+   "status": "applied",
+   "months": {
+    "6": 0.15,
+    "7": 0.25,
+    "8": 0.12
+   },
+   "evidence": "Levi tourism board: the mosquito (rakka) season runs from about Midsummer to the end of July and varies by year; University of Oulu: northern mosquito season typically starts in mid-June, biting midges are more an August and September problem. Levi also says most summer visitors are not bothered, so the cut is moderate.",
+   "source": "https://levi.fi/en/news-and-stories/are-there-mosquitoes-in-lapland-in-summer"
+  },
+  {
+   "name": "Denali & the Interior",
+   "status": "applied",
+   "months": {
+    "6": 0.22,
+    "7": 0.25,
+    "8": 0.08
+   },
+   "evidence": "Travel guides and ranger advice (no official NPS page found): mosquitoes present from June through the end of July, worst from mid-June; gone from most of the park by August except wetlands.",
+   "source": "https://www.alaskacollection.com/denali-national-park-interior/stories/denali-month-by-month"
+  },
+  {
+   "name": "Everglades National Park",
+   "status": "applied",
+   "months": {
+    "5": 0.08,
+    "6": 0.2,
+    "7": 0.2,
+    "8": 0.2,
+    "9": 0.2,
+    "10": 0.1
+   },
+   "evidence": "NPS: the wet season (May to November) can produce a lot of mosquitoes, they are worse on overcast days and at dusk and dawn, and November to April is recommended partly for fewer mosquitoes.",
+   "source": "https://www.nps.gov/ever/planyourvisit/wetseason.htm"
+  },
+  {
+   "name": "Scottish Highlands & Isle of Skye",
+   "status": "applied",
+   "months": {
+    "6": 0.04,
+    "7": 0.08,
+    "8": 0.08,
+    "9": 0.03
+   },
+   "evidence": "Midge season runs from late May to early September, with July and August the worst; midges are least active in direct sun and wind and most active at dawn and dusk or on still, overcast days; the west Highlands and islands are worst, the east coast largely free. Small cut because lying out is usually in sun and breeze. 24 Nov 2026: midges keep away from direct sun and a breeze and are mostly an issue at dawn, dusk or on still overcast days, so cuts were halved.",
+   "source": "https://www.visitscotland.com/travel-planning/midges-ticks-scotland"
+  },
+  {
+   "name": "Upper Peninsula",
+   "status": "applied",
+   "months": {
+    "5": 0.15,
+    "6": 0.2,
+    "7": 0.15,
+    "8": 0.1
+   },
+   "evidence": "Most sources: black flies mid-May to mid-July, worst in the west and along the Lake Superior shore early on; stable flies bite on the Superior beaches through mid and late summer; mosquitoes late spring to early autumn; late August is usually quietest. A Keweenaw guide notes the cool, windy Superior shore can be less buggy, so cuts are moderate. Travel blogs and local media, not one authoritative dataset.",
+   "source": "https://www.visitkeweenaw.com/blog/post/bug-guide-to-the-keweenaw/"
+  },
+  {
+   "name": "Acadia National Park",
+   "status": "applied",
+   "months": {
+    "5": 0.12,
+    "6": 0.15,
+    "7": 0.06
+   },
+   "evidence": "Archived park handout: biting insects peak mid-May to mid-June; black flies worse in the woods than on the coast; mosquitoes persist into July. Small cuts because the shore is windier.",
+   "source": "https://home.nps.gov/acad/learn/nature/invertebrates.htm"
+  },
+  {
+   "name": "Nova Scotia",
+   "status": "applied",
+   "months": {
+    "5": 0.08,
+    "6": 0.1,
+    "7": 0.05,
+    "8": 0.05
+   },
+   "evidence": "CBC: black fly season typically late May through June; mosquitoes through the warm months; deer and horse flies July into August; beaches are generally less affected, the Fundy shore has no black flies. Small cuts.",
+   "source": "https://www.cbc.ca/1.4460614"
+  },
+  {
+   "name": "Churchill",
+   "status": "applied",
+   "months": {
+    "6": 0.15,
+    "7": 0.3,
+    "8": 0.25
+   },
+   "evidence": "A 1940s survey found black flies from June to mid-August with maximum numbers in July; later accounts call Churchill one of the worst places for mosquitoes and say black flies bite through clothing. Older and anecdotal sources; the place peaks at only 0.6 anyway.",
+   "source": "https://openpolar.no/Record/crcansciencepubl:10.1139%2Fcjr48d-025"
+  },
+  {
+   "name": "Lake District",
+   "status": "applied",
+   "months": {
+    "6": 0.06,
+    "7": 0.1,
+    "8": 0.1,
+    "9": 0.03
+   },
+   "evidence": "Midges: mid-May to September, worst June to early August, less than the Scottish west and reduced by wind and hot dry weather. Small cuts.",
+   "source": "https://www.countryfile.com/tags/midges"
+  },
+  {
+   "name": "Pantanal",
+   "status": "applied",
+   "months": {
+    "12": 0.1,
+    "1": 0.1,
+    "2": 0.1,
+    "3": 0.1
+   },
+   "evidence": "Travel guides: mosquitoes are worst in the wet season (December to March) and relentless at dawn and dusk even in the dry season. No month-by-month counts, so inferred; the dry season gets a text note and no cut. 24 Nov 2026: the dry-season dawn and dusk note was removed (daytime only).",
+   "source": "https://www.roughguides.com/article/a-guide-to-visiting-brazils-pantanal/"
+  },
+  {
+   "name": "Peruvian Amazon",
+   "status": "applied",
+   "months": {
+    "12": 0.08,
+    "1": 0.08,
+    "2": 0.08,
+    "3": 0.08
+   },
+   "evidence": "One travel guide: around Puerto Maldonado mosquito activity drops in the dry season (May to September). Nothing reliable for Iquitos. Thin evidence, so the cut is small.",
+   "source": "https://www.onthegotours.com/Peru/Guides/Visiting-the-Amazon-Rainforest-in-Peru"
+  },
+  {
+   "name": "Southeast Alaska & the Inside Passage",
+   "status": "no-change",
+   "months": {},
+   "evidence": "Coastal wind keeps mosquitoes light; a Lindblad guide says it is 'not really bad at all' on the ships; no-see-ums and black flies are the main nuisance on calm days from May through summer. Checked, no cut.",
+   "source": "https://www.expeditions.com/travel-guide/alaska-travel-guide/mosquitoes-in-alaska"
+  },
+  {
+   "name": "Edinburgh",
+   "status": "no-change",
+   "months": {},
+   "evidence": "East coast; largely midge-free even in peak season.",
+   "source": ""
+  },
+  {
+   "name": "Lofoten Islands",
+   "status": "applied",
+   "months": {
+    "7": 0.04,
+    "8": 0.15
+   },
+   "evidence": "Travel blogs disagree on the worst month: one calls August the mosquito month, another says midges and mosquitoes are a real nuisance on warm calm evenings in July, another says June is largely free. Wind and rain keep them down. Equal moderate cuts for July and August; no cut for June. 24 Nov 2026 (owner note on evenings): the July evidence was about warm calm evenings only, which do not matter for lying out by day, so July was cut to 4%; August stays at 15%.",
+   "source": "https://fullsuitcase.com/lofoten-in-summer/"
+  },
+  {
+   "name": "Norwegian Fjords",
+   "status": "applied",
+   "months": {
+    "6": 0.08,
+    "7": 0.1,
+    "8": 0.05
+   },
+   "evidence": "Norway guides: mosquitoes from May, June and July the months to take most seriously; exposed coastal sites have fewer than sheltered valleys; midges bother visitors on summer evenings; one source says rarely a problem in the west. Thin evidence, small cuts.",
+   "source": "https://norwayexplained.com/?p=2082"
+  },
+  {
+   "name": "Banff & Jasper National Parks",
+   "status": "applied",
+   "months": {
+    "6": 0.12,
+    "7": 0.15,
+    "8": 0.05
+   },
+   "evidence": "Forums and travel sites: mosquitoes highest in June and July, timing shifts with spring rain, main season over by mid-August; deer and horse flies relatively scarce. No Parks Canada source found.",
+   "source": "https://www.fodors.com/community/canada/banff-and-jasper-late-june-or-late-august-975496/"
+  },
+  {
+   "name": "Yellowstone National Park",
+   "status": "applied",
+   "months": {
+    "6": 0.12,
+    "7": 0.15,
+    "8": 0.08
+   },
+   "evidence": "Yellowstone Insider: insects most abundant in summer, mosquitoes peak in early July and fade later; National Parks Traveler calls Shoshone Lake in July bug central (mosquitoes, horse and deer flies). No official month-by-month source.",
+   "source": "https://yellowstoneinsider.com/2009/05/03/seasons-and-weather/"
+  },
+  {
+   "name": "Vermont",
+   "status": "applied",
+   "months": {
+    "5": 0.08,
+    "6": 0.12,
+    "7": 0.08,
+    "8": 0.08
+   },
+   "evidence": "Green Mountain Club: black flies active in early summer (an older forum post says mostly gone by early July); health department: mosquitoes spring through fall, many near the Lake Champlain watershed; deer flies in the hot part of summer, plentiful in 2025. No month-by-month calendar.",
+   "source": "https://www.greenmountainclub.org/when-where-why-how-vermont-bugs-mosquitoes-ticks-black-flies/"
+  },
+  {
+   "name": "Northern Ireland",
+   "status": "applied",
+   "months": {
+    "6": 0.04,
+    "7": 0.06,
+    "8": 0.06
+   },
+   "evidence": "Midges breed April to September in Ireland, active from mid-May when calm and overcast; wind blows them away, so the exposed coast is less affected than inland. Tiny cuts because Portstewart and Benone are on the breezy north coast; no Northern Ireland specific source.",
+   "source": "https://www.irishtimes.com/environment/2023/05/27/the-mysterious-midge-is-this-plague-of-the-irish-summer-due-some-respect"
+  },
+  {
+   "name": "Iceland",
+   "status": "no-change",
+   "months": {},
+   "evidence": "Mývatn midges start in May and peak in June, but most do not bite (they swarm faces on still days) and the lake is one area of a country-sized place; numbers swing from year to year. Checked, no cut.",
+   "source": "https://www.bluecarrental.is/blog/biting-midges-iceland/"
+  },
+  {
+   "name": "Glacier & Waterton Lakes",
+   "status": "no-evidence",
+   "months": {},
+   "evidence": "No month-by-month source found for Glacier or Waterton (29 mosquito species recorded; numbers swing in wet years). Left unchanged rather than guess.",
+   "source": "https://www.nps.gov/glac/learn/nature/insects.htm"
+  },
+  {
+   "name": "Not yet checked",
+   "status": "unchecked",
+   "months": {},
+   "evidence": "Rocky Mountain National Park, Olympic, North Cascades, Vancouver Island, Cape Cod (greenheads), Mongolia, Kyrgyzstan, Greenland, Svalbard, Okavango Delta, South Luangwa, Uganda, Rwanda (malaria-belt and northern wild places, where sunbathing is a small part of the draw).",
+   "source": ""
+  },
+  {
+   "name": "Sargassum seaweed (25 Nov 2026)",
+   "status": "applied",
+   "months": {},
+   "evidence": "Applied to Riviera Maya (May 8%, Jun-Jul 15%, Aug 12%, Sep 6%), Puerto Rico (May 6%, Jun-Jul 12%, Aug 10%, Sep 5%), Dominican Republic (same as Puerto Rico), Belize (Apr 5% to Oct 5%, peak 12% in Jun-Jul) and Barbados (smaller: Jun-Jul 8%). Sources: heaviest beaching roughly June to September, season starting in late spring (and as early as January in 2025 and 2026); the Great Atlantic Sargassum Belt hits the windward east, north and south coasts; Puerto Rico's southern and eastern coasts, Barbados and the Mexican Caribbean named as most affected; Punta Cana has barriers; Belize's east-facing cayes and coast hit hardest, March to October. Checked and left alone because no source gave anything: Bahamas, Turks & Caicos, Jamaica, Cuba, Aruba (only projected), Everglades, Costa Rica; Colombia and Panama reported less affected. Pools are unaffected, so cuts are moderate.",
+   "source": "https://www.nbcnews.com/science/science-news/scientists-say-record-amount-seaweed-hit-caribbean-nearby-areas-may-rcna210975"
+  }
+ ]
+}

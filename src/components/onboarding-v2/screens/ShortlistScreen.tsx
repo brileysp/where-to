@@ -8,6 +8,7 @@ import { BookmarkIcon } from '@/components/results/BookmarkIcon';
 import { ONBOARDING_SEEN_KEY } from '@/components/results/useResortDemo';
 import { PLACE_TIPS_SEEN_KEY } from '@/components/results/PlaceCardTips';
 import { SLIDERS } from '@/lib/scoring/constants';
+import { sortByInterest } from '@/lib/scoring/interestSort';
 import { orderedByLevel } from '@/lib/onboarding/levels';
 import { DestinationDetailSheet } from '@/components/results/DestinationDetailSheet';
 import '@/components/results/results.css';
@@ -133,7 +134,8 @@ const PREVIEW_PLACES = 10;
 
 /** The list's helper tips (owner, 2 Dec 2026: Ping style, the list tips stop at the list, the place card has its own; no search tip). */
 const LIST_TIPS: PingStep[] = [
-  { key: 'sort', selector: '.lq-chipstick .quick-chip-row .ichip:nth-child(2)', accept: '.lq-chipstick .quick-chip-row .ichip', text: 'Tap an interest to sort your list by it', place: 'below' },
+  { key: 'sort', selector: '.lq-chipstick .quick-chip-row .ichip:nth-child(2)', accept: '.lq-chipstick .quick-chip-row .ichip', text: 'Tap an interest to sort your list by it', place: 'below', clear: ['.lq-statswrap .results-stats-row'] },
+  // ^ Clears the visited / saved row as well (bug check two, 7 Dec 2026: the tip sat on Hide visited and Show saved), so like the next tip it sits over the first card.
   // On the second place, so the tip sits over the first card and never over the chip row (owner, 2 Dec 2026).
   { key: 'mark', selector: '.card-bookmark-btn', pick: () => secondCard()?.querySelector<HTMLElement>('.card-bookmark-btn') ?? null, accept: '.card-bookmark-btn', text: 'Save a place, or mark where you’ve been', place: 'above', clear: ['.results-list > .card-reveal:nth-of-type(2) article.card'] },
 ];
@@ -320,10 +322,7 @@ export function ShortlistScreen(p: ShortlistProps) {
     if (showWishlistOnly) list = list.filter((r) => favorited[r.d.id]);
     if (pinnedChip) {
       const monthIdx = rankingMonth(p.month) - 1;
-      list = list
-        .map((r) => ({ d: r.d, s: (r.d.monthly[pinnedChip]?.[monthIdx] ?? 0) * (matchFactors[r.d.id]?.[pinnedChip] ?? 1), overall: r.s }))
-        .sort((a, b) => b.s - a.s || b.overall - a.overall)
-        .map(({ d, s }) => ({ d, s }));
+      list = sortByInterest(list, pinnedChip, monthIdx, matchFactors);
     }
     return list;
   }, [toolsOn, shownBase, hideVisited, showWishlistOnly, visited, favorited, pinnedChip, p.month, matchFactors]);

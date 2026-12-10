@@ -103,14 +103,14 @@ function card(c){
   ${(()=>{const L=lens(c);const w=(n,m)=>n>m?`<b class="over">${n} / ${m}</b>`:`${n} / ${m}`;return `<p class="len"><b>Length (limits for a ${L.peak.toFixed(1)} peak):</b> overview ${w(L.ol,L.om)} characters · ${L.bl.length===1?'blurb':'blurbs'} ${L.bl.map(n=>w(n,L.bm)).join(', ')} (max ${L.bm} each) · total ${L.words} words, ${L.chars} of ${L.maxT} characters${L.over?' <span class="pill warn">over the max</span>':''}${L.short?' <span class="pill warn">overview short for a flagship</span>':''}</p>`;})()}
   <div class="sc"><b>Final scores:</b> ${c.fin.map(v=>v.toFixed(1)).join(' ')}<br><b>Gemini:</b> ${c.gem.map(v=>v.toFixed(1)).join(' ')}<br><b>Our old:</b> ${c.ours.map(v=>v.toFixed(1)).join(' ')}</div>
   <p class="why"><b>Scores.</b> ${esc(c.why)}</p>${c.nf?`<p class="why"><b>Company name left in (core to the place).</b> ${esc(c.nf)}</p>`:''}${c.sw?`<p class="why"><b>Seasonal drop (Gemini ${c.sw.sw} points, ${c.sw.verdict}).</b> ${esc(c.sw.note)}</p>`:''}${c.flags.length?`<p class="why"><b>Gemini flagged:</b> ${esc(c.flags.join('; '))}</p>`:''}
-  <textarea data-n="${id}" rows="2" placeholder="Your note on this one">${esc(n.note||'')}</textarea></section>`;
+  <textarea data-n="${id}" rows="6" placeholder="Your note on this one">${esc(n.note||'')}</textarea></section>`;
 }
 function naCard(c){
   const id='na__'+c.k+'__'+c.id; const n=NOTES[id]||{}; const choice=n.choice||c.rec;
   return `<section class="card"><h2>${esc(c.name)} <span class="meta">${esc(LAB[c.k])}</span></h2><p class="meta">${esc(c.type)} · our old peak ${c.ours.toFixed(1)}</p>
   <p class="why"><b>Gemini:</b> ${esc(c.why)}</p><p class="meta">Our columns: ${esc(JSON.stringify(c.cols).slice(0,170))}</p>
   <div class="rul" data-id="${id}"><button data-c="na" aria-pressed="${choice==='na'}">Switch to not applicable</button><button data-c="keep" aria-pressed="${choice==='keep'}">Keep applicable, write the text</button></div>
-  <textarea data-n="${id}" rows="1" placeholder="Note">${esc(n.note||'')}</textarea></section>`;
+  <textarea data-n="${id}" rows="3" placeholder="Note">${esc(n.note||'')}</textarea></section>`;
 }
 function render(){
   const bar=`<div class="nav"><button data-nav="top">&uarr; Top</button><button data-nav="prev">&laquo; Previous</button><button data-nav="next">Next &raquo;</button><button data-nav="ten">+10 &raquo;&raquo;</button><button data-nav="nonote">Next without a note</button><select id="jump" aria-label="Go to a place"><option value="">Go to a place&hellip;</option>${DATA.cells.filter(c=>c.k==='wineSpirits').slice().sort((a,b)=>a.name.localeCompare(b.name)).map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select><span class="pos" id="pos"></span></div><div class="filt"><button data-s="name" aria-pressed="${cur.sort==='name'}">A to Z</button><button data-s="peak" aria-pressed="${cur.sort==='peak'}">Highest peak</button><button data-o="1" aria-pressed="${cur.only}">Scores reviewed only</button><button data-v="1" aria-pressed="${cur.over}">Over the length max only</button><button data-a="1" aria-pressed="${cur.alt}">Only places with a clause alt (${DATA.cells.filter(c=>c.alt).length})</button><button data-nc="1" aria-pressed="${cur.nc}">Alts not yet chosen</button><input id="q" placeholder="Search a place" value="${esc(cur.q)}"></div>`;
