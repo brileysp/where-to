@@ -1,5 +1,5 @@
 import { factDefsFor } from '@/lib/admin/interest-pages/config';
-import { canDrive, driverProblem, MAX_LIVE_CHIPS, maxLiveChips, mixesYesNoAndRating } from '@/lib/admin/interest-pages/chips';
+import { canDrive, driverFit, driverProblem, MAX_LIVE_CHIPS, maxLiveChips, mixesYesNoAndRating } from '@/lib/admin/interest-pages/chips';
 import { interestMatchFor, type MatchChipDef, type MatchQuestionDef } from '@/lib/scoring/interestMatch';
 import { DEFAULT_MATCH_SETTINGS, mergeMatchSettings, matchSettingsProblem } from '@/lib/scoring/matchSettings';
 import { bonusKey, matchInterest, personalScore, type AnswerCheck, type TickedChip } from '@/lib/scoring/personalMatch';
@@ -227,13 +227,18 @@ export const TRUTHS: Truth[] = [
     for (const q of ctx.questions) { if (!q.fitRule) continue; const keys = new Set(factDefsFor(q.interestKey).map((d) => d.key)); for (const a of q.fitRule.answers) for (const c of a?.checks ?? []) { const cols = ((c as { columns?: string[] }).columns ?? [(c as { column?: string }).column]).filter(Boolean) as string[]; for (const col of cols) if (!keys.has(col)) bad.push(`${q.interestKey} ${q.questionKey}: ${col}`); } }
     return noneOf(bad, 'rules reading missing columns');
   } },
-  { id: 'C14', area: 'Chips and questions', says: 'No answer is checked against a rating or choice column that is mostly blank (at least 70% of the interest\'s places have a value).', check: (ctx) => {
+  { id: 'C14', area: 'Chips and questions', says: 'No answer is checked against a rating or choice column that is mostly blank (at least 70% of the interest\'s places have a value; for a question that only opens with a chip, 70% of the places that chip can match).', check: (ctx) => {
     const bad: string[] = [];
     for (const q of ctx.questions) {
       if (!q.fitRule) continue;
       // Rows kept for places where the interest is not applicable do not count: nothing is asked of those places.
-      const rows = ctx.facts.filter((f) => f.interestKey === q.interestKey && !ctx.places.find((p) => p.id === f.placeId)?.naSliders.includes(q.interestKey)); if (!rows.length) continue;
       const defs = factDefsFor(q.interestKey);
+      // A question that only opens when a chip is ticked is measured over the places that chip can match (bug check three, owner 10 Dec 2026:
+      // the Safari questions are only asked after the Safari chip, and the crafts question after Craft markets; a place the chip scores 0
+      // already sits at the chip's miss level, so a blank answer there changes nothing).
+      const gate = ctx.links.filter((l) => l.interestKey === q.interestKey && l.questionKey === q.questionKey && !l.suggested).map((l) => ctx.chips.find((c) => c.interestKey === l.interestKey && c.chipKey === l.chipKey)).filter((c): c is NonNullable<typeof c> => !!c && c.drivers.length > 0);
+      const opens = (facts: Record<string, unknown>) => !gate.length || gate.some((c) => c.drivers.some((d) => (driverFit(d, defs, facts as never) ?? 0) > 0));
+      const rows = ctx.facts.filter((f) => f.interestKey === q.interestKey && !ctx.places.find((p) => p.id === f.placeId)?.naSliders.includes(q.interestKey) && opens(f.facts)); if (!rows.length) continue;
       const cols = new Set<string>(); for (const a of q.fitRule.answers) for (const c of a?.checks ?? []) for (const col of ((c as { columns?: string[] }).columns ?? [(c as { column?: string }).column]).filter(Boolean) as string[]) cols.add(col);
       for (const col of cols) {
         const def = defs.find((d) => d.key === col); if (!def || !['rating', 'int', 'choice', 'likelihood'].includes(def.type)) continue;
