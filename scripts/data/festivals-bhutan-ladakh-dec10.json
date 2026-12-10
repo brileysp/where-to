@@ -1,0 +1,118 @@
+{
+ "_about": "Proposal, 10 Dec 2026 (Bug Check Three, owner yes bug8-festivals-na: research, then show before saving). Festivals comes off N/A for Bhutan and Ladakh. Month scores follow each official calendar: the headline festival month is the peak, other months by how many festivals fall in them and how big they are; months with none stay low, not 0. Dates follow the lunar calendar and move 1 to 3 weeks a year, so a festival near a month edge can shift month.",
+ "_keys": "Place keys: p0028 is Bhutan, p0091 is Ladakh.",
+ "p0028": {
+  "source": "Tentative Festival Dates 2027 (updated 14 Feb 2025), a PDF in the Department of Tourism's bhutan.travel file store (the same store as its tourist-payment PDF): https://a.storyblok.com/f/171618/x/882184a9e7/tentative_festival_dates_2027-1.pdf",
+  "countsByMonth": {
+   "Jan": 4,
+   "Feb": 6,
+   "Mar": 6,
+   "Apr": 4,
+   "May": 0,
+   "Jun": 2,
+   "Jul": 0,
+   "Aug": 0,
+   "Sep": 1,
+   "Oct": 7,
+   "Nov": 8,
+   "Dec": 7
+  },
+  "highlights": {
+   "Jan": "Trongsa and Lhuentse Tshechus (5-9 Jan)",
+   "Feb": "Punakha Dromchoe and Punakha Tshechu (13-18 Feb), Lhamoi Dromchhen in Trongsa",
+   "Mar": "Paro Tshechu (18-22 Mar, giant thangka unveiled on the last day), Gomphu Kora, Talo, Gasa",
+   "Apr": "Ura Yakchoe, Domkhar Tshechu, Rhododendron Festival at Lamperi",
+   "May": "none listed",
+   "Jun": "Kurjey and Nimalung Tshechus in Bumthang",
+   "Jul": "none listed",
+   "Aug": "none listed",
+   "Sep": "Tour of the Dragon mountain-bike race only",
+   "Oct": "Thimphu Tshechu (10-12 Oct) and Drubchen, Wangdue, Gangtey, Jhomolhari Mountain Festival",
+   "Nov": "Jambay Lhakhang Drup, Black-necked Crane Festival (11 Nov), Jakar, Haa, Pemagatshel",
+   "Dec": "Druk Wangyel Tshechu at Dochula (13 Dec), Mongar, Trashigang, Trongsa Goenpai Drupchen"
+  },
+  "months": [
+   4.7,
+   6.3,
+   7.8,
+   5.1,
+   1.2,
+   3.6,
+   1.1,
+   0.9,
+   2.3,
+   8.1,
+   6.8,
+   5.4
+  ],
+  "facts": {
+   "culturalCelebrations": 8,
+   "musicFestivals": 1,
+   "foodFestivals": 1,
+   "sportingEvents": 1,
+   "festivalScales": [
+    "small",
+    "mid"
+   ],
+   "ticketAvailability": "months"
+  },
+  "factNotes": "Cultural celebrations 8, like Mongolia and Nepal: 44 tshechus and drups a year, open to visitors, with masked dances at the great dzongs. Music, food and sport 1: none of note (the Tour of the Dragon is a race to ride, not to watch). Booking ahead 'months' is general tour-operator advice for Paro and Thimphu festival weeks, not source-checked."
+ },
+ "p0091": {
+  "source": "Leh district tourism festival calendar (page updated 6 Jun 2026): https://leh.nic.in/tourism/festivals/ ('The Department of Tourism sponsor a 7 days Ladakh Festival every year for promotion of Tourism.')",
+  "countsByMonth": {
+   "Jan": 1,
+   "Feb": 3,
+   "Mar": 3,
+   "Apr": 1,
+   "May": 0,
+   "Jun": 3,
+   "Jul": 5,
+   "Aug": 3,
+   "Sep": 6,
+   "Oct": 2,
+   "Nov": 2,
+   "Dec": 1
+  },
+  "highlights": {
+   "Jan": "Spituk Gustor",
+   "Feb": "Dosmochey (Leh, Likir, Diskit), Ice Climbing and Winter Snow Leopard festivals",
+   "Mar": "Stok Guru Tsechu, Matho Nagrang, Shey Rul-lo",
+   "Apr": "Apricot Blossom Festival",
+   "May": "none listed",
+   "Jun": "Hemis Tsechu ('the biggest and most famous of the monastic festivals, frequented by tourists and locals alike'), Yuru Kabgyat at Lamayuru",
+   "Jul": "Phyang Tsedup, Takthok Tsechu, Korzok Gustor, Polo and Nomadic festivals; Hemis falls here in some years",
+   "Aug": "River and Aero festivals",
+   "Sep": "Ladakh Festival (7 days, Leh), Ladakh Marathon, Himalayan Film Festival",
+   "Oct": "Diskit Gustor, Bird Festival at Tsokar",
+   "Nov": "Thiksey Gustor, Chemrey Wangchok",
+   "Dec": "Losar, the Ladakhi New Year (8-30 Dec, mostly at home)"
+  },
+  "months": [
+   3.4,
+   4.1,
+   3.8,
+   2.6,
+   1.1,
+   6.6,
+   7.1,
+   4.3,
+   6.7,
+   3.2,
+   3.1,
+   2.7
+  ],
+  "facts": {
+   "culturalCelebrations": 7,
+   "musicFestivals": 1,
+   "foodFestivals": 2,
+   "sportingEvents": 2,
+   "festivalScales": [
+    "small",
+    "mid"
+   ],
+   "ticketAvailability": "weeks"
+  },
+  "factNotes": "Cultural celebrations 7: about twenty monastery festivals with masked dances and the state-run Ladakh Festival, one notch under Bhutan, Mongolia and Nepal because they are smaller. Food 2 (Apricot Blossom, Buckwheat), sport 2 (polo, the Ladakh Marathon), music 1. Booking 'weeks' for Hemis week in Leh, not source-checked."
+ }
+}
