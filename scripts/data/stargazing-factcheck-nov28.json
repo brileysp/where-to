@@ -1,0 +1,63 @@
+{
+ "reviewedOn": "2026-11-28",
+ "by": "Claude (web source check, 2026-11-28)",
+ "whole": "Fact check done 28 Nov 2026 (Claude, web source check). All 2,027 sentences in the 199 Stargazing texts were listed and the 681 risky ones read (named spots, dark-sky certifications, travel times, road closures, climate seasons). 36 named claims were checked against DarkSky International, NPS, the Tokyo island-access site, government travel advisories, national park authorities, tourism boards and regional news. 5 texts corrected (Great Smoky Mountains, Wales, Bali, Iceland, Tokyo & Kyoto). 5 problems in the owner's own overviews were fixed on her ruling (Bend & Crater Lake: Prineville Reservoir named, Crater Lake not certified; Cusco: dry season April to September; Panama: Darién Gap removed after US, Canada and UK travel warnings; Vienna: Großmugl, 45 minutes north, replaces Hohe Wand; Queenstown: Tahuna Glenorchy Dark Sky Sanctuary replaces the Aoraki Mackenzie 'gateway'). Sky, cloud, darkness and Milky Way sentences come from stored data and the sun-height calculation, not from Gemini, and were not re-sourced; meteor shower dates were judged from general knowledge.",
+ "places": [
+  {
+   "name": "Great Smoky Mountains National Park",
+   "note": "Clingmans Dome renamed Kuwohi in Sept 2024 (NPS); text now says Kuwohi (formerly Clingmans Dome)."
+  },
+  {
+   "name": "Wales",
+   "note": "Brecon Beacons National Park is now Bannau Brycheiniog (park authority); named that way, like Eryri (Snowdonia)."
+  },
+  {
+   "name": "Bali",
+   "note": "West Bali National Park is in the west, not the east; text now says north and west."
+  },
+  {
+   "name": "Iceland",
+   "note": "Iceland has no true continuous daylight outside the far north; text now says the summer nights stay light."
+  },
+  {
+   "name": "Tokyo & Kyoto",
+   "note": "Kozushima: jetfoil about 3 hours from Takeshiba, flight 45 minutes from Chofu (Tokyo Metropolitan Government island access page); was 4-hour boat, 30-minute flight."
+  }
+ ],
+ "ownerTextFlags": [
+  {
+   "name": "Bend & Crater Lake",
+   "claim": "certified skies",
+   "finding": "Crater Lake is not a certified dark-sky place (not on DarkSky's list); Prineville Reservoir State Park near Bend is.",
+   "ruling": "owner said fix (28 Nov 2026)"
+  },
+  {
+   "name": "Cusco & Sacred Valley",
+   "claim": "dry season from March through September",
+   "finding": "Sources put the dry season May to September; March is in the wet season, April a shoulder month.",
+   "ruling": "owner said fix (28 Nov 2026) with April"
+  },
+  {
+   "name": "Panama",
+   "claim": "darkest in the Darién Gap",
+   "finding": "US, Canada and UK advise against travel to much of Darién province near the Colombian border (crime, kidnapping).",
+   "ruling": "owner said fix (28 Nov 2026)"
+  },
+  {
+   "name": "Vienna",
+   "claim": "Hohe Wand nature park",
+   "finding": "About 40 minutes away, not an hour; no source describes it as a dark-sky or stargazing site.",
+   "ruling": "owner said fix (28 Nov 2026)"
+  },
+  {
+   "name": "Queenstown",
+   "claim": "gateway to the Aoraki Mackenzie reserve",
+   "finding": "Tekapo is a 3 to 3.5 hour drive; the Tahuna Glenorchy Dark Sky Sanctuary at the head of Lake Wakatipu is much closer.",
+   "ruling": "owner said fix (28 Nov 2026)"
+  }
+ ],
+ "verifiedNoChange": [
+  "Arches & Canyonlands, Death Valley, Glacier & Waterton, Grand Canyon, Joshua Tree, Zion & Bryce, Sedona, Enchanted Rock, Keweenaw (2022), Kerry, South Downs, Galloway, Bodmin Moor, Tomintoul & Glenlivet, Davagh Forest, Westhavelland, Bavarian Forest reserve, Landes de Gascogne (2025), Alpes Azur Mercantour, Lauwersmeer, Møn & Nyord, Zselic, Jelsa (2022), Gantrisch (2024), Mont-Mégantic, NamibRand, Iriomote-Ishigaki, Hehuanshan, Wairarapa, Great Barrier Island, Wai-iti, Fiordland (certified 11 Nov 2026), Kozushima",
+  "Khuri dunes, Paso de Cortés, Gapyeong observatory at Myeongjisan, Punta Indio (about 150 km), Cabo de la Vela, Hurricane Ridge (road open 24 hours in summer)"
+ ]
+}

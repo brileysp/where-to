@@ -32,7 +32,7 @@ def table(head, rows):
     h = ''.join('<th>%s</th>' % t(x) for x in head)
     r = ''.join('<tr>' + ''.join('<td>%s</td>' % t(c) for c in row) + '</tr>' for row in rows)
     return '<div class="tw"><table><tr>%s</tr>%s</table></div>' % (h, r)
-# Standard H11 (8 Dec 2026): never tell the owner she decided something unless her recorded answer says so; cite it as (answer <id>).
+# Standard H12 (8 Dec 2026; first numbered H11, renumbered 10 Dec when the two copies were joined): never tell the owner she decided something unless her recorded answer says so; cite it as (answer <id>).
 # Her words, after a page said Saint-Tropez stayed out "as you decided": "i dont think i ever decided to keep san tropez out of french riviera."
 DECIDED = re.compile(r"\b(you (decided|chose|agreed|approved|picked|wanted|asked for)|your (decision|choice|call was)|as decided)\b", re.I)
 CITED = re.compile(r"\(answer [a-z0-9][a-z0-9-]*\)", re.I)
@@ -45,7 +45,7 @@ def owner_claims(x, path='spec'):
         for i, v in enumerate(x): yield from owner_claims(v, '%s[%d]' % (path, i))
 def build(spec):
     bad = list(owner_claims(spec))
-    if bad: raise SystemExit('H11: says the owner decided something without citing her recorded answer as (answer <id>):\n  ' + '\n  '.join(bad))
+    if bad: raise SystemExit('H12: says the owner decided something without citing her recorded answer as (answer <id>):\n  ' + '\n  '.join(bad))
     css = open(os.path.join(A, 'style.css')).read()
     js = open(os.path.join(A, 'decision-cards.js')).read()
     decs, body, nav = [], '', ''

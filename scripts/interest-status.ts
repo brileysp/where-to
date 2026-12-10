@@ -39,8 +39,12 @@ let PATTERNS: Record<'filler' | 'offers' | 'promo' | 'contrast' | 'thisInterest'
   const chips = await rows(sql`select interest_key, count(*) as total, count(*) filter (where approved_at is not null) as approved, count(*) filter (where status='live') as live from interest_chips group by interest_key`);
   const qs = await rows(sql`select interest_key, count(*) as total, count(*) filter (where approved_at is not null) as approved from interest_questions group by interest_key`);
   const meta = await rows(sql`select key, (planning_notes->'approved') is not null as approved from interest_meta`);
+  // P08 (28 Nov 2026): future places and an up-to-date to-do list for every Gemini-written interest.
+  const ideas = await rows(sql`select interest_key, count(*) as n from interest_place_ideas group by interest_key`);
+  const todoDates = await rows(sql`select interest_key, max(greatest(created_at, updated_at))::date::text as on_date from interest_todos group by interest_key`);
+  const workDates = await rows(sql`select interest_key, max(d)::date::text as on_date from (select interest_key, finished_at as d from authoring_passes union all select interest_key, applied_at as d from content_generations) w group by interest_key`);
   const by = (a: Record<string, unknown>[], f = 'interest_key') => new Map(a.map((r) => [String(r[f]), r]));
-  const P = by(places, 'key'), A = by(passes), FN = by(fcNotes), H = by(humans), RU = by(rules), C = by(chips), Q = by(qs), M = by(meta, 'key');
+  const P = by(places, 'key'), A = by(passes), FN = by(fcNotes), H = by(humans), RU = by(rules), C = by(chips), Q = by(qs), M = by(meta, 'key'), ID = by(ideas), TD = by(todoDates), WD = by(workDates);
   const scopes = JSON.parse(readFileSync(join(__dirname, 'data', 'family-scopes.json'), 'utf8')) as Record<string, { interests: Record<string, unknown> }>;
   const familyKeys = new Set(Object.values(scopes).flatMap((f) => Object.keys(f.interests)));
   const { factDefsFor } = await import('../src/lib/admin/interest-pages/config');
@@ -54,6 +58,7 @@ let PATTERNS: Record<'filler' | 'offers' | 'promo' | 'contrast' | 'thisInterest'
       factNoteOn: String(FN.get(s.key)?.on_date ?? ''), ownerReviews: n(H.get(s.key)?.n), ruleSections: n(RU.get(s.key)?.n), handBuiltRules: RULES_TAB_KEYS.has(s.key),
       na: n(p.na), naReason: n(p.na_reason), defs, chips: n(C.get(s.key)?.total), chipsLive: n(C.get(s.key)?.live), chipsApproved: n(C.get(s.key)?.approved), questions: n(Q.get(s.key)?.total), questionsApproved: n(Q.get(s.key)?.approved),
       planningApproved: Boolean(M.get(s.key)?.approved), wording: { filler: n(p.w_filler), offers: n(p.w_offers), promo: n(p.w_promo), contrast: n(p.w_contrast), thisInterest: n(p.w_this), total: n(p.w_total) },
+      futurePlaces: n(ID.get(s.key)?.n), lastWorkOn: String(WD.get(s.key)?.on_date ?? ''), todosUpdatedOn: String(TD.get(s.key)?.on_date ?? ''),
     });
     report.push({ key: s.key, label: s.label, family: familyKeys.has(s.key), steps });
   }

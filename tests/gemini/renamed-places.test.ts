@@ -55,3 +55,35 @@ describe('old names the owner chose to keep in Scenic Landscapes (21 Nov 2026)',
     expect(oldNameIssues(PLACE['phuket-and-the-andaman-coast'], ['Beaches on Phuket.']).length).toBeLessThanOrEqual(1);
   });
 });
+
+describe('the old-name check reasons about context instead of asking about every mention (owner, 26 Nov 2026)', () => {
+  // The owner was asked about four sentences no reader would take for a wrong scope; each is a real sentence from the Stargazing batch.
+  it('does not flag an old name that is one item among other places, as in "islands like Moorea and Bora Bora"', () => {
+    expect(oldNameIssues(PLACE['french-polynesia'], ['Visitors can see a brilliant night sky from the remote atolls and quieter beaches of islands like Moorea and Bora Bora.'])).toEqual([]);
+    expect(oldNameIssues(PLACE.laos, ['The best skies are found a couple of hours outside major centers like Vientiane or Luang Prabang.'])).toEqual([]);
+    expect(oldNameIssues(PLACE['french-polynesia'], ['Tahiti, Moorea and Bora Bora have the clearest skies.'])).toEqual([]);
+  });
+  it('does not flag an old name that is part of the place\'s current name', () => {
+    expect(oldNameIssues(PLACE['phuket-and-the-andaman-coast'], ['Phuket and the Andaman Coast offer modest stargazing opportunities, limited by coastal haze.'])).toEqual([]);
+    expect(oldNameIssues(PLACE['quebec-city-and-montreal'], ['While the skies over Montreal and Quebec City are washed out by city lights, very dark skies are accessible within a two-hour drive.'])).toEqual([]);
+    expect(oldNameIssues(PLACE['quebec-city-and-montreal'], ['Quebec City & Montreal sit near a certified dark-sky reserve.'])).toEqual([]);
+  });
+  it('still flags an old name that stands alone for the place', () => {
+    expect(oldNameIssues(PLACE['french-polynesia'], ['Bora Bora has very dark skies, making it a strong destination for stargazing.']).length).toBe(1);
+    expect(oldNameIssues(PLACE.laos, ['Luang Prabang offers dark skies and a dry season.']).length).toBe(1);
+    expect(oldNameIssues(PLACE['quebec-city-and-montreal'], ['The skies over Quebec City are washed out by city lights.']).length).toBe(1);
+    expect(oldNameIssues(PLACE['french-polynesia'], ['The lagoon at Bora Bora is calm. Other islands are quieter.']).length).toBe(1);
+  });
+  // Bug check three (10 Dec 2026): splitting "Chamonix & the French Alps" into parts made "Chamonix" an old name, though the place is still called
+  // "Chamonix & French Alps". A part the new name keeps is not an old name; a part it dropped (unless the owner allowed it), or a whole old name, still is.
+  it('does not flag a part of the old name that the new name keeps', () => {
+    expect(oldNameIssues(PLACE['chamonix-and-the-french-alps'], ['A world-class trek starts from the village of Chamonix.'])).toEqual([]);
+    expect(oldNameIssues(PLACE['phuket-and-the-andaman-coast'], ['Phuket has the busiest beaches.'])).toEqual([]);
+    expect(oldNameIssues(PLACE['northern-tanzania'], ['Zanzibar has the best beaches.']).length).toBe(1); // a part the new name dropped
+    expect(oldNameIssues(PLACE['quebec-city-and-montreal'], ['Quebec City gets the most snow.']).length).toBe(1); // a whole old name the new name contains is still flagged
+  });
+  it('names the sentence that is the problem', () => {
+    const [m] = oldNameIssues(PLACE.laos, ['Luang Prabang offers dark skies.']);
+    expect(m).toMatch(/Luang Prabang offers dark skies/);
+  });
+});

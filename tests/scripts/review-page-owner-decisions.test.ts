@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
-// Standard H11: never tell the owner she decided something unless her recorded answer says so, and cite it.
+// Standard H12 (was H11 until 10 Dec 2026): never tell the owner she decided something unless her recorded answer says so, and cite it.
 // Her example (8 Dec 2026): the boundary audit page said Saint-Tropez stays out of the French Riviera "as you decided";
 // she wrote "i dont think i ever decided to keep san tropez out of french riviera. why would i do that?"
 const BUILDER = '.claude/skills/review-artifact/scripts/build_review_page.py';
@@ -25,7 +25,7 @@ describe('review pages never claim an owner decision without citing her answer',
   it("fails on the owner's example", () => {
     const r = build('Saint-Tropez stays out of the French Riviera, as you decided.');
     expect(r.ok).toBe(false);
-    expect(r.out).toMatch(/H11/);
+    expect(r.out).toMatch(/H12/);
   });
   it('fails on other wordings', () => {
     for (const s of ['You chose to keep Santa Cruz out.', 'Kept out (you agreed).', 'Per your decision, no Isère.']) expect(build(s).ok, s).toBe(false);

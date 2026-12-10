@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { scanText, TEXT_RULES, scanStructure, monthsNamed, isContiguous, scanSky, flatAllYear, zeroAllYear, offerAllowed } from '@/lib/authoring/rules';
+import { scanText, TEXT_RULES, scanStructure, monthsNamed, isContiguous, scanSky, flatAllYear, zeroAllYear, offerAllowed, coreNotWelcome, goodBadApart, peakMonthsClearPct, editorialGlitches, driveTimeNeedsAnchor, aiTellPhrases, darkSkyUnnamed, vagueDriveTime, travelMeasure, cityOutsideSkyPeakTooHigh, travelHours, distanceScoreFactor, unexplainedAstroTerm } from '@/lib/authoring/rules';
 
 describe('sunbathing texts are about daytime (24 Nov 2026, Lofoten)', () => {
   it("flags the owner's example and the other insect sentences that named evenings or dawn and dusk", () => {
@@ -68,6 +68,8 @@ describe('stargazing-only rules', () => {
     expect(scanText('A Bortle class 2 sky.', [], { sky: true })).toContain('bortle');
     expect(scanText('Nights bring 9 to 11 hours of true darkness.', [], { sky: true })).toContain('figures');
     expect(scanText('Cloud cover is around 60 percent.', [], { sky: true })).toContain('figures');
+    expect(scanText('Lauwersmeer is about 2 hours northeast, and Sutherland is 4 hours from Cape Town.', [], { sky: true })).not.toContain('figures'); // owner, 27 Nov 2026: a drive time is wanted, so hours of travel are not a pasted figure
+    expect(scanText('The sky has 9 hours of true darkness.', [], { sky: true })).toContain('figures');
     expect(scanText('Dark skies with no moonlight, Bortle 2, 60 percent cloud.', [])).toEqual([]);
   });
 });
@@ -228,5 +230,211 @@ describe('the word "offer" (W39)', () => {
     expect(offerAllowed('fineDining')).toBe(false);
     expect(scanText('The island offers quiet shores.', [], { offerOk: true })).not.toContain('offers');
     expect(scanText('The island offers quiet shores.', [], { offerOk: false })).toContain('offers');
+  });
+});
+
+describe('stargazing texts: the core, good-with-bad, and clear-sky claims (owner, 26 Nov 2026, Amsterdam, Aruba, Argentine Lake District, Acadia)', () => {
+  const scoresAmsterdam = [2.5, 2.6, 2.8, 2.3, 1.4, 2, 1.9, 2.6, 3.1, 2.7, 2.5, 2.4];
+  const scoresAruba = [5.8, 6.2, 5.5, 4.5, 4.2, 4.3, 5.4, 5.5, 4.8, 4.6, 4, 5.3];
+  it('does not mention the bright core of the Milky Way for a place whose best month scores under 6', () => {
+    expect(scanSky('The Milky Way\'s bright core is well placed from March to October.', [], 52.4, { scores: scoresAmsterdam })).toContain('coreWeakPlace');
+    expect(scanSky('Fine.', [{ months: [6, 7], text: 'Twilight lingers all night, but most stars still show. The Milky Way\'s bright core is well placed.' }], 52.4, { scores: scoresAmsterdam })).toContain('coreWeakPlace');
+    expect(scanSky('Fine.', [{ months: [6, 7], text: 'Clear nights are the norm.' }], 52.4, { scores: scoresAmsterdam })).not.toContain('coreWeakPlace');
+    expect(scanSky('The Milky Way\'s bright core is well placed from May to August.', [], 40, { scores: [3, 5, 6.5, 7, 8, 8.4, 8, 7, 6, 5, 4, 3] })).not.toContain('coreWeakPlace');
+  });
+  it('also leaves the core out where the overview itself calls the stargazing modest and the best month is under 6.5', () => {
+    expect(coreNotWelcome('Aruba has modest stargazing opportunities away from the bright resort areas.', scoresAruba)).toBe(true);
+    expect(coreNotWelcome('Aruba has dark skies away from the bright resort areas.', scoresAruba)).toBe(false);
+    expect(coreNotWelcome('Kerala has modest stargazing opportunities.', [3, 5, 7.1, 6, 5, 4, 3, 3, 3, 4, 5, 6])).toBe(false);
+  });
+  it('says a good and a bad thing about the sky in one sentence, never as two', () => {
+    expect(goodBadApart('Clear nights are uncommon. The Milky Way\'s bright core is well placed.')).toBe(true); // the owner\'s Argentine Lake District example
+    expect(goodBadApart('The Milky Way\'s bright core is well placed, but clear nights are uncommon.')).toBe(false);
+    expect(goodBadApart('Clear nights outnumber cloudy ones. The Milky Way\'s bright core is not up at night.')).toBe(true);
+    expect(goodBadApart('Clear nights outnumber cloudy ones, but the Milky Way\'s bright core is not up at night.')).toBe(false);
+    expect(goodBadApart('Cloud covers the sky on most nights, and clear spells are brief. The Milky Way\'s bright core is not up at night.')).toBe(false); // both bad: two plain sentences are fine
+    expect(scanSky('Fine.', [{ months: [5, 6, 7], text: 'Clear nights are uncommon. The Milky Way\'s bright core is well placed.' }], 40)).toContain('goodBadApart');
+    expect(goodBadApart('Skies are mostly clear, though some clouds may appear. The Milky Way\'s bright core is not up at night.')).toBe(false); // the sentence already says both
+    expect(goodBadApart('Skies are at their clearest. The Milky Way\'s bright core is well placed, but cloud gets in the way on many nights.')).toBe(false); // joined already
+    expect(goodBadApart('The air is mostly clear. Temperatures at the summit are cold. The Milky Way\'s bright core is not up at night.')).toBe(false); // not next to each other
+    expect(scanText('Fine.', ['Clear views remain inconsistent.'])).not.toContain('filler'); // "inconsistent" is not "consistent" filler
+  });
+  it('never lets an overview claim clear skies where fewer than 55 percent of the nights in the best months are clear', () => {
+    const acadia = 'The best conditions are in the fall when the skies are darkest and mostly clear.';
+    expect(scanSky(acadia, [], 44.3, { peakClearPct: 31 })).toContain('overviewClearClaim');
+    expect(scanSky(acadia, [], 44.3, { peakClearPct: 70 })).not.toContain('overviewClearClaim');
+    expect(scanSky('The best conditions are in the fall, when the skies are darkest.', [], 44.3, { peakClearPct: 31 })).not.toContain('overviewClearClaim');
+    expect(peakMonthsClearPct([10, 10, 10, 10, 10, 10, 10, 10, 30, 32, 31, 10], [1, 1, 1, 1, 1, 1, 1, 1, 7.1, 7.3, 7, 1])).toBeCloseTo(31);
+  });
+  it('mentions the core in the month blurbs when the overview says when it is well placed (owner, Atacama)', () => {
+    const ov = 'The best conditions run from May to August, when the bright core of the galaxy is well placed.';
+    expect(scanSky(ov, [{ months: [5, 6, 7, 8], text: 'Clear nights are the norm.' }], -23.5)).toContain('coreOnlyInOverview');
+    expect(scanSky(ov, [{ months: [5, 6, 7, 8], text: 'Clear nights are the norm, and the Milky Way\'s bright core is well placed.' }], -23.5)).not.toContain('coreOnlyInOverview');
+  });
+  it('does not claim the bright core for months when the sky stays in twilight all night (owner, Banff)', () => {
+    expect(scanSky('Fine.', [{ months: [6, 7], text: 'Twilight lingers all night, but most stars still show. The Milky Way\'s bright core is well placed.' }], 51.2)).toContain('coreInTwilight');
+    expect(scanSky('Fine.', [{ months: [9], text: 'Clear nights are the norm. The Milky Way\'s bright core is well placed.' }], 51.2)).not.toContain('coreInTwilight');
+  });
+});
+
+describe('an editor reads every blurb (owner, 27 Nov 2026, after Chiapas)', () => {
+  it('catches broken wording a word-matching scanner cannot see, each one taken from a draft that shipped', () => {
+    expect(editorialGlitches('Cloud cover is heavier significantly as the wet season approaches.')).toContain('doubledComparative'); // Assam, Great Barrier Reef, Costa Rica
+    expect(editorialGlitches('The skies are clearer slightly, providing better conditions.')).toContain('doubledComparative'); // Sardinia
+    expect(editorialGlitches('Finding a clear night to see it is difficult.')).toContain('clausePointsNowhere'); // Sri Lanka
+    expect(editorialGlitches('Clear skies. It is not up at night during the winter.')).toContain('clausePointsNowhere'); // Seoul
+    expect(editorialGlitches('This is the good stargazing of the year, though not every night is clear.')).toContain('brokenPhrase'); // Charleston and nine more
+    expect(editorialGlitches('Late skies are often clear, though wildfire smoke can drift in.')).toContain('brokenPhrase'); // Banff
+    expect(editorialGlitches('However, the skies are clearing up for summer.')).toContain('danglingConnector'); // Amalfi Coast
+    expect(editorialGlitches('Clouds are common, clear nights provide excellent conditions for stargazing.')).toContain('commaSplice'); // Tasmania
+    expect(editorialGlitches('Heavy clouds are lighter, offering better chances to see the stars.')).toContain('oxymoron'); // Hong Kong
+    expect(editorialGlitches('Clouds are heavier.')).toContain('bareComparative'); // Chilean Lake District, March: "heavier than what?"
+    expect(editorialGlitches('The skies are clearer.')).toContain('bareComparative'); // Chilean Lake District, October
+  });
+  it('leaves well written blurbs alone', () => {
+    expect(editorialGlitches('Heavy cloud makes finding a clear sky hard.')).toEqual([]);
+    expect(editorialGlitches('Clouds begin to increase.')).toEqual([]); // a change word in a month that stands alone is fine (owner, 27 Nov 2026)
+    expect(editorialGlitches('Skies start to clear.')).toEqual([]);
+    expect(editorialGlitches('Skies are clearer than in the wet season.')).toEqual([]);
+    expect(editorialGlitches('Skies are fairly clear, though high passes may still be blocked by snow.')).toEqual([]);
+    expect(editorialGlitches('The Milky Way core is well placed, but clouds are common.')).toEqual([]);
+    expect(editorialGlitches('Clouds are common, but clear nights provide excellent conditions for stargazing.')).toEqual([]);
+    expect(editorialGlitches('Skies are clear enough to see the Milky Way against the dark sky.')).toEqual([]);
+  });
+});
+
+describe('a drive time needs a starting point unless the place is one city (owner, 27 Nov 2026, Colombian Andes and Caribbean)', () => {
+  it('flags a drive time with no starting point for a region, country or coast', () => {
+    expect(driveTimeNeedsAnchor('The Colombian Andes have dark rural skies away from the cities, in the best spots within a couple of hours\' drive.', 'region')).toBe(true);
+    expect(driveTimeNeedsAnchor('The best skies within a couple of hours\' drive reach a moderate darkness.', 'coastal_area')).toBe(true);
+    expect(driveTimeNeedsAnchor('The best skies within a couple of hours\' drive reach a very dark level.', 'region')).toBe(true);
+  });
+  it('accepts a named starting point, and any drive time for a single city', () => {
+    expect(driveTimeNeedsAnchor('The Caucasus Mountains offer very dark skies within a couple of hours\' drive from Tbilisi.', 'region')).toBe(false);
+    expect(driveTimeNeedsAnchor('Cambodia has rural skies that get quite dark away from the cities, within a couple of hours\' drive.', 'country')).toBe(false);
+    expect(driveTimeNeedsAnchor('Darker skies can be found within a two-hour drive.', 'city')).toBe(false);
+    expect(driveTimeNeedsAnchor('The sky is fully dark for a couple of hours each night.', 'region')).toBe(false);
+  });
+  it('catches the phrases that make a text read as machine-written', () => {
+    expect(aiTellPhrases('Mostly clear skies provide excellent stargazing conditions.')).toContain('brochureVerb');
+    expect(aiTellPhrases('Heavy clouds often block the view, but clear nights reveal a very dark sky.')).toContain('reveals');
+    expect(aiTellPhrases('Mostly clear skies make this the best time to look up.')).toContain('lookUp');
+    expect(aiTellPhrases('The window of full darkness is very brief.')).toContain('darkWindow');
+    expect(aiTellPhrases('Cloud covers most nights, so a clear night is a bonus.')).toContain('clearBonus');
+    expect(aiTellPhrases('Cloud is common, so stargazing is hit and miss.')).toContain('patchy');
+    expect(aiTellPhrases('Cloud gets in the way on many nights.')).toContain('inTheWay');
+    expect(aiTellPhrases('Heavy cloud cover dominates the night sky.')).toContain('dominates');
+    expect(aiTellPhrases('The sky is dark enough to see countless stars.')).toContain('hype');
+    expect(aiTellPhrases('Fiji offers very dark skies, making it a strong destination for stargazing.')).toContain('strongDestination');
+    expect(aiTellPhrases('Churchill has very dark skies, good when the weather cooperates.')).toContain('weatherCooperates');
+    expect(aiTellPhrases('Clear nights provide excellent conditions for stargazing.')).toEqual(expect.arrayContaining(['brochureVerb', 'conditionsFor']));
+    expect(aiTellPhrases('Visitors can see the Milky Way from the dunes.')).toContain('visitorsCan');
+  });
+  it('catches "dark rural skies" and a certified dark-sky place that is not named', () => {
+    expect(aiTellPhrases("The region's best skies are dark rural skies, good for the Milky Way.")).toContain('darkRural');
+    expect(aiTellPhrases('The best stargazing is at the Cabo Rojo salt flats, where the sky is dark and rural.')).toContain('darkRural');
+    expect(aiTellPhrases('Guilin and Yangshuo offer rural skies where the karst peaks frame the stars.')).toContain('darkRural');
+    expect(aiTellPhrases('The best stargazing is found in the rural hills, where the sky is dark enough to see the Milky Way.')).not.toContain('darkRural');
+    expect(darkSkyUnnamed('The area includes a certified dark-sky place.')).toHaveLength(1);
+    expect(darkSkyUnnamed('Texas Hill Country has very dark skies, with several certified dark-sky parks.')).toHaveLength(1);
+    expect(darkSkyUnnamed('Cornwall is home to certified dark-sky areas like Bodmin Moor.')).toEqual([]);
+    expect(darkSkyUnnamed('Davagh Forest has a certified dark-sky park and observatory.')).toEqual([]);
+    expect(darkSkyUnnamed('Jelsa, on the island of Hvar, is a certified International Dark Sky Community.')).toEqual([]);
+  });
+  it('catches a drive time that gives no real distance', () => {
+    expect(vagueDriveTime("Amsterdam's city sky is washed out, but darker areas can be reached within a couple of hours' drive.")).not.toEqual([]);
+    expect(vagueDriveTime('Darker skies can be found within a two-hour drive.')).not.toEqual([]);
+    expect(vagueDriveTime('Skies are very dark a short drive from the resorts.')).not.toEqual([]);
+    expect(vagueDriveTime('Darker skies can be reached about two hours away by car.')).not.toEqual([]);
+    expect(vagueDriveTime('The Cederberg is a few hours\' drive inland.')).not.toEqual([]);
+    expect(vagueDriveTime('Westhavelland Dark Sky Reserve is about 75 minutes west of Berlin by car.')).toEqual([]);
+    expect(vagueDriveTime('Mont-Mégantic is about 2.5 hours from Montreal.')).toEqual([]);
+    expect(vagueDriveTime('The sky is fully dark for a couple of hours each night.')).toEqual([]);
+  });
+  it('finds a measured travel time or distance, and not the length of the dark', () => {
+    expect(travelMeasure('Lauwersmeer National Park is about 2 hours northeast.')).not.toEqual([]);
+    expect(travelMeasure('Montauk is about 120 miles east of the city.')).not.toEqual([]);
+    expect(travelMeasure('Kozushima is reached by a 4-hour boat ride or a 30-minute flight.')).toHaveLength(2);
+    expect(travelMeasure('Sian Ka\'an is about 30 minutes from Tulum and 1 to 1.5 hours from Playa del Carmen.')).toHaveLength(2);
+    expect(travelMeasure('The sky is fully dark for nine hours each night, and 9 hours of true darkness.')).toEqual([]);
+    expect(travelMeasure('Cambodia has rural skies that get quite dark away from the cities.')).toEqual([]);
+  });
+  it('flags a city whose dark skies are somewhere else when its peak is above 5', () => {
+    expect(cityOutsideSkyPeakTooHigh("Rome's city lights wash out the night sky. Campo Imperatore, about 2 hours east, has much darker skies.", 'city', false, 5.5)).toBe(true);
+    expect(cityOutsideSkyPeakTooHigh("Rome's city lights wash out the night sky. Campo Imperatore, about 2 hours east, has much darker skies.", 'city', false, 5.0)).toBe(false);
+    expect(cityOutsideSkyPeakTooHigh('The coast around Nice is too bright, but the Mercantour reserve is nearby and much darker.', 'coastal_area', true, 6.5)).toBe(false);
+    expect(cityOutsideSkyPeakTooHigh('The city is too bright for stargazing, but the Cederberg, about 2.5 hours north, is dark enough to see the Milky Way.', 'city', false, 8.5)).toBe(true);
+    expect(cityOutsideSkyPeakTooHigh('Athens is washed out by city lights, but darker skies start at Cape Sounion, about an hour southeast.', 'city', false, 5.6)).toBe(false);
+    expect(travelHours('Montsec is about 95 miles northwest and Montseny just over an hour north.')).toBeGreaterThan(2);
+    expect(cityOutsideSkyPeakTooHigh('The Okavango Delta has some of the darkest skies in the world.', 'region', false, 9.8)).toBe(false);
+    expect(cityOutsideSkyPeakTooHigh("Mendoza's high altitude and dry climate suit stargazing just outside the city.", 'city', false, 8.9)).toBe(false);
+  });
+  it('lowers the score a hair at one hour, a bit at an hour and a half, and not at all at thirty minutes', () => {
+    expect(distanceScoreFactor(0.5)).toBe(1);
+    expect(distanceScoreFactor(0.25)).toBe(1);
+    expect(distanceScoreFactor(1)).toBeCloseTo(0.97, 5);
+    expect(distanceScoreFactor(1.5)).toBeCloseTo(0.9, 5);
+    expect(distanceScoreFactor(1.25)).toBeLessThan(0.97);
+    expect(distanceScoreFactor(1.25)).toBeGreaterThan(0.9);
+  });
+  it('asks for an explanation when the Magellanic Clouds are named', () => {
+    expect(unexplainedAstroTerm('Dense star fields and the Magellanic Clouds show.')).toEqual(['Magellanic Clouds']);
+    expect(unexplainedAstroTerm('The Magellanic Clouds, two small neighboring galaxies, show.')).toEqual([]);
+    expect(unexplainedAstroTerm('Cloud cover is moderate and the Milky Way shows.')).toEqual([]);
+  });
+  it('leaves plain wording alone', () => {
+    expect(aiTellPhrases('Cloud covers most nights, so a clear one is worth waiting for.')).toEqual([]);
+    expect(aiTellPhrases('The nights are long and dark, but heavy cloud often hides the stars.')).toEqual([]);
+    expect(aiTellPhrases('The Kyzylkum Desert around Samarkand and Bukhara has very dark skies within a couple of hours\' drive.')).toEqual([]);
+    expect(aiTellPhrases('Skies are fairly clear, with good chances to see the stars.')).toEqual([]);
+  });
+
+  it('catches a baggy blurb that says the weather twice and pads it (W59, Bavaria & Munich)', () => {
+    const bad = 'Cold weather makes the outdoor heated thermal pools and traditional saunas especially appealing. Highs stay in the 30s and 40s, providing a sharp, refreshing contrast to the hot mineral water.';
+    const hers = 'Highs in the 30s and 40s add to the draw of the outdoor heated thermal pools and traditional saunas.';
+    const hits = scanText('', [bad]);
+    expect(hits).toContain('paddingPhrase');
+    expect(hits).toContain('weatherTwice');
+    expect(scanText('', [hers])).not.toContain('paddingPhrase');
+    expect(scanText('', [hers])).not.toContain('weatherTwice');
+    expect(scanText('', ['Cooling autumn air brings highs back down to the 50s and 60s, renewing the appeal of hot mineral soaking.'])).toContain('paddingPhrase');
+    expect(scanText('', ['Monsoon rain closes the open-air pavilions. Hotel spas move treatments indoors.'])).not.toContain('weatherTwice');
+  });
+
+  it('catches flowery filler (W55)', () => {
+    expect(scanText('Visitors can find day spas and massage studios in Bar Harbor, providing relaxation after hiking or exploring the coast.', [])).toContain('fluffFiller');
+    expect(scanText('While traditional thermal bathing culture is limited, the region excels in multi-day wellness retreats.', [])).toContain('fluffFiller');
+    expect(scanText('The coastal setting provides a relaxing backdrop for treatments.', [])).toContain('fluffFiller');
+    expect(scanText('Visitors book treatments ranging from traditional massages to modern therapies in urban settings.', [])).toContain('fluffFiller');
+    expect(scanText('Visitors can find day spas and massage studios in Bar Harbor, and a few local hotels also feature small spa facilities.', [])).not.toContain('fluffFiller');
+    expect(scanText('A few modest wellness hotels and small-scale bathhouses provide indoor relaxation spaces.', [])).not.toContain('fluffFiller');
+  });
+
+  it('catches retreat used for a hotel or a place (W56)', () => {
+    expect(scanText('A few local hotels operate modest wellness retreats with standard treatments.', [])).toContain('retreatWord');
+    expect(scanText('As the towns quiet down before winter, several spa hotels shut their doors, limiting the available retreat and massage options.', [])).toContain('retreatWord');
+    expect(scanText('Day spas provide a quiet retreat from the busy streets.', [])).toContain('retreatWord');
+    expect(scanText('Visitors can retreat to countryside spa hotels.', [])).toContain('retreatWord');
+    expect(scanText('The region excels in multi-day wellness retreats focused on fitness, detox, and relaxation by the ocean.', [])).not.toContain('retreatWord');
+    expect(scanText('A few local hotels offer massage and wellness treatments.', [])).not.toContain('retreatWord');
+  });
+
+  it('catches a closing line that restates the text (W57)', () => {
+    expect(scanText('Day spas operate in the towns. The focus is on relaxation alongside coastal getaways.', [])).toContain('focusRestate');
+    expect(scanText('Masserie house spa resorts. The region focuses on resort-style pampering.', [])).toContain('focusRestate');
+    expect(scanText('Athens has a modest spa scene of day spas, hotel spas and independent wellness centers in the city center, offering massages and relaxation treatments.', [])).not.toContain('focusRestate');
+  });
+
+  it('catches what a place does not have (W06)', () => {
+    expect(scanText('While thermal bathing is not a local tradition, the sheer volume of massage therapies makes it a global standout.', [])).toContain('absentThings');
+    expect(scanText('There are no thermal bathing traditions or dedicated wellness resorts here, though a few hotels provide basic spa services.', [])).toContain('absentThings');
+    expect(scanText('A handful of coastal wellness resorts offer dedicated spa stays, while traditional thermal baths and clinical cure facilities are less common here.', [])).toContain('absentThings');
+    expect(scanText('While thermal baths and dedicated wellness resorts are less common, the city\'s clinical approach offers a focused path to rejuvenation.', [])).toContain('absentThings');
+    expect(scanText('While natural hot springs exist on the island, built thermal bathing culture is minimal.', [])).toContain('absentThings');
+    expect(scanText('Traditional thermal bathing and clinical wellness are not part of the local culture.', [])).toContain('absentThings');
+    expect(scanText('While traditional thermal bathing is modest, many resorts feature extensive hydrotherapy circuits.', [])).toContain('absentThings');
+    expect(scanText('A few eco-lodges offer simple relaxation treatments, but wellness is not a primary reason to visit.', [])).toContain('absentThings');
+    expect(scanText('Bangkok is a major destination for day spas and traditional Thai massage.', [])).not.toContain('absentThings');
+    expect(scanText('Ladakh has a modest wellness scene, primarily focused on basic massage services.', [])).not.toContain('absentThings');
   });
 });

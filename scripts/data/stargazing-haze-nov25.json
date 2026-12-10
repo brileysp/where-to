@@ -1,0 +1,346 @@
+{
+ "p0041": {
+  "name": "Chiang Mai & Northern Thailand",
+  "cuts": {
+   "2": 20,
+   "3": 33,
+   "4": 33
+  },
+  "why": "Burning season: IQAir February average 47.7 and March 83.3 micrograms of fine particles per cubic metre (WHO daily guideline 15), worst in March; ASEAN haze reviews (Feb and Mar 2026) log dense smoke over northern Thailand and Laos.",
+  "conf": "high",
+  "kind": "smoke"
+ },
+ "p0093": {
+  "name": "Laos",
+  "cuts": {
+   "2": 20,
+   "3": 33,
+   "4": 33
+  },
+  "why": "WHO: fine-particle pollution peaks in the March-April burning season, building from December; Luang Prabang sits in an enclosed valley that traps smoke (hazardous range for over two months in 2023).",
+  "conf": "high",
+  "kind": "smoke"
+ },
+ "p0150": {
+  "name": "Rajasthan & the Golden Triangle",
+  "cuts": {
+   "10": 10,
+   "11": 33,
+   "12": 33,
+   "1": 33,
+   "2": 10
+  },
+  "why": "Delhi: November 2024 average 249 and January 2026 average 169 micrograms per cubic metre; winter 2025-26 average 163. Jaipur is less affected than Delhi.",
+  "conf": "high",
+  "kind": "smoke"
+ },
+ "p0024": {
+  "name": "Beijing & Great Wall",
+  "cuts": {
+   "11": 33,
+   "12": 33,
+   "1": 33,
+   "2": 33,
+   "3": 20,
+   "4": 20
+  },
+  "why": "Recorded in our seasonal hazard flags as severe air quality November to February and moderate March and April; spring dust adds to it.",
+  "conf": "medium",
+  "kind": "smoke"
+ },
+ "p0116": {
+  "name": "Nepal",
+  "cuts": {
+   "3": 10,
+   "4": 20,
+   "5": 10
+  },
+  "why": "ICIMOD: pre-monsoon March to May combines forest-fire smoke and pollution (Kathmandu seasonal mean fine particles 60.6 in pre-monsoon against 52.5 in winter).",
+  "conf": "medium",
+  "kind": "smoke"
+ },
+ "p0170": {
+  "name": "Singapore",
+  "cuts": {
+   "9": 10,
+   "10": 10
+  },
+  "why": "Regional haze mostly reaches Singapore in September and October; bad years (2015, 2019) alternate with clear years.",
+  "conf": "medium",
+  "kind": "smoke"
+ },
+ "p0101": {
+  "name": "Malaysian Borneo",
+  "cuts": {
+   "8": 10,
+   "9": 20,
+   "10": 20
+  },
+  "why": "Haze season August to October (peat fires in Kalimantan and Sumatra); reaches Sarawak in bad years, so the cut is smaller.",
+  "conf": "medium",
+  "kind": "smoke"
+ },
+ "p0035": {
+  "name": "Canary Islands",
+  "cuts": {
+   "1": 10,
+   "2": 10,
+   "3": 10
+  },
+  "why": "Saharan dust (calima) is most common in winter and early spring; dust haze, not smoke, so a small cut.",
+  "conf": "medium",
+  "kind": "dust"
+ },
+ "p0113": {
+  "name": "Myanmar",
+  "cuts": {
+   "2": 10,
+   "3": 20,
+   "4": 20
+  },
+  "why": "ASEAN Specialised Meteorological Centre haze reviews for February and March 2026: moderate to dense smoke over central and northern Myanmar, with intense hotspots in March. Regional evidence; no Bagan readings found.",
+  "conf": "medium",
+  "kind": "smoke"
+ },
+ "p0034": {
+  "name": "Cambodia",
+  "cuts": {
+   "2": 10,
+   "3": 20,
+   "4": 20
+  },
+  "why": "Same ASEAN reviews: haze drifting into Cambodia from Laos and Thailand, and hotspots in northern Cambodia in March. Regional evidence; no Siem Reap readings found.",
+  "conf": "low",
+  "kind": "smoke"
+ },
+ "p0026": {
+  "name": "Bend & Crater Lake",
+  "cuts": {
+   "8": 20,
+   "9": 10
+  },
+  "why": "Western wildfire smoke: a University of Utah study found smoke-related air quality in the Pacific Northwest is worst in August; travel guides put fire activity at its peak in August. Regional evidence, not place readings.",
+  "conf": "low",
+  "kind": "smoke"
+ },
+ "p0121": {
+  "name": "North Cascades",
+  "cuts": {
+   "8": 20,
+   "9": 10
+  },
+  "why": "Western wildfire smoke: a University of Utah study found smoke-related air quality in the Pacific Northwest is worst in August; travel guides put fire activity at its peak in August. Regional evidence, not place readings.",
+  "conf": "low",
+  "kind": "smoke"
+ },
+ "p0189": {
+  "name": "Vancouver & Whistler",
+  "cuts": {
+   "8": 20,
+   "9": 10
+  },
+  "why": "Western wildfire smoke: a University of Utah study found smoke-related air quality in the Pacific Northwest is worst in August; travel guides put fire activity at its peak in August. Regional evidence, not place readings.",
+  "conf": "low",
+  "kind": "smoke"
+ },
+ "p0130": {
+  "name": "Olympic National Park",
+  "cuts": {
+   "8": 20,
+   "9": 10
+  },
+  "why": "Western wildfire smoke: a University of Utah study found smoke-related air quality in the Pacific Northwest is worst in August; travel guides put fire activity at its peak in August. Regional evidence, not place readings.",
+  "conf": "low",
+  "kind": "smoke"
+ },
+ "p0073": {
+  "name": "Glacier & Waterton Lakes",
+  "cuts": {
+   "8": 10,
+   "9": 20
+  },
+  "why": "Western wildfire smoke: the same study found the activity shifts toward the Rockies in September; fire activity usually peaks in August and eases with the first fall rain or snow. Regional evidence, not place readings.",
+  "conf": "low",
+  "kind": "smoke"
+ },
+ "p0018": {
+  "name": "Banff & Jasper National Parks",
+  "cuts": {
+   "8": 10,
+   "9": 20
+  },
+  "why": "Western wildfire smoke: the same study found the activity shifts toward the Rockies in September; fire activity usually peaks in August and eases with the first fall rain or snow. Regional evidence, not place readings.",
+  "conf": "low",
+  "kind": "smoke"
+ },
+ "p0197": {
+  "name": "Yellowstone National Park",
+  "cuts": {
+   "8": 10,
+   "9": 20
+  },
+  "why": "Western wildfire smoke: the same study found the activity shifts toward the Rockies in September; fire activity usually peaks in August and eases with the first fall rain or snow. Regional evidence, not place readings.",
+  "conf": "low",
+  "kind": "smoke"
+ },
+ "p0156": {
+  "name": "Rocky Mountain National Park",
+  "cuts": {
+   "8": 10,
+   "9": 20
+  },
+  "why": "Western wildfire smoke: the same study found the activity shifts toward the Rockies in September; fire activity usually peaks in August and eases with the first fall rain or snow. Regional evidence, not place readings.",
+  "conf": "low",
+  "kind": "smoke"
+ },
+ "p0198": {
+  "name": "Yosemite National Park",
+  "cuts": {
+   "8": 10,
+   "9": 10
+  },
+  "why": "Western wildfire smoke season (fire activity peaks in August; smoke can ruin a trip to Yosemite and similar parks). Regional evidence, not place readings.",
+  "conf": "low",
+  "kind": "smoke"
+ },
+ "p0167": {
+  "name": "Sequoia & Kings Canyon",
+  "cuts": {
+   "8": 10,
+   "9": 10
+  },
+  "why": "Western wildfire smoke season (fire activity peaks in August; smoke can ruin a trip to Yosemite and similar parks). Regional evidence, not place readings.",
+  "conf": "low",
+  "kind": "smoke"
+ },
+ "p0115": {
+  "name": "Napa & Sonoma",
+  "cuts": {
+   "8": 10,
+   "9": 10
+  },
+  "why": "Western wildfire smoke season (fire activity peaks in August; smoke can ruin a trip to Yosemite and similar parks). Regional evidence, not place readings.",
+  "conf": "low",
+  "kind": "smoke"
+ },
+ "p0136": {
+  "name": "Pantanal",
+  "cuts": {
+   "8": 20,
+   "9": 33,
+   "10": 33
+  },
+  "why": "Southern Amazon and Pantanal fire season ramps up in August and peaks in September and October; Pantanal fires ran from May to August in 2024 and satellite images showed smoke over much of the continent (NASA, Copernicus, WRI).",
+  "conf": "medium",
+  "kind": "smoke"
+ },
+ "p0139": {
+  "name": "Peruvian Amazon",
+  "cuts": {
+   "8": 10,
+   "9": 20,
+   "10": 20
+  },
+  "why": "Smoke from Amazon and Bolivian fires reached Peru in 2024 (NASA, Brazilian news agency); fire alerts in Peru were more than double the average. Regional evidence; no Puerto Maldonado readings found.",
+  "conf": "low",
+  "kind": "smoke"
+ },
+ "p0053": {
+  "name": "Cusco & Sacred Valley",
+  "cuts": {
+   "8": 10,
+   "9": 10
+  },
+  "why": "The same smoke plume stretched over Peru and Bolivia; the WMO reports Andes stations recording record smoke pollution events. Regional evidence; no Cusco readings found.",
+  "conf": "low",
+  "kind": "smoke"
+ },
+ "p0078": {
+  "name": "Guatemala",
+  "cuts": {
+   "3": 10,
+   "4": 20,
+   "5": 20
+  },
+  "why": "Central America and southern Mexico burning season runs about March to May, peaking in April and May (NASA Earth Observatory, UNAM atmospheric science). Regional evidence.",
+  "conf": "medium",
+  "kind": "smoke"
+ },
+ "p0025": {
+  "name": "Belize",
+  "cuts": {
+   "3": 10,
+   "4": 20,
+   "5": 20
+  },
+  "why": "Central America and southern Mexico burning season runs about March to May, peaking in April and May (NASA Earth Observatory, UNAM atmospheric science). Regional evidence.",
+  "conf": "medium",
+  "kind": "smoke"
+ },
+ "p0042": {
+  "name": "Chiapas",
+  "cuts": {
+   "3": 10,
+   "4": 20,
+   "5": 20
+  },
+  "why": "Central America and southern Mexico burning season runs about March to May, peaking in April and May (NASA Earth Observatory, UNAM atmospheric science). Regional evidence.",
+  "conf": "medium",
+  "kind": "smoke"
+ },
+ "p0119": {
+  "name": "Nicaragua",
+  "cuts": {
+   "3": 10,
+   "4": 20,
+   "5": 20
+  },
+  "why": "Central America and southern Mexico burning season runs about March to May, peaking in April and May (NASA Earth Observatory, UNAM atmospheric science). Regional evidence.",
+  "conf": "medium",
+  "kind": "smoke"
+ },
+ "p0127": {
+  "name": "Oaxaca",
+  "cuts": {
+   "3": 10,
+   "4": 20,
+   "5": 20
+  },
+  "why": "Central America and southern Mexico burning season runs about March to May, peaking in April and May (NASA Earth Observatory, UNAM atmospheric science). Regional evidence.",
+  "conf": "medium",
+  "kind": "smoke"
+ },
+ "p0166": {
+  "name": "Seoul",
+  "cuts": {
+   "3": 10,
+   "4": 20,
+   "5": 10
+  },
+  "why": "Yellow dust from the Gobi and northern China: the season runs March to June with the heaviest dust in late April and early May; about 86% of Seoul dust events were in spring.",
+  "conf": "medium",
+  "kind": "dust"
+ },
+ "p0111": {
+  "name": "Mongolia",
+  "cuts": {
+   "4": 10,
+   "5": 20
+  },
+  "why": "Dust storms starting in Mongolia are most common in spring (about 61% of events) and peak in spring in the Gobi; the cut is small because the best skies are far from the storms' source towns.",
+  "conf": "low",
+  "kind": "dust"
+ },
+ "p0072": {
+  "name": "Ghana",
+  "cuts": {
+   "12": 20,
+   "1": 33,
+   "2": 33,
+   "3": 10
+  },
+  "why": "Harmattan: dry Saharan dust from late November to mid-March can limit visibility and block the sun for days, worst in January and February; the 2025-26 season was weak in southern Ghana.",
+  "conf": "medium",
+  "kind": "dust"
+ }
+}
