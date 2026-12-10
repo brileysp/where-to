@@ -58,7 +58,8 @@ describe('Cycling mountain-bike columns, blanks researched 10 Dec 2026', () => {
       const second = (row.counts.secondSource as string[] | undefined) ?? [];
       if (row.easyFlowTrails !== undefined && !second.includes('easyFlowTrails')) expect(km, place).toBeGreaterThanOrEqual(20);
       if (row.bikepackingRoutes !== undefined && !second.includes('bikepackingRoutes')) expect(km >= 20 || (row.counts.routes150km as number) > 0, place).toBe(true);
-      if (row.mtbBikeRental === 0) expect(row.counts.bikeBusinessesAll as number, place).toBeGreaterThanOrEqual(5);
+      // S17: a 0 needs either a map that is not empty, or a search that confirms no rental exists.
+      if (row.mtbBikeRental === 0 && !((row.counts.secondSource as string[] | undefined) ?? []).includes('mtbBikeRental')) expect(row.counts.bikeBusinessesAll as number, place).toBeGreaterThanOrEqual(5);
     }
   });
   it('a second source fills only cells the map left thin, and quotes an official or route page with a confidence tag', () => {
@@ -67,7 +68,8 @@ describe('Cycling mountain-bike columns, blanks researched 10 Dec 2026', () => {
       const km = Object.values(row.counts.kmByGrade as Record<string, number>).reduce((a, b) => a + b, 0);
       for (const col of (row.counts.secondSource as string[] | undefined) ?? []) {
         used++;
-        expect(km, `${place} ${col}`).toBeLessThan(20);
+        if (col === 'mtbBikeRental' || col === 'mtbEBikeRental') expect(row.counts.bikeBusinessesAll as number, `${place} ${col}`).toBeLessThan(5);
+        else expect(km, `${place} ${col}`).toBeLessThan(20);
         expect(row.evidence[col], `${place} ${col}`).toMatch(/Source \((high|medium) confidence\): https?:\/\//);
       }
     }
@@ -75,6 +77,12 @@ describe('Cycling mountain-bike columns, blanks researched 10 Dec 2026', () => {
     expect(evidence[PLACE['acadia-national-park']].easyFlowTrails).toBe(6);
     expect(evidence[PLACE.rwanda].bikepackingRoutes).toBe(7);
     expect(evidence[PLACE['death-valley-national-park']].bikepackingRoutes).toBe(8);
+  });
+  it('rental is 0 where a search confirms no bike rental exists, even with an empty map (S17: Papua New Guinea, answer mtb-zero)', () => {
+    for (const p of [PLACE['papua-new-guinea'], PLACE['falkland-islands']]) {
+      expect(evidence[p].mtbBikeRental, p).toBe(0);
+      expect(evidence[p].evidence.mtbBikeRental, p).toMatch(/^0 bike rental.*Source \((high|medium) confidence\): https?:\/\//);
+    }
   });
   it('a lift-served 0 comes only from no lifts mapped at all, or a named source saying bikes are not carried', () => {
     for (const [place, row] of rows) {

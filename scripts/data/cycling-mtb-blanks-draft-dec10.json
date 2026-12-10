@@ -40,9 +40,14 @@
  },
  "p0027": {},
  "p0089": {
-  "liftServedParks": 0
+  "liftServedParks": 0,
+  "mtbBikeRental": 2,
+  "mtbEBikeRental": 0
  },
- "p0028": {},
+ "p0028": {
+  "mtbBikeRental": 3,
+  "mtbEBikeRental": 2
+ },
  "p0035": {},
  "p0037": {},
  "p0042": {
@@ -78,7 +83,9 @@
   "bikepackingRoutes": 7
  },
  "p0055": {
-  "bikepackingRoutes": 8
+  "bikepackingRoutes": 8,
+  "mtbBikeRental": 2,
+  "mtbEBikeRental": 2
  },
  "p0060": {
   "liftServedParks": 0,
@@ -92,15 +99,20 @@
   "easyFlowTrails": 4
  },
  "p0068": {
-  "liftServedParks": 0
+  "liftServedParks": 0,
+  "mtbBikeRental": 3
  },
  "p0071": {
-  "liftServedParks": 0
+  "liftServedParks": 0,
+  "mtbBikeRental": 3,
+  "mtbEBikeRental": 0
  },
  "p0074": {
   "easyFlowTrails": 4,
   "bikepackingRoutes": 0,
-  "liftServedParks": 0
+  "liftServedParks": 0,
+  "mtbBikeRental": 2,
+  "mtbEBikeRental": 2
  },
  "p0075": {
   "mtbBikeRental": 2,
@@ -115,7 +127,7 @@
  "p0096": {
   "easyFlowTrails": 6,
   "bikepackingRoutes": 0,
-  "liftServedParks": 4,
+  "liftServedParks": 0,
   "mtbBikeRental": 10,
   "mtbEBikeRental": 10
  },
@@ -139,7 +151,7 @@
  "p0118": {
   "easyFlowTrails": 2,
   "bikepackingRoutes": 0,
-  "liftServedParks": 4,
+  "liftServedParks": 0,
   "mtbBikeRental": 10,
   "mtbEBikeRental": 10
  },
@@ -195,7 +207,9 @@
  },
  "p0197": {
   "easyFlowTrails": 2,
-  "bikepackingRoutes": 0
+  "bikepackingRoutes": 0,
+  "mtbBikeRental": 3,
+  "mtbEBikeRental": 2
  },
  "p0198": {
   "mtbBikeRental": 0,
@@ -205,9 +219,18 @@
   "liftServedParks": 4
  },
  "p0062": {},
- "p0063": {},
- "p0064": {},
- "p0066": {},
+ "p0063": {
+  "mtbBikeRental": 4,
+  "mtbEBikeRental": 2
+ },
+ "p0064": {
+  "mtbBikeRental": 2,
+  "mtbEBikeRental": 0
+ },
+ "p0066": {
+  "mtbBikeRental": 0,
+  "mtbEBikeRental": 0
+ },
  "p0067": {},
  "p0072": {
   "mtbBikeRental": 0,
@@ -262,15 +285,22 @@
   "liftServedParks": 0,
   "bikepackingRoutes": 7
  },
- "p0137": {},
+ "p0137": {
+  "mtbBikeRental": 0,
+  "mtbEBikeRental": 0
+ },
  "p0145": {},
  "p0152": {
-  "easyFlowTrails": 2
+  "easyFlowTrails": 2,
+  "mtbBikeRental": 2,
+  "mtbEBikeRental": 0
  },
  "p0153": {},
  "p0156": {},
  "p0158": {
-  "bikepackingRoutes": 7
+  "bikepackingRoutes": 7,
+  "mtbBikeRental": 3,
+  "mtbEBikeRental": 0
  },
  "p0163": {},
  "p0166": {},
@@ -323,7 +353,9 @@
   "mtbEBikeRental": 4
  },
  "p0149": {
-  "liftServedParks": 0
+  "liftServedParks": 0,
+  "mtbBikeRental": 2,
+  "mtbEBikeRental": 0
  },
  "p0047": {
   "liftServedParks": 0,
@@ -342,7 +374,9 @@
   "mtbEBikeRental": 4
  },
  "p0132": {
-  "liftServedParks": 0
+  "liftServedParks": 0,
+  "mtbBikeRental": 3,
+  "mtbEBikeRental": 0
  },
  "p0043": {
   "easyFlowTrails": 6,
@@ -363,7 +397,9 @@
  },
  "p0077": {
   "easyFlowTrails": 2,
-  "bikepackingRoutes": 0
+  "bikepackingRoutes": 0,
+  "mtbBikeRental": 6,
+  "mtbEBikeRental": 4
  },
  "p0016": {
   "liftServedParks": 0,

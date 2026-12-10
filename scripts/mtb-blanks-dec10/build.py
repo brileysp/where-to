@@ -44,6 +44,10 @@ for k,r in C.items():
             v['liftServedParks']=0; e['liftServedParks']=f"No gondolas, chairlifts or cable cars are mapped {A} (lifts are mapped thoroughly in OpenStreetMap), so there is no lift-served bike park. Gives 0."
         else:
             e['liftServedParks']='Left blank: '+(r.get('note','')+' ' if r.get('note') else '')+f"{r['bigLifts']} gondola, chairlift or cable-car lifts are mapped {A} ({', '.join(r['bigLiftNames'][:4]) or 'unnamed'}) but none is tagged for bikes and no bike park was confirmed on a resort or operator page, so 0 would be a guess."
+    # Owner answer mtb-citylifts (10 Dec 2026): a city transit cable car with no trails at the top is not a lift-served bike park.
+    CITY_TRANSIT={'p0096','p0118'}
+    if k in CITY_TRANSIT and v.get('liftServedParks'):
+        v['liftServedParks']=0; e['liftServedParks']=f"No gondolas, chairlifts or cable cars carry bikes to trails {A}: the only bike-tagged lift ({', '.join(r['bikeLiftNames'])}) is a city transit cable car with no trails at the top. Gives 0 (owner, answer mtb-citylifts, 10 Dec 2026). Source (high confidence): https://www.openstreetmap.org (aerialway tagged bicycle=yes)."
     # Countries where a "bike rental" listing almost always means a motorbike or scooter, and many "e-bike" listings are sales shops (read on
     # 10 Dec 2026: Rajasthan's listings are "Royal Bike Rentals", "Ridobiko", "Jaisalmer Bike Rent Wala"; Vietnam's e-bike hits are mostly shops).
     MOTO={'p0141','p0017','p0011','p0087','p0150','p0091','p0113','p0116','p0173','p0195','p0019','p0131'}
@@ -69,8 +73,15 @@ for k,r in C.items():
             v[c]=tkm(s2['km']); e[c]=f"{s2['km']} km of easy trail {A}: {s2['detail']}. Gives {v[c]} (none 0, under 20 km 2, 20-50 4, 50-150 6, 150-400 8, over 400 10). Source ({s2['conf']} confidence): {s2['url']}. Used because only {round(tot)} km of graded trail is mapped in OpenStreetMap here."
         elif c=='bikepackingRoutes':
             n=s2['n']+r['routes']; v[c]=troute(n); e[c]=f"{n} mountain-bike route(s) of 150 km or more ride {A}: {s2['names']}. Gives {v[c]} (none 0, 1 route 7, 2-3 8, 4-6 9, 7 or more 10; presence-led, owner 28 Oct 2026). Source ({s2['conf']} confidence): {s2['url']} (bikepacking.com route list, read 10 Dec 2026; OpenStreetMap has {r['routes']} here). One curated list, so a low count does not mean no other routes exist."
+        elif c=='mtbBikeRental':
+            n=s2['n']; v[c]=trent(n)
+            e[c]=(f"0 bike rental businesses exist {A}, confirmed by a search: {s2['names']}. Gives 0 (owner, answer mtb-zero, 10 Dec 2026: no rental at all is 0, not blank)." if s2.get('none') else f"{n} bike rental business(es) found {A} by a search of operator and travel pages: {s2['names']}. Gives {v[c]} (none 0, 1 -> 2, 2-3 -> 3, 4-6 -> 4, 7-10 -> 6, 11-20 -> 8, 21 or more -> 10).")+f" Source ({s2['conf']} confidence): {s2['url']}. Used because the map shows only {r['bikeBizAll']} bike shops or rentals here."
+            if 'mtbEBikeRental' in blank and 'mtbEBikeRental' not in v:
+                if s2['eb'] is None: e['mtbEBikeRental']=f"Left blank: {s2['ebwhy']}; rentals were counted {A}."
+                else:
+                    v['mtbEBikeRental']=tebike(s2['eb']); e['mtbEBikeRental']=f"{s2['eb']} rental business(es) found {A} that rent e-bikes{' ('+s2['ebn']+')' if s2.get('ebn') else ''}, out of {n} bike rentals found by the same search. Gives {v['mtbEBikeRental']} (none 0, 1 -> 2, 2-3 -> 4, 4-6 -> 6, 7-10 -> 8, 11 or more -> 10). Source ({s2['conf']} confidence): {s2['url']}. Shops that rent e-bikes without saying so are not seen, so this can undercount."
     assert set(blank)<=set(e),(k,blank,e.keys())
-    draft[k]=v; ev[k]={'place':NAME[k],'area':r['how'],**v,'evidence':e,'counts':{'kmByGrade':r['km'],'mappedLifts':r['bigLifts'],'bikeTaggedLifts':r['bikeLifts'],'routes150km':r['routes'],'rentals':r['rent'],'eBikeRentals':r['ebike'],'bikeBusinessesAll':r['bikeBizAll'],**({'secondSource':sorted(c for c in SS[k] if c in v)} if k in SS else {})}}
+    draft[k]=v; ev[k]={'place':NAME[k],'area':r['how'],**v,'evidence':e,'counts':{'kmByGrade':r['km'],'mappedLifts':r['bigLifts'],'bikeTaggedLifts':r['bikeLifts'],'routes150km':r['routes'],'rentals':r['rent'],'eBikeRentals':r['ebike'],'bikeBusinessesAll':r['bikeBizAll'],**({'secondSource':sorted([c for c in SS[k] if c in v]+(['mtbEBikeRental'] if 'mtbBikeRental' in SS[k] and 'mtbEBikeRental' in v else []))} if k in SS else {})}}
 json.dump(draft,open(f'{REPO}/scripts/data/cycling-mtb-blanks-draft-dec10.json','w'),indent=1,ensure_ascii=False)
 json.dump(ev,open(f'{REPO}/docs/evidence/cycling-mtb-blanks-evidence-dec10.json','w'),indent=1,ensure_ascii=False)
 rows=[k for k in F if 'cyclingRoad' not in (next(p for p in D['places'] if p['id']==k)['na'] or [])]

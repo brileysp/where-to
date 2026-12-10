@@ -373,12 +373,14 @@
   "place": "Kruger & Sabi Sands",
   "area": "park outline",
   "liftServedParks": 0,
+  "mtbBikeRental": 2,
+  "mtbEBikeRental": 0,
   "evidence": {
    "easyFlowTrails": "Left blank: only 1 km of graded trail is mapped inside the place's park outline with its gateway towns, too little to say the trails are missing (OpenStreetMap coverage is thin here).",
    "bikepackingRoutes": "Left blank: only 1 km of graded trail is mapped inside the place's park outline with its gateway towns, too little to say the trails are missing (OpenStreetMap coverage is thin here).",
    "liftServedParks": "No gondolas, chairlifts or cable cars are mapped inside the place's park outline with its gateway towns (lifts are mapped thoroughly in OpenStreetMap), so there is no lift-served bike park. Gives 0.",
-   "mtbBikeRental": "Left blank: no rental found inside the place's park outline with its gateway towns and only 1 bike shops or rentals of any kind are mapped (fewer than 5), so the data may simply be missing.",
-   "mtbEBikeRental": "Left blank: no rental found inside the place's park outline with its gateway towns and only 1 bike shops or rentals of any kind are mapped (fewer than 5), so the data may simply be missing."
+   "mtbBikeRental": "1 bike rental business(es) found inside the place's park outline with its gateway towns by a search of operator and travel pages: SANParks runs guided mountain-bike trails from Olifants Rest Camp and supplies the bikes and helmets. Gives 2 (none 0, 1 -> 2, 2-3 -> 3, 4-6 -> 4, 7-10 -> 6, 11-20 -> 8, 21 or more -> 10). Source (medium confidence): https://www.sanparks.org/parks/kruger/what-to-do/activities/mountain-biking. Used because the map shows only 1 bike shops or rentals here.",
+   "mtbEBikeRental": "0 rental business(es) found inside the place's park outline with its gateway towns that rent e-bikes, out of 1 bike rentals found by the same search. Gives 0 (none 0, 1 -> 2, 2-3 -> 4, 4-6 -> 6, 7-10 -> 8, 11 or more -> 10). Source (medium confidence): https://www.sanparks.org/parks/kruger/what-to-do/activities/mountain-biking. Shops that rent e-bikes without saying so are not seen, so this can undercount."
   },
   "counts": {
    "kmByGrade": {
@@ -392,17 +394,23 @@
    "routes150km": 0,
    "rentals": 0,
    "eBikeRentals": 0,
-   "bikeBusinessesAll": 1
+   "bikeBusinessesAll": 1,
+   "secondSource": [
+    "mtbBikeRental",
+    "mtbEBikeRental"
+   ]
   }
  },
  "p0028": {
   "place": "Bhutan",
   "area": "whole outline",
+  "mtbBikeRental": 3,
+  "mtbEBikeRental": 2,
   "evidence": {
    "easyFlowTrails": "Left blank: only 0 km of graded trail is mapped inside the place's whole outline (OpenStreetMap: འབྲུག་ཡུལ།), too little to say the trails are missing (OpenStreetMap coverage is thin here).",
    "bikepackingRoutes": "Left blank: only 0 km of graded trail is mapped inside the place's whole outline (OpenStreetMap: འབྲུག་ཡུལ།), too little to say the trails are missing (OpenStreetMap coverage is thin here).",
-   "mtbBikeRental": "Left blank: no rental found inside the place's whole outline (OpenStreetMap: འབྲུག་ཡུལ།) and only 2 bike shops or rentals of any kind are mapped (fewer than 5), so the data may simply be missing.",
-   "mtbEBikeRental": "Left blank: no rental found inside the place's whole outline (OpenStreetMap: འབྲུག་ཡུལ།) and only 2 bike shops or rentals of any kind are mapped (fewer than 5), so the data may simply be missing."
+   "mtbBikeRental": "2 bike rental business(es) found inside the place's whole outline (OpenStreetMap: འབྲུག་ཡུལ།) by a search of operator and travel pages: Firefox Tours (mountain bikes from 30 USD a day, e-bikes from 65 USD) and Wind Horse Tours, which says bike shops in Thimphu and Paro rent Trek, Giant and Kona bikes. Gives 3 (none 0, 1 -> 2, 2-3 -> 3, 4-6 -> 4, 7-10 -> 6, 11-20 -> 8, 21 or more -> 10). Source (medium confidence): https://www.firefoxtours.com/mountain-bikes-e-bikes. Used because the map shows only 2 bike shops or rentals here.",
+   "mtbEBikeRental": "1 rental business(es) found inside the place's whole outline (OpenStreetMap: འབྲུག་ཡུལ།) that rent e-bikes (Firefox Tours), out of 2 bike rentals found by the same search. Gives 2 (none 0, 1 -> 2, 2-3 -> 4, 4-6 -> 6, 7-10 -> 8, 11 or more -> 10). Source (medium confidence): https://www.firefoxtours.com/mountain-bikes-e-bikes. Shops that rent e-bikes without saying so are not seen, so this can undercount."
   },
   "counts": {
    "kmByGrade": {
@@ -416,7 +424,11 @@
    "routes150km": 0,
    "rentals": 0,
    "eBikeRentals": 0,
-   "bikeBusinessesAll": 2
+   "bikeBusinessesAll": 2,
+   "secondSource": [
+    "mtbBikeRental",
+    "mtbEBikeRental"
+   ]
   }
  },
  "p0035": {
@@ -656,11 +668,13 @@
   "place": "Death Valley National Park",
   "area": "park outline",
   "bikepackingRoutes": 8,
+  "mtbBikeRental": 2,
+  "mtbEBikeRental": 2,
   "evidence": {
    "easyFlowTrails": "Left blank: only 0 km of graded trail is mapped inside the place's park outline with its gateway towns, too little to say the trails are missing (OpenStreetMap coverage is thin here).",
    "bikepackingRoutes": "2 mountain-bike route(s) of 150 km or more ride inside the place's park outline with its gateway towns: Death Valley Dustup (402 km) and Echo-Titus Circuit (217 km), both riding inside the park (both pages warn of flood closures on backcountry roads in December 2026). Gives 8 (none 0, 1 route 7, 2-3 8, 4-6 9, 7 or more 10; presence-led, owner 28 Oct 2026). Source (high confidence): https://bikepacking.com/routes/death-valley-dustup/ and https://bikepacking.com/routes/echo-titus-circuit/ (bikepacking.com route list, read 10 Dec 2026; OpenStreetMap has 0 here). One curated list, so a low count does not mean no other routes exist.",
-   "mtbBikeRental": "Left blank: no rental found inside the place's park outline with its gateway towns and only 0 bike shops or rentals of any kind are mapped (fewer than 5), so the data may simply be missing.",
-   "mtbEBikeRental": "Left blank: no rental found inside the place's park outline with its gateway towns and only 0 bike shops or rentals of any kind are mapped (fewer than 5), so the data may simply be missing."
+   "mtbBikeRental": "1 bike rental business(es) found inside the place's park outline with its gateway towns by a search of operator and travel pages: Desert Outfitters at Furnace Creek, the park lodge's rental shop (bikes and e-bikes). Gives 2 (none 0, 1 -> 2, 2-3 -> 3, 4-6 -> 4, 7-10 -> 6, 11-20 -> 8, 21 or more -> 10). Source (medium confidence): https://www.oasisatdeathvalley.com/plan/bicycle-rentals/. Used because the map shows only 0 bike shops or rentals here.",
+   "mtbEBikeRental": "1 rental business(es) found inside the place's park outline with its gateway towns that rent e-bikes (Desert Outfitters), out of 1 bike rentals found by the same search. Gives 2 (none 0, 1 -> 2, 2-3 -> 4, 4-6 -> 6, 7-10 -> 8, 11 or more -> 10). Source (medium confidence): https://www.oasisatdeathvalley.com/plan/bicycle-rentals/. Shops that rent e-bikes without saying so are not seen, so this can undercount."
   },
   "counts": {
    "kmByGrade": {
@@ -676,7 +690,9 @@
    "eBikeRentals": 0,
    "bikeBusinessesAll": 0,
    "secondSource": [
-    "bikepackingRoutes"
+    "bikepackingRoutes",
+    "mtbBikeRental",
+    "mtbEBikeRental"
    ]
   }
  },
@@ -744,12 +760,13 @@
   "place": "Fiji",
   "area": "whole outline",
   "liftServedParks": 0,
+  "mtbBikeRental": 3,
   "evidence": {
    "easyFlowTrails": "Left blank: only 0 km of graded trail is mapped inside the place's whole outline (OpenStreetMap: Viti), too little to say the trails are missing (OpenStreetMap coverage is thin here).",
    "bikepackingRoutes": "Left blank: only 0 km of graded trail is mapped inside the place's whole outline (OpenStreetMap: Viti), too little to say the trails are missing (OpenStreetMap coverage is thin here).",
    "liftServedParks": "No gondolas, chairlifts or cable cars are mapped inside the place's whole outline (OpenStreetMap: Viti) (lifts are mapped thoroughly in OpenStreetMap), so there is no lift-served bike park. Gives 0.",
-   "mtbBikeRental": "Left blank: no rental found inside the place's whole outline (OpenStreetMap: Viti) and only 1 bike shops or rentals of any kind are mapped (fewer than 5), so the data may simply be missing.",
-   "mtbEBikeRental": "Left blank: no rental found inside the place's whole outline (OpenStreetMap: Viti) and only 1 bike shops or rentals of any kind are mapped (fewer than 5), so the data may simply be missing."
+   "mtbBikeRental": "3 bike rental business(es) found inside the place's whole outline (OpenStreetMap: Viti) by a search of operator and travel pages: Bicycle Fiji in Nadi, The Terraces at Denarau and Waitui Scooters (bike hire listed by Tourism Fiji). Gives 3 (none 0, 1 -> 2, 2-3 -> 3, 4-6 -> 4, 7-10 -> 6, 11-20 -> 8, 21 or more -> 10). Source (medium confidence): https://fijipocketguide.com/where-to-rent-a-bike-in-fiji/. Used because the map shows only 1 bike shops or rentals here.",
+   "mtbEBikeRental": "Left blank: a Fiji travel guide gives e-bike hire prices but names no shop that rents them, so 0 would contradict it; rentals were counted inside the place's whole outline (OpenStreetMap: Viti)."
   },
   "counts": {
    "kmByGrade": {
@@ -763,19 +780,24 @@
    "routes150km": 0,
    "rentals": 0,
    "eBikeRentals": 0,
-   "bikeBusinessesAll": 1
+   "bikeBusinessesAll": 1,
+   "secondSource": [
+    "mtbBikeRental"
+   ]
   }
  },
  "p0071": {
   "place": "Galápagos Islands",
   "area": "whole outline",
   "liftServedParks": 0,
+  "mtbBikeRental": 3,
+  "mtbEBikeRental": 0,
   "evidence": {
    "easyFlowTrails": "Left blank: only 0 km of graded trail is mapped inside the place's whole outline (OpenStreetMap: Galápagos, Ecuador), too little to say the trails are missing (OpenStreetMap coverage is thin here).",
    "bikepackingRoutes": "Left blank: only 0 km of graded trail is mapped inside the place's whole outline (OpenStreetMap: Galápagos, Ecuador), too little to say the trails are missing (OpenStreetMap coverage is thin here).",
    "liftServedParks": "No gondolas, chairlifts or cable cars are mapped inside the place's whole outline (OpenStreetMap: Galápagos, Ecuador) (lifts are mapped thoroughly in OpenStreetMap), so there is no lift-served bike park. Gives 0.",
-   "mtbBikeRental": "Left blank: no rental found inside the place's whole outline (OpenStreetMap: Galápagos, Ecuador) and only 2 bike shops or rentals of any kind are mapped (fewer than 5), so the data may simply be missing.",
-   "mtbEBikeRental": "Left blank: no rental found inside the place's whole outline (OpenStreetMap: Galápagos, Ecuador) and only 2 bike shops or rentals of any kind are mapped (fewer than 5), so the data may simply be missing."
+   "mtbBikeRental": "2 bike rental business(es) found inside the place's whole outline (OpenStreetMap: Galápagos, Ecuador) by a search of operator and travel pages: a bike and scooter rental in Puerto Ayora on Santa Cruz, and Galápagos Bike & Surf in Puerto Villamil on Isabela (mountain bikes 15 USD a day). Gives 3 (none 0, 1 -> 2, 2-3 -> 3, 4-6 -> 4, 7-10 -> 6, 11-20 -> 8, 21 or more -> 10). Source (medium confidence): https://civitatis.com/en/isabela-island/bike-rental. Used because the map shows only 2 bike shops or rentals here.",
+   "mtbEBikeRental": "0 rental business(es) found inside the place's whole outline (OpenStreetMap: Galápagos, Ecuador) that rent e-bikes, out of 2 bike rentals found by the same search. Gives 0 (none 0, 1 -> 2, 2-3 -> 4, 4-6 -> 6, 7-10 -> 8, 11 or more -> 10). Source (medium confidence): https://civitatis.com/en/isabela-island/bike-rental. Shops that rent e-bikes without saying so are not seen, so this can undercount."
   },
   "counts": {
    "kmByGrade": {
@@ -789,7 +811,11 @@
    "routes150km": 0,
    "rentals": 0,
    "eBikeRentals": 0,
-   "bikeBusinessesAll": 2
+   "bikeBusinessesAll": 2,
+   "secondSource": [
+    "mtbBikeRental",
+    "mtbEBikeRental"
+   ]
   }
  },
  "p0074": {
@@ -798,12 +824,14 @@
   "easyFlowTrails": 4,
   "bikepackingRoutes": 0,
   "liftServedParks": 0,
+  "mtbBikeRental": 2,
+  "mtbEBikeRental": 2,
   "evidence": {
    "easyFlowTrails": "38 km of easy (green) trail mapped inside the place's park outline with its gateway towns gives 4 (none 0, under 20 km 2, 20-50 4, 50-150 6, 150-400 8, over 400 10), out of 38 km of graded trail. Source: OpenStreetMap mtb:scale 0-1 (mtb:scale:imba 0-1 where mtb:scale is missing), QLever planet export of 10 Dec 2026. Note: grades are tagged unevenly between countries.",
    "bikepackingRoutes": "0 mountain-bike route relation(s) of 150 km or more centred inside the place's park outline with its gateway towns gives 0 (none 0, 1 route 7, 2-3 8, 4-6 9, 7 or more 10; presence-led, owner 28 Oct 2026). Source: OpenStreetMap route=mtb relations, QLever export of 10 Dec 2026. The map misses many routes, so a low figure does not mean none exist.",
    "liftServedParks": "No gondolas, chairlifts or cable cars are mapped inside the place's park outline with its gateway towns (lifts are mapped thoroughly in OpenStreetMap), so there is no lift-served bike park. Gives 0.",
-   "mtbBikeRental": "Left blank: no rental found inside the place's park outline with its gateway towns and only 2 bike shops or rentals of any kind are mapped (fewer than 5), so the data may simply be missing.",
-   "mtbEBikeRental": "Left blank: no rental found inside the place's park outline with its gateway towns and only 2 bike shops or rentals of any kind are mapped (fewer than 5), so the data may simply be missing."
+   "mtbBikeRental": "1 bike rental business(es) found inside the place's park outline with its gateway towns by a search of operator and travel pages: the park's bicycle rental at the South Rim visitor center (Bright Angel Bicycles until 2025, now run by Explor South Rim), with cruisers and pedal-assist e-bikes. Gives 2 (none 0, 1 -> 2, 2-3 -> 3, 4-6 -> 4, 7-10 -> 6, 11-20 -> 8, 21 or more -> 10). Source (medium confidence): https://www.nps.gov/grca/planyourvisit/bicycling.htm. Used because the map shows only 2 bike shops or rentals here.",
+   "mtbEBikeRental": "1 rental business(es) found inside the place's park outline with its gateway towns that rent e-bikes (the South Rim rental), out of 1 bike rentals found by the same search. Gives 2 (none 0, 1 -> 2, 2-3 -> 4, 4-6 -> 6, 7-10 -> 8, 11 or more -> 10). Source (medium confidence): https://www.nps.gov/grca/planyourvisit/bicycling.htm. Shops that rent e-bikes without saying so are not seen, so this can undercount."
   },
   "counts": {
    "kmByGrade": {
@@ -817,7 +845,11 @@
    "routes150km": 0,
    "rentals": 0,
    "eBikeRentals": 0,
-   "bikeBusinessesAll": 2
+   "bikeBusinessesAll": 2,
+   "secondSource": [
+    "mtbBikeRental",
+    "mtbEBikeRental"
+   ]
   }
  },
  "p0075": {
@@ -923,13 +955,13 @@
   "area": "circle (city)",
   "easyFlowTrails": 6,
   "bikepackingRoutes": 0,
-  "liftServedParks": 4,
+  "liftServedParks": 0,
   "mtbBikeRental": 10,
   "mtbEBikeRental": 10,
   "evidence": {
    "easyFlowTrails": "50 km of easy (green) trail mapped inside a 35 km circle (city) gives 6 (none 0, under 20 km 2, 20-50 4, 50-150 6, 150-400 8, over 400 10), out of 58 km of graded trail. Source: OpenStreetMap mtb:scale 0-1 (mtb:scale:imba 0-1 where mtb:scale is missing), QLever planet export of 10 Dec 2026. Note: grades are tagged unevenly between countries.",
    "bikepackingRoutes": "0 mountain-bike route relation(s) of 150 km or more centred inside a 35 km circle (city) gives 0 (none 0, 1 route 7, 2-3 8, 4-6 9, 7 or more 10; presence-led, owner 28 Oct 2026). Source: OpenStreetMap route=mtb relations, QLever export of 10 Dec 2026. The map misses many routes, so a low figure does not mean none exist.",
-   "liftServedParks": "1 lift(s) open to bikes (1 tagged on the map; London Cable Car) inside a 35 km circle (city). Gives 4 (none 0, 1 lift 4, 2-3 6, 4-6 8, 7-10 9, 11 or more 10; presence-led, owner 28 Oct 2026). Source: OpenStreetMap aerialway with bicycle=yes or aerialway:bicycle=yes/summer.",
+   "liftServedParks": "No gondolas, chairlifts or cable cars carry bikes to trails inside a 35 km circle (city): the only bike-tagged lift (London Cable Car) is a city transit cable car with no trails at the top. Gives 0 (owner, answer mtb-citylifts, 10 Dec 2026). Source (high confidence): https://www.openstreetmap.org (aerialway tagged bicycle=yes).",
    "mtbBikeRental": "62 bike rental business(es) found inside a 35 km circle (city) (OpenStreetMap bike shops that rent, plus Overture Maps (release 2026-11-18) bike rental and bike shop businesses whose names say rent, hire or e-bike; bike-share docking stations removed), e.g. Bates Ebikes, Bigissuesharebike, Bike Box Hire UK. Gives 10 (none 0, 1 -> 2, 2-3 -> 3, 4-6 -> 4, 7-10 -> 6, 11-20 -> 8, 21 or more -> 10).",
    "mtbEBikeRental": "34 rental business(es) whose name or listing says e-bike, electric or pedelec (Bates Ebikes, Bigissuesharebike, Bogge Cycles And E-bikes), out of 62 rental businesses found inside a 35 km circle (city). Gives 10 (none 0, 1 -> 2, 2-3 -> 4, 4-6 -> 6, 7-10 -> 8, 11 or more -> 10). Shops that rent e-bikes without saying so in their name are not seen, so this can undercount."
   },
@@ -1039,13 +1071,13 @@
   "area": "circle (city)",
   "easyFlowTrails": 2,
   "bikepackingRoutes": 0,
-  "liftServedParks": 4,
+  "liftServedParks": 0,
   "mtbBikeRental": 10,
   "mtbEBikeRental": 10,
   "evidence": {
    "easyFlowTrails": "17 km of easy (green) trail mapped inside a 35 km circle (city) gives 2 (none 0, under 20 km 2, 20-50 4, 50-150 6, 150-400 8, over 400 10), out of 29 km of graded trail. Source: OpenStreetMap mtb:scale 0-1 (mtb:scale:imba 0-1 where mtb:scale is missing), QLever planet export of 10 Dec 2026. Note: grades are tagged unevenly between countries.",
    "bikepackingRoutes": "0 mountain-bike route relation(s) of 150 km or more centred inside a 35 km circle (city) gives 0 (none 0, 1 route 7, 2-3 8, 4-6 9, 7 or more 10; presence-led, owner 28 Oct 2026). Source: OpenStreetMap route=mtb relations, QLever export of 10 Dec 2026. The map misses many routes, so a low figure does not mean none exist.",
-   "liftServedParks": "1 lift(s) open to bikes (1 tagged on the map; Roosevelt Island Tramway) inside a 35 km circle (city). Gives 4 (none 0, 1 lift 4, 2-3 6, 4-6 8, 7-10 9, 11 or more 10; presence-led, owner 28 Oct 2026). Source: OpenStreetMap aerialway with bicycle=yes or aerialway:bicycle=yes/summer.",
+   "liftServedParks": "No gondolas, chairlifts or cable cars carry bikes to trails inside a 35 km circle (city): the only bike-tagged lift (Roosevelt Island Tramway) is a city transit cable car with no trails at the top. Gives 0 (owner, answer mtb-citylifts, 10 Dec 2026). Source (high confidence): https://www.openstreetmap.org (aerialway tagged bicycle=yes).",
    "mtbBikeRental": "70 bike rental business(es) found inside a 35 km circle (city) (OpenStreetMap bike shops that rent, plus Overture Maps (release 2026-11-18) bike rental and bike shop businesses whose names say rent, hire or e-bike; bike-share docking stations removed), e.g. 71 E-bikes Inc, Bay Ridge Bicycle Inc., Bicycles NYC. Gives 10 (none 0, 1 -> 2, 2-3 -> 3, 4-6 -> 4, 7-10 -> 6, 11-20 -> 8, 21 or more -> 10).",
    "mtbEBikeRental": "38 rental business(es) whose name or listing says e-bike, electric or pedelec (71 E-bikes Inc, Breeze Rider Ebike, Electric Bike For Rent - Whizz E-bikes), out of 70 rental businesses found inside a 35 km circle (city). Gives 10 (none 0, 1 -> 2, 2-3 -> 4, 4-6 -> 6, 7-10 -> 8, 11 or more -> 10). Shops that rent e-bikes without saying so in their name are not seen, so this can undercount."
   },
@@ -1370,12 +1402,14 @@
   "area": "park outline",
   "easyFlowTrails": 2,
   "bikepackingRoutes": 0,
+  "mtbBikeRental": 3,
+  "mtbEBikeRental": 2,
   "evidence": {
    "easyFlowTrails": "4 km of easy (green) trail mapped inside the place's park outline with its gateway towns gives 2 (none 0, under 20 km 2, 20-50 4, 50-150 6, 150-400 8, over 400 10), out of 29 km of graded trail. Source: OpenStreetMap mtb:scale 0-1 (mtb:scale:imba 0-1 where mtb:scale is missing), QLever planet export of 10 Dec 2026. Note: grades are tagged unevenly between countries.",
    "bikepackingRoutes": "0 mountain-bike route relation(s) of 150 km or more centred inside the place's park outline with its gateway towns gives 0 (none 0, 1 route 7, 2-3 8, 4-6 9, 7 or more 10; presence-led, owner 28 Oct 2026). Source: OpenStreetMap route=mtb relations, QLever export of 10 Dec 2026. The map misses many routes, so a low figure does not mean none exist.",
    "liftServedParks": "Left blank: 2 gondola, chairlift or cable-car lifts are mapped inside the place's park outline with its gateway towns (Bighorn, Sheepeater) but none is tagged for bikes and no bike park was confirmed on a resort or operator page, so 0 would be a guess.",
-   "mtbBikeRental": "Left blank: no rental found inside the place's park outline with its gateway towns and only 4 bike shops or rentals of any kind are mapped (fewer than 5), so the data may simply be missing.",
-   "mtbEBikeRental": "Left blank: no rental found inside the place's park outline with its gateway towns and only 4 bike shops or rentals of any kind are mapped (fewer than 5), so the data may simply be missing."
+   "mtbBikeRental": "3 bike rental business(es) found inside the place's park outline with its gateway towns by a search of operator and travel pages: the bike shop in the Old Faithful Snow Lodge (park lodges), Free Heel and Wheel in West Yellowstone, and Big Sky Ebike Tours and Rentals in Gardiner. Gives 3 (none 0, 1 -> 2, 2-3 -> 3, 4-6 -> 4, 7-10 -> 6, 11-20 -> 8, 21 or more -> 10). Source (medium confidence): https://www.yellowstonenationalparklodges.com/adventure/land-adventures/bicycle-rentals/. Used because the map shows only 4 bike shops or rentals here.",
+   "mtbEBikeRental": "1 rental business(es) found inside the place's park outline with its gateway towns that rent e-bikes (Big Sky Ebike Tours and Rentals), out of 3 bike rentals found by the same search. Gives 2 (none 0, 1 -> 2, 2-3 -> 4, 4-6 -> 6, 7-10 -> 8, 11 or more -> 10). Source (medium confidence): https://www.yellowstonenationalparklodges.com/adventure/land-adventures/bicycle-rentals/. Shops that rent e-bikes without saying so are not seen, so this can undercount."
   },
   "counts": {
    "kmByGrade": {
@@ -1389,7 +1423,11 @@
    "routes150km": 0,
    "rentals": 0,
    "eBikeRentals": 0,
-   "bikeBusinessesAll": 4
+   "bikeBusinessesAll": 4,
+   "secondSource": [
+    "mtbBikeRental",
+    "mtbEBikeRental"
+   ]
   }
  },
  "p0198": {
@@ -1465,11 +1503,13 @@
  "p0063": {
   "place": "El Chaltén & El Calafate",
   "area": "whole outline",
+  "mtbBikeRental": 4,
+  "mtbEBikeRental": 2,
   "evidence": {
    "easyFlowTrails": "Left blank: only 1 km of graded trail is mapped inside the place's whole outline (OpenStreetMap: Parque Nacional Los Glaciares, Santa Cruz, Argentina; Municipio de El Calafate, Lago Argentino, Santa Cruz, Argentina; El Chaltén, Municipio de El Chaltén, Lago), too little to say the trails are missing (OpenStreetMap coverage is thin here).",
    "bikepackingRoutes": "Left blank: only 1 km of graded trail is mapped inside the place's whole outline (OpenStreetMap: Parque Nacional Los Glaciares, Santa Cruz, Argentina; Municipio de El Calafate, Lago Argentino, Santa Cruz, Argentina; El Chaltén, Municipio de El Chaltén, Lago), too little to say the trails are missing (OpenStreetMap coverage is thin here).",
-   "mtbBikeRental": "Left blank: no rental found inside the place's whole outline (OpenStreetMap: Parque Nacional Los Glaciares, Santa Cruz, Argentina; Municipio de El Calafate, Lago Argentino, Santa Cruz, Argentina; El Chaltén, Municipio de El Chaltén, Lago) and only 0 bike shops or rentals of any kind are mapped (fewer than 5), so the data may simply be missing.",
-   "mtbEBikeRental": "Left blank: no rental found inside the place's whole outline (OpenStreetMap: Parque Nacional Los Glaciares, Santa Cruz, Argentina; Municipio de El Calafate, Lago Argentino, Santa Cruz, Argentina; El Chaltén, Municipio de El Chaltén, Lago) and only 0 bike shops or rentals of any kind are mapped (fewer than 5), so the data may simply be missing."
+   "mtbBikeRental": "4 bike rental business(es) found inside the place's whole outline (OpenStreetMap: Parque Nacional Los Glaciares, Santa Cruz, Argentina; Municipio de El Calafate, Lago Argentino, Santa Cruz, Argentina; El Chaltén, Municipio de El Chaltén, Lago) by a search of operator and travel pages: Alquiler de Bicicletas HLS, Baft Bike, Moreno Bike and E-Bike Calafate, all in El Calafate (none confirmed in El Chaltén). Gives 4 (none 0, 1 -> 2, 2-3 -> 3, 4-6 -> 4, 7-10 -> 6, 11-20 -> 8, 21 or more -> 10). Source (medium confidence): https://elcalafate.tur.ar/bike-mtb-rides.htm. Used because the map shows only 0 bike shops or rentals here.",
+   "mtbEBikeRental": "1 rental business(es) found inside the place's whole outline (OpenStreetMap: Parque Nacional Los Glaciares, Santa Cruz, Argentina; Municipio de El Calafate, Lago Argentino, Santa Cruz, Argentina; El Chaltén, Municipio de El Chaltén, Lago) that rent e-bikes (E-Bike Calafate), out of 4 bike rentals found by the same search. Gives 2 (none 0, 1 -> 2, 2-3 -> 4, 4-6 -> 6, 7-10 -> 8, 11 or more -> 10). Source (medium confidence): https://elcalafate.tur.ar/bike-mtb-rides.htm. Shops that rent e-bikes without saying so are not seen, so this can undercount."
   },
   "counts": {
    "kmByGrade": {
@@ -1483,17 +1523,23 @@
    "routes150km": 0,
    "rentals": 0,
    "eBikeRentals": 0,
-   "bikeBusinessesAll": 0
+   "bikeBusinessesAll": 0,
+   "secondSource": [
+    "mtbBikeRental",
+    "mtbEBikeRental"
+   ]
   }
  },
  "p0064": {
   "place": "Ethiopia",
   "area": "whole outline",
+  "mtbBikeRental": 2,
+  "mtbEBikeRental": 0,
   "evidence": {
    "easyFlowTrails": "Left blank: only 11 km of graded trail is mapped inside the place's whole outline (OpenStreetMap: ኢትዮጵያ), too little to say the trails are missing (OpenStreetMap coverage is thin here).",
    "bikepackingRoutes": "Left blank: only 11 km of graded trail is mapped inside the place's whole outline (OpenStreetMap: ኢትዮጵያ), too little to say the trails are missing (OpenStreetMap coverage is thin here).",
-   "mtbBikeRental": "Left blank: no rental found inside the place's whole outline (OpenStreetMap: ኢትዮጵያ) and only 3 bike shops or rentals of any kind are mapped (fewer than 5), so the data may simply be missing.",
-   "mtbEBikeRental": "Left blank: no rental found inside the place's whole outline (OpenStreetMap: ኢትዮጵያ) and only 3 bike shops or rentals of any kind are mapped (fewer than 5), so the data may simply be missing."
+   "mtbBikeRental": "1 bike rental business(es) found inside the place's whole outline (OpenStreetMap: ኢትዮጵያ) by a search of operator and travel pages: Simien Eco Tours, which rents Scott Scale mountain bikes in Addis Ababa. Gives 2 (none 0, 1 -> 2, 2-3 -> 3, 4-6 -> 4, 7-10 -> 6, 11-20 -> 8, 21 or more -> 10). Source (medium confidence): https://simienecotours.springnest.com/pages/bike-park/. Used because the map shows only 3 bike shops or rentals here.",
+   "mtbEBikeRental": "0 rental business(es) found inside the place's whole outline (OpenStreetMap: ኢትዮጵያ) that rent e-bikes, out of 1 bike rentals found by the same search. Gives 0 (none 0, 1 -> 2, 2-3 -> 4, 4-6 -> 6, 7-10 -> 8, 11 or more -> 10). Source (medium confidence): https://simienecotours.springnest.com/pages/bike-park/. Shops that rent e-bikes without saying so are not seen, so this can undercount."
   },
   "counts": {
    "kmByGrade": {
@@ -1507,17 +1553,23 @@
    "routes150km": 0,
    "rentals": 0,
    "eBikeRentals": 0,
-   "bikeBusinessesAll": 3
+   "bikeBusinessesAll": 3,
+   "secondSource": [
+    "mtbBikeRental",
+    "mtbEBikeRental"
+   ]
   }
  },
  "p0066": {
   "place": "Falkland Islands",
   "area": "whole outline",
+  "mtbBikeRental": 0,
+  "mtbEBikeRental": 0,
   "evidence": {
    "easyFlowTrails": "Left blank: only 0 km of graded trail is mapped inside the place's whole outline (OpenStreetMap: Falkland Islands), too little to say the trails are missing (OpenStreetMap coverage is thin here).",
    "bikepackingRoutes": "Left blank: only 0 km of graded trail is mapped inside the place's whole outline (OpenStreetMap: Falkland Islands), too little to say the trails are missing (OpenStreetMap coverage is thin here).",
-   "mtbBikeRental": "Left blank: no rental found inside the place's whole outline (OpenStreetMap: Falkland Islands) and only 0 bike shops or rentals of any kind are mapped (fewer than 5), so the data may simply be missing.",
-   "mtbEBikeRental": "Left blank: no rental found inside the place's whole outline (OpenStreetMap: Falkland Islands) and only 0 bike shops or rentals of any kind are mapped (fewer than 5), so the data may simply be missing."
+   "mtbBikeRental": "0 bike rental businesses exist inside the place's whole outline (OpenStreetMap: Falkland Islands), confirmed by a search: the Falkland Islands tourist board lists vehicle hire and tours but no bike hire, and the only bikes offered are on a guided e-fat-bike tour; no bike shop or rental is mapped. Gives 0 (owner, answer mtb-zero, 10 Dec 2026: no rental at all is 0, not blank). Source (medium confidence): https://www.falklandislands.com/plan-your-trip/getting-around/travel-by-road. Used because the map shows only 0 bike shops or rentals here.",
+   "mtbEBikeRental": "0 rental business(es) found inside the place's whole outline (OpenStreetMap: Falkland Islands) that rent e-bikes, out of 0 bike rentals found by the same search. Gives 0 (none 0, 1 -> 2, 2-3 -> 4, 4-6 -> 6, 7-10 -> 8, 11 or more -> 10). Source (medium confidence): https://www.falklandislands.com/plan-your-trip/getting-around/travel-by-road. Shops that rent e-bikes without saying so are not seen, so this can undercount."
   },
   "counts": {
    "kmByGrade": {
@@ -1531,7 +1583,11 @@
    "routes150km": 0,
    "rentals": 0,
    "eBikeRentals": 0,
-   "bikeBusinessesAll": 0
+   "bikeBusinessesAll": 0,
+   "secondSource": [
+    "mtbBikeRental",
+    "mtbEBikeRental"
+   ]
   }
  },
  "p0067": {
@@ -2143,11 +2199,13 @@
  "p0137": {
   "place": "Papua New Guinea",
   "area": "whole outline",
+  "mtbBikeRental": 0,
+  "mtbEBikeRental": 0,
   "evidence": {
    "easyFlowTrails": "Left blank: only 0 km of graded trail is mapped inside the place's whole outline (OpenStreetMap: Papua Niugini), too little to say the trails are missing (OpenStreetMap coverage is thin here).",
    "bikepackingRoutes": "Left blank: only 0 km of graded trail is mapped inside the place's whole outline (OpenStreetMap: Papua Niugini), too little to say the trails are missing (OpenStreetMap coverage is thin here).",
-   "mtbBikeRental": "Left blank: no rental found inside the place's whole outline (OpenStreetMap: Papua Niugini) and only 0 bike shops or rentals of any kind are mapped (fewer than 5), so the data may simply be missing.",
-   "mtbEBikeRental": "Left blank: no rental found inside the place's whole outline (OpenStreetMap: Papua Niugini) and only 0 bike shops or rentals of any kind are mapped (fewer than 5), so the data may simply be missing."
+   "mtbBikeRental": "0 bike rental businesses exist inside the place's whole outline (OpenStreetMap: Papua Niugini), confirmed by a search: travel guides to Port Moresby say finding a bike for hire may be a challenge and visitors rely on minibuses, and no bike shop or rental is mapped anywhere in the country. Gives 0 (owner, answer mtb-zero, 10 Dec 2026: no rental at all is 0, not blank). Source (medium confidence): https://en.wikivoyage.org/wiki/Port_Moresby. Used because the map shows only 0 bike shops or rentals here.",
+   "mtbEBikeRental": "0 rental business(es) found inside the place's whole outline (OpenStreetMap: Papua Niugini) that rent e-bikes, out of 0 bike rentals found by the same search. Gives 0 (none 0, 1 -> 2, 2-3 -> 4, 4-6 -> 6, 7-10 -> 8, 11 or more -> 10). Source (medium confidence): https://en.wikivoyage.org/wiki/Port_Moresby. Shops that rent e-bikes without saying so are not seen, so this can undercount."
   },
   "counts": {
    "kmByGrade": {
@@ -2161,7 +2219,11 @@
    "routes150km": 0,
    "rentals": 0,
    "eBikeRentals": 0,
-   "bikeBusinessesAll": 0
+   "bikeBusinessesAll": 0,
+   "secondSource": [
+    "mtbBikeRental",
+    "mtbEBikeRental"
+   ]
   }
  },
  "p0145": {
@@ -2189,12 +2251,14 @@
   "place": "Redwood National Park",
   "area": "park outline",
   "easyFlowTrails": 2,
+  "mtbBikeRental": 2,
+  "mtbEBikeRental": 0,
   "evidence": {
    "easyFlowTrails": "13 km of easy trail inside the place's park outline with its gateway towns: of the bike trails the National Park Service lists (Little Bald Hills, Coastal Trail Last Chance and Gold Bluffs Beach, Streelow Creek, Davison, Lost Man Creek: 29.6 miles, 48 km), three are rated Easy: Gold Bluffs Beach 3 miles, Streelow Creek 1.8 miles and Davison 3 miles, 7.8 miles (13 km) in all. Gives 2 (none 0, under 20 km 2, 20-50 4, 50-150 6, 150-400 8, over 400 10). Source (medium confidence): https://www.nps.gov/redw/planyourvisit/bikes.htm. Used because only 0 km of graded trail is mapped in OpenStreetMap here.",
    "bikepackingRoutes": "Left blank: only 0 km of graded trail is mapped inside the place's park outline with its gateway towns, too little to say the trails are missing (OpenStreetMap coverage is thin here).",
    "liftServedParks": "Left blank: 1 gondola, chairlift or cable-car lifts are mapped inside the place's park outline with its gateway towns (SkyTrail Gondola) but none is tagged for bikes and no bike park was confirmed on a resort or operator page, so 0 would be a guess.",
-   "mtbBikeRental": "Left blank: no rental found inside the place's park outline with its gateway towns and only 0 bike shops or rentals of any kind are mapped (fewer than 5), so the data may simply be missing.",
-   "mtbEBikeRental": "Left blank: no rental found inside the place's park outline with its gateway towns and only 0 bike shops or rentals of any kind are mapped (fewer than 5), so the data may simply be missing."
+   "mtbBikeRental": "1 bike rental business(es) found inside the place's park outline with its gateway towns by a search of operator and travel pages: Redwood Rides in Crescent City, guided tours and rentals in and around the park. Gives 2 (none 0, 1 -> 2, 2-3 -> 3, 4-6 -> 4, 7-10 -> 6, 11-20 -> 8, 21 or more -> 10). Source (medium confidence): https://www.nps.gov/redw/planyourvisit/bikes.htm. Used because the map shows only 0 bike shops or rentals here.",
+   "mtbEBikeRental": "0 rental business(es) found inside the place's park outline with its gateway towns that rent e-bikes, out of 1 bike rentals found by the same search. Gives 0 (none 0, 1 -> 2, 2-3 -> 4, 4-6 -> 6, 7-10 -> 8, 11 or more -> 10). Source (medium confidence): https://www.nps.gov/redw/planyourvisit/bikes.htm. Shops that rent e-bikes without saying so are not seen, so this can undercount."
   },
   "counts": {
    "kmByGrade": {
@@ -2210,7 +2274,9 @@
    "eBikeRentals": 0,
    "bikeBusinessesAll": 0,
    "secondSource": [
-    "easyFlowTrails"
+    "easyFlowTrails",
+    "mtbBikeRental",
+    "mtbEBikeRental"
    ]
   }
  },
@@ -2260,11 +2326,13 @@
   "place": "Rwanda",
   "area": "whole outline",
   "bikepackingRoutes": 7,
+  "mtbBikeRental": 3,
+  "mtbEBikeRental": 0,
   "evidence": {
    "easyFlowTrails": "Left blank: only 0 km of graded trail is mapped inside the place's whole outline (OpenStreetMap: Rwanda), too little to say the trails are missing (OpenStreetMap coverage is thin here).",
    "bikepackingRoutes": "1 mountain-bike route(s) of 150 km or more ride inside the place's whole outline (OpenStreetMap: Rwanda): Congo Nile Trail (257 km), along Lake Kivu. Gives 7 (none 0, 1 route 7, 2-3 8, 4-6 9, 7 or more 10; presence-led, owner 28 Oct 2026). Source (high confidence): https://bikepacking.com/routes/congo-nile-trail/ (bikepacking.com route list, read 10 Dec 2026; OpenStreetMap has 0 here). One curated list, so a low count does not mean no other routes exist.",
-   "mtbBikeRental": "Left blank: no rental found inside the place's whole outline (OpenStreetMap: Rwanda) and only 3 bike shops or rentals of any kind are mapped (fewer than 5), so the data may simply be missing.",
-   "mtbEBikeRental": "Left blank: no rental found inside the place's whole outline (OpenStreetMap: Rwanda) and only 3 bike shops or rentals of any kind are mapped (fewer than 5), so the data may simply be missing."
+   "mtbBikeRental": "2 bike rental business(es) found inside the place's whole outline (OpenStreetMap: Rwanda) by a search of operator and travel pages: Adventures and Inzu Lodge in Gisenyi (30 USD a bike a day) and TR Companion in Kigali (25 USD). Gives 3 (none 0, 1 -> 2, 2-3 -> 3, 4-6 -> 4, 7-10 -> 6, 11-20 -> 8, 21 or more -> 10). Source (medium confidence): https://www.gorillaugandasafaris.com/congo-nile-trail/. Used because the map shows only 3 bike shops or rentals here.",
+   "mtbEBikeRental": "0 rental business(es) found inside the place's whole outline (OpenStreetMap: Rwanda) that rent e-bikes, out of 2 bike rentals found by the same search. Gives 0 (none 0, 1 -> 2, 2-3 -> 4, 4-6 -> 6, 7-10 -> 8, 11 or more -> 10). Source (medium confidence): https://www.gorillaugandasafaris.com/congo-nile-trail/. Shops that rent e-bikes without saying so are not seen, so this can undercount."
   },
   "counts": {
    "kmByGrade": {
@@ -2280,7 +2348,9 @@
    "eBikeRentals": 0,
    "bikeBusinessesAll": 3,
    "secondSource": [
-    "bikepackingRoutes"
+    "bikepackingRoutes",
+    "mtbBikeRental",
+    "mtbEBikeRental"
    ]
   }
  },
@@ -2876,12 +2946,14 @@
   "place": "Raja Ampat",
   "area": "whole outline",
   "liftServedParks": 0,
+  "mtbBikeRental": 2,
+  "mtbEBikeRental": 0,
   "evidence": {
    "easyFlowTrails": "Left blank: only 2 km of graded trail is mapped inside the place's whole outline (OpenStreetMap: Raja Ampat, Papua Barat Daya, Indonesia), too little to say the trails are missing (OpenStreetMap coverage is thin here).",
    "bikepackingRoutes": "Left blank: only 2 km of graded trail is mapped inside the place's whole outline (OpenStreetMap: Raja Ampat, Papua Barat Daya, Indonesia), too little to say the trails are missing (OpenStreetMap coverage is thin here).",
    "liftServedParks": "No gondolas, chairlifts or cable cars are mapped inside the place's whole outline (OpenStreetMap: Raja Ampat, Papua Barat Daya, Indonesia) (lifts are mapped thoroughly in OpenStreetMap), so there is no lift-served bike park. Gives 0.",
-   "mtbBikeRental": "Left blank: no rental found inside the place's whole outline (OpenStreetMap: Raja Ampat, Papua Barat Daya, Indonesia) and only 0 bike shops or rentals of any kind are mapped (fewer than 5), so the data may simply be missing.",
-   "mtbEBikeRental": "Left blank: no rental found inside the place's whole outline (OpenStreetMap: Raja Ampat, Papua Barat Daya, Indonesia) and only 0 bike shops or rentals of any kind are mapped (fewer than 5), so the data may simply be missing."
+   "mtbBikeRental": "1 bike rental business(es) found inside the place's whole outline (OpenStreetMap: Raja Ampat, Papua Barat Daya, Indonesia) by a search of operator and travel pages: Raja Ampat Family Guest House in Waisai, which lists bike hire. Gives 2 (none 0, 1 -> 2, 2-3 -> 3, 4-6 -> 4, 7-10 -> 6, 11-20 -> 8, 21 or more -> 10). Source (medium confidence): https://www.booking.com/hotel/id/family-guest-house-kabupaten-raja-ampat.html. Used because the map shows only 0 bike shops or rentals here.",
+   "mtbEBikeRental": "0 rental business(es) found inside the place's whole outline (OpenStreetMap: Raja Ampat, Papua Barat Daya, Indonesia) that rent e-bikes, out of 1 bike rentals found by the same search. Gives 0 (none 0, 1 -> 2, 2-3 -> 4, 4-6 -> 6, 7-10 -> 8, 11 or more -> 10). Source (medium confidence): https://www.booking.com/hotel/id/family-guest-house-kabupaten-raja-ampat.html. Shops that rent e-bikes without saying so are not seen, so this can undercount."
   },
   "counts": {
    "kmByGrade": {
@@ -2895,7 +2967,11 @@
    "routes150km": 0,
    "rentals": 0,
    "eBikeRentals": 0,
-   "bikeBusinessesAll": 0
+   "bikeBusinessesAll": 0,
+   "secondSource": [
+    "mtbBikeRental",
+    "mtbEBikeRental"
+   ]
   }
  },
  "p0047": {
@@ -2987,12 +3063,14 @@
   "place": "Palau",
   "area": "whole outline",
   "liftServedParks": 0,
+  "mtbBikeRental": 3,
+  "mtbEBikeRental": 0,
   "evidence": {
    "easyFlowTrails": "Left blank: only 4 km of graded trail is mapped inside the place's whole outline (OpenStreetMap: Belau), too little to say the trails are missing (OpenStreetMap coverage is thin here).",
    "bikepackingRoutes": "Left blank: only 4 km of graded trail is mapped inside the place's whole outline (OpenStreetMap: Belau), too little to say the trails are missing (OpenStreetMap coverage is thin here).",
    "liftServedParks": "No gondolas, chairlifts or cable cars are mapped inside the place's whole outline (OpenStreetMap: Belau) (lifts are mapped thoroughly in OpenStreetMap), so there is no lift-served bike park. Gives 0.",
-   "mtbBikeRental": "Left blank: no rental found inside the place's whole outline (OpenStreetMap: Belau) and only 0 bike shops or rentals of any kind are mapped (fewer than 5), so the data may simply be missing.",
-   "mtbEBikeRental": "Left blank: no rental found inside the place's whole outline (OpenStreetMap: Belau) and only 0 bike shops or rentals of any kind are mapped (fewer than 5), so the data may simply be missing."
+   "mtbBikeRental": "2 bike rental business(es) found inside the place's whole outline (OpenStreetMap: Belau) by a search of operator and travel pages: Island Bicycle Rental (Giant mountain bikes delivered to your hotel) and Yogi Dives B&B in Koror. Gives 3 (none 0, 1 -> 2, 2-3 -> 3, 4-6 -> 4, 7-10 -> 6, 11-20 -> 8, 21 or more -> 10). Source (medium confidence): https://worldtravelguide.net/guides/oceania/pacific-islands-of-micronesia/palau/getting-around. Used because the map shows only 0 bike shops or rentals here.",
+   "mtbEBikeRental": "0 rental business(es) found inside the place's whole outline (OpenStreetMap: Belau) that rent e-bikes, out of 2 bike rentals found by the same search. Gives 0 (none 0, 1 -> 2, 2-3 -> 4, 4-6 -> 6, 7-10 -> 8, 11 or more -> 10). Source (medium confidence): https://worldtravelguide.net/guides/oceania/pacific-islands-of-micronesia/palau/getting-around. Shops that rent e-bikes without saying so are not seen, so this can undercount."
   },
   "counts": {
    "kmByGrade": {
@@ -3006,7 +3084,11 @@
    "routes150km": 0,
    "rentals": 0,
    "eBikeRentals": 0,
-   "bikeBusinessesAll": 0
+   "bikeBusinessesAll": 0,
+   "secondSource": [
+    "mtbBikeRental",
+    "mtbEBikeRental"
+   ]
   }
  },
  "p0043": {
@@ -3100,12 +3182,14 @@
   "area": "whole outline",
   "easyFlowTrails": 2,
   "bikepackingRoutes": 0,
+  "mtbBikeRental": 6,
+  "mtbEBikeRental": 4,
   "evidence": {
    "easyFlowTrails": "18 km of easy (green) trail mapped inside the place's whole outline (OpenStreetMap: Kalaallit Nunaat) gives 2 (none 0, under 20 km 2, 20-50 4, 50-150 6, 150-400 8, over 400 10), out of 35 km of graded trail. Source: OpenStreetMap mtb:scale 0-1 (mtb:scale:imba 0-1 where mtb:scale is missing), QLever planet export of 10 Dec 2026. Note: grades are tagged unevenly between countries.",
    "bikepackingRoutes": "0 mountain-bike route relation(s) of 150 km or more centred inside the place's whole outline (OpenStreetMap: Kalaallit Nunaat) gives 0 (none 0, 1 route 7, 2-3 8, 4-6 9, 7 or more 10; presence-led, owner 28 Oct 2026). Source: OpenStreetMap route=mtb relations, QLever export of 10 Dec 2026. The map misses many routes, so a low figure does not mean none exist.",
    "liftServedParks": "Left blank: 1 gondola, chairlift or cable-car lifts are mapped inside the place's whole outline (OpenStreetMap: Kalaallit Nunaat) (unnamed) but none is tagged for bikes and no bike park was confirmed on a resort or operator page, so 0 would be a guess.",
-   "mtbBikeRental": "Left blank: no rental found inside the place's whole outline (OpenStreetMap: Kalaallit Nunaat) and only 0 bike shops or rentals of any kind are mapped (fewer than 5), so the data may simply be missing.",
-   "mtbEBikeRental": "Left blank: no rental found inside the place's whole outline (OpenStreetMap: Kalaallit Nunaat) and only 0 bike shops or rentals of any kind are mapped (fewer than 5), so the data may simply be missing."
+   "mtbBikeRental": "7 bike rental business(es) found inside the place's whole outline (OpenStreetMap: Kalaallit Nunaat) by a search of operator and travel pages: Hotel Disko Island and Hotel Søma in Ilulissat, Pikkori Sport and Guide to Greenland in Nuuk, AdvenTours.gl in Kangerlussuaq, Blue Ice Explorer in Narsarsuaq and Sirius Greenland in Sisimiut (Visit Greenland says East Greenland has none). Gives 6 (none 0, 1 -> 2, 2-3 -> 3, 4-6 -> 4, 7-10 -> 6, 11-20 -> 8, 21 or more -> 10). Source (medium confidence): https://visitgreenland.com/activities/biking/. Used because the map shows only 0 bike shops or rentals here.",
+   "mtbEBikeRental": "2 rental business(es) found inside the place's whole outline (OpenStreetMap: Kalaallit Nunaat) that rent e-bikes (Guide to Greenland (Nuuk) and AdvenTours.gl (e-fat bikes, Kangerlussuaq)), out of 7 bike rentals found by the same search. Gives 4 (none 0, 1 -> 2, 2-3 -> 4, 4-6 -> 6, 7-10 -> 8, 11 or more -> 10). Source (medium confidence): https://visitgreenland.com/activities/biking/. Shops that rent e-bikes without saying so are not seen, so this can undercount."
   },
   "counts": {
    "kmByGrade": {
@@ -3119,7 +3203,11 @@
    "routes150km": 0,
    "rentals": 0,
    "eBikeRentals": 0,
-   "bikeBusinessesAll": 0
+   "bikeBusinessesAll": 0,
+   "secondSource": [
+    "mtbBikeRental",
+    "mtbEBikeRental"
+   ]
   }
  },
  "p0016": {

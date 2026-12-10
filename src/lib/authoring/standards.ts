@@ -91,6 +91,10 @@ export const STANDARDS: Standard[] = [
     words: '"i dont want the actual rainy season to score higher if its considered a worse time to be there. def no monsoons. im really talking about right after the rainy season ... when the landscape is lush but its not very rainy ... would be only a slight score boost" (6 Dec 2026). The first proposal raised Myanmar in August (182 mm at Bagan) by a full point.',
     checks: [{ file: 'src/lib/authoring/green-after-rain.ts', symbol: 'greenBoostProblems' }, { file: 'scripts/check-green-after-rain.ts' }, { file: 'tests/data/green-after-rain.test.ts' }],
     judgement: 'For a boosted month, name the climate table and its rainfall, and say why the landscape is green that month. Dry and dusty months are not cut for being brown unless something else makes them worse.', memory: 'feedback_green_after_rain' },
+  { id: 'S17', title: 'A count column is 0 when a search confirms none exist, even where the map is thin: thin mapping alone means blank, a confirmed none means 0', level: 'cell',
+    words: '"what if there are no bike shops period? new guinea might have no bike shops and no bike rentals, so rental can be zero, even if new guinea isnt technically NA because you could bring your own bike." (10 Dec 2026, answer mtb-zero). My rule gave rental 0 only where at least 5 bike businesses were mapped, so Papua New Guinea and the Falkland Islands stayed blank although no rental exists there.',
+    checks: [{ file: 'tests/data/cycling-mtb-blanks-evidence.test.ts' }, { file: 'scripts/mtb-blanks-dec10/second_sources.json' }],
+    judgement: 'For each place the map left thin, say what was searched (operator, tourism board and travel-guide pages) and either name the businesses found or quote the source that says none exist. Keep the cell blank only when neither is found.', memory: 'feedback_confirmed_none_is_zero' },
 
   // ---- Writing ----
   { id: 'W01', title: 'No filler about the year being even ("year-round", "all year", "every season")', level: 'cell',
