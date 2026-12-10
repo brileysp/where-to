@@ -55,10 +55,26 @@ describe('Cycling mountain-bike columns, blanks researched 10 Dec 2026', () => {
   it('thin mapping stays blank: trail columns need 20 km of graded trail (a mapped long route still counts), rental needs a rental or 5 mapped bike businesses', () => {
     for (const [place, row] of rows) {
       const km = Object.values(row.counts.kmByGrade as Record<string, number>).reduce((a, b) => a + b, 0);
-      if (row.easyFlowTrails !== undefined) expect(km, place).toBeGreaterThanOrEqual(20);
-      if (row.bikepackingRoutes !== undefined) expect(km >= 20 || (row.counts.routes150km as number) > 0, place).toBe(true);
+      const second = (row.counts.secondSource as string[] | undefined) ?? [];
+      if (row.easyFlowTrails !== undefined && !second.includes('easyFlowTrails')) expect(km, place).toBeGreaterThanOrEqual(20);
+      if (row.bikepackingRoutes !== undefined && !second.includes('bikepackingRoutes')) expect(km >= 20 || (row.counts.routes150km as number) > 0, place).toBe(true);
       if (row.mtbBikeRental === 0) expect(row.counts.bikeBusinessesAll as number, place).toBeGreaterThanOrEqual(5);
     }
+  });
+  it('a second source fills only cells the map left thin, and quotes an official or route page with a confidence tag', () => {
+    let used = 0;
+    for (const [place, row] of rows) {
+      const km = Object.values(row.counts.kmByGrade as Record<string, number>).reduce((a, b) => a + b, 0);
+      for (const col of (row.counts.secondSource as string[] | undefined) ?? []) {
+        used++;
+        expect(km, `${place} ${col}`).toBeLessThan(20);
+        expect(row.evidence[col], `${place} ${col}`).toMatch(/Source \((high|medium) confidence\): https?:\/\//);
+      }
+    }
+    expect(used).toBeGreaterThanOrEqual(15);
+    expect(evidence[PLACE['acadia-national-park']].easyFlowTrails).toBe(6);
+    expect(evidence[PLACE.rwanda].bikepackingRoutes).toBe(7);
+    expect(evidence[PLACE['death-valley-national-park']].bikepackingRoutes).toBe(8);
   });
   it('a lift-served 0 comes only from no lifts mapped at all, or a named source saying bikes are not carried', () => {
     for (const [place, row] of rows) {
@@ -75,7 +91,7 @@ describe('Cycling mountain-bike columns, blanks researched 10 Dec 2026', () => {
     }
   });
   it('keeps the hand-checked bike parks found on resort pages', () => {
-    const want: Record<string, number> = { [PLACE['bend-and-crater-lake']]: 6, [PLACE['vancouver-island']]: 4, [PLACE.iceland]: 4, [PLACE['nova-scotia']]: 4, [PLACE['great-smoky-mountains']]: 4, [PLACE['chilean-lake-district']]: 4, [PLACE['palm-springs-and-joshua-tree']]: 0 };
+    const want: Record<string, number> = { [PLACE['bend-and-crater-lake']]: 6, [PLACE['vancouver-island']]: 4, [PLACE.iceland]: 4, [PLACE['nova-scotia']]: 4, [PLACE['great-smoky-mountains']]: 4, [PLACE['chilean-lake-district']]: 4, [PLACE['palm-springs-and-joshua-tree']]: 0, [PLACE.budapest]: 0, [PLACE.madeira]: 4 };
     for (const [place, v] of Object.entries(want)) expect(evidence[place].liftServedParks, place).toBe(v);
   });
 });

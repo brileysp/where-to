@@ -2,8 +2,9 @@
  "p0001": {
   "place": "Acadia National Park",
   "area": "park outline",
+  "easyFlowTrails": 6,
   "evidence": {
-   "easyFlowTrails": "Left blank: only 0 km of graded trail is mapped inside the place's park outline with its gateway towns, too little to say the trails are missing (OpenStreetMap coverage is thin here).",
+   "easyFlowTrails": "72 km of easy trail inside the place's park outline with its gateway towns: the park's 45 miles (72 km) of crushed-rock carriage roads, which the National Park Service says are open to bikes (bikes are not allowed on hiking trails). Counted as easy because broken-stone roads with no obstacles are grade 0 on the mtb:scale used for the rest of this column; they are not singletrack. Gives 6 (none 0, under 20 km 2, 20-50 4, 50-150 6, 150-400 8, over 400 10). Source (medium confidence): https://www.nps.gov/acad/planyourvisit/carriage-roads.htm. Used because only 0 km of graded trail is mapped in OpenStreetMap here.",
    "bikepackingRoutes": "Left blank: only 0 km of graded trail is mapped inside the place's park outline with its gateway towns, too little to say the trails are missing (OpenStreetMap coverage is thin here)."
   },
   "counts": {
@@ -18,7 +19,10 @@
    "routes150km": 0,
    "rentals": 5,
    "eBikeRentals": 3,
-   "bikeBusinessesAll": 11
+   "bikeBusinessesAll": 11,
+   "secondSource": [
+    "easyFlowTrails"
+   ]
   }
  },
  "p0141": {
@@ -50,8 +54,9 @@
  "p0123": {
   "place": "Northern Ireland",
   "area": "whole outline",
+  "easyFlowTrails": 2,
   "evidence": {
-   "easyFlowTrails": "Left blank: only 14 km of graded trail is mapped inside the place's whole outline (OpenStreetMap: Northern Ireland / Tuaisceart Éireann, United Kingdom), too little to say the trails are missing (OpenStreetMap coverage is thin here).",
+   "easyFlowTrails": "8 km of easy trail inside the place's whole outline (OpenStreetMap: Northern Ireland / Tuaisceart Éireann, United Kingdom): the five official trail centres (Rostrevor, Castlewellan, Davagh Forest, Barnett Demesne, Blessingbourne: 76.5 miles, 123 km in all) have three green trails: Castlewellan 2.4 miles, Davagh 1.5 miles and Barnett Demesne 1.2 miles, 5.1 miles (8 km). Gives 2 (none 0, under 20 km 2, 20-50 4, 50-150 6, 150-400 8, over 400 10). Source (medium confidence): https://mountainbikeni.com/trail-centres/castlewellan/. Used because only 14 km of graded trail is mapped in OpenStreetMap here.",
    "bikepackingRoutes": "Left blank: only 14 km of graded trail is mapped inside the place's whole outline (OpenStreetMap: Northern Ireland / Tuaisceart Éireann, United Kingdom), too little to say the trails are missing (OpenStreetMap coverage is thin here)."
   },
   "counts": {
@@ -66,7 +71,10 @@
    "routes150km": 0,
    "rentals": 9,
    "eBikeRentals": 4,
-   "bikeBusinessesAll": 129
+   "bikeBusinessesAll": 129,
+   "secondSource": [
+    "easyFlowTrails"
+   ]
   }
  },
  "p0070": {
@@ -126,9 +134,11 @@
  "p0015": {
   "place": "Badlands & Black Hills",
   "area": "park outline",
+  "bikepackingRoutes": 7,
+  "easyFlowTrails": 8,
   "evidence": {
-   "easyFlowTrails": "Left blank: only 17 km of graded trail is mapped inside the place's park outline with its gateway towns, too little to say the trails are missing (OpenStreetMap coverage is thin here).",
-   "bikepackingRoutes": "Left blank: only 17 km of graded trail is mapped inside the place's park outline with its gateway towns, too little to say the trails are missing (OpenStreetMap coverage is thin here).",
+   "easyFlowTrails": "175 km of easy trail inside the place's park outline with its gateway towns: the George S. Mickelson Trail, 109 miles (175 km) of crushed-limestone former railway, most of it under a 4% grade (South Dakota Game, Fish and Parks); 184 of the 185 km mapped for it in OpenStreetMap lie inside the outline. Counted as easy because a smooth gravel path with no obstacles is grade 0 on the mtb:scale used for the rest of this column; it is a rail trail, not singletrack. Gives 8 (none 0, under 20 km 2, 20-50 4, 50-150 6, 150-400 8, over 400 10). Source (medium confidence): https://gfp.sd.gov/parks/detail/george-s--mickelson-trail/. Used because only 17 km of graded trail is mapped in OpenStreetMap here.",
+   "bikepackingRoutes": "1 mountain-bike route(s) of 150 km or more ride inside the place's park outline with its gateway towns: Black Hills Pay Dirt (204 km), which the page says starts in the north end of the Black Hills National Forest. Gives 7 (none 0, 1 route 7, 2-3 8, 4-6 9, 7 or more 10; presence-led, owner 28 Oct 2026). Source (high confidence): https://bikepacking.com/routes/black-hills-pay-dirt/ (bikepacking.com route list, read 10 Dec 2026; OpenStreetMap has 0 here). One curated list, so a low count does not mean no other routes exist.",
    "liftServedParks": "Left blank: 7 gondola, chairlift or cable-car lifts are mapped inside the place's park outline with its gateway towns (Coeur Wharf Express, Kussy Express, Rushmore Tramway Chair Lift, Stewart Lift) but none is tagged for bikes and no bike park was confirmed on a resort or operator page, so 0 would be a guess."
   },
   "counts": {
@@ -143,7 +153,11 @@
    "routes150km": 0,
    "rentals": 4,
    "eBikeRentals": 2,
-   "bikeBusinessesAll": 22
+   "bikeBusinessesAll": 22,
+   "secondSource": [
+    "bikepackingRoutes",
+    "easyFlowTrails"
+   ]
   }
  },
  "p0017": {
@@ -452,9 +466,10 @@
   "area": "whole outline",
   "mtbBikeRental": 0,
   "mtbEBikeRental": 0,
+  "bikepackingRoutes": 7,
   "evidence": {
    "easyFlowTrails": "Left blank: only 0 km of graded trail is mapped inside the place's whole outline (OpenStreetMap: Chiapas, México), too little to say the trails are missing (OpenStreetMap coverage is thin here).",
-   "bikepackingRoutes": "Left blank: only 0 km of graded trail is mapped inside the place's whole outline (OpenStreetMap: Chiapas, México), too little to say the trails are missing (OpenStreetMap coverage is thin here).",
+   "bikepackingRoutes": "1 mountain-bike route(s) of 150 km or more ride inside the place's whole outline (OpenStreetMap: Chiapas, México): Meandros de Montebello (182 km), a loop from Comitán. Gives 7 (none 0, 1 route 7, 2-3 8, 4-6 9, 7 or more 10; presence-led, owner 28 Oct 2026). Source (high confidence): https://bikepacking.com/routes/meandros-de-montebello-chiapas/ (bikepacking.com route list, read 10 Dec 2026; OpenStreetMap has 0 here). One curated list, so a low count does not mean no other routes exist.",
    "mtbBikeRental": "0 bike rental business(es) found inside the place's whole outline (OpenStreetMap: Chiapas, México) (OpenStreetMap bike shops that rent, plus Overture Maps (release 2026-11-18) bike rental and bike shop businesses whose names say rent, hire or e-bike; bike-share docking stations removed); 73 bike shops and rentals are mapped, so the map is not empty here. Gives 0 (none 0, 1 -> 2, 2-3 -> 3, 4-6 -> 4, 7-10 -> 6, 11-20 -> 8, 21 or more -> 10).",
    "mtbEBikeRental": "0 rental business(es) whose name or listing says e-bike, electric or pedelec, out of 0 rental businesses found inside the place's whole outline (OpenStreetMap: Chiapas, México). Gives 0 (none 0, 1 -> 2, 2-3 -> 4, 4-6 -> 6, 7-10 -> 8, 11 or more -> 10). Shops that rent e-bikes without saying so in their name are not seen, so this can undercount."
   },
@@ -470,7 +485,10 @@
    "routes150km": 0,
    "rentals": 0,
    "eBikeRentals": 0,
-   "bikeBusinessesAll": 73
+   "bikeBusinessesAll": 73,
+   "secondSource": [
+    "bikepackingRoutes"
+   ]
   }
  },
  "p0046": {
@@ -527,8 +545,9 @@
  "p0032": {
   "place": "Budapest",
   "area": "circle (city)",
+  "liftServedParks": 0,
   "evidence": {
-   "liftServedParks": "Left blank: 1 gondola, chairlift or cable-car lifts are mapped inside a 35 km circle (city) (Libegő) but none is tagged for bikes and no bike park was confirmed on a resort or operator page, so 0 would be a guess."
+   "liftServedParks": "No gondolas, chairlifts or cable cars carry bikes: The Zugliget chairlift (Libegő), the only lift mapped in the area, does not carry bikes: BKV's conditions say an item such as a bicycle that exceeds the hand-luggage limits may not be transported, even for an additional fee. Source (high confidence): https://bkv.hu/en/content/terms_and_conditions_of_travelling_chairlift_en. Gives 0."
   },
   "counts": {
    "kmByGrade": {
@@ -607,9 +626,10 @@
   "liftServedParks": 0,
   "mtbBikeRental": 6,
   "mtbEBikeRental": 0,
+  "bikepackingRoutes": 7,
   "evidence": {
    "easyFlowTrails": "Left blank: only 8 km of graded trail is mapped inside the place's whole outline (OpenStreetMap: Cuba), too little to say the trails are missing (OpenStreetMap coverage is thin here).",
-   "bikepackingRoutes": "Left blank: only 8 km of graded trail is mapped inside the place's whole outline (OpenStreetMap: Cuba), too little to say the trails are missing (OpenStreetMap coverage is thin here).",
+   "bikepackingRoutes": "1 mountain-bike route(s) of 150 km or more ride inside the place's whole outline (OpenStreetMap: Cuba): Trans-Cuba: La Ruta Mala (1,384 km), across the island. Gives 7 (none 0, 1 route 7, 2-3 8, 4-6 9, 7 or more 10; presence-led, owner 28 Oct 2026). Source (high confidence): https://bikepacking.com/routes/trans-cuba/ (bikepacking.com route list, read 10 Dec 2026; OpenStreetMap has 0 here). One curated list, so a low count does not mean no other routes exist.",
    "liftServedParks": "No gondolas, chairlifts or cable cars are mapped inside the place's whole outline (OpenStreetMap: Cuba) (lifts are mapped thoroughly in OpenStreetMap), so there is no lift-served bike park. Gives 0.",
    "mtbBikeRental": "10 bike rental business(es) found inside the place's whole outline (OpenStreetMap: Cuba) (OpenStreetMap bike shops that rent, plus Overture Maps (release 2026-11-18) bike rental and bike shop businesses whose names say rent, hire or e-bike; bike-share docking stations removed), e.g. Alquiler BiciTaxis, Alquiler de Bicicletas y Motos, Alquiler de bicicletas con Jorge. Gives 6 (none 0, 1 -> 2, 2-3 -> 3, 4-6 -> 4, 7-10 -> 6, 11-20 -> 8, 21 or more -> 10).",
    "mtbEBikeRental": "0 rental business(es) whose name or listing says e-bike, electric or pedelec, out of 10 rental businesses found inside the place's whole outline (OpenStreetMap: Cuba). Gives 0 (none 0, 1 -> 2, 2-3 -> 4, 4-6 -> 6, 7-10 -> 8, 11 or more -> 10). Shops that rent e-bikes without saying so in their name are not seen, so this can undercount."
@@ -626,15 +646,19 @@
    "routes150km": 0,
    "rentals": 10,
    "eBikeRentals": 0,
-   "bikeBusinessesAll": 10
+   "bikeBusinessesAll": 10,
+   "secondSource": [
+    "bikepackingRoutes"
+   ]
   }
  },
  "p0055": {
   "place": "Death Valley National Park",
   "area": "park outline",
+  "bikepackingRoutes": 8,
   "evidence": {
    "easyFlowTrails": "Left blank: only 0 km of graded trail is mapped inside the place's park outline with its gateway towns, too little to say the trails are missing (OpenStreetMap coverage is thin here).",
-   "bikepackingRoutes": "Left blank: only 0 km of graded trail is mapped inside the place's park outline with its gateway towns, too little to say the trails are missing (OpenStreetMap coverage is thin here).",
+   "bikepackingRoutes": "2 mountain-bike route(s) of 150 km or more ride inside the place's park outline with its gateway towns: Death Valley Dustup (402 km) and Echo-Titus Circuit (217 km), both riding inside the park (both pages warn of flood closures on backcountry roads in December 2026). Gives 8 (none 0, 1 route 7, 2-3 8, 4-6 9, 7 or more 10; presence-led, owner 28 Oct 2026). Source (high confidence): https://bikepacking.com/routes/death-valley-dustup/ and https://bikepacking.com/routes/echo-titus-circuit/ (bikepacking.com route list, read 10 Dec 2026; OpenStreetMap has 0 here). One curated list, so a low count does not mean no other routes exist.",
    "mtbBikeRental": "Left blank: no rental found inside the place's park outline with its gateway towns and only 0 bike shops or rentals of any kind are mapped (fewer than 5), so the data may simply be missing.",
    "mtbEBikeRental": "Left blank: no rental found inside the place's park outline with its gateway towns and only 0 bike shops or rentals of any kind are mapped (fewer than 5), so the data may simply be missing."
   },
@@ -650,7 +674,10 @@
    "routes150km": 0,
    "rentals": 0,
    "eBikeRentals": 0,
-   "bikeBusinessesAll": 0
+   "bikeBusinessesAll": 0,
+   "secondSource": [
+    "bikepackingRoutes"
+   ]
   }
  },
  "p0060": {
@@ -687,8 +714,9 @@
   "liftServedParks": 0,
   "mtbBikeRental": 3,
   "mtbEBikeRental": 2,
+  "easyFlowTrails": 4,
   "evidence": {
-   "easyFlowTrails": "Left blank: only 4 km of graded trail is mapped inside the place's park outline with its gateway towns, too little to say the trails are missing (OpenStreetMap coverage is thin here).",
+   "easyFlowTrails": "23 km of easy trail inside the place's park outline with its gateway towns: the four unpaved trails the National Park Service lists as the park's bike trails, counted one way: Long Pine Key 11 km (dirt path), L-67 Extension 5 km (gravel and grass), Rowdy Bend 4 km (overgrown former road), Snake Bight 3 km. The paved Shark Valley tram road is left out. All are flat; some are rough and not maintained. Gives 4 (none 0, under 20 km 2, 20-50 4, 50-150 6, 150-400 8, over 400 10). Source (medium confidence): https://www.nps.gov/ever/planyourvisit/biking.htm. Used because only 4 km of graded trail is mapped in OpenStreetMap here.",
    "bikepackingRoutes": "Left blank: only 4 km of graded trail is mapped inside the place's park outline with its gateway towns, too little to say the trails are missing (OpenStreetMap coverage is thin here).",
    "liftServedParks": "No gondolas, chairlifts or cable cars are mapped inside the place's park outline with its gateway towns (lifts are mapped thoroughly in OpenStreetMap), so there is no lift-served bike park. Gives 0.",
    "mtbBikeRental": "2 bike rental business(es) found inside the place's park outline with its gateway towns (OpenStreetMap bike shops that rent, plus Overture Maps (release 2026-11-18) bike rental and bike shop businesses whose names say rent, hire or e-bike; bike-share docking stations removed), e.g. Islamorada Bike Rentals and More, Keys Ebikes. Gives 3 (none 0, 1 -> 2, 2-3 -> 3, 4-6 -> 4, 7-10 -> 6, 11-20 -> 8, 21 or more -> 10).",
@@ -706,7 +734,10 @@
    "routes150km": 0,
    "rentals": 2,
    "eBikeRentals": 1,
-   "bikeBusinessesAll": 8
+   "bikeBusinessesAll": 8,
+   "secondSource": [
+    "easyFlowTrails"
+   ]
   }
  },
  "p0068": {
@@ -1554,9 +1585,10 @@
  "p0073": {
   "place": "Glacier & Waterton Lakes",
   "area": "whole outline",
+  "bikepackingRoutes": 7,
   "evidence": {
    "easyFlowTrails": "Left blank: only 2 km of graded trail is mapped inside the place's whole outline (OpenStreetMap: Glacier National Park, Montana, United States; Waterton Lakes National Park, Improvement District No. 04, Alberta, Ca), too little to say the trails are missing (OpenStreetMap coverage is thin here).",
-   "bikepackingRoutes": "Left blank: only 2 km of graded trail is mapped inside the place's whole outline (OpenStreetMap: Glacier National Park, Montana, United States; Waterton Lakes National Park, Improvement District No. 04, Alberta, Ca), too little to say the trails are missing (OpenStreetMap coverage is thin here)."
+   "bikepackingRoutes": "1 mountain-bike route(s) of 150 km or more ride inside the place's whole outline (OpenStreetMap: Glacier National Park, Montana, United States; Waterton Lakes National Park, Improvement District No. 04, Alberta, Ca): Red Meadow Pass Loop (169 km) from Whitefish, which rides the Inside North Fork Road of Glacier National Park. Gives 7 (none 0, 1 route 7, 2-3 8, 4-6 9, 7 or more 10; presence-led, owner 28 Oct 2026). Source (high confidence): https://bikepacking.com/routes/red-meadow-pass/ (bikepacking.com route list, read 10 Dec 2026; OpenStreetMap has 0 here). One curated list, so a low count does not mean no other routes exist."
   },
   "counts": {
    "kmByGrade": {
@@ -1570,16 +1602,20 @@
    "routes150km": 0,
    "rentals": 1,
    "eBikeRentals": 0,
-   "bikeBusinessesAll": 1
+   "bikeBusinessesAll": 1,
+   "secondSource": [
+    "bikepackingRoutes"
+   ]
   }
  },
  "p0076": {
   "place": "Great Smoky Mountains",
   "area": "park outline",
   "liftServedParks": 4,
+  "bikepackingRoutes": 7,
   "evidence": {
    "easyFlowTrails": "Left blank: only 18 km of graded trail is mapped inside the place's park outline with its gateway towns, too little to say the trails are missing (OpenStreetMap coverage is thin here).",
-   "bikepackingRoutes": "Left blank: only 18 km of graded trail is mapped inside the place's park outline with its gateway towns, too little to say the trails are missing (OpenStreetMap coverage is thin here).",
+   "bikepackingRoutes": "1 mountain-bike route(s) of 150 km or more ride inside the place's park outline with its gateway towns: Great Smoky Mountains Traverse (529 km), which dips into the national park and passes Cherokee and Bryson City. Gives 7 (none 0, 1 route 7, 2-3 8, 4-6 9, 7 or more 10; presence-led, owner 28 Oct 2026). Source (medium confidence): https://bikepacking.com/routes/great-smoky-mountains-traverse/ (bikepacking.com route list, read 10 Dec 2026; OpenStreetMap has 0 here). One curated list, so a low count does not mean no other routes exist.",
    "liftServedParks": "1 lift(s) open to bikes (0 tagged on the map, 1 confirmed by hand: Ober Challenge Lift, Ober Mountain (Gatlinburg)). Ober Mountain: the Ober Challenge Lift serves the ski slopes in winter and the mountain bike park in summer. Source (high confidence): https://www.obermountain.com/activities/downhill-mountain-biking. Gives 4 (none 0, 1 lift 4, 2-3 6, 4-6 8, 7-10 9, 11 or more 10; presence-led, owner 28 Oct 2026)."
   },
   "counts": {
@@ -1594,7 +1630,10 @@
    "routes150km": 0,
    "rentals": 4,
    "eBikeRentals": 2,
-   "bikeBusinessesAll": 9
+   "bikeBusinessesAll": 9,
+   "secondSource": [
+    "bikepackingRoutes"
+   ]
   }
  },
  "p0081": {
@@ -1757,9 +1796,10 @@
  "p0097": {
   "place": "Los Cabos",
   "area": "outline",
+  "bikepackingRoutes": 7,
   "evidence": {
    "easyFlowTrails": "Left blank: only 15 km of graded trail is mapped inside the place's region outline (the official areas that make up the region), too little to say the trails are missing (OpenStreetMap coverage is thin here).",
-   "bikepackingRoutes": "Left blank: only 15 km of graded trail is mapped inside the place's region outline (the official areas that make up the region), too little to say the trails are missing (OpenStreetMap coverage is thin here)."
+   "bikepackingRoutes": "1 mountain-bike route(s) of 150 km or more ride inside the place's region outline (the official areas that make up the region): Baja Cape Loop (423 km), starting and ending near Los Cabos airport and passing San José del Cabo. Gives 7 (none 0, 1 route 7, 2-3 8, 4-6 9, 7 or more 10; presence-led, owner 28 Oct 2026). Source (high confidence): https://bikepacking.com/routes/baja-cape-loop/ (bikepacking.com route list, read 10 Dec 2026; OpenStreetMap has 0 here). One curated list, so a low count does not mean no other routes exist."
   },
   "counts": {
    "kmByGrade": {
@@ -1773,7 +1813,10 @@
    "routes150km": 0,
    "rentals": 3,
    "eBikeRentals": 2,
-   "bikeBusinessesAll": 17
+   "bikeBusinessesAll": 17,
+   "secondSource": [
+    "bikepackingRoutes"
+   ]
   }
  },
  "p0099": {
@@ -1800,8 +1843,9 @@
  "p0100": {
   "place": "Madeira",
   "area": "whole outline",
+  "liftServedParks": 4,
   "evidence": {
-   "liftServedParks": "Left blank: 12 gondola, chairlift or cable-car lifts are mapped inside the place's whole outline (OpenStreetMap: Madeira, Portugal) (Elevador Fajã dos Padres, Teleférico da Fajã dos Padres, Teleférico da Rocha do Navio, Teleférico das Achadas da Cruz) but none is tagged for bikes and no bike park was confirmed on a resort or operator page, so 0 would be a guess."
+   "liftServedParks": "1 lift(s) open to bikes (0 tagged on the map, 1 confirmed by hand: Funchal cable car (Funchal to Monte)). The Funchal cable car's own FAQ says bicycles can be carried at quieter times, always subject to the staff's approval; the other 11 mapped lifts (mostly small cliff lifts to the fajãs) are not confirmed for bikes, so this is a floor. Source (medium confidence): https://www.madeiracablecar.com/faqs/. Gives 4 (none 0, 1 lift 4, 2-3 6, 4-6 8, 7-10 9, 11 or more 10; presence-led, owner 28 Oct 2026)."
   },
   "counts": {
    "kmByGrade": {
@@ -1871,9 +1915,10 @@
  "p0108": {
   "place": "Mendoza",
   "area": "circle (city)",
+  "bikepackingRoutes": 7,
   "evidence": {
    "easyFlowTrails": "Left blank: only 1 km of graded trail is mapped inside a 35 km circle (city), too little to say the trails are missing (OpenStreetMap coverage is thin here).",
-   "bikepackingRoutes": "Left blank: only 1 km of graded trail is mapped inside a 35 km circle (city), too little to say the trails are missing (OpenStreetMap coverage is thin here)."
+   "bikepackingRoutes": "1 mountain-bike route(s) of 150 km or more ride inside a 35 km circle (city): Cerros de Mendoza (209 km), starting at the edge of Mendoza city. Gives 7 (none 0, 1 route 7, 2-3 8, 4-6 9, 7 or more 10; presence-led, owner 28 Oct 2026). Source (high confidence): https://bikepacking.com/routes/cerros-de-mendoza-argentina/ (bikepacking.com route list, read 10 Dec 2026; OpenStreetMap has 0 here). One curated list, so a low count does not mean no other routes exist."
   },
   "counts": {
    "kmByGrade": {
@@ -1887,7 +1932,10 @@
    "routes150km": 0,
    "rentals": 2,
    "eBikeRentals": 1,
-   "bikeBusinessesAll": 66
+   "bikeBusinessesAll": 66,
+   "secondSource": [
+    "bikepackingRoutes"
+   ]
   }
  },
  "p0111": {
@@ -2068,9 +2116,10 @@
   "place": "Palm Springs & Joshua Tree",
   "area": "park outline",
   "liftServedParks": 0,
+  "bikepackingRoutes": 7,
   "evidence": {
    "easyFlowTrails": "Left blank: only 10 km of graded trail is mapped inside the place's park outline with its gateway towns, too little to say the trails are missing (OpenStreetMap coverage is thin here).",
-   "bikepackingRoutes": "Left blank: only 10 km of graded trail is mapped inside the place's park outline with its gateway towns, too little to say the trails are missing (OpenStreetMap coverage is thin here).",
+   "bikepackingRoutes": "1 mountain-bike route(s) of 150 km or more ride inside the place's park outline with its gateway towns: SoCal Desert Ramble (800 km), which enters Joshua Tree National Park. Gives 7 (none 0, 1 route 7, 2-3 8, 4-6 9, 7 or more 10; presence-led, owner 28 Oct 2026). Source (medium confidence): https://bikepacking.com/routes/socal-desert-ramble/ (bikepacking.com route list, read 10 Dec 2026; OpenStreetMap has 0 here). One curated list, so a low count does not mean no other routes exist.",
    "liftServedParks": "No gondolas, chairlifts or cable cars carry bikes: The Palm Springs Aerial Tramway's prohibited items list (May 2025) names bicycles, and it is the only lift mapped in the area. Source (high confidence): https://pstramway.com/wp-content/uploads/2025/05/2025.05-Prohibited-Items-List.pdf. Gives 0."
   },
   "counts": {
@@ -2085,7 +2134,10 @@
    "routes150km": 0,
    "rentals": 3,
    "eBikeRentals": 1,
-   "bikeBusinessesAll": 29
+   "bikeBusinessesAll": 29,
+   "secondSource": [
+    "bikepackingRoutes"
+   ]
   }
  },
  "p0137": {
@@ -2136,8 +2188,9 @@
  "p0152": {
   "place": "Redwood National Park",
   "area": "park outline",
+  "easyFlowTrails": 2,
   "evidence": {
-   "easyFlowTrails": "Left blank: only 0 km of graded trail is mapped inside the place's park outline with its gateway towns, too little to say the trails are missing (OpenStreetMap coverage is thin here).",
+   "easyFlowTrails": "13 km of easy trail inside the place's park outline with its gateway towns: of the bike trails the National Park Service lists (Little Bald Hills, Coastal Trail Last Chance and Gold Bluffs Beach, Streelow Creek, Davison, Lost Man Creek: 29.6 miles, 48 km), three are rated Easy: Gold Bluffs Beach 3 miles, Streelow Creek 1.8 miles and Davison 3 miles, 7.8 miles (13 km) in all. Gives 2 (none 0, under 20 km 2, 20-50 4, 50-150 6, 150-400 8, over 400 10). Source (medium confidence): https://www.nps.gov/redw/planyourvisit/bikes.htm. Used because only 0 km of graded trail is mapped in OpenStreetMap here.",
    "bikepackingRoutes": "Left blank: only 0 km of graded trail is mapped inside the place's park outline with its gateway towns, too little to say the trails are missing (OpenStreetMap coverage is thin here).",
    "liftServedParks": "Left blank: 1 gondola, chairlift or cable-car lifts are mapped inside the place's park outline with its gateway towns (SkyTrail Gondola) but none is tagged for bikes and no bike park was confirmed on a resort or operator page, so 0 would be a guess.",
    "mtbBikeRental": "Left blank: no rental found inside the place's park outline with its gateway towns and only 0 bike shops or rentals of any kind are mapped (fewer than 5), so the data may simply be missing.",
@@ -2155,7 +2208,10 @@
    "routes150km": 0,
    "rentals": 0,
    "eBikeRentals": 0,
-   "bikeBusinessesAll": 0
+   "bikeBusinessesAll": 0,
+   "secondSource": [
+    "easyFlowTrails"
+   ]
   }
  },
  "p0153": {
@@ -2203,9 +2259,10 @@
  "p0158": {
   "place": "Rwanda",
   "area": "whole outline",
+  "bikepackingRoutes": 7,
   "evidence": {
    "easyFlowTrails": "Left blank: only 0 km of graded trail is mapped inside the place's whole outline (OpenStreetMap: Rwanda), too little to say the trails are missing (OpenStreetMap coverage is thin here).",
-   "bikepackingRoutes": "Left blank: only 0 km of graded trail is mapped inside the place's whole outline (OpenStreetMap: Rwanda), too little to say the trails are missing (OpenStreetMap coverage is thin here).",
+   "bikepackingRoutes": "1 mountain-bike route(s) of 150 km or more ride inside the place's whole outline (OpenStreetMap: Rwanda): Congo Nile Trail (257 km), along Lake Kivu. Gives 7 (none 0, 1 route 7, 2-3 8, 4-6 9, 7 or more 10; presence-led, owner 28 Oct 2026). Source (high confidence): https://bikepacking.com/routes/congo-nile-trail/ (bikepacking.com route list, read 10 Dec 2026; OpenStreetMap has 0 here). One curated list, so a low count does not mean no other routes exist.",
    "mtbBikeRental": "Left blank: no rental found inside the place's whole outline (OpenStreetMap: Rwanda) and only 3 bike shops or rentals of any kind are mapped (fewer than 5), so the data may simply be missing.",
    "mtbEBikeRental": "Left blank: no rental found inside the place's whole outline (OpenStreetMap: Rwanda) and only 3 bike shops or rentals of any kind are mapped (fewer than 5), so the data may simply be missing."
   },
@@ -2221,7 +2278,10 @@
    "routes150km": 0,
    "rentals": 0,
    "eBikeRentals": 0,
-   "bikeBusinessesAll": 3
+   "bikeBusinessesAll": 3,
+   "secondSource": [
+    "bikepackingRoutes"
+   ]
   }
  },
  "p0163": {
@@ -2421,9 +2481,10 @@
   "area": "outline",
   "mtbBikeRental": 2,
   "mtbEBikeRental": 0,
+  "bikepackingRoutes": 7,
   "evidence": {
    "easyFlowTrails": "Left blank: only 12 km of graded trail is mapped inside the place's region outline (the official areas that make up the region), too little to say the trails are missing (OpenStreetMap coverage is thin here).",
-   "bikepackingRoutes": "Left blank: only 12 km of graded trail is mapped inside the place's region outline (the official areas that make up the region), too little to say the trails are missing (OpenStreetMap coverage is thin here).",
+   "bikepackingRoutes": "1 mountain-bike route(s) of 150 km or more ride inside the place's region outline (the official areas that make up the region): Fin del Mundo (628 km), Porvenir to Ushuaia and Tierra del Fuego National Park. Gives 7 (none 0, 1 route 7, 2-3 8, 4-6 9, 7 or more 10; presence-led, owner 28 Oct 2026). Source (high confidence): https://bikepacking.com/routes/fin-del-mundo/ (bikepacking.com route list, read 10 Dec 2026; OpenStreetMap has 0 here). One curated list, so a low count does not mean no other routes exist.",
    "liftServedParks": "Left blank: 5 gondola, chairlift or cable-car lifts are mapped inside the place's region outline (the official areas that make up the region) (Telesilla Las Piedras, Telesilla del Bosque, Telesilla del Filo, Telesilla del Parque) but none is tagged for bikes and no bike park was confirmed on a resort or operator page, so 0 would be a guess.",
    "mtbBikeRental": "1 bike rental business(es) found inside the place's region outline (the official areas that make up the region) (OpenStreetMap bike shops that rent, plus Overture Maps (release 2026-11-18) bike rental and bike shop businesses whose names say rent, hire or e-bike; bike-share docking stations removed), e.g. Toranza Bike. Gives 2 (none 0, 1 -> 2, 2-3 -> 3, 4-6 -> 4, 7-10 -> 6, 11-20 -> 8, 21 or more -> 10).",
    "mtbEBikeRental": "0 rental business(es) whose name or listing says e-bike, electric or pedelec, out of 1 rental businesses found inside the place's region outline (the official areas that make up the region). Gives 0 (none 0, 1 -> 2, 2-3 -> 4, 4-6 -> 6, 7-10 -> 8, 11 or more -> 10). Shops that rent e-bikes without saying so in their name are not seen, so this can undercount."
@@ -2440,7 +2501,10 @@
    "routes150km": 0,
    "rentals": 1,
    "eBikeRentals": 0,
-   "bikeBusinessesAll": 5
+   "bikeBusinessesAll": 5,
+   "secondSource": [
+    "bikepackingRoutes"
+   ]
   }
  },
  "p0183": {
@@ -2559,7 +2623,7 @@
   "area": "outline",
   "liftServedParks": 4,
   "evidence": {
-   "liftServedParks": "1 lift(s) open to bikes (0 tagged on the map, 1 confirmed by hand: Marquette Mountain bike park chairlift). Marquette Mountain runs a chairlift-served downhill bike park (10 trails, June to October in normal years); the resort says the bike park is closed for the 2026 summer while a new chairlift is built. Source (medium confidence): https://www.marquettemountain.com/. Gives 4 (none 0, 1 lift 4, 2-3 6, 4-6 8, 7-10 9, 11 or more 10; presence-led, owner 28 Oct 2026)."
+   "liftServedParks": "1 lift(s) open to bikes (0 tagged on the map, 1 confirmed by hand: Marquette Mountain bike park chairlift). Marquette Mountain runs a chairlift-served downhill bike park; its page of 28 May 2026 says the bike park is closed to the general public this summer while a new chairlift is installed, with lift access only for three scheduled race events, so the 4 stands for normal years. Source (medium confidence): https://www.marquettemountain.com/summer/downhill-bike-park/. Gives 4 (none 0, 1 lift 4, 2-3 6, 4-6 8, 7-10 9, 11 or more 10; presence-led, owner 28 Oct 2026)."
   },
   "counts": {
    "kmByGrade": {

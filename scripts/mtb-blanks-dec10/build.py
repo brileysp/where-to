@@ -1,7 +1,7 @@
 # Turns counts.json + hand_lifts.json into the draft values and evidence lines for the blank cells only.
 import json,os,sys
 H=os.path.dirname(os.path.abspath(__file__)); REPO=os.environ['REPO_ROOT']
-C=json.load(open(f'{H}/counts.json')); HL=json.load(open(f'{H}/hand_lifts.json')); D=json.load(open(f'{H}/live.json'))
+C=json.load(open(f'{H}/counts.json')); HL=json.load(open(f'{H}/hand_lifts.json')); SS=json.load(open(f'{H}/second_sources.json')); D=json.load(open(f'{H}/live.json'))
 F=D['facts']; NAME={p['id']:p['name'] for p in D['places']}; WT=json.load(open(f'{H}/whole_full.json'))
 COLS=['easyFlowTrails','liftServedParks','bikepackingRoutes','mtbBikeRental','mtbEBikeRental']
 def tkm(k): return 0 if k<=0 else 2 if k<20 else 4 if k<50 else 6 if k<150 else 8 if k<=400 else 10
@@ -61,8 +61,16 @@ for k,r in C.items():
         if r['rent']>0 or r['bikeBizAll']>=5:
             v['mtbEBikeRental']=tebike(r['ebike']); e['mtbEBikeRental']=f"{r['ebike']} rental business(es) whose name or listing says e-bike, electric or pedelec{' ('+en+')' if en else ''}, out of {r['rent']} rental businesses found {A}. Gives {v['mtbEBikeRental']} (none 0, 1 -> 2, 2-3 -> 4, 4-6 -> 6, 7-10 -> 8, 11 or more -> 10). Shops that rent e-bikes without saying so in their name are not seen, so this can undercount."
         else: e['mtbEBikeRental']=f"Left blank: no rental found {A} and only {r['bikeBizAll']} bike shops or rentals of any kind are mapped (fewer than 5), so the data may simply be missing."
+    # Second sources (deeper pass, 10 Dec 2026): where the map is too thin, a published fact from an official park, trail-centre or route page fills
+    # the cell. Only cells still blank after the map count; one quoted fact and a confidence tag each.
+    for c,s2 in SS.get(k,{}).items():
+        if c not in blank or c in v: continue
+        if c=='easyFlowTrails':
+            v[c]=tkm(s2['km']); e[c]=f"{s2['km']} km of easy trail {A}: {s2['detail']}. Gives {v[c]} (none 0, under 20 km 2, 20-50 4, 50-150 6, 150-400 8, over 400 10). Source ({s2['conf']} confidence): {s2['url']}. Used because only {round(tot)} km of graded trail is mapped in OpenStreetMap here."
+        elif c=='bikepackingRoutes':
+            n=s2['n']+r['routes']; v[c]=troute(n); e[c]=f"{n} mountain-bike route(s) of 150 km or more ride {A}: {s2['names']}. Gives {v[c]} (none 0, 1 route 7, 2-3 8, 4-6 9, 7 or more 10; presence-led, owner 28 Oct 2026). Source ({s2['conf']} confidence): {s2['url']} (bikepacking.com route list, read 10 Dec 2026; OpenStreetMap has {r['routes']} here). One curated list, so a low count does not mean no other routes exist."
     assert set(blank)<=set(e),(k,blank,e.keys())
-    draft[k]=v; ev[k]={'place':NAME[k],'area':r['how'],**v,'evidence':e,'counts':{'kmByGrade':r['km'],'mappedLifts':r['bigLifts'],'bikeTaggedLifts':r['bikeLifts'],'routes150km':r['routes'],'rentals':r['rent'],'eBikeRentals':r['ebike'],'bikeBusinessesAll':r['bikeBizAll']}}
+    draft[k]=v; ev[k]={'place':NAME[k],'area':r['how'],**v,'evidence':e,'counts':{'kmByGrade':r['km'],'mappedLifts':r['bigLifts'],'bikeTaggedLifts':r['bikeLifts'],'routes150km':r['routes'],'rentals':r['rent'],'eBikeRentals':r['ebike'],'bikeBusinessesAll':r['bikeBizAll'],**({'secondSource':sorted(c for c in SS[k] if c in v)} if k in SS else {})}}
 json.dump(draft,open(f'{REPO}/scripts/data/cycling-mtb-blanks-draft-dec10.json','w'),indent=1,ensure_ascii=False)
 json.dump(ev,open(f'{REPO}/docs/evidence/cycling-mtb-blanks-evidence-dec10.json','w'),indent=1,ensure_ascii=False)
 rows=[k for k in F if 'cyclingRoad' not in (next(p for p in D['places'] if p['id']==k)['na'] or [])]

@@ -1,10 +1,72 @@
 {
- "p0026": {"lifts": 2, "names": "Pine Marten and Little Pine chairlifts, Mt. Bachelor Bike Park", "confidence": "medium", "url": "https://bendbulletin.com/2025/06/27/mt-bachelor-opens-for-summer-surge-as-more-visitors-seek-high-elevation-fun", "quote": "Mt. Bachelor runs two lifts for its bike park: Pine Marten, about halfway up the mountain, and Little Pine, a shorter lift to easier terrain (Bend Bulletin, June 2025)"},
- "p0190": {"lifts": 1, "names": "Eagle Chair, Mount Washington Bike Park", "confidence": "high", "url": "https://mountwashington.ca/play-summer/bike-park/about-bike-park.html", "quote": "Mount Washington Alpine Resort offers lift-accessed bike park operations on the Eagle Chair"},
- "p0083": {"lifts": 1, "names": "Fjarkinn chairlift, Hlíðarfjall Bike Park above Akureyri", "confidence": "high", "url": "https://www.hlidarfjall.is/en/information/news/summer-opening-2025", "quote": "Hlíðarfjall: Fjarkinn is the main summer lift and cyclists can take their bikes with them in the lift (the upper Fjallkona lift runs only some weekends, so it is not counted)"},
- "p0126": {"lifts": 1, "names": "Lift Zone chairlift, Ski Wentworth", "confidence": "high", "url": "https://www.skiwentworth.ca/news/ski-wentworth-announces-lift-accessed-mountain-biking-in-2024", "quote": "Ski Wentworth runs Nova Scotia's first lift-accessed downhill mountain bike park, with chairlift service to the Lift Zone since summer 2024"},
- "p0188": {"lifts": 1, "names": "Marquette Mountain bike park chairlift", "confidence": "medium", "url": "https://www.marquettemountain.com/", "quote": "Marquette Mountain runs a chairlift-served downhill bike park (10 trails, June to October in normal years); the resort says the bike park is closed for the 2026 summer while a new chairlift is built"},
- "p0076": {"lifts": 1, "names": "Ober Challenge Lift, Ober Mountain (Gatlinburg)", "confidence": "high", "url": "https://www.obermountain.com/activities/downhill-mountain-biking", "quote": "Ober Mountain: the Ober Challenge Lift serves the ski slopes in winter and the mountain bike park in summer"},
- "p0044": {"lifts": 1, "names": "Condor Andino lift, Huilo Huilo Bike Park", "confidence": "high", "url": "https://huilohuilo.com/en/activities/bike-park-guided-1-circuit/", "quote": "Huilo Huilo Bike Park: one Condor Andino lift climb, then a 7.4 km circuit on the park's tracks"},
- "p0134": {"lifts": 0, "names": "Palm Springs Aerial Tramway", "confidence": "high", "url": "https://pstramway.com/wp-content/uploads/2025/05/2025.05-Prohibited-Items-List.pdf", "quote": "The Palm Springs Aerial Tramway's prohibited items list (May 2025) names bicycles, and it is the only lift mapped in the area"}
+ "p0026": {
+  "lifts": 2,
+  "names": "Pine Marten and Little Pine chairlifts, Mt. Bachelor Bike Park",
+  "confidence": "medium",
+  "url": "https://bendbulletin.com/2025/06/27/mt-bachelor-opens-for-summer-surge-as-more-visitors-seek-high-elevation-fun",
+  "quote": "Mt. Bachelor runs two lifts for its bike park: Pine Marten, about halfway up the mountain, and Little Pine, a shorter lift to easier terrain (Bend Bulletin, June 2025)"
+ },
+ "p0190": {
+  "lifts": 1,
+  "names": "Eagle Chair, Mount Washington Bike Park",
+  "confidence": "high",
+  "url": "https://mountwashington.ca/play-summer/bike-park/about-bike-park.html",
+  "quote": "Mount Washington Alpine Resort offers lift-accessed bike park operations on the Eagle Chair"
+ },
+ "p0083": {
+  "lifts": 1,
+  "names": "Fjarkinn chairlift, Hlíðarfjall Bike Park above Akureyri",
+  "confidence": "high",
+  "url": "https://www.hlidarfjall.is/en/information/news/summer-opening-2025",
+  "quote": "Hlíðarfjall: Fjarkinn is the main summer lift and cyclists can take their bikes with them in the lift (the upper Fjallkona lift runs only some weekends, so it is not counted)"
+ },
+ "p0126": {
+  "lifts": 1,
+  "names": "Lift Zone chairlift, Ski Wentworth",
+  "confidence": "high",
+  "url": "https://www.skiwentworth.ca/news/ski-wentworth-announces-lift-accessed-mountain-biking-in-2024",
+  "quote": "Ski Wentworth runs Nova Scotia's first lift-accessed downhill mountain bike park, with chairlift service to the Lift Zone since summer 2024"
+ },
+ "p0188": {
+  "lifts": 1,
+  "names": "Marquette Mountain bike park chairlift",
+  "confidence": "medium",
+  "url": "https://www.marquettemountain.com/summer/downhill-bike-park/",
+  "quote": "Marquette Mountain runs a chairlift-served downhill bike park; its page of 28 May 2026 says the bike park is closed to the general public this summer while a new chairlift is installed, with lift access only for three scheduled race events, so the 4 stands for normal years"
+ },
+ "p0076": {
+  "lifts": 1,
+  "names": "Ober Challenge Lift, Ober Mountain (Gatlinburg)",
+  "confidence": "high",
+  "url": "https://www.obermountain.com/activities/downhill-mountain-biking",
+  "quote": "Ober Mountain: the Ober Challenge Lift serves the ski slopes in winter and the mountain bike park in summer"
+ },
+ "p0044": {
+  "lifts": 1,
+  "names": "Condor Andino lift, Huilo Huilo Bike Park",
+  "confidence": "high",
+  "url": "https://huilohuilo.com/en/activities/bike-park-guided-1-circuit/",
+  "quote": "Huilo Huilo Bike Park: one Condor Andino lift climb, then a 7.4 km circuit on the park's tracks"
+ },
+ "p0134": {
+  "lifts": 0,
+  "names": "Palm Springs Aerial Tramway",
+  "confidence": "high",
+  "url": "https://pstramway.com/wp-content/uploads/2025/05/2025.05-Prohibited-Items-List.pdf",
+  "quote": "The Palm Springs Aerial Tramway's prohibited items list (May 2025) names bicycles, and it is the only lift mapped in the area"
+ },
+ "p0032": {
+  "lifts": 0,
+  "names": "Zugligeti Libegő chairlift",
+  "confidence": "high",
+  "url": "https://bkv.hu/en/content/terms_and_conditions_of_travelling_chairlift_en",
+  "quote": "The Zugliget chairlift (Libegő), the only lift mapped in the area, does not carry bikes: BKV's conditions say an item such as a bicycle that exceeds the hand-luggage limits may not be transported, even for an additional fee"
+ },
+ "p0100": {
+  "lifts": 1,
+  "names": "Funchal cable car (Funchal to Monte)",
+  "confidence": "medium",
+  "url": "https://www.madeiracablecar.com/faqs/",
+  "quote": "The Funchal cable car's own FAQ says bicycles can be carried at quieter times, always subject to the staff's approval; the other 11 mapped lifts (mostly small cliff lifts to the fajãs) are not confirmed for bikes, so this is a floor"
+ }
 }
