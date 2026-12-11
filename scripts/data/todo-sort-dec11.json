@@ -1,0 +1,24 @@
+{
+  "page": "https://claude.ai/artifact/SM8URAabvBZbuossPzmdfD",
+  "answeredOn": "2026-12-11",
+  "_note": "Owner's answers read from the page's database on 11 Dec 2026. Items she did not tap kept the pick shown on the page (marked default). 'calm' was left unanswered and stays 'needs you'.",
+  "items": [
+    {"answer": "kerala", "choice": "move", "label": "Move to 6.4", "todo": ["8c20cbb6"], "status": "ready_for_claude"},
+    {"answer": "antarctic", "choice": "na", "label": "N/A", "todo": ["c11038e2"], "status": "ready_for_claude"},
+    {"answer": "whale-links", "choice": "delete", "label": "Delete the weak links", "todo": ["4d91ea96"], "status": "ready_for_claude"},
+    {"answer": "jamaica", "choice": "research", "label": "Claude researches it and proposes a score", "todo": ["0fe77455"], "status": "ready_for_claude"},
+    {"answer": "scope", "choice": "fix", "label": "Fix the false scope stamps", "todo": ["79d9b251"], "status": "ready_for_claude"},
+    {"answer": "hiking-closures", "choice": "recheck", "label": "Claude rechecks each now and proposes rewrites", "todo": ["99979de9"], "status": "ready_for_claude"},
+    {"answer": "birding-long", "choice": "trim", "label": "Trim to the limit", "todo": ["1c2ce7fb"], "status": "ready_for_claude"},
+    {"answer": "chips", "choice": "build", "label": "Build both (Fossils, Cities & villages)", "todo": ["8460675f"], "status": "ready_for_claude"},
+    {"answer": "expert", "choice": "skip", "label": "Skip the expert reads", "todo": ["1eb520ca", "be1450ab", "89746a10"], "status": "done"},
+    {"answer": "solo", "choice": "not-now", "label": "Not now", "todo": ["376c17a8"], "status": "idea"},
+    {"answer": "retire", "choice": "keep", "label": "Keep the fallback for now", "todo": ["dbcaac95"], "status": "idea"},
+    {"answer": "cells", "choice": "drop", "label": "Drop it", "todo": ["4c115755"], "status": "done"},
+    {"answer": "ebird", "choice": "estimates", "label": "Keep the estimates and regular-species counts for islands", "todo": ["34ce4ffd"], "status": "done"},
+    {"answer": "claude-tray", "choice": "claude", "label": "Hand to Claude (default, not changed)", "todo": ["8a1871c2", "49d1e686", "c3131af0", "3840e690", "ab2ff6d0", "33f76b4e", "8f6a061b", "78645222", "7e64c102", "94474325", "acd05b5a", "a5418996", "5573b3f5", "ff63fcb5", "fdf0e279", "547c0759"], "status": "ready_for_claude", "default": true},
+    {"answer": "close-tray", "choice": "close", "label": "Close (default, not changed)", "todo": ["fd9133d9", "a2a51b66", "2ae9969c", "3c1692c1", "dcb9e0f4"], "status": "done", "default": true}
+  ],
+  "reminders": {"noText": {"answer": "rem-empty", "choice": "pause", "default": true}, "withText": {"answer": "rem-live", "choice": "claude", "default": true}},
+  "newTodo": {"interestKey": "_site", "title": "Walk through the live site on your phone (December merges)", "detail": "Replaces the two November live-site checks. Try the onboarding (the two-part step marker, the intro globe, the chip levels), a place card on all three tabs, and sorting by one interest. Tell Claude anything that looks wrong.", "priority": 1}
+}

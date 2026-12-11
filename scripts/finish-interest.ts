@@ -22,6 +22,7 @@ const lines: string[] = []; const say = (s: string) => { lines.push(s); console.
   const { db } = await import('../src/lib/db/client'); const { sql, and, eq } = await import('drizzle-orm');
   const { interestReviews, interestRuleSections, interestTodos, authoringPasses } = await import('../src/lib/db/schema');
   const { withAdminAudit } = await import('../src/lib/admin/write'); const { CLAUDE_ACTOR } = await import('../src/lib/admin/auth');
+  const { PAUSED_REVIEW_MARK, isPausedReview } = await import('../src/lib/todos/paused-review');
   const rows = async (s: unknown) => { const r = (await db.execute(s as never)) as unknown as { rows?: unknown[] }; return ((r.rows ?? r) as Record<string, unknown>[]); };
   const stop = (why: string): never => { say(`STOPPED: ${why}`); process.exit(1); };
   say(`Finishing ${key}${apply ? '' : ' (dry run: nothing is written)'}`);
@@ -116,6 +117,17 @@ const lines: string[] = []; const say = (s: string) => { lines.push(s); console.
     await withAdminAudit({ actor: CLAUDE_ACTOR, skipPlaceCache: true, entityType: 'interest_todo', entityId: `${key}:new`, action: 'create', before: null, after: values, write: (tx) => tx.insert(interestTodos).values(values).returning() });
   }
   say(`8. owner to-dos: ${ot.length ? `${apply ? 'created' : 'would create'} ${made} new "needs you" items (${ot.length - made} already there)` : 'none listed (no owner-todos.json)'}`);
+
+  // 8b. 11 Dec 2026: a staleness review reminder paused while the interest had no text (status 'waiting', source marked PAUSED_REVIEW_MARK) comes back now,
+  // due today and handed to Claude (the owner's answer on the to-do sort page: Claude runs these reviews and she sees only what changed).
+  const paused = await db.select().from(interestTodos).where(and(eq(interestTodos.interestKey, key), eq(interestTodos.status, 'waiting')));
+  const reopen = paused.filter(isPausedReview);
+  for (const t of reopen) {
+    if (!apply) continue;
+    const set = { status: 'ready_for_claude' as const, dueOn: today, source: t.source.replace(PAUSED_REVIEW_MARK, `reopened by finish-interest ${today}`), updatedAt: new Date() };
+    await withAdminAudit({ actor: CLAUDE_ACTOR, skipPlaceCache: true, entityType: 'interest_todo', entityId: t.id, action: 'update', before: t, after: { ...t, ...set }, write: (tx) => tx.update(interestTodos).set(set).where(eq(interestTodos.id, t.id)).returning() });
+  }
+  say(`8b. paused review reminder: ${reopen.length ? `${apply ? 'reopened' : 'would reopen'} ${reopen.length}, due today` : 'none paused'}`);
 
   // 9. what is left for Claude's tools and for the owner
   say('\nStill to do (needs the Artifact tool, so not done by this script):');
