@@ -25,6 +25,16 @@ describe('the known truths', () => {
     const standardIds = new Set(STANDARDS.map((s) => s.id));
     expect(TRUTHS.map((t) => t.id).filter((id) => standardIds.has(id))).toEqual([]);
   });
+  // Bug check three (10 Dec 2026): the Safari questions open only with the Safari chip, so they are measured over the places that chip can match.
+  it('C14 measures a question that only opens with a chip over the places that chip can match', () => {
+    const places = Array.from({ length: 10 }, (_, i) => place({ id: `p${i}` }));
+    const facts = places.map((p, i) => ({ placeId: p.id, interestKey: 'wildlifeViewing', facts: (i < 2 ? { safariScore: 8, leopard: 'likely' } : { safariScore: 0 }) as Record<string, string | number> }));
+    const q = question({ interestKey: 'wildlifeViewing', questionKey: 'q4', options: ['Leopard'], fitRule: { answers: [{ checks: [{ type: 'atLeast', columns: ['leopard'], value: 8 }] }] } as never });
+    const safari = chip({ interestKey: 'wildlifeViewing', chipKey: 'safari', label: 'Safari', drivers: [{ column: 'safariScore' }] });
+    const base = { ...emptyContext(), places, facts, questions: [q], chips: [safari] };
+    expect(ok('C14', base)).toBe(false);
+    expect(ok('C14', { ...base, links: [{ interestKey: 'wildlifeViewing', questionKey: 'q4', chipKey: 'safari', suggested: false }] })).toBe(true);
+  });
   it('never break on empty data', () => {
     for (const o of runTruths(emptyContext())) expect(o.detail ?? '', o.truth.id).not.toMatch(/check itself broke/);
   });

@@ -1,0 +1,228 @@
+[
+ {
+  "placeId": "p0098",
+  "interestKey": "fineDining",
+  "before": {
+   "farmToTable": 3,
+   "tastingMenus": 4,
+   "diningWithView": 7
+  }
+ },
+ {
+  "placeId": "p0171",
+  "interestKey": "fineDining",
+  "before": {
+   "farmToTable": 2,
+   "tastingMenus": 3,
+   "diningWithView": 5
+  }
+ },
+ {
+  "placeId": "p0171",
+  "interestKey": "shopping",
+  "before": {
+   "localCrafts": 4,
+   "crowdedBazaars": 2,
+   "luxuryShopping": 1,
+   "marketsBazaars": 2,
+   "vintageAntiques": 1,
+   "authenticLocalGoods": 4
+  }
+ },
+ {
+  "placeId": "p0171",
+  "interestKey": "nightlife",
+  "before": {
+   "clubs": 1,
+   "liveMusic": 2,
+   "quietBars": 3,
+   "cocktailBars": 2
+  }
+ },
+ {
+  "placeId": "p0006",
+  "interestKey": "sunbathing",
+  "before": {
+   "beachClubs": 1,
+   "calmShores": 1,
+   "quietShores": 1,
+   "resortPoolDays": 2
+  }
+ },
+ {
+  "placeId": "p0175",
+  "interestKey": "sunbathing",
+  "before": {
+   "beachClubs": 1,
+   "calmShores": 1,
+   "quietShores": 1,
+   "resortPoolDays": 2
+  }
+ },
+ {
+  "placeId": "p0171",
+  "interestKey": "museumsArt",
+  "before": {
+   "fineArt": 1,
+   "streetArt": 1,
+   "daysOfMuseums": 1,
+   "quirkyMuseums": 1,
+   "historyMuseums": 2
+  }
+ },
+ {
+  "placeId": "p0132",
+  "interestKey": "museumsArt",
+  "before": {
+   "fineArt": 1,
+   "streetArt": 1,
+   "daysOfMuseums": 1,
+   "quirkyMuseums": 2,
+   "historyMuseums": 3
+  }
+ },
+ {
+  "placeId": "p0183",
+  "interestKey": "museumsArt",
+  "before": {
+   "fineArt": 1,
+   "streetArt": 1,
+   "daysOfMuseums": 1,
+   "quirkyMuseums": 1,
+   "historyMuseums": 1
+  }
+ },
+ {
+  "placeId": "p0139",
+  "interestKey": "museumsArt",
+  "before": {
+   "fineArt": 1,
+   "streetArt": 1,
+   "daysOfMuseums": 1,
+   "quirkyMuseums": 1,
+   "historyMuseums": 2
+  }
+ },
+ {
+  "placeId": "p0098",
+  "interestKey": "museumsArt",
+  "before": {
+   "fineArt": 1,
+   "streetArt": 1,
+   "daysOfMuseums": 1,
+   "famousMuseums": 1,
+   "quirkyMuseums": 2,
+   "historyMuseums": 3
+  }
+ },
+ {
+  "placeId": "p0139",
+  "interestKey": "festivals",
+  "before": {
+   "foodFestivals": 2,
+   "musicFestivals": 2,
+   "sportingEvents": 1,
+   "culturalCelebrations": 3
+  }
+ },
+ {
+  "placeId": "p0098",
+  "interestKey": "festivals",
+  "before": {
+   "foodFestivals": 3,
+   "musicFestivals": 4,
+   "sportingEvents": 2,
+   "culturalCelebrations": 4
+  }
+ },
+ {
+  "placeId": "p0056",
+  "interestKey": "festivals",
+  "before": {
+   "foodFestivals": 2,
+   "musicFestivals": 2,
+   "sportingEvents": 1,
+   "culturalCelebrations": 3
+  }
+ },
+ {
+  "placeId": "p0172",
+  "interestKey": "festivals",
+  "before": {
+   "foodFestivals": 2,
+   "musicFestivals": 2,
+   "sportingEvents": 1,
+   "culturalCelebrations": 3
+  }
+ },
+ {
+  "placeId": "p0171",
+  "interestKey": "festivals",
+  "before": {
+   "foodFestivals": 2,
+   "musicFestivals": 2,
+   "sportingEvents": 1,
+   "culturalCelebrations": 3
+  }
+ },
+ {
+  "placeId": "p0132",
+  "interestKey": "festivals",
+  "before": {
+   "foodFestivals": 2,
+   "musicFestivals": 2,
+   "sportingEvents": 1,
+   "culturalCelebrations": 3
+  }
+ },
+ {
+  "placeId": "p0183",
+  "interestKey": "festivals",
+  "before": {
+   "foodFestivals": 2,
+   "musicFestivals": 2,
+   "sportingEvents": 1,
+   "culturalCelebrations": 3
+  }
+ },
+ {
+  "placeId": "p0175",
+  "interestKey": "festivals",
+  "before": {
+   "foodFestivals": 2,
+   "musicFestivals": 2,
+   "sportingEvents": 1,
+   "culturalCelebrations": 3
+  }
+ },
+ {
+  "placeId": "p0140",
+  "interestKey": "festivals",
+  "before": {
+   "foodFestivals": 3,
+   "musicFestivals": 3,
+   "sportingEvents": 1,
+   "culturalCelebrations": 3
+  }
+ },
+ {
+  "placeId": "p0187",
+  "interestKey": "festivals",
+  "before": {
+   "foodFestivals": 2,
+   "musicFestivals": 2,
+   "sportingEvents": 1,
+   "culturalCelebrations": 3
+  }
+ },
+ {
+  "placeId": "p0133",
+  "interestKey": "festivals",
+  "before": {
+   "foodFestivals": 2,
+   "musicFestivals": 2,
+   "sportingEvents": 1,
+   "culturalCelebrations": 3
+  }
+ }
+]

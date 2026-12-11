@@ -14,7 +14,7 @@ const REGIONS = ['alaskas-inside-passage', 'algarve', 'amalfi-coast', 'andalucia
 
 describe('regions and coasts are measured inside their official outline (D07)', () => {
   it('every region or coastal place has an outline or a listed reason for a circle', () => {
-    const circles = new Set(Object.keys(SPEC._circles).map((s) => PLACE[s as keyof typeof PLACE]));
+    const circles = new Set(Object.keys(SPEC._circles)); // keyed by place key (10 Dec 2026)
     const missing = REGIONS.filter((s) => !OUT[PLACE[s]] && !circles.has(PLACE[s]));
     expect(missing).toEqual([]);
   });
