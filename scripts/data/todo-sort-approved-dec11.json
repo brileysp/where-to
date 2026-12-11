@@ -1,0 +1,40 @@
+{
+ "_note": "11 Dec 2026: the owner's approved changes from the to-do sort page (https://claude.ai/artifact/SM8URAabvBZbuossPzmdfD). Answers: kerala=move, antarctic=na, whale-links=delete, birding-long=trim.",
+ "antarctic": {
+  "place": "Antarctic Peninsula",
+  "reason": "Tourist cruises run from about November to March, when the sky stays bright through most of the night, and no tourist trips run in the dark winter months."
+ },
+ "whaleWeakHosts": [
+  "2seewhales.com",
+  "sealifeguide.com"
+ ],
+ "birding": [
+  {
+   "place": "Tierra del Fuego",
+   "overview": "Magellanic Woodpeckers forage in the southern beech forests of Tierra del Fuego National Park, and Andean Condors soar over the peaks. Flightless Steamer-Ducks and Kelp Geese live along the Beagle Channel shores. Boat trips to Martillo Island reach breeding Magellanic and Gentoo Penguins, with Black-browed Albatrosses offshore; King Penguins breed at Useless Bay in Chile."
+  },
+  {
+   "place": "Svalbard",
+   "overview": "Ivory Gulls can be found scavenging on the high Arctic pack ice, the species most birders come for. Summer expedition cruises visit basalt cliffs such as Alkefjellet, where hundreds of thousands of Thick-billed Murres and Black-legged Kittiwakes breed. On the tundra, the endemic Svalbard Ptarmigan and Snow Buntings are reliably seen."
+  },
+  {
+   "place": "Azores",
+   "overview": "The endemic Azores Bullfinch lives only in the laurel forests of eastern São Miguel. Monteiro's Storm-Petrel, which breeds nowhere else, is occasionally seen on summer and early-autumn chum boat trips from Graciosa. Cory's Shearwaters breed in huge colonies in summer, and in autumn North American vagrants blown off course turn up on the westernmost islands."
+  },
+  {
+   "place": "Madeira",
+   "overview": "Pelagic trips off Madeira look for the critically endangered Zino's Petrel. Inland, the ancient Laurissilva forest holds two endemics, the Trocaz Pigeon and the Madeira Firecrest, both reliably seen on the levada trails. Macaronesian specialties include Berthelot's Pipit and the Island Canary."
+  },
+  {
+   "place": "El Chaltén & El Calafate",
+   "overview": "Magellanic Woodpeckers are often seen on southern beech trees along the trails of Los Glaciares National Park, and Andean Condors soar over the granite peaks. Torrent Ducks live on the Río de las Vueltas. In El Calafate, the Laguna Nimez reserve has hides and boardwalks for Chilean Flamingos, Black-necked and Coscoroba Swans, and Silvery Grebes in summer.",
+   "months": {
+    "1": "The Laguna Capri trail is good for Magellanic Woodpeckers and Austral Parakeets. Laguna Nimez in El Calafate is at its busiest, with Chilean Flamingos and Coscoroba Swans."
+   }
+  },
+  {
+   "place": "Denali & the Interior",
+   "overview": "Arctic Warblers and Northern Wheatears arrive on the tundra along the Denali Park Road in summer, and the boreal forest holds resident Boreal Chickadees, Canada Jays, and Spruce Grouse. Willow Ptarmigan are common along the park road, with occasional Rock Ptarmigan on higher alpine slopes. Gyrfalcons and Northern Hawk Owls are occasionally seen hunting the open valleys."
+  }
+ ]
+}
