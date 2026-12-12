@@ -1,0 +1,33 @@
+# TO INSTALL: this file belongs at .github/workflows/checks.yml. The saved GitHub token cannot add workflow files, so add it in the
+# GitHub website (Add file > Create new file, name .github/workflows/checks.yml, paste everything below this block, Commit).
+# Runs on every pull request and every push to main (whole-app review, owner's yes 12 Dec 2026, answer app-ci).
+# Uses no secrets and never touches the real database: the tests run on the built-in PGlite database.
+# To make the Merge button wait for it: GitHub > Settings > Branches > main > "Require status checks to pass" > pick "checks".
+name: checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npx next typegen
+      - name: Types
+        run: npx tsc --noEmit
+      - name: Lint
+        run: npx eslint src
+      - name: Tests
+        run: npx vitest run --maxWorkers=2
+      - name: Security audit (live-site libraries)
+        run: npm audit --omit=dev --audit-level=high
