@@ -22,7 +22,7 @@ export function SimilarPlaces({
   monthIdx: number;
   places: ScoredDestination[];
   emojiOverrides: Record<string, string>;
-  onOpenPlace?: (id: string) => void;
+  onOpenPlace?: (id: string, card?: HTMLElement) => void;
   /** The traveler's weights: cards compare only their own interests, highest first. */
   weights?: Record<string, number>;
 }) {
@@ -46,7 +46,7 @@ export function SimilarPlaces({
       <div className="detail-section-title">Similar places in {MONTH_NAMES[monthIdx]}</div>
       <div className="sim-track" ref={trackRef} onScroll={onScroll}>
         {picks.map((p) => (
-          <SimilarCard key={p.id} here={dest} there={p} monthIdx={monthIdx} keys={keys} mine={mine} emojiOverrides={emojiOverrides} onOpen={onOpenPlace ? () => onOpenPlace(p.id) : undefined} />
+          <SimilarCard key={p.id} here={dest} there={p} monthIdx={monthIdx} keys={keys} mine={mine} emojiOverrides={emojiOverrides} onOpen={onOpenPlace ? (card) => onOpenPlace(p.id, card) : undefined} />
         ))}
       </div>
       {picks.length > 1 && (
@@ -65,10 +65,11 @@ function SimilarCard({ here, there, monthIdx, keys, mine, emojiOverrides, onOpen
   keys: string[];
   mine: string[];
   emojiOverrides: Record<string, string>;
-  onOpen?: () => void;
+  onOpen?: (card?: HTMLElement) => void;
 }) {
   const c = compareSimilar(here, there, monthIdx, keys, mine);
   const [picked, setPicked] = useState<SimilarItem | null>(null);
+  const cardRef = useRef<HTMLDivElement>(null);
   const hereShort = shortPlaceName(here.name);
   const thereShort = shortPlaceName(there.name);
   const slider = (k: string) => VISIBLE_SLIDERS.find((s) => s.key === k);
@@ -100,8 +101,8 @@ function SimilarCard({ here, there, monthIdx, keys, mine, emojiOverrides, onOpen
   const price = c.price ? priceLine(c.price, thereShort) : null;
 
   return (
-    <div className="sim-card">
-      <button type="button" className="sim-head" onClick={onOpen} disabled={!onOpen} aria-label={onOpen ? `Open ${there.name}` : undefined}>
+    <div className="sim-card" ref={cardRef}>
+      <button type="button" className="sim-head" onClick={onOpen ? () => onOpen(cardRef.current ?? undefined) : undefined} disabled={!onOpen} aria-label={onOpen ? `Open ${there.name}` : undefined}>
         <span className="sim-head-text">
           <b>
             {there.name}

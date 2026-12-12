@@ -661,7 +661,7 @@ export function ResultsApp({ destinations, initialPreferences, initialSavedProfi
           onToggleFavorited={() => toggleFavorited(openDetailEntry.d.id)}
           onClose={() => { setArrived(null); setOpenDetailId(null); }}
           places={destinations}
-          onOpenPlace={(id, monthIdx) => { if (rankedAll.some((r) => r.d.id === id)) { setArrived({ id, monthIdx }); setOpenDetailId(id); } }}
+          onOpenPlace={(id, monthIdx) => { if (!rankedAll.some((r) => r.d.id === id)) return false; setArrived({ id, monthIdx }); setOpenDetailId(id); return true; }}
           arrived={arrived && arrived.id === openDetailEntry.d.id ? arrived : undefined}
         />
       )}

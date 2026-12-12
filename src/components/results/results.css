@@ -2917,28 +2917,34 @@
   background: var(--accent);
 }
 
-/* Going to a similar place: the open card slides out to the left and the new one slides in from the right, on its About tab
-   (owner, 11 Dec 2026). Uses the separate translate property so the desktop sheet's centring transform is left alone. */
-@keyframes detailLeave {
-  from { translate: 0 0; opacity: 1; }
-  to { translate: -100vw 0; opacity: 0.4; }
-}
-@keyframes detailArrive {
-  from { translate: 100vw 0; opacity: 0.4; }
-  to { translate: 0 0; opacity: 1; }
-}
-.detail-sheet.detail-sheet-leave {
-  animation: detailLeave 0.2s ease-in forwards;
+/* Going to a similar place (owner, 12 Dec 2026): the tapped card rises and grows into the new place (riseFromCard.ts) while the open
+   sheet drops away below it, visibly, so one sheet takes the other's place. The new sheet then lands with no slide of its own.
+   Uses the separate translate property so the desktop sheet's centring transform is left alone. */
+@keyframes detailDrop {
+  from { translate: 0 0; }
+  to { translate: 0 100vh; }
 }
 .detail-sheet.detail-sheet-arrive {
-  animation: detailArrive 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+  animation: none;
+}
+/* After the arrive rule, so a place reached from a similar card can itself drop away for the next one. */
+.detail-sheet.detail-sheet-drop {
+  animation: detailDrop 0.34s cubic-bezier(0.4, 0, 0.8, 0.6) 0.05s forwards;
 }
 .detail-backdrop.detail-backdrop-still {
   animation: none;
 }
+.sim-fly {
+  position: fixed;
+  z-index: 102;
+  overflow: hidden;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.3);
+  pointer-events: none;
+}
 @media (prefers-reduced-motion: reduce) {
-  .detail-sheet.detail-sheet-leave,
-  .detail-sheet.detail-sheet-arrive {
+  .detail-sheet.detail-sheet-drop {
     animation: none;
   }
 }

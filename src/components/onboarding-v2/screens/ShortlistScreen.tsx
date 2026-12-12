@@ -727,7 +727,7 @@ export function ShortlistScreen(p: ShortlistProps) {
           onToggleFavorited={() => setFavorited((f) => ({ ...f, [openEntry.d.id]: !f[openEntry.d.id] }))}
           onClose={() => { setArrived(null); setOpenId(null); }}
           places={data.destinations}
-          onOpenPlace={(id, monthIdx) => { if (rankedAll.some((r) => r.d.id === id)) { setArrived({ id, monthIdx }); setOpenId(id); } }}
+          onOpenPlace={(id, monthIdx) => { if (!rankedAll.some((r) => r.d.id === id)) return false; setArrived({ id, monthIdx }); setOpenId(id); return true; }}
           arrived={arrived && arrived.id === openEntry.d.id ? arrived : undefined}
         /></div>
       )}

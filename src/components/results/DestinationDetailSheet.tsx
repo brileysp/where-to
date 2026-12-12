@@ -16,6 +16,7 @@ import { PingTips, type PingStep } from './PingTips';
 import type { InterestFactors, PlaceAdjust, SelectedBands, SelectedStyles } from '@/lib/scoring/rank';
 import type { PlaceNote } from '@/lib/onboarding/live-factors';
 import type { ScoredDestination } from '@/lib/scoring/types';
+import { riseFromCard, RISE_MS } from './riseFromCard';
 
 /**
  * The month for the "Tap a month to compare" tip: the one whose score differs most from the selected month (ties go to the one further away in
@@ -107,7 +108,8 @@ export function DestinationDetailSheet({
   /** Every place, for the About tab's Similar places cards. */
   places?: ScoredDestination[];
   /** Opens another place in this sheet (from a Similar places card), keeping the month being looked at. */
-  onOpenPlace?: (id: string, monthIdx: number) => void;
+  /** Returns false when the place can't be opened, so the card goes back. */
+  onOpenPlace?: (id: string, monthIdx: number) => boolean | void;
   /** Set when this place was opened from another place's Similar places card: start on About, in that month, sliding in from the right. */
   arrived?: { monthIdx: number };
 }) {
@@ -185,12 +187,17 @@ export function DestinationDetailSheet({
     }, CONFIRM_MS);
   }
 
-  function openSimilar(id: string) {
+  function openSimilar(id: string, card?: HTMLElement) {
     if (leaving || !onOpenPlace) return;
     const reduce = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    if (reduce) { onOpenPlace(id, previewIdx); return; }
+    const sheet = sheetRef.current;
+    if (reduce || !card || !sheet) { onOpenPlace(id, previewIdx); return; }
+    // The card rises into the new place while this sheet drops away (see riseFromCard).
+    const fly = riseFromCard(card, sheet);
     setLeaving(true);
-    setTimeout(() => onOpenPlace(id, previewIdx), 200);
+    setTimeout(() => {
+      if (onOpenPlace(id, previewIdx) === false) { setLeaving(false); fly.cancel(); } else fly.land();
+    }, RISE_MS);
   }
 
   function handleSave() {
@@ -202,7 +209,7 @@ export function DestinationDetailSheet({
     <>
       <div className={`detail-backdrop${arrived ? ' detail-backdrop-still' : ''}`} onClick={onClose} />
       <div
-        className={`detail-sheet${arrived ? ' detail-sheet-arrive' : ''}${leaving ? ' detail-sheet-leave' : ''}`}
+        className={`detail-sheet${leaving ? ' detail-sheet-drop' : arrived ? ' detail-sheet-arrive' : ''}`}
         role="dialog"
         aria-label={`${dest.name} details`}
         ref={sheetRef}

@@ -30,7 +30,7 @@ export function AboutTab({
   /** The traveler's weights, so Similar places compares only their interests. */
   weights?: Record<string, number>;
   /** Opens another place's sheet (a Similar places card's name or › button). */
-  onOpenPlace?: (id: string) => void;
+  onOpenPlace?: (id: string, card?: HTMLElement) => void;
 }) {
   // Badges must track whichever month is actually selected in this tab's
   // own chart below (generalMonthIdx, which is the sheet's preview month), not the app's search
