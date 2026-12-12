@@ -80,6 +80,7 @@ export function DestinationDetailSheet({
   interestKeys,
   places,
   onOpenPlace,
+  arrived,
 }: {
   dest: ScoredDestination;
   weights: Record<string, number>;
@@ -105,17 +106,23 @@ export function DestinationDetailSheet({
   interestKeys?: string[];
   /** Every place, for the About tab's Similar places cards. */
   places?: ScoredDestination[];
-  /** Opens another place in this sheet (from a Similar places card). */
-  onOpenPlace?: (id: string) => void;
+  /** Opens another place in this sheet (from a Similar places card), keeping the month being looked at. */
+  onOpenPlace?: (id: string, monthIdx: number) => void;
+  /** Set when this place was opened from another place's Similar places card: start on About, in that month, sliding in from the right. */
+  arrived?: { monthIdx: number };
 }) {
   // The ranked list carries scores only; this place's text (overview, monthly blurbs, cost notes) is fetched now and merged in.
   const { detail, loading: detailLoading } = usePlaceDetail(dest.id);
   const withText = useMemo(() => (detail ? { ...dest, ...detail } : dest), [dest, detail]);
-  const [tab, setTab] = useState<DetailTab>('foryou');
+  const [tab, setTab] = useState<DetailTab>(arrived ? 'about' : 'foryou');
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   // The month being previewed inside this sheet. It starts at the search month and moves with the
   // month chip and every month bar, on every tab. The results list behind the sheet is never re-sorted.
-  const [previewOverride, setPreviewOverride] = useState<{ forMonth: number; idx: number } | null>(null);
+  const [previewOverride, setPreviewOverride] = useState<{ forMonth: number; idx: number } | null>(() =>
+    arrived && arrived.monthIdx !== month - 1 ? { forMonth: month - 1, idx: arrived.monthIdx } : null,
+  );
+  // Going to a similar place: this card slides out to the left, then the new one slides in from the right (owner, 11 Dec 2026).
+  const [leaving, setLeaving] = useState(false);
   const [justStamped, setJustStamped] = useState(false);
   // Mirrors the results tile's own bookmark trigger — tapping it reveals
   // the Visited/Save chips in its place instead of toggling anything itself.
@@ -178,6 +185,14 @@ export function DestinationDetailSheet({
     }, CONFIRM_MS);
   }
 
+  function openSimilar(id: string) {
+    if (leaving || !onOpenPlace) return;
+    const reduce = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) { onOpenPlace(id, previewIdx); return; }
+    setLeaving(true);
+    setTimeout(() => onOpenPlace(id, previewIdx), 200);
+  }
+
   function handleSave() {
     onToggleFavorited();
     setActionOpen(false);
@@ -185,9 +200,9 @@ export function DestinationDetailSheet({
 
   return (
     <>
-      <div className="detail-backdrop" onClick={onClose} />
+      <div className={`detail-backdrop${arrived ? ' detail-backdrop-still' : ''}`} onClick={onClose} />
       <div
-        className="detail-sheet"
+        className={`detail-sheet${arrived ? ' detail-sheet-arrive' : ''}${leaving ? ' detail-sheet-leave' : ''}`}
         role="dialog"
         aria-label={`${dest.name} details`}
         ref={sheetRef}
@@ -284,7 +299,7 @@ export function DestinationDetailSheet({
             />
           </div>
           <div className={`detail-tab-panel${tab === 'about' ? ' active' : ''}`} aria-hidden={tab !== 'about'}>
-            <AboutTab dest={withText} generalMonthIdx={previewIdx} onSelectGeneralMonth={setPreviewIdx} places={places} emojiOverrides={emojiOverrides} onOpenPlace={onOpenPlace} />
+            <AboutTab dest={withText} generalMonthIdx={previewIdx} onSelectGeneralMonth={setPreviewIdx} places={places} emojiOverrides={emojiOverrides} onOpenPlace={onOpenPlace ? openSimilar : undefined} />
           </div>
           <div className={`detail-tab-panel${tab === 'costs' ? ' active' : ''}`} aria-hidden={tab !== 'costs'}>
             <CostsTab dest={withText} />

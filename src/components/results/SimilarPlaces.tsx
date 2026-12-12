@@ -8,7 +8,7 @@ import type { ScoredDestination } from '@/lib/scoring/types';
 /**
  * "Similar places in <month>" at the bottom of the About tab (owner, 11 Dec 2026; styling settled on the phone mockups that day): a swipeable
  * carousel of three cards, the next card peeking in. Each card names the place that wins each row, shows interests as icons (tap or hover
- * for the name and both scores), then the price line. The name and its › button open that place. Never shown in the results list.
+ * for the name and both scores), then the price line. Tapping the name opens that place (no button: the owner turned down an arrow, a bottom link and a View button, 11 Dec 2026). Never shown in the results list.
  */
 export function SimilarPlaces({
   dest,
@@ -104,7 +104,6 @@ function SimilarCard({ here, there, monthIdx, keys, emojiOverrides, onOpen }: {
           </b>
           <small>📍 {there.region}</small>
         </span>
-        {onOpen && <span className="sim-go" aria-hidden="true">›</span>}
       </button>
       {row(thereShort, 'wins for', c.theirs)}
       {row(hereShort, 'wins for', c.ours)}
