@@ -764,6 +764,22 @@ Enforced by checks: `src/lib/onboarding/trips.ts::rankedForLabel`, `tests/onboar
 
 Story and reasons: memory note `feedback_photo_picks_top`.
 
+### P14. Similar places cards compare the month the traveler picked, only on interests both places offer, and name the place that wins each row
+
+Owner: "this has to be within the chosen month, right? if so, need to say that somewhere" and "yes, add that coffee rule" (Sydney's coffee was set against the Great Barrier Reef); "Mexico City, weaker, i am asking wait, mexico city is weaker? or compared to mexico city, buenos aires is weaker?" then "<place> wins for", "Tie for", "Prices are similar" / "Tbilisi is more expensive" (11 Dec 2026).
+
+Enforced by checks: `src/lib/scoring/similar-places.ts::compareSimilar`, `tests/scoring/similar-places.test.ts::Sydney coffee`.
+
+Story and reasons: memory note `feedback_similar_places_region_first`.
+
+### P15. Compare and Similar places never appear in the results list, only inside a place's own page (About tab)
+
+Owner: "I don't want the compare feature to show, ever, in the results list" (11 Dec 2026).
+
+Enforced by checks: `src/components/results/AboutTab.tsx::SimilarPlaces`.
+
+Story and reasons: memory note `feedback_similar_places_region_first`.
+
 ### P09. Note and edit boxes on review pages start three times taller (6 lines), so nothing has to be stretched by hand
 
 Owner: "Redo the spa artifact with triple height for the edits/comment boxes. For every authoring artifact going forward, do this. Otherwise I have to manually expand every one and it's a pain." (30 Nov 2026).

@@ -658,6 +658,8 @@ export function ResultsApp({ destinations, initialPreferences, initialSavedProfi
           favorited={!!favorited[openDetailEntry.d.id]}
           onToggleFavorited={() => toggleFavorited(openDetailEntry.d.id)}
           onClose={() => setOpenDetailId(null)}
+          places={destinations}
+          onOpenPlace={(id) => { if (rankedAll.some((r) => r.d.id === id)) setOpenDetailId(id); }}
         />
       )}
 

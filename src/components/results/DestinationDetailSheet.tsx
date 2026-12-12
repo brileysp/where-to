@@ -78,6 +78,8 @@ export function DestinationDetailSheet({
   adjust,
   notes,
   interestKeys,
+  places,
+  onOpenPlace,
 }: {
   dest: ScoredDestination;
   weights: Record<string, number>;
@@ -101,6 +103,10 @@ export function DestinationDetailSheet({
   notes?: Record<string, PlaceNote>;
   /** Show exactly these interests as chips (the ones the traveler picked). */
   interestKeys?: string[];
+  /** Every place, for the About tab's Similar places cards. */
+  places?: ScoredDestination[];
+  /** Opens another place in this sheet (from a Similar places card). */
+  onOpenPlace?: (id: string) => void;
 }) {
   // The ranked list carries scores only; this place's text (overview, monthly blurbs, cost notes) is fetched now and merged in.
   const { detail, loading: detailLoading } = usePlaceDetail(dest.id);
@@ -278,7 +284,7 @@ export function DestinationDetailSheet({
             />
           </div>
           <div className={`detail-tab-panel${tab === 'about' ? ' active' : ''}`} aria-hidden={tab !== 'about'}>
-            <AboutTab dest={withText} generalMonthIdx={previewIdx} onSelectGeneralMonth={setPreviewIdx} />
+            <AboutTab dest={withText} generalMonthIdx={previewIdx} onSelectGeneralMonth={setPreviewIdx} places={places} emojiOverrides={emojiOverrides} onOpenPlace={onOpenPlace} />
           </div>
           <div className={`detail-tab-panel${tab === 'costs' ? ' active' : ''}`} aria-hidden={tab !== 'costs'}>
             <CostsTab dest={withText} />

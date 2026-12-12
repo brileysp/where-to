@@ -344,6 +344,13 @@ export const STANDARDS: Standard[] = [
     words: '"we can\'t really rank across the whole year, so yes, let\'s just label it honestly ... just needs to be transparent about what month it has picked." (5 Dec 2026)',
     checks: [{ file: 'src/lib/onboarding/trips.ts', symbol: 'rankedForLabel' }, { file: 'tests/onboarding/trips.test.ts', symbol: 'no month picked' }], memory: 'feedback_photo_picks_top' },
 
+  { id: 'P14', title: 'Similar places cards compare the month the traveler picked, only on interests both places offer, and name the place that wins each row', level: 'page',
+    words: '"this has to be within the chosen month, right? if so, need to say that somewhere" and "yes, add that coffee rule" (Sydney\'s coffee was set against the Great Barrier Reef); "Mexico City, weaker, i am asking wait, mexico city is weaker? or compared to mexico city, buenos aires is weaker?" then "<place> wins for", "Tie for", "Prices are similar" / "Tbilisi is more expensive" (11 Dec 2026).',
+    checks: [{ file: 'src/lib/scoring/similar-places.ts', symbol: 'compareSimilar' }, { file: 'tests/scoring/similar-places.test.ts', symbol: 'Sydney coffee' }], memory: 'feedback_similar_places_region_first' },
+  { id: 'P15', title: 'Compare and Similar places never appear in the results list, only inside a place\'s own page (About tab)', level: 'page',
+    words: '"I don\'t want the compare feature to show, ever, in the results list" (11 Dec 2026).',
+    checks: [{ file: 'src/components/results/AboutTab.tsx', symbol: 'SimilarPlaces' }], memory: 'feedback_similar_places_region_first' },
+
   // ---- How we work ----
   { id: 'P09', title: 'Note and edit boxes on review pages start three times taller (6 lines), so nothing has to be stretched by hand', level: 'page',
     words: '"Redo the spa artifact with triple height for the edits/comment boxes. For every authoring artifact going forward, do this. Otherwise I have to manually expand every one and it\'s a pain." (30 Nov 2026).',

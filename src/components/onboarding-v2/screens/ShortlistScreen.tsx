@@ -724,6 +724,8 @@ export function ShortlistScreen(p: ShortlistProps) {
           favorited={!!favorited[openEntry.d.id]}
           onToggleFavorited={() => setFavorited((f) => ({ ...f, [openEntry.d.id]: !f[openEntry.d.id] }))}
           onClose={() => setOpenId(null)}
+          places={data.destinations}
+          onOpenPlace={(id) => { if (rankedAll.some((r) => r.d.id === id)) setOpenId(id); }}
         /></div>
       )}
       {showStamps && <div className="res-scope"><StampsSheet destinations={data.destinations} visited={visited} coords={data.coords} onToggleVisited={(id) => setVisited((v) => ({ ...v, [id]: !v[id] }))} onClose={() => setShowStamps(false)} /></div>}

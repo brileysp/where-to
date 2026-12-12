@@ -2758,3 +2758,175 @@
 .hidden-places { background: var(--bg-elevated, var(--bg-card)); border: 1px dashed var(--border); border-radius: 14px; padding: 10px 12px; font-size: 13.5px; color: var(--text-dim); margin: 10px 0; }
 .hidden-places-btn { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; text-align: left; min-height: 28px; }
 .hidden-places ul { margin: 6px 0 0; padding-left: 18px; max-height: 320px; overflow-y: auto; }
+
+/* Year at a glance: the season line under its own heading (owner, 11 Dec 2026). */
+.detail-plain .detail-section-title + .season-line {
+  margin-top: 0;
+}
+
+/* Similar places on the About tab (owner, 11 Dec 2026). Sizes and spacing match the approved phone mockups exactly:
+   a carousel of three cards at 91% width so the next one peeks in, tight icon rows, a soft lift on the tapped icon. */
+.sim-track {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  margin: 0 -16px;
+  padding: 2px 16px 4px;
+  scrollbar-width: none;
+}
+.sim-track::-webkit-scrollbar {
+  display: none;
+}
+.sim-card {
+  flex: 0 0 91%;
+  scroll-snap-align: center;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  min-width: 0;
+}
+.sim-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin: 0 0 10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.sim-head:disabled {
+  cursor: default;
+}
+.sim-head:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+.sim-head-text {
+  flex: 1;
+  min-width: 0;
+}
+.sim-head-text b {
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.sim-head-text small {
+  display: block;
+  font-size: 12.5px;
+  color: var(--text-faint);
+  margin-top: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sim-go {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  line-height: 1;
+  color: var(--text-dim);
+  padding-bottom: 2px;
+}
+.sim-off {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--poor);
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  padding: 0 6px;
+  margin-left: 6px;
+  vertical-align: 2px;
+}
+.sim-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 5px;
+  margin-top: 2px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-dim);
+}
+.sim-row b {
+  color: var(--text);
+  font-weight: 700;
+}
+.sim-icons {
+  display: inline-flex;
+  flex-wrap: wrap;
+}
+.sim-chip {
+  font-size: 19px;
+  line-height: 1;
+  background: none;
+  border: 0;
+  padding: 0;
+  min-width: 24px;
+  min-height: 28px;
+  cursor: pointer;
+}
+.sim-chip.sel {
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.3));
+  transform: translateY(-1px);
+}
+.sim-chip:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.sim-detail {
+  margin-top: 8px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+}
+.sim-detail-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.sim-detail-icon {
+  font-size: 16px;
+  line-height: 1;
+}
+.sim-detail b {
+  font-size: 13.5px;
+  line-height: 1.25;
+  color: var(--text);
+}
+.sim-detail small {
+  display: block;
+  font-size: 12px;
+  color: var(--text-dim);
+  margin-top: 2px;
+}
+.sim-dots {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 10px;
+}
+.sim-dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--border);
+}
+.sim-dots i.on {
+  background: var(--accent);
+}
