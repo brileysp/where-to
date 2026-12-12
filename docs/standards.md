@@ -788,6 +788,14 @@ Enforced by checks: `src/lib/scoring/similar-places.ts::myInterestKeys`, `tests/
 
 Story and reasons: memory note `feedback_similar_places_region_first`.
 
+### P17. Similar places cards: an interest shows when either place scores 5+; a gap of the admin tie gap (0.7) or less is about even, bigger is a win, the same both ways; up to 6 icons a row; only the pricier place gets a price tag
+
+Owner: "Why not lower the threshold from 7 to 5? ... no need to cap any row at 3 interests now. Let's up that to 6." On the old 1.5-point rule: "I didn't realize it ever did that 1.5 thing. Weird." Then: "Let's do .7 or less = tie, for now. Make this an adjustable value" and, on price, "just show a pill for more expensive or much more expensive on whichever one is more expensive. If prices are similar, we show nothing." (12 Dec 2026).
+
+Enforced by checks: `src/lib/scoring/similar-places.ts::SIMILAR_SHOW_AT`, `src/lib/scoring/matchSettings.ts::similarTieGap`, `tests/scoring/similar-places.test.ts::a gap of 0.7 or less is about even`, `tests/scoring/similar-places.test.ts::goes only on the place that costs more`.
+
+Story and reasons: memory note `feedback_similar_places_region_first`.
+
 ### P09. Note and edit boxes on review pages start three times taller (6 lines), so nothing has to be stretched by hand
 
 Owner: "Redo the spa artifact with triple height for the edits/comment boxes. For every authoring artifact going forward, do this. Otherwise I have to manually expand every one and it's a pain." (30 Nov 2026).

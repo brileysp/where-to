@@ -4,7 +4,10 @@
 //  - Compared within the chosen month, never each place's best month.
 //  - An interest is compared only when both places offer it (not N/A, 4 or more at their best): Sydney's coffee is never set against the
 //    Great Barrier Reef.
-//  - Rows, in this order: "<other place> wins for", "<this place> wins for", "Tie for", then the price line.
+//  - The card (owner, 12 Dec 2026 mockups): the other place's name, 📍 line and "Wins for" row, then this place's, then "About even".
+//    An interest shows when either place scores 5 or more that month; a gap of the admin's tie gap or less (0.7 to start) is about even;
+//    anything bigger is a win for whichever place is higher, the same rule both ways (it used to take 1.5 points for the other place to
+//    win but only 1 for this one). Up to 6 icons a row. Only the place that costs more gets a price tag; similar prices show nothing.
 //  - Only the traveler's own interests (weight above neutral), in their order, highest weight first (owner, 12 Dec 2026).
 //    Someone with no interests picked gets every interest except Scenic Landscapes and Sunbathing, which score high almost everywhere.
 //  - Never shown in the results list: only inside a place's own page.
@@ -20,17 +23,21 @@ export function myInterestKeys(weights: Record<string, number>, keys: string[]):
   return keys.filter((k) => (weights[k] ?? 0) > NEUTRAL_WEIGHT).sort((a, b) => (weights[b] ?? 0) - (weights[a] ?? 0));
 }
 
-/** Most interests shown in one row. */
-const PER_ROW = 3;
+/** Most interests shown in one row (owner, 12 Dec 2026: was 3, which dropped some of the traveler's interests). */
+export const SIMILAR_PER_ROW = 6;
+/** An interest is named on the card when either place scores at least this much that month (owner, 12 Dec 2026: was 7). */
+export const SIMILAR_SHOW_AT = 5;
+/** Starting tie gap: a difference this small or smaller is about even. The live value is the admin's (Matching tab, similarTieGap). */
+export const DEFAULT_SIMILAR_TIE_GAP = 0.7;
 
 export interface SimilarItem { key: string; here: number; there: number }
 export type PriceWord = 'similar' | 'cheaper' | 'muchCheaper' | 'pricier' | 'muchPricier';
 export interface SimilarComparison {
-  /** Interests where the other place is better: it scores 7+ that month and beats this place by 1.5 or more. */
+  /** Interests where the other place is better by more than the tie gap (either place at 5+ that month). */
   theirs: SimilarItem[];
-  /** Interests where this place is better: it scores 7+ that month and the other place is 1 or more lower. */
+  /** Interests where this place is better by more than the tie gap (either place at 5+ that month). */
   ours: SimilarItem[];
-  /** Interests where this place scores 7+ that month and the other place is within 1 point. */
+  /** Interests within the tie gap (either place at 5+ that month). */
   tie: SimilarItem[];
   /** How the other place's prices compare with this place's, or null when either has no price range. */
   price: PriceWord | null;
@@ -41,11 +48,6 @@ export interface SimilarComparison {
 /** The three picks for a place, by key, in the order the owner approved. */
 export function similarPlaceIds(id: string): string[] {
   return (SIMILAR as Record<string, string[]>)[id] ?? [];
-}
-
-/** The part of a place's name used inside card rows: "Glacier & Waterton Lakes" reads "Glacier", "Denali & the Interior" reads "Denali". */
-export function shortPlaceName(name: string): string {
-  return name.split(' & ')[0].split(' (')[0];
 }
 
 function offers(d: ScoredDestination, key: string): boolean {
@@ -76,7 +78,8 @@ export function comparePrice(here: ScoredDestination, there: ScoredDestination):
  * Compares the other place against this one for one month (0-11). `keys` is the list of active interests to consider (the app's visible
  * interests); never-named ones and ones either place doesn't offer are dropped.
  */
-export function compareSimilar(here: ScoredDestination, there: ScoredDestination, monthIdx: number, keys: string[], mine: string[] = []): SimilarComparison {
+export function compareSimilar(here: ScoredDestination, there: ScoredDestination, monthIdx: number, keys: string[], mine: string[] = [], opts: { tieGap?: number } = {}): SimilarComparison {
+  const tieGap = opts.tieGap ?? DEFAULT_SIMILAR_TIE_GAP;
   // The traveler's own interests in their order; nobody else's. With none picked, every interest but the two that crowd every card.
   const own = mine.length > 0;
   const rank = new Map(mine.map((k, i) => [k, i]));
@@ -84,28 +87,32 @@ export function compareSimilar(here: ScoredDestination, there: ScoredDestination
   const theirs: (SimilarItem & { gap: number })[] = [];
   const ours: (SimilarItem & { gap: number })[] = [];
   const tie: SimilarItem[] = [];
+  // Compared at one decimal, the way the card shows them, so 9.3 against 8.6 is the 0.7 the traveler sees.
+  const r1 = (v: number) => Math.round(v * 10) / 10;
   for (const key of own ? mine : keys) {
     if ((!own && SIMILAR_NEVER_NAMED.has(key)) || !offers(here, key) || !offers(there, key)) continue;
-    const a = here.monthly[key]?.[monthIdx] ?? 0;
-    const b = there.monthly[key]?.[monthIdx] ?? 0;
-    const gap = b - a;
-    if (a >= 7 && Math.abs(gap) < 1) tie.push({ key, here: a, there: b });
-    else if (a >= 7 && gap <= -1) ours.push({ key, here: a, there: b, gap });
-    else if (b >= 7 && gap >= 1.5) theirs.push({ key, here: a, there: b, gap });
+    const a = r1(here.monthly[key]?.[monthIdx] ?? 0);
+    const b = r1(there.monthly[key]?.[monthIdx] ?? 0);
+    if (Math.max(a, b) < SIMILAR_SHOW_AT) continue;
+    const gap = r1(b - a);
+    if (Math.abs(gap) <= tieGap) tie.push({ key, here: a, there: b });
+    else if (gap < 0) ours.push({ key, here: a, there: b, gap });
+    else theirs.push({ key, here: a, there: b, gap });
   }
   if (own) { tie.sort(byOrder); ours.sort(byOrder); theirs.sort(byOrder); }
   else { tie.sort((x, y) => y.here - x.here); ours.sort((x, y) => x.gap - y.gap); theirs.sort((x, y) => y.gap - x.gap); }
-  const strip = (l: (SimilarItem & { gap?: number })[]) => l.slice(0, PER_ROW).map(({ key, here: h, there: t }) => ({ key, here: h, there: t }));
+  const strip = (l: (SimilarItem & { gap?: number })[]) => l.slice(0, SIMILAR_PER_ROW).map(({ key, here: h, there: t }) => ({ key, here: h, there: t }));
   return { theirs: strip(theirs), ours: strip(ours), tie: strip(tie), price: comparePrice(here, there), offSeason: isOffSeason(there, monthIdx, keys) };
 }
 
 /** The price line, naming the other place when prices differ. */
-export function priceLine(word: PriceWord, there: string): { lead: string | null; text: string } {
+/** Which place gets the price tag: only the one that costs more, "much" for a big gap; null when prices are similar or unknown (owner, 12 Dec 2026). */
+export function pricierSide(word: PriceWord | null): { side: 'here' | 'there'; much: boolean } | null {
   switch (word) {
-    case 'similar': return { lead: null, text: 'Prices are similar' };
-    case 'cheaper': return { lead: there, text: 'is less expensive' };
-    case 'muchCheaper': return { lead: there, text: 'is much less expensive' };
-    case 'pricier': return { lead: there, text: 'is more expensive' };
-    case 'muchPricier': return { lead: there, text: 'is much more expensive' };
+    case 'pricier': return { side: 'there', much: false };
+    case 'muchPricier': return { side: 'there', much: true };
+    case 'cheaper': return { side: 'here', much: false };
+    case 'muchCheaper': return { side: 'here', much: true };
+    default: return null;
   }
 }

@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { PLACE } from '@/lib/places/keys.generated';
 import SIMILAR from '@/lib/places/similar-places.json';
-import { compareSimilar, comparePrice, myInterestKeys, priceLine, shortPlaceName, similarPlaceIds } from '@/lib/scoring/similar-places';
+import { compareSimilar, comparePrice, myInterestKeys, pricierSide, similarPlaceIds, SIMILAR_PER_ROW } from '@/lib/scoring/similar-places';
+import { DEFAULT_MATCH_SETTINGS, MATCH_SETTING_FIELDS, mergeMatchSettings } from '@/lib/scoring/matchSettings';
 import type { ScoredDestination } from '@/lib/scoring/types';
 
 const flat = (v: number) => Array(12).fill(v);
@@ -78,21 +79,69 @@ describe('compareSimilar', () => {
   });
 });
 
-describe('price line', () => {
-  it('names the other place, with "much" for big gaps', () => {
+describe('card rules (owner, 12 Dec 2026 mockups)', () => {
+  const mine = ['streetFood', 'museumsArt', 'architecture', 'wineSpirits', 'nightlife'];
+  // Real October scores from the Rioja mockup.
+  const rioja = place('Rioja', { streetFood: flat(6.9), museumsArt: flat(4.6), architecture: flat(7.7), wineSpirits: flat(9.7), nightlife: flat(5.4) });
+  const tuscany = place('Tuscany', { streetFood: flat(8.2), museumsArt: flat(8.8), architecture: flat(9.15), wineSpirits: flat(9.7), nightlife: flat(4.5) });
+  const basque = place('Basque Country', { streetFood: flat(8.5), museumsArt: flat(8.1), architecture: flat(7.6), wineSpirits: flat(7.9), nightlife: flat(6.0) });
+  const douro = place('Douro Valley & Porto', { streetFood: flat(5.9), museumsArt: flat(6.3), architecture: flat(7.7), wineSpirits: flat(9.4), nightlife: flat(6.0) });
+
+  it('shows an interest when either place scores 5 or more: Tuscany wins Street Food even though Rioja is at 6.9', () => {
+    const c = compareSimilar(rioja, tuscany, 9, KEYS, mine);
+    expect(c.theirs.map((x) => x.key)).toEqual(['streetFood', 'museumsArt', 'architecture']);
+    expect(c.ours.map((x) => x.key)).toEqual(['nightlife']); // 5.4 against 4.5
+  });
+
+  it('the same win rule both ways: Tuscany\'s 1.43-point Architecture lead is a win (it used to need 1.5 for the other place)', () => {
+    expect(compareSimilar(rioja, tuscany, 9, KEYS, mine).theirs.map((x) => x.key)).toContain('architecture');
+  });
+
+  it('a gap of 0.7 or less is about even; anything bigger is a win ("Let\'s do .7 or less = tie")', () => {
+    const d = compareSimilar(rioja, douro, 9, KEYS, mine);
+    expect(d.tie.map((x) => x.key)).toEqual(['architecture', 'wineSpirits', 'nightlife']); // 0.0, 0.3, 0.6
+    expect(d.theirs.map((x) => x.key)).toEqual(['museumsArt']);
+    expect(d.ours.map((x) => x.key)).toEqual(['streetFood']); // 6.9 against 5.9
+    const a = place('A', { hiking: flat(8.0) });
+    expect(compareSimilar(a, place('B', { hiking: flat(8.7) }), 6, KEYS, ['hiking']).tie).toHaveLength(1);
+    expect(compareSimilar(a, place('B', { hiking: flat(8.8) }), 6, KEYS, ['hiking']).theirs).toHaveLength(1);
+  });
+
+  it('the tie gap is the admin\'s number: at 0.5, Basque Country\'s 6.0 against 5.4 for nightlife becomes a win', () => {
+    expect(compareSimilar(rioja, basque, 9, KEYS, mine).tie.map((x) => x.key)).toContain('nightlife');
+    expect(compareSimilar(rioja, basque, 9, KEYS, mine, { tieGap: 0.5 }).theirs.map((x) => x.key)).toContain('nightlife');
+  });
+
+  it('the tie gap is an admin setting that starts at 0.7', () => {
+    expect(DEFAULT_MATCH_SETTINGS.similarTieGap).toBe(0.7);
+    expect(MATCH_SETTING_FIELDS.find((f) => f.key === 'similarTieGap')).toBeTruthy();
+    expect(mergeMatchSettings({ similarTieGap: 0.9 }).similarTieGap).toBe(0.9);
+    expect(mergeMatchSettings({ similarTieGap: 9 }).similarTieGap).toBe(0.7); // out of range falls back
+  });
+
+  it('shows up to 6 icons a row, so none of a traveler\'s six interests is dropped (was 3)', () => {
+    expect(SIMILAR_PER_ROW).toBe(6);
+    const six = ['wildlifeViewing', 'diving', 'geologyVolcanoes', 'beachesSwimming', 'hiking', 'birding'];
+    const here = place('Here', Object.fromEntries(six.map((k) => [k, flat(9.5)])));
+    const there = place('There', Object.fromEntries(six.map((k) => [k, flat(4.5)])));
+    expect(compareSimilar(here, there, 6, KEYS, six).ours).toHaveLength(6);
+  });
+});
+
+describe('price tag', () => {
+  it('goes only on the place that costs more, with "much" for big gaps, and nowhere when prices are similar', () => {
     const samarkand = place('Samarkand', {}, { cost: ['$', '$$'] });
     expect(comparePrice(samarkand, place('Tbilisi', {}, { cost: ['$', '$$$$'] }))).toBe('pricier');
     expect(comparePrice(samarkand, place('Rajasthan', {}, { cost: ['$', '$$$$$'] }))).toBe('muchPricier');
     expect(comparePrice(samarkand, place('Ladakh', {}, { cost: ['$', '$$$'] }))).toBe('similar');
-    expect(priceLine('similar', 'Ladakh')).toEqual({ lead: null, text: 'Prices are similar' });
-    expect(priceLine('cheaper', 'San Miguel de Allende')).toEqual({ lead: 'San Miguel de Allende', text: 'is less expensive' });
-    expect(priceLine('muchPricier', 'Rajasthan')).toEqual({ lead: 'Rajasthan', text: 'is much more expensive' });
+    expect(pricierSide('pricier')).toEqual({ side: 'there', much: false });
+    expect(pricierSide('muchPricier')).toEqual({ side: 'there', much: true });
+    expect(pricierSide('cheaper')).toEqual({ side: 'here', much: false });
+    expect(pricierSide('muchCheaper')).toEqual({ side: 'here', much: true });
+    expect(pricierSide('similar')).toBeNull();
+    expect(pricierSide(null)).toBeNull();
   });
-  it('shows no price line when a place has no price range', () => {
+  it('shows no price tag when a place has no price range', () => {
     expect(comparePrice(place('A', {}), place('B', {}, { cost: ['$', '$$'] }))).toBeNull();
-  });
-  it('short names drop the part after "&"', () => {
-    expect(shortPlaceName('Glacier & Waterton Lakes')).toBe('Glacier');
-    expect(shortPlaceName('Buenos Aires')).toBe('Buenos Aires');
   });
 });

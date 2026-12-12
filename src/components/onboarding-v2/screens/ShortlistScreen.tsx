@@ -729,6 +729,7 @@ export function ShortlistScreen(p: ShortlistProps) {
           places={data.destinations}
           onOpenPlace={(id, monthIdx) => { if (!rankedAll.some((r) => r.d.id === id)) return false; setArrived({ id, monthIdx }); setOpenId(id); return true; }}
           arrived={arrived && arrived.id === openEntry.d.id ? arrived : undefined}
+          similarTieGap={data.matchSettings.similarTieGap}
         /></div>
       )}
       {showStamps && <div className="res-scope"><StampsSheet destinations={data.destinations} visited={visited} coords={data.coords} onToggleVisited={(id) => setVisited((v) => ({ ...v, [id]: !v[id] }))} onClose={() => setShowStamps(false)} /></div>}

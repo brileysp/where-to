@@ -51,6 +51,8 @@ export interface MatchSettings {
   peakStepLeanPeak: number;
   peakStepLeanOff: number;
   peakStepOff: number;
+  /** Similar places cards: a score gap this small or smaller is "About even"; anything bigger is a win (owner, 12 Dec 2026). */
+  similarTieGap: number;
 }
 
 export const DEFAULT_MATCH_SETTINGS: MatchSettings = {
@@ -81,6 +83,8 @@ export const DEFAULT_MATCH_SETTINGS: MatchSettings = {
   peakStepLeanPeak: -0.125,
   peakStepLeanOff: 0.125,
   peakStepOff: 0.25,
+  // 12 Dec 2026 (owner): "Let's do .7 or less = tie, for now. Make this an adjustable value."
+  similarTieGap: 0.7,
 };
 
 export interface MatchSettingField {
@@ -119,6 +123,7 @@ export const MATCH_SETTING_FIELDS: MatchSettingField[] = [
   { key: 'peakStepLeanPeak', label: 'Crowds & prices: "Leaning peak" moves a score by', help: 'The same, one step toward the middle. The middle step moves nothing.', min: -1, max: 0, step: 0.025, percent: false },
   { key: 'peakStepLeanOff', label: 'Crowds & prices: "Leaning off peak" moves a score by', help: 'Positive means quiet, cheaper months gain and busy ones lose.', min: 0, max: 1, step: 0.025, percent: false },
   { key: 'peakStepOff', label: 'Crowds & prices: "Off peak" moves a score by', help: 'The far end: an extreme-peak place loses about 1.25 points in its busiest months and a low-season month gains about 0.75 at the default.', min: 0, max: 1, step: 0.025, percent: false },
+  { key: 'similarTieGap', label: 'Similar places: a score gap this small or smaller is "About even"', help: 'On the Similar places cards (a place\'s About tab), two places whose scores for an interest that month are this close count as about even; a bigger gap is a win for the higher one, the same rule for both places. At 0.7, Rioja 9.7 against Douro 9.4 for wine is about even, and Basque Country 6.0 against Rioja 5.4 for nightlife is a win. Scores are compared at one decimal, as the card shows them.', min: 0.1, max: 2, step: 0.1, percent: false },
 ];
 
 export type MatchSettingsOverride = Partial<Record<keyof MatchSettings, number>>;

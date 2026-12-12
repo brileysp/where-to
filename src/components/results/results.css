@@ -2793,7 +2793,7 @@
   align-items: center;
   gap: 8px;
   width: 100%;
-  margin: 0 0 10px;
+  margin: 0 0 2px;
   padding: 0;
   border: 0;
   background: none;
@@ -2810,13 +2810,20 @@
   outline-offset: 3px;
   border-radius: 6px;
 }
+/* This place's own header: the same look as the other place's, but not a button. */
+.sim-head.sim-head-here {
+  cursor: default;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
 .sim-head-text {
   flex: 1;
   min-width: 0;
 }
 .sim-head-text b {
   display: block;
-  font-size: 16px;
+  font-size: 15.5px;
   font-weight: 700;
   line-height: 1.25;
 }
@@ -2829,29 +2836,46 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.sim-off {
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--poor);
-  border: 1px solid currentColor;
-  border-radius: 999px;
-  padding: 0 6px;
-  margin-left: 6px;
-  vertical-align: 2px;
-}
 .sim-row {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 0 5px;
-  margin-top: 2px;
-  font-size: 14px;
-  line-height: 1.5;
+  gap: 6px;
+  min-height: 30px;
+  font-size: 13.5px;
   color: var(--text-dim);
 }
-.sim-row b {
-  color: var(--text);
+.sim-label {
+  white-space: nowrap;
+}
+.sim-none {
+  font-size: 12.5px;
+  color: var(--text-faint);
+}
+.sim-row.sim-even {
+  margin-top: 6px;
+  padding-top: 4px;
+  border-top: 1px solid var(--border);
+}
+.sim-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 1px 0 2px;
+}
+.sim-tag {
+  font-size: 11px;
   font-weight: 700;
+  border-radius: 999px;
+  padding: 1px 8px;
+  white-space: nowrap;
+}
+.sim-tag-price {
+  color: var(--poor);
+  background: color-mix(in srgb, var(--poor) 14%, transparent);
+}
+.sim-tag-off {
+  color: var(--poor);
+  border: 1px solid currentColor;
 }
 .sim-icons {
   display: inline-flex;

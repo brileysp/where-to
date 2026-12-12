@@ -82,6 +82,7 @@ export function DestinationDetailSheet({
   places,
   onOpenPlace,
   arrived,
+  similarTieGap,
 }: {
   dest: ScoredDestination;
   weights: Record<string, number>;
@@ -112,6 +113,8 @@ export function DestinationDetailSheet({
   onOpenPlace?: (id: string, monthIdx: number) => boolean | void;
   /** Set when this place was opened from another place's Similar places card: start on About, in that month, sliding in from the right. */
   arrived?: { monthIdx: number };
+  /** The admin's Similar places tie gap (Matching tab); the built-in 0.7 when not given. */
+  similarTieGap?: number;
 }) {
   // The ranked list carries scores only; this place's text (overview, monthly blurbs, cost notes) is fetched now and merged in.
   const { detail, loading: detailLoading } = usePlaceDetail(dest.id);
@@ -306,7 +309,7 @@ export function DestinationDetailSheet({
             />
           </div>
           <div className={`detail-tab-panel${tab === 'about' ? ' active' : ''}`} aria-hidden={tab !== 'about'}>
-            <AboutTab dest={withText} generalMonthIdx={previewIdx} onSelectGeneralMonth={setPreviewIdx} places={places} emojiOverrides={emojiOverrides} weights={weights} onOpenPlace={onOpenPlace ? openSimilar : undefined} />
+            <AboutTab dest={withText} generalMonthIdx={previewIdx} onSelectGeneralMonth={setPreviewIdx} places={places} emojiOverrides={emojiOverrides} weights={weights} onOpenPlace={onOpenPlace ? openSimilar : undefined} similarTieGap={similarTieGap} />
           </div>
           <div className={`detail-tab-panel${tab === 'costs' ? ' active' : ''}`} aria-hidden={tab !== 'costs'}>
             <CostsTab dest={withText} />
