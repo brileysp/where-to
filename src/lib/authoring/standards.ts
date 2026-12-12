@@ -394,4 +394,7 @@ export const STANDARDS: Standard[] = [
     words: '"i dont think i ever decided to keep san tropez out of french riviera. why would i do that?" (8 Dec 2026, after a page said "as you decided").',
     checks: [{ file: '.claude/skills/review-artifact/scripts/build_review_page.py', symbol: 'owner_claims' }, { file: 'tests/scripts/review-page-owner-decisions.test.ts' }],
     judgement: 'Before writing that she decided, chose or agreed, find the recorded answer (review-page decisions or her chat words) and cite it; an open question stays an open question.' },
+  { id: 'H13', title: 'Every example on a mockup or review page that depends on a traveler shows, next to it, the interests and month it uses', level: 'process',
+    words: '"What interest profile yielded only 2 shown interests for Fiji vs French Polynesia in the mockup?" then "Be sure to show me the interest profile you are using for each example" (12 Dec 2026).',
+    judgement: 'Before publishing a mockup or review page, check that each example whose result depends on the traveler (cards, scores, rankings) has its own visible line or box naming the open place, the month and every interest used; a profile shared by several examples is still repeated beside each one.' },
 ];
