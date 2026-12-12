@@ -3,6 +3,7 @@ import { MONTH_SHORT, MONTH_NAMES } from '@/lib/scoring/constants';
 import { scoreLabel, timingScoreForMonth, barColor } from '@/lib/scoring/rank';
 import { generateMonthlyBlurb } from '@/lib/scoring/blurb';
 import type { ScoredDestination } from '@/lib/scoring/types';
+import { SimilarPlaces } from './SimilarPlaces';
 
 /**
  * "About" tab — general (not personalized) timing, reusing
@@ -15,10 +16,24 @@ export function AboutTab({
   dest,
   generalMonthIdx,
   onSelectGeneralMonth,
+  places,
+  emojiOverrides,
+  weights,
+  onOpenPlace,
+  similarTieGap,
 }: {
   dest: ScoredDestination;
   generalMonthIdx: number;
   onSelectGeneralMonth: (i: number) => void;
+  /** Every place, so Similar places can compare against its three picks. Leave out to hide that section. */
+  places?: ScoredDestination[];
+  emojiOverrides?: Record<string, string>;
+  /** The traveler's weights, so Similar places compares only their interests. */
+  weights?: Record<string, number>;
+  /** Opens another place's sheet (tapping a Similar places card's name). */
+  onOpenPlace?: (id: string, card?: HTMLElement) => void;
+  /** The admin's Similar places tie gap (Matching tab). */
+  similarTieGap?: number;
 }) {
   // Badges must track whichever month is actually selected in this tab's
   // own chart below (generalMonthIdx, which is the sheet's preview month), not the app's search
@@ -36,8 +51,15 @@ export function AboutTab({
     <div className="detail-tab-content">
       <div className="detail-plain">
         <p className="about-text">{u(dest.overview ?? dest.about)}</p>
-        {dest.overview && <p className="season-line">{u(dest.about)}</p>}
       </div>
+
+      {/* The season line gets its own heading (owner, 11 Dec 2026). */}
+      {dest.overview && (
+        <div className="detail-plain">
+          <div className="detail-section-title">Year at a glance</div>
+          <p className="season-line">{u(dest.about)}</p>
+        </div>
+      )}
 
       <div className="detail-plain">
         <div className="detail-section-title">Best months for a typical visitor</div>
@@ -80,6 +102,8 @@ export function AboutTab({
           <div className="card-monthly-blurb" dangerouslySetInnerHTML={{ __html: blurb }} />
         </div>
       </div>
+
+      {places && <SimilarPlaces dest={dest} monthIdx={generalMonthIdx} places={places} emojiOverrides={emojiOverrides ?? {}} onOpenPlace={onOpenPlace} weights={weights} tieGap={similarTieGap} />}
     </div>
   );
 }

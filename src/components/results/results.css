@@ -2758,3 +2758,217 @@
 .hidden-places { background: var(--bg-elevated, var(--bg-card)); border: 1px dashed var(--border); border-radius: 14px; padding: 10px 12px; font-size: 13.5px; color: var(--text-dim); margin: 10px 0; }
 .hidden-places-btn { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; text-align: left; min-height: 28px; }
 .hidden-places ul { margin: 6px 0 0; padding-left: 18px; max-height: 320px; overflow-y: auto; }
+
+/* Year at a glance: the season line under its own heading (owner, 11 Dec 2026). */
+.detail-plain .detail-section-title + .season-line {
+  margin-top: 0;
+}
+
+/* Similar places on the About tab (owner, 11 Dec 2026). Sizes and spacing match the approved phone mockups exactly:
+   a carousel of three cards at 91% width so the next one peeks in, tight icon rows, a soft lift on the tapped icon. */
+.sim-track {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  margin: 0 -16px;
+  padding: 2px 16px 4px;
+  scrollbar-width: none;
+}
+.sim-track::-webkit-scrollbar {
+  display: none;
+}
+.sim-card {
+  flex: 0 0 91%;
+  scroll-snap-align: center;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  min-width: 0;
+}
+.sim-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin: 0 0 2px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.sim-head:disabled {
+  cursor: default;
+}
+.sim-head:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+/* This place's own header: the same look as the other place's, but not a button. */
+.sim-head.sim-head-here {
+  cursor: default;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+.sim-head-text {
+  flex: 1;
+  min-width: 0;
+}
+.sim-head-text b {
+  display: block;
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.sim-head-text small {
+  display: block;
+  font-size: 12.5px;
+  color: var(--text-faint);
+  margin-top: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sim-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  font-size: 13.5px;
+  color: var(--text-dim);
+}
+.sim-label {
+  white-space: nowrap;
+}
+.sim-none {
+  font-size: 12.5px;
+  color: var(--text-faint);
+}
+.sim-row.sim-even {
+  margin-top: 6px;
+  padding-top: 4px;
+  border-top: 1px solid var(--border);
+}
+.sim-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 1px 0 2px;
+}
+.sim-tag {
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 1px 8px;
+  white-space: nowrap;
+}
+.sim-tag-price {
+  color: var(--poor);
+  background: color-mix(in srgb, var(--poor) 14%, transparent);
+}
+.sim-tag-off {
+  color: var(--poor);
+  border: 1px solid currentColor;
+}
+.sim-icons {
+  display: inline-flex;
+  flex-wrap: wrap;
+}
+.sim-chip {
+  font-size: 19px;
+  line-height: 1;
+  background: none;
+  border: 0;
+  padding: 0;
+  min-width: 24px;
+  min-height: 28px;
+  cursor: pointer;
+}
+.sim-chip.sel {
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.3));
+  transform: translateY(-1px);
+}
+.sim-chip:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.sim-detail {
+  margin-top: 8px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+}
+.sim-detail-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.sim-detail-icon {
+  font-size: 16px;
+  line-height: 1;
+}
+.sim-detail b {
+  font-size: 13.5px;
+  line-height: 1.25;
+  color: var(--text);
+}
+.sim-detail small {
+  display: block;
+  font-size: 12px;
+  color: var(--text-dim);
+  margin-top: 2px;
+}
+.sim-dots {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 10px;
+}
+.sim-dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--border);
+}
+.sim-dots i.on {
+  background: var(--accent);
+}
+
+/* Going to a similar place (owner, 12 Dec 2026): the tapped card rises and grows into the new place (riseFromCard.ts) while the open
+   sheet drops away below it, visibly, so one sheet takes the other's place. The new sheet then lands with no slide of its own.
+   Uses the separate translate property so the desktop sheet's centring transform is left alone. */
+@keyframes detailDrop {
+  from { translate: 0 0; }
+  to { translate: 0 100vh; }
+}
+.detail-sheet.detail-sheet-arrive {
+  animation: none;
+}
+/* After the arrive rule, so a place reached from a similar card can itself drop away for the next one. */
+.detail-sheet.detail-sheet-drop {
+  animation: detailDrop 0.34s cubic-bezier(0.4, 0, 0.8, 0.6) 0.05s forwards;
+}
+.detail-backdrop.detail-backdrop-still {
+  animation: none;
+}
+.sim-fly {
+  position: fixed;
+  z-index: 102;
+  overflow: hidden;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.3);
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .detail-sheet.detail-sheet-drop {
+    animation: none;
+  }
+}
