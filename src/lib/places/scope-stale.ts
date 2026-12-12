@@ -7,7 +7,8 @@ import { db } from '@/lib/db/client';
 export interface StaleScopeRow { key: string; label: string; what: string; count: number; oldestVersion: number; placeVersion: number }
 
 export async function staleScopeRows(ex: Pick<typeof db, 'execute'> = db): Promise<StaleScopeRow[]> {
-  const r: any = await ex.execute(sql`
+  type Row = { key: string; label: string; what: string; n: unknown; oldest: unknown; pv: unknown };
+  const r = (await ex.execute(sql`
     select i.key, i.label, 'hotel samples' as what, count(*)::int as n, min(r.scope_version)::int as oldest, i.scope_version as pv
       from place_hotel_quote_runs r join place_identity i on i.key = r.place_id where r.is_current and r.scope_version < i.scope_version group by i.key, i.label, i.scope_version
     union all
@@ -16,8 +17,8 @@ export async function staleScopeRows(ex: Pick<typeof db, 'execute'> = db): Promi
     union all
     select i.key, i.label, 'authored texts and scores (generations)', count(*)::int, min(g.scope_version)::int, i.scope_version
       from content_generations g join place_identity i on i.key = g.place_id where g.scope_version < i.scope_version group by i.key, i.label, i.scope_version
-    order by 2, 3`);
-  return ((r.rows ?? r) as any[]).map((x) => ({ key: x.key, label: x.label, what: x.what, count: Number(x.n), oldestVersion: Number(x.oldest), placeVersion: Number(x.pv) }));
+    order by 2, 3`)) as unknown as { rows?: Row[] } & Row[];
+  return (r.rows ?? r).map((x) => ({ key: x.key, label: x.label, what: x.what, count: Number(x.n), oldestVersion: Number(x.oldest), placeVersion: Number(x.pv) }));
 }
 
 /** One plain sentence for a report line. */

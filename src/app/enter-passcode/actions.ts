@@ -3,13 +3,7 @@
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { PASSCODE_COOKIE } from '@/proxy';
-
-// A path to bounce back to after a correct passcode — never anything but a
-// same-site path, so this can't be turned into an open redirect.
-function safeNextPath(raw: FormDataEntryValue | null): string {
-  const value = typeof raw === 'string' ? raw : '';
-  return value.startsWith('/') && !value.startsWith('//') ? value : '/';
-}
+import { safeNextPath } from '@/lib/safe-next-path';
 
 export async function submitPasscode(formData: FormData) {
   const entered = String(formData.get('passcode') ?? '');

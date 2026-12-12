@@ -1,4 +1,5 @@
 import { MONTH_NAMES } from './constants';
+import { escapeHtml } from '@/lib/text/escape-html';
 import { deriveWeatherBand, has } from './destinations';
 import type { ScoringDestination } from './types';
 
@@ -141,7 +142,7 @@ export function accessCaveatClause(d: ScoringDestination, m: number): string {
   if (has(d.inaccessible, m)) return ' <span class="blurb-caveat">Not accessible this month.</span>';
   if (has(d.wildlifeClosed, m)) return ' <span class="blurb-caveat">The wildlife reserve/park is closed this month.</span>';
   if (has(d.swimHazard, m)) return ' <span class="blurb-caveat">Storm or hazard risk in the water this month.</span>';
-  if (d.shopClosures && has(d.low, m)) return ' <span class="blurb-caveat">Some shops, hotels & restaurants close for the season.</span>';
+  if (d.shopClosures && has(d.low, m)) return ' <span class="blurb-caveat">Some shops, hotels &amp; restaurants close for the season.</span>';
   return '';
 }
 
@@ -154,7 +155,7 @@ export function specialSeasonClause(d: ScoringDestination, m: number): string {
   if (!Array.isArray(d.specialSeasons)) return '';
   const hit = d.specialSeasons.find((s) => has(s.months, m));
   if (!hit) return '';
-  return ` <span class="blurb-special">${hit.text}</span>`;
+  return ` <span class="blurb-special">${escapeHtml(hit.text)}</span>`;
 }
 
 export function generateMonthlyBlurb(d: ScoringDestination, m: number): string {
@@ -169,7 +170,7 @@ export function generateMonthlyBlurb(d: ScoringDestination, m: number): string {
   let seasonClause: string;
   let tempClause: string;
   if (handWritten) {
-    seasonClause = handWritten;
+    seasonClause = escapeHtml(handWritten);
     tempClause = '';
   } else {
     const season = seasonDescriptor(d, m);
@@ -189,5 +190,6 @@ export function generateMonthlyBlurb(d: ScoringDestination, m: number): string {
   const specialClause = specialSeasonClause(d, m);
   const caveatClause = accessCaveatClause(d, m);
 
-  return `<strong class="blurb-month">${monthName}</strong> in ${d.name} is ${seasonClause}${tempClause}${crowdClause}.${specialClause}${caveatClause}`;
+  // Everything from the database is escaped (handWritten, special seasons, the name); only our own tags are HTML.
+  return `<strong class="blurb-month">${monthName}</strong> in ${escapeHtml(d.name)} is ${seasonClause}${tempClause}${crowdClause}.${specialClause}${caveatClause}`;
 }

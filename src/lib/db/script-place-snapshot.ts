@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any -- a Proxy around Drizzle's query builders, whose types change with every call in the chain; scripts only. */
 import { places } from './schema';
 
 /**
