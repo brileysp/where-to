@@ -41,7 +41,7 @@ export interface SimilarComparison {
   tie: SimilarItem[];
   /** How the other place's prices compare with this place's, or null when either has no price range. */
   price: PriceWord | null;
-  /** True when the other place has nothing at 7 or more that month. */
+  /** True when none of the traveler's interests reaches 5 at the other place that month (see isOffSeason). */
   offSeason: boolean;
 }
 
@@ -55,9 +55,14 @@ function offers(d: ScoredDestination, key: string): boolean {
   return !d.naSliders?.includes(key) && !!m && Math.max(...m) >= 4;
 }
 
-/** True when no interest (other than the never-named ones) scores 7 or more in this month (0-11). */
-export function isOffSeason(d: ScoredDestination, monthIdx: number, keys: string[]): boolean {
-  return !keys.some((k) => !SIMILAR_NEVER_NAMED.has(k) && !d.naSliders?.includes(k) && (d.monthly[k]?.[monthIdx] ?? 0) >= 7);
+/**
+ * True when the other place has nothing for this traveler that month: none of their own interests (or, with none picked, no interest but
+ * the never-named ones) reaches the card's bar of 5. Owner, 12 Dec 2026 (answer cr-offseason): it used 7 and every interest, so a card
+ * could say "Wins for hiking" at 6.5 and "Off season" at once.
+ */
+export function isOffSeason(d: ScoredDestination, monthIdx: number, keys: string[], mine: string[] = []): boolean {
+  const consider = mine.length > 0 ? mine : keys.filter((k) => !SIMILAR_NEVER_NAMED.has(k));
+  return !consider.some((k) => !d.naSliders?.includes(k) && (d.monthly[k]?.[monthIdx] ?? 0) >= SIMILAR_SHOW_AT);
 }
 
 const BANDS = (s: string) => s.length;
@@ -102,7 +107,7 @@ export function compareSimilar(here: ScoredDestination, there: ScoredDestination
   if (own) { tie.sort(byOrder); ours.sort(byOrder); theirs.sort(byOrder); }
   else { tie.sort((x, y) => y.here - x.here); ours.sort((x, y) => x.gap - y.gap); theirs.sort((x, y) => y.gap - x.gap); }
   const strip = (l: (SimilarItem & { gap?: number })[]) => l.slice(0, SIMILAR_PER_ROW).map(({ key, here: h, there: t }) => ({ key, here: h, there: t }));
-  return { theirs: strip(theirs), ours: strip(ours), tie: strip(tie), price: comparePrice(here, there), offSeason: isOffSeason(there, monthIdx, keys) };
+  return { theirs: strip(theirs), ours: strip(ours), tie: strip(tie), price: comparePrice(here, there), offSeason: isOffSeason(there, monthIdx, keys, mine) };
 }
 
 /** Which place gets the price tag: only the one that costs more, "much" for a big gap; null when prices are similar or unknown (owner, 12 Dec 2026). */

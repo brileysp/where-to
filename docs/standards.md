@@ -788,11 +788,11 @@ Enforced by checks: `src/lib/scoring/similar-places.ts::myInterestKeys`, `tests/
 
 Story and reasons: memory note `feedback_similar_places_region_first`.
 
-### P17. Similar places cards: an interest shows when either place scores 5+; a gap of the admin tie gap (0.7) or less is about even, bigger is a win, the same both ways; up to 6 icons a row; only the pricier place gets a price tag
+### P17. Similar places cards: an interest shows when either place scores 5+; a gap of the admin tie gap (0.7) or less is about even, bigger is a win, the same both ways; up to 6 icons a row; only the pricier place gets a price tag; Off season only when none of the traveler's interests reaches 5 there that month
 
-Owner: "Why not lower the threshold from 7 to 5? ... no need to cap any row at 3 interests now. Let's up that to 6." On the old 1.5-point rule: "I didn't realize it ever did that 1.5 thing. Weird." Then: "Let's do .7 or less = tie, for now. Make this an adjustable value" and, on price, "just show a pill for more expensive or much more expensive on whichever one is more expensive. If prices are similar, we show nothing." (12 Dec 2026).
+Owner: "Why not lower the threshold from 7 to 5? ... no need to cap any row at 3 interests now. Let's up that to 6." On the old 1.5-point rule: "I didn't realize it ever did that 1.5 thing. Weird." Then: "Let's do .7 or less = tie, for now. Make this an adjustable value" and, on price, "just show a pill for more expensive or much more expensive on whichever one is more expensive. If prices are similar, we show nothing." (12 Dec 2026). Off season at 5 and only her interests: answer cr-offseason on the Whole App Code Review page (12 Dec 2026).
 
-Enforced by checks: `src/lib/scoring/similar-places.ts::SIMILAR_SHOW_AT`, `src/lib/scoring/matchSettings.ts::similarTieGap`, `tests/scoring/similar-places.test.ts::a gap of 0.7 or less is about even`, `tests/scoring/similar-places.test.ts::goes only on the place that costs more`.
+Enforced by checks: `src/lib/scoring/similar-places.ts::SIMILAR_SHOW_AT`, `src/lib/scoring/matchSettings.ts::similarTieGap`, `tests/scoring/similar-places.test.ts::a gap of 0.7 or less is about even`, `tests/scoring/similar-places.test.ts::goes only on the place that costs more`, `tests/scoring/similar-places.test.ts::uses the card bar of 5 and only the traveler`.
 
 Story and reasons: memory note `feedback_similar_places_region_first`.
 

@@ -156,3 +156,15 @@ describe('cards only offer places the traveler can open (whole-app review, 12 De
     expect(src).toContain('isVisibleForWeights(p, weights ?? {})');
   });
 });
+
+describe('Off season (owner, 12 Dec 2026, answer cr-offseason)', () => {
+  it('uses the card bar of 5 and only the traveler\'s interests, so a card never says Wins for and Off season at once', () => {
+    const here = place('Here', { hiking: flat(5), museumsArt: flat(9) });
+    const there = place('There', { hiking: flat(6.5), museumsArt: flat(9) });
+    const c = compareSimilar(here, there, 6, KEYS, ['hiking']);
+    expect(c.theirs.map((x) => x.key)).toEqual(['hiking']);
+    expect(c.offSeason).toBe(false);
+    const quiet = place('Quiet', { hiking: flat(4), museumsArt: flat(9) });
+    expect(compareSimilar(here, quiet, 6, KEYS, ['hiking']).offSeason).toBe(true); // her interest is under 5 there; the old rule said no, because museums (not hers) score 9
+  });
+});
