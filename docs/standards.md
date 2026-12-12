@@ -780,6 +780,14 @@ Enforced by checks: `src/components/results/AboutTab.tsx::SimilarPlaces`.
 
 Story and reasons: memory note `feedback_similar_places_region_first`.
 
+### P16. Similar places cards compare only the traveler's own interests, highest weight first in each row; none of their interests is ever left out
+
+Owner: "It seems to be showing my interests but not only my interests, and not all of my interests." Then: "yes let's use your interests only, with your top interests showing first in the emoji rows where applicable" and, on the four left-out interests, "i'm not sure i agree with all of those exclusions" (12 Dec 2026).
+
+Enforced by checks: `src/lib/scoring/similar-places.ts::myInterestKeys`, `tests/scoring/similar-places.test.ts::highest weight first`.
+
+Story and reasons: memory note `feedback_similar_places_region_first`.
+
 ### P09. Note and edit boxes on review pages start three times taller (6 lines), so nothing has to be stretched by hand
 
 Owner: "Redo the spa artifact with triple height for the edits/comment boxes. For every authoring artifact going forward, do this. Otherwise I have to manually expand every one and it's a pain." (30 Nov 2026).

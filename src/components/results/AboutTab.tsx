@@ -18,6 +18,7 @@ export function AboutTab({
   onSelectGeneralMonth,
   places,
   emojiOverrides,
+  weights,
   onOpenPlace,
 }: {
   dest: ScoredDestination;
@@ -26,6 +27,8 @@ export function AboutTab({
   /** Every place, so Similar places can compare against its three picks. Leave out to hide that section. */
   places?: ScoredDestination[];
   emojiOverrides?: Record<string, string>;
+  /** The traveler's weights, so Similar places compares only their interests. */
+  weights?: Record<string, number>;
   /** Opens another place's sheet (a Similar places card's name or › button). */
   onOpenPlace?: (id: string) => void;
 }) {
@@ -97,7 +100,7 @@ export function AboutTab({
         </div>
       </div>
 
-      {places && <SimilarPlaces dest={dest} monthIdx={generalMonthIdx} places={places} emojiOverrides={emojiOverrides ?? {}} onOpenPlace={onOpenPlace} />}
+      {places && <SimilarPlaces dest={dest} monthIdx={generalMonthIdx} places={places} emojiOverrides={emojiOverrides ?? {}} onOpenPlace={onOpenPlace} weights={weights} />}
     </div>
   );
 }

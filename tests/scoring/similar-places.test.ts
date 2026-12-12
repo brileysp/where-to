@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { PLACE } from '@/lib/places/keys.generated';
 import SIMILAR from '@/lib/places/similar-places.json';
-import { compareSimilar, comparePrice, priceLine, shortPlaceName, similarPlaceIds } from '@/lib/scoring/similar-places';
+import { compareSimilar, comparePrice, myInterestKeys, priceLine, shortPlaceName, similarPlaceIds } from '@/lib/scoring/similar-places';
 import type { ScoredDestination } from '@/lib/scoring/types';
 
 const flat = (v: number) => Array(12).fill(v);
@@ -56,11 +56,25 @@ describe('compareSimilar', () => {
     expect(c.ours).toEqual([]);
   });
 
-  it('never names Scenic Landscapes or Sunbathing (W21)', () => {
+  it('with no interests picked, leaves out Scenic Landscapes and Sunbathing (they score high almost everywhere)', () => {
     const a = place('A', { scenicLandscapes: flat(9), sunbathing: flat(9) });
     const b = place('B', { scenicLandscapes: flat(9), sunbathing: flat(5) });
     const c = compareSimilar(a, b, 6, KEYS);
     expect([...c.theirs, ...c.ours, ...c.tie]).toEqual([]);
+  });
+
+  it('compares only the traveler\'s own interests, highest weight first (owner, 12 Dec 2026)', () => {
+    const weights = { hiking: 5, sunbathing: 4, diving: 3, museumsArt: 2, whaleWatching: 0 }; // 2 is neutral: museums is not one of hers
+    const mine = myInterestKeys(weights, KEYS);
+    expect(mine).toEqual(['hiking', 'sunbathing', 'diving']);
+    const a = place('A', { hiking: flat(7), sunbathing: flat(7), diving: flat(7), museumsArt: flat(7), whaleWatching: flat(7) });
+    const b = place('B', { hiking: flat(9.8), sunbathing: flat(9), diving: flat(9.9), museumsArt: flat(10), whaleWatching: flat(10) });
+    const c = compareSimilar(a, b, 6, KEYS, mine);
+    expect(c.theirs.map((x) => x.key)).toEqual(['hiking', 'sunbathing', 'diving']); // her order, not the size of the gap; sunbathing shows because she picked it
+  });
+
+  it('a traveler with no interests above neutral gets the general comparison', () => {
+    expect(myInterestKeys({ hiking: 2 }, KEYS)).toEqual([]);
   });
 });
 

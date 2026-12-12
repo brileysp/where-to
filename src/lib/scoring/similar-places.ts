@@ -5,13 +5,20 @@
 //  - An interest is compared only when both places offer it (not N/A, 4 or more at their best): Sydney's coffee is never set against the
 //    Great Barrier Reef.
 //  - Rows, in this order: "<other place> wins for", "<this place> wins for", "Tie for", then the price line.
-//  - Scenic Landscapes and Sunbathing are never named (standard W21); luxury hotels and all-inclusive are left out.
+//  - Only the traveler's own interests (weight above neutral), in their order, highest weight first (owner, 12 Dec 2026).
+//    Someone with no interests picked gets every interest except Scenic Landscapes and Sunbathing, which score high almost everywhere.
 //  - Never shown in the results list: only inside a place's own page.
 import SIMILAR from '@/lib/places/similar-places.json';
 import type { ScoredDestination } from './types';
+import { NEUTRAL_WEIGHT } from './constants';
 
-/** Interests that never appear on a Similar places card. */
-export const SIMILAR_NEVER_NAMED = new Set(['scenicLandscapes', 'sunbathing', 'luxuryHotels', 'allInclusive']);
+/** Left out only when the traveler has picked no interests: they score high almost everywhere, so they would crowd every card. */
+export const SIMILAR_NEVER_NAMED = new Set(['scenicLandscapes', 'sunbathing']);
+
+/** The traveler's own interests, highest weight first (weights above neutral). Empty when they picked none. */
+export function myInterestKeys(weights: Record<string, number>, keys: string[]): string[] {
+  return keys.filter((k) => (weights[k] ?? 0) > NEUTRAL_WEIGHT).sort((a, b) => (weights[b] ?? 0) - (weights[a] ?? 0));
+}
 
 /** Most interests shown in one row. */
 const PER_ROW = 3;
@@ -69,12 +76,16 @@ export function comparePrice(here: ScoredDestination, there: ScoredDestination):
  * Compares the other place against this one for one month (0-11). `keys` is the list of active interests to consider (the app's visible
  * interests); never-named ones and ones either place doesn't offer are dropped.
  */
-export function compareSimilar(here: ScoredDestination, there: ScoredDestination, monthIdx: number, keys: string[]): SimilarComparison {
+export function compareSimilar(here: ScoredDestination, there: ScoredDestination, monthIdx: number, keys: string[], mine: string[] = []): SimilarComparison {
+  // The traveler's own interests in their order; nobody else's. With none picked, every interest but the two that crowd every card.
+  const own = mine.length > 0;
+  const rank = new Map(mine.map((k, i) => [k, i]));
+  const byOrder = (x: { key: string }, y: { key: string }) => (rank.get(x.key) ?? 0) - (rank.get(y.key) ?? 0);
   const theirs: (SimilarItem & { gap: number })[] = [];
   const ours: (SimilarItem & { gap: number })[] = [];
   const tie: SimilarItem[] = [];
-  for (const key of keys) {
-    if (SIMILAR_NEVER_NAMED.has(key) || !offers(here, key) || !offers(there, key)) continue;
+  for (const key of own ? mine : keys) {
+    if ((!own && SIMILAR_NEVER_NAMED.has(key)) || !offers(here, key) || !offers(there, key)) continue;
     const a = here.monthly[key]?.[monthIdx] ?? 0;
     const b = there.monthly[key]?.[monthIdx] ?? 0;
     const gap = b - a;
@@ -82,9 +93,8 @@ export function compareSimilar(here: ScoredDestination, there: ScoredDestination
     else if (a >= 7 && gap <= -1) ours.push({ key, here: a, there: b, gap });
     else if (b >= 7 && gap >= 1.5) theirs.push({ key, here: a, there: b, gap });
   }
-  tie.sort((x, y) => y.here - x.here);
-  ours.sort((x, y) => x.gap - y.gap);
-  theirs.sort((x, y) => y.gap - x.gap);
+  if (own) { tie.sort(byOrder); ours.sort(byOrder); theirs.sort(byOrder); }
+  else { tie.sort((x, y) => y.here - x.here); ours.sort((x, y) => x.gap - y.gap); theirs.sort((x, y) => y.gap - x.gap); }
   const strip = (l: (SimilarItem & { gap?: number })[]) => l.slice(0, PER_ROW).map(({ key, here: h, there: t }) => ({ key, here: h, there: t }));
   return { theirs: strip(theirs), ours: strip(ours), tie: strip(tie), price: comparePrice(here, there), offSeason: isOffSeason(there, monthIdx, keys) };
 }

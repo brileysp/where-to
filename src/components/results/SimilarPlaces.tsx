@@ -2,7 +2,7 @@
 
 import { useMemo, useRef, useState } from 'react';
 import { MONTH_NAMES, VISIBLE_SLIDERS } from '@/lib/scoring/constants';
-import { compareSimilar, priceLine, shortPlaceName, similarPlaceIds, type SimilarItem } from '@/lib/scoring/similar-places';
+import { compareSimilar, priceLine, shortPlaceName, similarPlaceIds, type SimilarItem, myInterestKeys } from '@/lib/scoring/similar-places';
 import type { ScoredDestination } from '@/lib/scoring/types';
 
 /**
@@ -16,16 +16,20 @@ export function SimilarPlaces({
   places,
   emojiOverrides,
   onOpenPlace,
+  weights,
 }: {
   dest: ScoredDestination;
   monthIdx: number;
   places: ScoredDestination[];
   emojiOverrides: Record<string, string>;
   onOpenPlace?: (id: string) => void;
+  /** The traveler's weights: cards compare only their own interests, highest first. */
+  weights?: Record<string, number>;
 }) {
   const byId = useMemo(() => new Map(places.map((p) => [p.id, p])), [places]);
   const picks = similarPlaceIds(dest.id).map((id) => byId.get(id)).filter((p): p is ScoredDestination => !!p);
   const keys = useMemo(() => VISIBLE_SLIDERS.map((s) => s.key), []);
+  const mine = useMemo(() => myInterestKeys(weights ?? {}, keys), [weights, keys]);
   const [active, setActive] = useState(0);
   const trackRef = useRef<HTMLDivElement>(null);
   if (picks.length === 0) return null;
@@ -42,7 +46,7 @@ export function SimilarPlaces({
       <div className="detail-section-title">Similar places in {MONTH_NAMES[monthIdx]}</div>
       <div className="sim-track" ref={trackRef} onScroll={onScroll}>
         {picks.map((p) => (
-          <SimilarCard key={p.id} here={dest} there={p} monthIdx={monthIdx} keys={keys} emojiOverrides={emojiOverrides} onOpen={onOpenPlace ? () => onOpenPlace(p.id) : undefined} />
+          <SimilarCard key={p.id} here={dest} there={p} monthIdx={monthIdx} keys={keys} mine={mine} emojiOverrides={emojiOverrides} onOpen={onOpenPlace ? () => onOpenPlace(p.id) : undefined} />
         ))}
       </div>
       {picks.length > 1 && (
@@ -54,15 +58,16 @@ export function SimilarPlaces({
   );
 }
 
-function SimilarCard({ here, there, monthIdx, keys, emojiOverrides, onOpen }: {
+function SimilarCard({ here, there, monthIdx, keys, mine, emojiOverrides, onOpen }: {
   here: ScoredDestination;
   there: ScoredDestination;
   monthIdx: number;
   keys: string[];
+  mine: string[];
   emojiOverrides: Record<string, string>;
   onOpen?: () => void;
 }) {
-  const c = compareSimilar(here, there, monthIdx, keys);
+  const c = compareSimilar(here, there, monthIdx, keys, mine);
   const [picked, setPicked] = useState<SimilarItem | null>(null);
   const hereShort = shortPlaceName(here.name);
   const thereShort = shortPlaceName(there.name);
@@ -108,6 +113,7 @@ function SimilarCard({ here, there, monthIdx, keys, emojiOverrides, onOpen }: {
       {row(thereShort, 'wins for', c.theirs)}
       {row(hereShort, 'wins for', c.ours)}
       {row(null, 'Tie for', c.tie)}
+      {mine.length > 0 && c.theirs.length + c.ours.length + c.tie.length === 0 && <div className="sim-row"><span>Similar for your interests</span></div>}
       {price && (
         <div className="sim-row">
           <span>💲 {price.lead && <b>{price.lead}</b>}{price.lead ? ' ' : ''}{price.text}</span>

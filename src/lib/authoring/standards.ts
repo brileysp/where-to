@@ -350,6 +350,9 @@ export const STANDARDS: Standard[] = [
   { id: 'P15', title: 'Compare and Similar places never appear in the results list, only inside a place\'s own page (About tab)', level: 'page',
     words: '"I don\'t want the compare feature to show, ever, in the results list" (11 Dec 2026).',
     checks: [{ file: 'src/components/results/AboutTab.tsx', symbol: 'SimilarPlaces' }], memory: 'feedback_similar_places_region_first' },
+  { id: 'P16', title: 'Similar places cards compare only the traveler\'s own interests, highest weight first in each row; none of their interests is ever left out', level: 'page',
+    words: '"It seems to be showing my interests but not only my interests, and not all of my interests." Then: "yes let\'s use your interests only, with your top interests showing first in the emoji rows where applicable" and, on the four left-out interests, "i\'m not sure i agree with all of those exclusions" (12 Dec 2026).',
+    checks: [{ file: 'src/lib/scoring/similar-places.ts', symbol: 'myInterestKeys' }, { file: 'tests/scoring/similar-places.test.ts', symbol: 'highest weight first' }], memory: 'feedback_similar_places_region_first' },
 
   // ---- How we work ----
   { id: 'P09', title: 'Note and edit boxes on review pages start three times taller (6 lines), so nothing has to be stretched by hand', level: 'page',

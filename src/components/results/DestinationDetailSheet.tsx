@@ -299,7 +299,7 @@ export function DestinationDetailSheet({
             />
           </div>
           <div className={`detail-tab-panel${tab === 'about' ? ' active' : ''}`} aria-hidden={tab !== 'about'}>
-            <AboutTab dest={withText} generalMonthIdx={previewIdx} onSelectGeneralMonth={setPreviewIdx} places={places} emojiOverrides={emojiOverrides} onOpenPlace={onOpenPlace ? openSimilar : undefined} />
+            <AboutTab dest={withText} generalMonthIdx={previewIdx} onSelectGeneralMonth={setPreviewIdx} places={places} emojiOverrides={emojiOverrides} weights={weights} onOpenPlace={onOpenPlace ? openSimilar : undefined} />
           </div>
           <div className={`detail-tab-panel${tab === 'costs' ? ' active' : ''}`} aria-hidden={tab !== 'costs'}>
             <CostsTab dest={withText} />
