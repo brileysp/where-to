@@ -30,7 +30,7 @@ export function AboutTab({
   emojiOverrides?: Record<string, string>;
   /** The traveler's weights, so Similar places compares only their interests. */
   weights?: Record<string, number>;
-  /** Opens another place's sheet (a Similar places card's name or › button). */
+  /** Opens another place's sheet (tapping a Similar places card's name). */
   onOpenPlace?: (id: string, card?: HTMLElement) => void;
   /** The admin's Similar places tie gap (Matching tab). */
   similarTieGap?: number;

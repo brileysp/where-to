@@ -4,6 +4,7 @@ import { useMemo, useRef, useState } from 'react';
 import { MONTH_NAMES, VISIBLE_SLIDERS } from '@/lib/scoring/constants';
 import { compareSimilar, pricierSide, similarPlaceIds, type SimilarItem, myInterestKeys, DEFAULT_SIMILAR_TIE_GAP } from '@/lib/scoring/similar-places';
 import type { ScoredDestination } from '@/lib/scoring/types';
+import { isVisibleForWeights } from '@/lib/scoring/gating';
 
 /**
  * "Similar places in <month>" at the bottom of the About tab (owner, 11 Dec 2026): a swipeable carousel of three cards, the next card
@@ -32,7 +33,11 @@ export function SimilarPlaces({
   tieGap?: number;
 }) {
   const byId = useMemo(() => new Map(places.map((p) => [p.id, p])), [places]);
-  const picks = similarPlaceIds(dest.id).map((id) => byId.get(id)).filter((p): p is ScoredDestination => !!p);
+  // Only places this traveler's list can open: a specialist (gated) place their interests don't unlock is left out here too, the same
+  // rule the list uses, so a card never rises and then snaps back (whole-app review, 12 Dec 2026; no place is gated today).
+  const picks = similarPlaceIds(dest.id)
+    .map((id) => byId.get(id))
+    .filter((p): p is ScoredDestination => !!p && isVisibleForWeights(p, weights ?? {}));
   const keys = useMemo(() => VISIBLE_SLIDERS.map((s) => s.key), []);
   const mine = useMemo(() => myInterestKeys(weights ?? {}, keys), [weights, keys]);
   const [active, setActive] = useState(0);

@@ -145,3 +145,14 @@ describe('price tag', () => {
     expect(comparePrice(place('A', {}), place('B', {}, { cost: ['$', '$$'] }))).toBeNull();
   });
 });
+
+describe('cards only offer places the traveler can open (whole-app review, 12 Dec 2026)', () => {
+  it('a specialist place their interests do not unlock is left out, the same rule the list uses', async () => {
+    const { isVisibleForWeights } = await import('@/lib/scoring/gating');
+    const gated = { ...place('Gated', {}), gated: true, gatedInterests: ['diving'] };
+    expect(isVisibleForWeights(gated, { diving: 2 })).toBe(false);
+    expect(isVisibleForWeights(gated, { diving: 8 })).toBe(true);
+    const src = (await import('node:fs')).readFileSync('src/components/results/SimilarPlaces.tsx', 'utf8');
+    expect(src).toContain('isVisibleForWeights(p, weights ?? {})');
+  });
+});

@@ -105,7 +105,6 @@ export function compareSimilar(here: ScoredDestination, there: ScoredDestination
   return { theirs: strip(theirs), ours: strip(ours), tie: strip(tie), price: comparePrice(here, there), offSeason: isOffSeason(there, monthIdx, keys) };
 }
 
-/** The price line, naming the other place when prices differ. */
 /** Which place gets the price tag: only the one that costs more, "much" for a big gap; null when prices are similar or unknown (owner, 12 Dec 2026). */
 export function pricierSide(word: PriceWord | null): { side: 'here' | 'there'; much: boolean } | null {
   switch (word) {

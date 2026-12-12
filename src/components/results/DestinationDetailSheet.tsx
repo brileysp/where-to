@@ -111,7 +111,7 @@ export function DestinationDetailSheet({
   /** Opens another place in this sheet (from a Similar places card), keeping the month being looked at. */
   /** Returns false when the place can't be opened, so the card goes back. */
   onOpenPlace?: (id: string, monthIdx: number) => boolean | void;
-  /** Set when this place was opened from another place's Similar places card: start on About, in that month, sliding in from the right. */
+  /** Set when this place was opened from another place's Similar places card: start on About, in that month. */
   arrived?: { monthIdx: number };
   /** The admin's Similar places tie gap (Matching tab); the built-in 0.7 when not given. */
   similarTieGap?: number;
@@ -126,8 +126,14 @@ export function DestinationDetailSheet({
   const [previewOverride, setPreviewOverride] = useState<{ forMonth: number; idx: number } | null>(() =>
     arrived && arrived.monthIdx !== month - 1 ? { forMonth: month - 1, idx: arrived.monthIdx } : null,
   );
-  // Going to a similar place: this card slides out to the left, then the new one slides in from the right (owner, 11 Dec 2026).
+  // Going to a similar place: the tapped card rises into the new place while this sheet drops away (riseFromCard, owner 12 Dec 2026).
   const [leaving, setLeaving] = useState(false);
+  // The pending switch and the flying card, so closing the sheet mid-way cancels both: without this, a sheet closed during the
+  // animation opened the new place anyway half a second later (whole-app review, 12 Dec 2026).
+  const pendingOpen = useRef<{ timer: ReturnType<typeof setTimeout>; fly: { cancel: () => void } | null } | null>(null);
+  useEffect(() => () => {
+    if (pendingOpen.current) { clearTimeout(pendingOpen.current.timer); pendingOpen.current.fly?.cancel(); pendingOpen.current = null; }
+  }, []);
   const [justStamped, setJustStamped] = useState(false);
   // Mirrors the results tile's own bookmark trigger — tapping it reveals
   // the Visited/Save chips in its place instead of toggling anything itself.
@@ -198,9 +204,11 @@ export function DestinationDetailSheet({
     // The card rises into the new place while this sheet drops away (see riseFromCard).
     const fly = riseFromCard(card, sheet);
     setLeaving(true);
-    setTimeout(() => {
+    const timer = setTimeout(() => {
+      pendingOpen.current = null;
       if (onOpenPlace(id, previewIdx) === false) { setLeaving(false); fly.cancel(); } else fly.land();
     }, RISE_MS);
+    pendingOpen.current = { timer, fly };
   }
 
   function handleSave() {

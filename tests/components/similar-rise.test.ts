@@ -86,3 +86,11 @@ describe('similar place: rise from the card', () => {
     expect(sheet).toContain('riseFromCard(card, sheet)');
   });
 });
+
+describe('whole-app review fixes (12 Dec 2026)', () => {
+  it('closing the sheet mid-animation cancels the switch and the flying card', () => {
+    const sheet = readFileSync(path.resolve(__dirname, '../../src/components/results/DestinationDetailSheet.tsx'), 'utf8');
+    expect(sheet).toMatch(/useEffect\(\(\) => \(\) => \{\s*if \(pendingOpen\.current\) \{ clearTimeout\(pendingOpen\.current\.timer\); pendingOpen\.current\.fly\?\.cancel\(\)/);
+    expect(sheet).toContain('pendingOpen.current = { timer, fly }');
+  });
+});
