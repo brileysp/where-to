@@ -151,3 +151,10 @@ Where the other lists live: the admin **To do** tab (site-wide items, due dates,
 - Dolomites September hiking text: "making it a great time for the high routes" (her wording).
 - Left as is (her yes): the 36 small-drift museum/architecture entries.
 - Waiting: month texts for Texas Hill Country, Canary Islands, Madeira beaches, when Beaches & Swimming is authored (to-do added).
+
+## 13 Dec 2026: Place model (owner answers pm-scores, pm-level, pm-zone, pm-plan, ps-code-to-db)
+
+- Taxonomy rules updated on branch place-model: T09, T11, T18 and O7 changed; T21 (a zone belongs to one destination) and T22 (one table for every place) added, each citing its answer.
+- Found while planning: of the 380 named spots in the place scopes, 140 are only the destination's own name, 74 are halves of the 37 pairs, and 166 across 23 destinations are real spots, a mix of zones, locations, sights and drives. None become locations without the owner's review of their level and role.
+- Next: stage 1 build (links table, countries table, checks, scope version follows links) after the owner reviews the sample classifications on the Place Model Stage 1 page.
+- Open notes on the Place Structure Review: ps-interest-table (asked whether the app or admin screens change) and ps-small (agrees to e only if it is backend-only), both answered on that page.

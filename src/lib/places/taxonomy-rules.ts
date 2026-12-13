@@ -54,8 +54,8 @@ export const TAXONOMY_LEVELS: TaxonomyLevel[] = [
     definition: 'A part of a destination that groups its locations. Covers both regions (Northern Vietnam) and neighborhoods or groups of them (Lower Manhattan).',
     rules: [
       'The test: if most people spend more than a day there, it is a zone, not a location.',
-      'A zone is a place row with a zone flag. It is never scored itself; its locations carry the scores.',
-      'A location can sit in more than one zone.',
+      'A place is a zone through its link to a destination, not through a flag on the place (T18, answer pm-level). It is never scored itself; its locations carry the scores.',
+      'A zone belongs to exactly one destination (T21, answer pm-zone). A location can sit in more than one zone.',
       'Big parks below destination level are zones: Joshua Tree, Kruger.',
       'A destination does not need zones. With none, its locations show directly.',
     ],
@@ -75,7 +75,7 @@ export const TAXONOMY_LEVELS: TaxonomyLevel[] = [
     definition: 'The main unit travelers compare and pick inside a destination. It gets content and interest scores.',
     rules: [
       'Usually a town, neighborhood, valley, island or smaller park: somewhere you could spend about a day or base yourself.',
-      'Carries a role for each destination it is linked to: draw, base or both (T09).',
+      'Carries a role for each destination it is linked to: draw, base or both (T09). Its level sits on that link too, so it can be a location in one destination and a zone in another (answer pm-level).',
       'Stays light: name, coordinates, blurb, two to four interest scores (T12).',
       '"Card" is not used for this level because it is a UX design term.',
     ],
@@ -185,7 +185,7 @@ export const TAXONOMY_RULES: TaxonomyRule[] = [
     title: 'Roles: draw, base, sight',
     status: 'decided',
     date: '2026-11-29',
-    rule: 'Each location in a destination has a role: a draw is a reason to go, a base is where you sleep, and one location can be both. The role sits on the link, not the place. What used to be the sight role is now the attraction level.',
+    rule: 'Each location in a destination has a role: a draw is a reason to go, a base is where you sleep, and one location can be both. The role sits on the link, not the place, and so does the level (zone, location or attraction), so one place can sit at a different level in each destination it belongs to (changed 13 Dec 2026, answer pm-level). What used to be the sight role is now the attraction level.',
     examples: ['Pioneertown: draw; Twentynine Palms: base; Skull Rock: attraction', 'Palm Springs: draw and base'],
   },
   {
@@ -207,8 +207,8 @@ export const TAXONOMY_RULES: TaxonomyRule[] = [
     id: 'T11',
     title: 'Each interest score has one owner',
     status: 'decided',
-    date: '2026-11-29',
-    rule: 'An interest score goes to the most specific place that exists in the destination; the parent keeps only what is left. Nothing is counted twice.',
+    date: '2026-12-13',
+    rule: 'Among the locations of a destination, an interest score goes to the most specific place that exists; nothing is counted twice. This applies to the light location scores only. A destination keeps its own reviewed month-by-month scores and texts, which are the judgement of the whole trip and are never worked out from its locations (changed 13 Dec 2026, answer pm-scores).',
     examples: ['If Indian Canyons is its own place it gets the hiking score and Palm Springs does not; if not, Palm Springs gets it'],
   },
   {
@@ -239,8 +239,8 @@ export const TAXONOMY_RULES: TaxonomyRule[] = [
     id: 'T18',
     title: 'Zones group locations (replaces drawers)',
     status: 'decided',
-    date: '2026-11-29',
-    rule: 'A zone is a part of a destination that groups its locations. It is a place row with a zone flag, so it can be promoted or reshaped later without restructuring. A zone is never scored; its locations carry the scores. A location can sit in more than one zone. No minimum number of members has been agreed.',
+    date: '2026-12-13',
+    rule: 'A zone is a part of a destination that groups its locations. It is a place row like any other, made a zone by its link to the destination (changed 13 Dec 2026, answer pm-level), so it can be promoted or reshaped later without restructuring. A zone is never scored; its locations carry the scores. A location can sit in more than one zone. No minimum number of members has been agreed.',
     why: 'Names like Tramuntana, Wawona or Lower Manhattan are real to travelers but hold several places worth choosing. A score on the zone would force one number onto all of them (see T11). "Zone" replaced "drawer" because it fits both regions and city neighborhoods.',
     examples: [
       'Mallorca: Tramuntana zone holds Sóller, Deià, Valldemossa',
@@ -268,6 +268,21 @@ export const TAXONOMY_RULES: TaxonomyRule[] = [
     date: '2026-11-29',
     rule: 'Being a national park does not set the level. A park can be a destination, a zone or a location, by T19 and by whether travelers plan a whole trip around it.',
     examples: ['Destinations: Yosemite, Yellowstone, Everglades', 'Zones: Joshua Tree, Kruger', 'Below destination: Redwood'],
+  },
+  {
+    id: 'T21',
+    title: 'A zone belongs to one destination',
+    status: 'decided',
+    date: '2026-12-13',
+    rule: 'A zone belongs to exactly one destination. Locations are what belong to several destinations; a location in a zone is also linked straight to the destination. Can be relaxed later if a real case needs it (answer pm-zone).',
+    examples: ['North Kruger is a zone of Kruger & Sabi Sands only; a location inside it can also belong to another destination'],
+  },
+  {
+    id: 'T22',
+    title: 'One table for every place',
+    status: 'decided',
+    date: '2026-12-13',
+    rule: 'Destinations, zones, locations and attractions are all rows in one places table with permanent keys. A destination is a place switched on for the results list. Links carry kind, level and role. A place can have several countries. Keys, addresses, hearts and stamps do not move (answer pm-plan).',
   },
   {
     id: 'T15',
@@ -337,9 +352,9 @@ export const TAXONOMY_RULES: TaxonomyRule[] = [
   {
     id: 'O7',
     title: 'How a destination gets its interest scores',
-    status: 'open',
-    date: '2026-11-29',
-    rule: 'Travelers see only destinations, but scores live on locations (T11, T18). Proposed: each interest on a destination is the highest score among its locations. Not yet agreed or built.',
+    status: 'decided',
+    date: '2026-12-13',
+    rule: 'Closed: a destination keeps its own reviewed scores and texts; they are not the highest score among its locations. Locations get a separate light score layer for choosing inside a destination (answer pm-scores).',
   },
   {
     id: 'O8',
