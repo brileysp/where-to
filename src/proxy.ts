@@ -47,12 +47,16 @@ export async function proxy(request: NextRequest) {
     },
   );
 
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  // getClaims checks the visitor's signed login token here on the server (and refreshes it when it has expired) instead of asking the
+  // login service on every request, as Supabase now advises for request guards (whole-app review, owner's yes 12 Dec 2026, answer
+  // app-perf). The project still signs tokens with the older shared secret, so for now getClaims falls back to asking the login service;
+  // it becomes a purely local check once the project switches to Supabase's newer signing keys. Pages and actions still confirm the
+  // user themselves (getUser), so this guard only decides whether a session exists.
+  const { data } = await supabase.auth.getClaims();
+  const signedIn = !!data?.claims?.sub;
 
   // HEAD requests (health checks, link previews, uptime probes) never use an account, so they must not create one.
-  if (!user && request.method !== 'HEAD') {
+  if (!signedIn && request.method !== 'HEAD') {
     await supabase.auth.signInAnonymously();
   }
 

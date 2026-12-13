@@ -25,10 +25,10 @@ describe('Sorting the list by one interest', () => {
   });
 });
 
-describe('Both lists use the one shared sort', () => {
-  it('the first-time list and the results page call sortByInterest and never read the month score directly', async () => {
+describe('The list uses the one shared sort', () => {
+  it('the list calls sortByInterest and never reads the month score directly (the old results page was retired 12 Dec 2026)', async () => {
     const { readFileSync } = await import('node:fs');
-    for (const f of ['src/components/onboarding-v2/screens/ShortlistScreen.tsx', 'src/components/results/ResultsApp.tsx']) {
+    for (const f of ['src/components/onboarding-v2/screens/ShortlistScreen.tsx']) {
       const src = readFileSync(f, 'utf8');
       expect(src, f).toContain('sortByInterest(list, pinnedChip');
       expect(src, f).not.toMatch(/monthly\[pinnedChip\]/);
