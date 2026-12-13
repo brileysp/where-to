@@ -1,4 +1,5 @@
 import type { DimensionDef, DimensionResult, DnaCard, DnaState, Evidence, TensionDef, TensionResult, TensionSignalDef } from './types';
+import { escapeHtml } from '@/lib/text/escape-html';
 
 // Ported verbatim from traveldna.js:297-594 (legacy app at
 // /Users/brendansalant-pearce/Desktop/Claude Code/where-to/traveldna.js).
@@ -328,7 +329,7 @@ export function getWhyWeThinkThis(evidence: Evidence | null, allCards: DnaCard[]
   if (!evidence) return { loved: [], liked: [], rejected: [], patternSummary: '' };
   const titleOf = (id: string) => {
     const c = allCards.find((x) => x.id === id);
-    return c ? `<em>${c.short || shortenForInline(c.title)}</em>` : id;
+    return c ? `<em>${escapeHtml(c.short || shortenForInline(c.title))}</em>` : escapeHtml(id);
   };
   return {
     loved: (evidence.loved || []).slice(0, maxEach).map(titleOf),

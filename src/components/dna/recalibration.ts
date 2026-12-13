@@ -19,17 +19,16 @@ export const RECALIBRATION_SUBTEXTS = [
 /** Cycles through RECALIBRATION_SUBTEXTS while `active`; resets to the first phrase each time it turns on. */
 export function useRecalibrationCopy(active: boolean): string {
   const [index, setIndex] = useState(0);
+  // Back to the first phrase whenever it turns off, set while rendering (React's pattern for resetting state from a prop) rather than in an effect.
+  if (!active && index !== 0) setIndex(0);
 
   useEffect(() => {
-    if (!active) {
-      setIndex(0);
-      return;
-    }
+    if (!active) return;
     const timer = setInterval(() => {
       setIndex((i) => (i + 1) % RECALIBRATION_SUBTEXTS.length);
     }, SUBTEXT_INTERVAL_MS);
     return () => clearInterval(timer);
   }, [active]);
 
-  return RECALIBRATION_SUBTEXTS[index];
+  return RECALIBRATION_SUBTEXTS[active ? index : 0];
 }
