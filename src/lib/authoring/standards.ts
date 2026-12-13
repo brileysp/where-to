@@ -344,6 +344,19 @@ export const STANDARDS: Standard[] = [
     words: '"we can\'t really rank across the whole year, so yes, let\'s just label it honestly ... just needs to be transparent about what month it has picked." (5 Dec 2026)',
     checks: [{ file: 'src/lib/onboarding/trips.ts', symbol: 'rankedForLabel' }, { file: 'tests/onboarding/trips.test.ts', symbol: 'no month picked' }], memory: 'feedback_photo_picks_top' },
 
+  { id: 'P14', title: 'Similar places cards compare the month the traveler picked, only on interests both places offer, and name the place that wins each row', level: 'page',
+    words: '"this has to be within the chosen month, right? if so, need to say that somewhere" and "yes, add that coffee rule" (Sydney\'s coffee was set against the Great Barrier Reef); "Mexico City, weaker, i am asking wait, mexico city is weaker? or compared to mexico city, buenos aires is weaker?" then "<place> wins for", "Tie for", "Prices are similar" / "Tbilisi is more expensive" (11 Dec 2026).',
+    checks: [{ file: 'src/lib/scoring/similar-places.ts', symbol: 'compareSimilar' }, { file: 'tests/scoring/similar-places.test.ts', symbol: 'Sydney coffee' }], memory: 'feedback_similar_places_region_first' },
+  { id: 'P15', title: 'Compare and Similar places never appear in the results list, only inside a place\'s own page (About tab)', level: 'page',
+    words: '"I don\'t want the compare feature to show, ever, in the results list" (11 Dec 2026).',
+    checks: [{ file: 'src/components/results/AboutTab.tsx', symbol: 'SimilarPlaces' }], memory: 'feedback_similar_places_region_first' },
+  { id: 'P16', title: 'Similar places cards compare only the traveler\'s own interests, highest weight first in each row; none of their interests is ever left out', level: 'page',
+    words: '"It seems to be showing my interests but not only my interests, and not all of my interests." Then: "yes let\'s use your interests only, with your top interests showing first in the emoji rows where applicable" and, on the four left-out interests, "i\'m not sure i agree with all of those exclusions" (12 Dec 2026).',
+    checks: [{ file: 'src/lib/scoring/similar-places.ts', symbol: 'myInterestKeys' }, { file: 'tests/scoring/similar-places.test.ts', symbol: 'highest weight first' }], memory: 'feedback_similar_places_region_first' },
+  { id: 'P17', title: 'Similar places cards: an interest shows when either place scores 5+; a gap of the admin tie gap (0.7) or less is about even, bigger is a win, the same both ways; up to 6 icons a row; only the pricier place gets a price tag; Off season only when none of the traveler\'s interests reaches 5 there that month', level: 'page',
+    words: '"Why not lower the threshold from 7 to 5? ... no need to cap any row at 3 interests now. Let\'s up that to 6." On the old 1.5-point rule: "I didn\'t realize it ever did that 1.5 thing. Weird." Then: "Let\'s do .7 or less = tie, for now. Make this an adjustable value" and, on price, "just show a pill for more expensive or much more expensive on whichever one is more expensive. If prices are similar, we show nothing." (12 Dec 2026). Off season at 5 and only her interests: answer cr-offseason on the Whole App Code Review page (12 Dec 2026).',
+    checks: [{ file: 'src/lib/scoring/similar-places.ts', symbol: 'SIMILAR_SHOW_AT' }, { file: 'src/lib/scoring/matchSettings.ts', symbol: 'similarTieGap' }, { file: 'tests/scoring/similar-places.test.ts', symbol: 'a gap of 0.7 or less is about even' }, { file: 'tests/scoring/similar-places.test.ts', symbol: 'goes only on the place that costs more' }, { file: 'tests/scoring/similar-places.test.ts', symbol: 'uses the card bar of 5 and only the traveler' }], memory: 'feedback_similar_places_region_first' },
+
   // ---- How we work ----
   { id: 'P09', title: 'Note and edit boxes on review pages start three times taller (6 lines), so nothing has to be stretched by hand', level: 'page',
     words: '"Redo the spa artifact with triple height for the edits/comment boxes. For every authoring artifact going forward, do this. Otherwise I have to manually expand every one and it\'s a pain." (30 Nov 2026).',
@@ -384,4 +397,7 @@ export const STANDARDS: Standard[] = [
     words: '"i dont think i ever decided to keep san tropez out of french riviera. why would i do that?" (8 Dec 2026, after a page said "as you decided").',
     checks: [{ file: '.claude/skills/review-artifact/scripts/build_review_page.py', symbol: 'owner_claims' }, { file: 'tests/scripts/review-page-owner-decisions.test.ts' }],
     judgement: 'Before writing that she decided, chose or agreed, find the recorded answer (review-page decisions or her chat words) and cite it; an open question stays an open question.' },
+  { id: 'H13', title: 'Every example on a mockup or review page that depends on a traveler shows, next to it, the interests and month it uses', level: 'process',
+    words: '"What interest profile yielded only 2 shown interests for Fiji vs French Polynesia in the mockup?" then "Be sure to show me the interest profile you are using for each example" (12 Dec 2026).',
+    judgement: 'Before publishing a mockup or review page, check that each example whose result depends on the traveler (cards, scores, rankings) has its own visible line or box naming the open place, the month and every interest used; a profile shared by several examples is still repeated beside each one.' },
 ];

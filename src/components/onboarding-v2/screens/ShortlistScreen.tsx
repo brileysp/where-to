@@ -146,6 +146,8 @@ export function ShortlistScreen(p: ShortlistProps) {
   const [sheet, setSheet] = useState<SheetId>(null);
   const [tripOpen, setTripOpen] = useState(false);
   const [openId, setOpenId] = useState<string | null>(null);
+  // Set when a place was opened from another place's Similar places card, so it opens on About in the same month.
+  const [arrived, setArrived] = useState<{ id: string; monthIdx: number } | null>(null);
   const [visited, setVisited] = useState<Record<string, boolean>>({});
   const [favorited, setFavorited] = useState<Record<string, boolean>>({});
   const [swipeCard, setSwipeCard] = useState<DnaCard | null>(null);
@@ -723,7 +725,11 @@ export function ShortlistScreen(p: ShortlistProps) {
           onToggleVisited={() => setVisited((v) => ({ ...v, [openEntry.d.id]: !v[openEntry.d.id] }))}
           favorited={!!favorited[openEntry.d.id]}
           onToggleFavorited={() => setFavorited((f) => ({ ...f, [openEntry.d.id]: !f[openEntry.d.id] }))}
-          onClose={() => setOpenId(null)}
+          onClose={() => { setArrived(null); setOpenId(null); }}
+          places={data.destinations}
+          onOpenPlace={(id, monthIdx) => { if (!rankedAll.some((r) => r.d.id === id)) return false; setArrived({ id, monthIdx }); setOpenId(id); return true; }}
+          arrived={arrived && arrived.id === openEntry.d.id ? arrived : undefined}
+          similarTieGap={data.matchSettings.similarTieGap}
         /></div>
       )}
       {showStamps && <div className="res-scope"><StampsSheet destinations={data.destinations} visited={visited} coords={data.coords} onToggleVisited={(id) => setVisited((v) => ({ ...v, [id]: !v[id] }))} onClose={() => setShowStamps(false)} /></div>}

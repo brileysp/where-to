@@ -16,6 +16,7 @@ import { PingTips, type PingStep } from './PingTips';
 import type { InterestFactors, PlaceAdjust, SelectedBands, SelectedStyles } from '@/lib/scoring/rank';
 import type { PlaceNote } from '@/lib/onboarding/live-factors';
 import type { ScoredDestination } from '@/lib/scoring/types';
+import { riseFromCard, RISE_MS } from './riseFromCard';
 
 /**
  * The month for the "Tap a month to compare" tip: the one whose score differs most from the selected month (ties go to the one further away in
@@ -78,6 +79,10 @@ export function DestinationDetailSheet({
   adjust,
   notes,
   interestKeys,
+  places,
+  onOpenPlace,
+  arrived,
+  similarTieGap,
 }: {
   dest: ScoredDestination;
   weights: Record<string, number>;
@@ -101,15 +106,34 @@ export function DestinationDetailSheet({
   notes?: Record<string, PlaceNote>;
   /** Show exactly these interests as chips (the ones the traveler picked). */
   interestKeys?: string[];
+  /** Every place, for the About tab's Similar places cards. */
+  places?: ScoredDestination[];
+  /** Opens another place in this sheet (from a Similar places card), keeping the month being looked at. */
+  /** Returns false when the place can't be opened, so the card goes back. */
+  onOpenPlace?: (id: string, monthIdx: number) => boolean | void;
+  /** Set when this place was opened from another place's Similar places card: start on About, in that month. */
+  arrived?: { monthIdx: number };
+  /** The admin's Similar places tie gap (Matching tab); the built-in 0.7 when not given. */
+  similarTieGap?: number;
 }) {
   // The ranked list carries scores only; this place's text (overview, monthly blurbs, cost notes) is fetched now and merged in.
   const { detail, loading: detailLoading } = usePlaceDetail(dest.id);
   const withText = useMemo(() => (detail ? { ...dest, ...detail } : dest), [dest, detail]);
-  const [tab, setTab] = useState<DetailTab>('foryou');
+  const [tab, setTab] = useState<DetailTab>(arrived ? 'about' : 'foryou');
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   // The month being previewed inside this sheet. It starts at the search month and moves with the
   // month chip and every month bar, on every tab. The results list behind the sheet is never re-sorted.
-  const [previewOverride, setPreviewOverride] = useState<{ forMonth: number; idx: number } | null>(null);
+  const [previewOverride, setPreviewOverride] = useState<{ forMonth: number; idx: number } | null>(() =>
+    arrived && arrived.monthIdx !== month - 1 ? { forMonth: month - 1, idx: arrived.monthIdx } : null,
+  );
+  // Going to a similar place: the tapped card rises into the new place while this sheet drops away (riseFromCard, owner 12 Dec 2026).
+  const [leaving, setLeaving] = useState(false);
+  // The pending switch and the flying card, so closing the sheet mid-way cancels both: without this, a sheet closed during the
+  // animation opened the new place anyway half a second later (whole-app review, 12 Dec 2026).
+  const pendingOpen = useRef<{ timer: ReturnType<typeof setTimeout>; fly: { cancel: () => void } | null } | null>(null);
+  useEffect(() => () => {
+    if (pendingOpen.current) { clearTimeout(pendingOpen.current.timer); pendingOpen.current.fly?.cancel(); pendingOpen.current = null; }
+  }, []);
   const [justStamped, setJustStamped] = useState(false);
   // Mirrors the results tile's own bookmark trigger — tapping it reveals
   // the Visited/Save chips in its place instead of toggling anything itself.
@@ -172,6 +196,21 @@ export function DestinationDetailSheet({
     }, CONFIRM_MS);
   }
 
+  function openSimilar(id: string, card?: HTMLElement) {
+    if (leaving || !onOpenPlace) return;
+    const reduce = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    const sheet = sheetRef.current;
+    if (reduce || !card || !sheet) { onOpenPlace(id, previewIdx); return; }
+    // The card rises into the new place while this sheet drops away (see riseFromCard).
+    const fly = riseFromCard(card, sheet);
+    setLeaving(true);
+    const timer = setTimeout(() => {
+      pendingOpen.current = null;
+      if (onOpenPlace(id, previewIdx) === false) { setLeaving(false); fly.cancel(); } else fly.land();
+    }, RISE_MS);
+    pendingOpen.current = { timer, fly };
+  }
+
   function handleSave() {
     onToggleFavorited();
     setActionOpen(false);
@@ -179,9 +218,9 @@ export function DestinationDetailSheet({
 
   return (
     <>
-      <div className="detail-backdrop" onClick={onClose} />
+      <div className={`detail-backdrop${arrived ? ' detail-backdrop-still' : ''}`} onClick={onClose} />
       <div
-        className="detail-sheet"
+        className={`detail-sheet${leaving ? ' detail-sheet-drop' : arrived ? ' detail-sheet-arrive' : ''}`}
         role="dialog"
         aria-label={`${dest.name} details`}
         ref={sheetRef}
@@ -278,7 +317,7 @@ export function DestinationDetailSheet({
             />
           </div>
           <div className={`detail-tab-panel${tab === 'about' ? ' active' : ''}`} aria-hidden={tab !== 'about'}>
-            <AboutTab dest={withText} generalMonthIdx={previewIdx} onSelectGeneralMonth={setPreviewIdx} />
+            <AboutTab dest={withText} generalMonthIdx={previewIdx} onSelectGeneralMonth={setPreviewIdx} places={places} emojiOverrides={emojiOverrides} weights={weights} onOpenPlace={onOpenPlace ? openSimilar : undefined} similarTieGap={similarTieGap} />
           </div>
           <div className={`detail-tab-panel${tab === 'costs' ? ' active' : ''}`} aria-hidden={tab !== 'costs'}>
             <CostsTab dest={withText} />

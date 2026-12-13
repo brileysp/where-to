@@ -1,0 +1,161 @@
+import json,math
+A=json.load(open('active.json'));R=json.load(open('sim-rows.json'))
+SKIP={'deals','crowds','luxuryHotels','allInclusive','shopping','nightlife'}
+keys=[a['key'] for a in A if a['key'] not in SKIP]
+lab={a['key']:a['label'] for a in A}
+def v(r): return [ (0 if k in r['na'] else r['peaks'].get(k,0)) for k in keys]
+def cm(c):
+  try: return (len(c[0])+len(c[1]))/2
+  except: return 3
+def km(a,b):
+  if a['lat'] is None or b['lat'] is None: return 9999
+  p=math.pi/180; d=math.sin((b['lat']-a['lat'])*p/2)**2+math.cos(a['lat']*p)*math.cos(b['lat']*p)*math.sin((b['lon']-a['lon'])*p/2)**2
+  return 12742*math.asin(math.sqrt(d))
+V={r['id']:v(r) for r in R}
+def prof(a,b):
+  va,vb=V[a['id']],V[b['id']]
+  # emphasise what each place is strong at
+  w=[max(x,y)**2 for x,y in zip(va,vb)]
+  num=sum(wi*(1-abs(x-y)/10) for wi,x,y in zip(w,va,vb)); den=sum(w)
+  return num/den if den else 0
+def top(r,n=6): return sorted([(x,k) for k,x in zip(keys,V[r['id']])],reverse=True)[:n]
+def sim(a,b):
+  ta,tb=set(a['tags']),set(b['tags']); jac=len(ta&tb)/len(ta|tb) if ta|tb else 0
+  # share of a's top interests that are also strong at b
+  tops=top(a,6); keep=sum(1 for x,k in tops if V[b['id']][keys.index(k)]>=x-1.5)/6
+  cost=1-min(abs(cm(a['cost'])-cm(b['cost'])),3)/3
+  d=km(a,b); near=1 if d<1500 else 0.6 if d<4000 else 0.3
+  return 0.40*prof(a,b)+0.25*keep+0.20*jac+0.05*cost+0.10*near
+S={}
+for a in R:
+  sc=sorted(((sim(a,b),b) for b in R if b['id']!=a['id']),key=lambda t:-t[0])
+  S[a['id']]=sc[:8]
+json.dump({a['id']:[(round(s,3),b['id']) for s,b in S[a['id']]] for a in R},open('sim-out.json','w'))
+byid={r['id']:r for r in R}
+import sys
+names=sys.argv[1:] or ['El Chaltén & El Calafate','Kenya','Paris','Maldives','Kyoto','Iceland','Svalbard','Antarctic Peninsula','Galápagos Islands','Bali','Tuscany','Banff & Jasper','Cuba','New York City','Napa & Sonoma']
+for n in names:
+  a=next((r for r in R if r['name']==n),None)
+  if not a: print('??',n); continue
+  print(f"{n} [{','.join(a['tags'])}] top:",', '.join(f"{lab[k]} {x}" for x,k in top(a,5)))
+  for s,b in S[a['id']][:5]: print(f"   {s:.3f} {b['name']} ({b['region']})")
+import json,math,sys
+exec(open('sim.py').read().split('S={}')[0])
+H=json.load(open('highs.json'))
+def hi(r): return H[r['id']]['highs']
+def ctype(r):
+  h=hi(r); top=max(h); mean=sum(h)/12
+  return 4 if mean>=84 else 3 if mean>=75 else 2 if top>=72 else 1 if top>=58 else 0   # hot, warm, mild, cool, cold
+CT=['cold','cool','mild','warm','hot']
+def clim(a,b):
+  ha,hb=hi(a),hi(b)
+  # compare seasons regardless of hemisphere: sort the 12 highs
+  return 1-min(sum(abs(x-y) for x,y in zip(sorted(ha),sorted(hb)))/12/25,1)
+MAIN={'desert','jungle-forest','polar-ice','savanna-wetlands','city','beach-coast','mountains','island','town-countryside'}
+def gate(a,b):
+  ta,tb=set(a['tags']),set(b['tags'])
+  if ('desert' in ta)!=('desert' in tb) and ('jungle-forest' in ta or 'jungle-forest' in tb): return False
+  if ('city' in ta and len(ta)==1)!=('city' in tb and len(tb)==1) and not ta&tb: return False
+  d=abs(ctype(a)-ctype(b))
+  if d>=3 or (d==2 and not ta&tb): return False
+  return True
+def like(a,b):
+  ta,tb=set(a['tags']),set(b['tags'])
+  return 0.5*prof(a,b)+0.25*(len(ta&tb)/len(ta|tb))+0.25*clim(a,b)
+FLOOR=0.58
+def pick(a):
+  out=[]
+  for lo,hi_,tier in((0,2500,'near'),(2500,6000,'region'),(6000,1e9,'far')):
+    c=sorted(((like(a,b),b) for b in R if b['id']!=a['id'] and lo<=km(a,b)<hi_ and gate(a,b)),key=lambda t:-t[0])
+    if tier=='near': c=sorted(c,key=lambda t:-(0.7*t[0]+0.3*(1-km(a,t[1])/2500)))
+    for s,b in c:
+      if len(out)>=3: break
+      if s>=FLOOR or tier=='far': out.append((s,b,tier))
+    if len(out)>=3: break
+  return out
+if __name__=='__main__':
+  for n in sys.argv[1:]:
+    a=next(r for r in R if r['name']==n)
+    print(f"{n} ({CT[ctype(a)]}; {','.join(a['tags'])}):"+' · '.join(f"{b['name']} [{t} {round(s*100)}%, {round(km(a,b)/1.609):,} mi]" for s,b,t in pick(a)))
+import json,sys
+exec(open('sim4.py').read().split('FLOOR=')[0].replace("    if d>=3 or (d==2 and not ta&tb): return False","    if d>=3: return False").replace("  if ('city' in ta and len(ta)==1)!=('city' in tb and len(tb)==1) and not ta&tb: return False\n",''))
+AREAS={};CONT={}
+for line in open('areas5.txt'):
+  head,names=line.rstrip('\n').split(': ',1); cont,area=head.split('|')
+  for n in names.split('; '): AREAS.setdefault(n,set()).add(area); CONT.setdefault(n,set()).add(cont)
+# Madagascar is Africa as well as an Indian Ocean island
+CONT['Madagascar'].add('Africa')
+assert not [r['name'] for r in R if r['name'] not in AREAS]
+def state(r):  # same state or country: the region field, or the country part of a US state
+  return r['region']
+NOTSTATE={'Caribbean','Central America','South Asia','Southeast Asia','East Africa','Central Asia','Indian Ocean','Nordic','Western Europe','Southern Africa','South Pacific','Micronesia','Melanesia','East Asia','South Atlantic','Antarctica','West Africa'}
+BIG={'Canada','Australia','China','India','Mexico','Brazil','Argentina','Chile','Indonesia'}
+def sameState(a,b): return a['region']==b['region'] and a['region'] not in NOTSTATE|BIG
+def sameArea(a,b): return bool(AREAS[a['name']]&AREAS[b['name']])
+NEAR=[('British Isles','Western & Central Europe'),('Western & Central Europe','Alps'),('Alps','Italy & Southern France'),('Iberia & Atlantic islands','Italy & Southern France'),('Italy & Southern France','Eastern Mediterranean'),('Nordic & Arctic','British Isles'),
+ ('Alaska & Western Canada','Pacific Northwest'),('Pacific Northwest','California'),('California','Southwest deserts'),('Southwest deserts','Rockies & Plains'),('Rockies & Plains','Alaska & Western Canada'),('Arctic Canada','Alaska & Western Canada'),
+ ('Mexico & Central America','Caribbean'),('Northern Andes & Amazon','Southern Andes & Patagonia'),('Brazil','Southern Andes & Patagonia'),('Brazil','Northern Andes & Amazon'),('Antarctica & gateways','Southern Andes & Patagonia'),
+ ('East Asia','Mainland Southeast Asia'),('Mainland Southeast Asia','Island Southeast Asia'),('South Asia','Mainland Southeast Asia'),('Central Asia & Caucasus','South Asia'),('Indian Ocean','South Asia'),
+ ('North Africa','Middle East'),('East & Southern Africa','Indian Ocean'),('Hawaii','South Pacific'),('Australia & New Zealand','South Pacific'),('Australia & New Zealand','Island Southeast Asia')]
+def nearArea(a,b):
+  A,B=AREAS[a['name']],AREAS[b['name']]
+  return any((x in A and y in B) or (y in A and x in B) for x,y in NEAR)
+def pick(a):
+  c=[]
+  for b in R:
+    if b['id']==a['id'] or not gate(a,b): continue
+    l=like(a,b)
+    if sameArea(a,b):
+      floor=0.30 if 'Antarctica & gateways' in AREAS[a['name']]&AREAS[b['name']] else 0.40 if sameState(a,b) else 0.50
+      if l>=floor: c.append((l+0.20+(0.05 if sameState(a,b) else 0),l,b,'same state or country' if sameState(a,b) else 'same area'))
+    elif nearArea(a,b):
+      if l>=0.50: c.append((l+0.03,l,b,'next-door area'))
+    elif CONT[a['name']]&CONT[b['name']]:
+      if l>=0.55: c.append((l-0.10,l,b,'same continent'))
+    else: c.append((l-0.30,l,b,'further away'))
+  c.sort(key=lambda t:-t[0])
+  return [(l,b,t) for _,l,b,t in c[:3]]
+import json
+exec(open('sim13.py').read().split('if __name__')[0])
+FIX=json.load(open('fixed.json'));by={r['name']:r for r in R}
+res={}
+for a in sorted(R,key=lambda r:r['name']):
+  out=[(like(a,by[n]),by[n],'your pick') for n in FIX.get(a['name'],[])]
+  for l,b,t in pick(a):
+    if len(out)<3 and b['name'] not in [x[1]['name'] for x in out]: out.append((l,b,t))
+  res[a['name']]=out
+json.dump({k:[(round(l,3),b['name'],t) for l,b,t in v] for k,v in res.items()},open('picks13.json','w'),ensure_ascii=False)
+for k,v in res.items(): print(k+': '+' · '.join(f"{b['name']}{'' if t in('same area','same state or country','your pick') else ' ['+t+']'} {round(l*100)}" for l,b,t in v))
+import json,re
+exec(open('sim.py').read().split('S={}')[0])
+SO=json.load(open('sim-out.json'))
+by={r['name']:r for r in R}
+NOSAY={'scenicLandscapes','sunbathing'}  # W21: these are implied, never named
+def diff(a,b):
+  va,vb=V[a['id']],V[b['id']]
+  ka={k for x,k in top(a,5)}|{k for x,k in top(b,5)}
+  d=[(vb[keys.index(k)]-va[keys.index(k)],k) for k in ka if k not in NOSAY and max(vb[keys.index(k)],va[keys.index(k)])>=7]
+  gains=sorted([t for t in d if t[0]>=1.5],reverse=True); loss=sorted([t for t in d if t[0]<=-1.5])
+  out=[]
+  if gains: g,k=gains[0]; out.append(['more',lab[k],vb[keys.index(k)],va[keys.index(k)]])
+  if loss: g,k=loss[0]; out.append(['less',lab[k],vb[keys.index(k)],va[keys.index(k)]])
+  ca,cb=cm(a['cost']),cm(b['cost'])
+  cost='cheaper' if cb<=ca-1 else 'pricier' if cb>=ca+1 else 'same'
+  return out,cost
+P13=json.load(open('picks13.json'))
+exec(open('sim13.py').read().split('def gate')[0].split("H=json.load")[0]) if False else None
+AREAS={};exec(open('sim13.py').read().split('AREAS={};CONT={}')[1].split('assert')[0].replace('areas5.txt','areas5.txt'),globals()) if False else None
+places=[]
+TIERLAB={'your pick':'Your pick','same state or country':'Same area','same area':'Same area','next-door area':'Next-door area','same continent':'Same continent','further away':'Further away'}
+for n in sorted(P13):
+  a=by[n]; picks=[]
+  for l,p,t in P13[n]:
+    b=by[p]; ds,cost=diff(a,b)
+    picks.append({'name':p,'region':b['region'],'match':round(l*100),'tier':TIERLAB[t],'diffs':ds,'cost':cost,'costBand':'–'.join(b['cost']) if b['cost'][0] else ''})
+  ts=[t for l,p,t in P13[n]]; hard='further away' in ts or ts.count('same continent')>=2 or n=='Antarctic Peninsula'
+  places.append({'id':a['id'],'name':n,'region':a['region'],'costBand':'–'.join(a['cost']) if a['cost'][0] else '','top':[lab[k] for x,k in top(a,8) if k not in NOSAY][:4],'hard':hard,'picks':picks})
+json.dump(places,open('similar-places2.json','w'),ensure_ascii=False)
+from collections import Counter
+print('hard:',[p['name'] for p in places if p['hard']])
+c=Counter(pk['name'] for p in places for pk in p['picks']); print('never suggested:',sorted(set(by)-set(c)))
+print(Counter(pk['tier'] for p in places for pk in p['picks']))

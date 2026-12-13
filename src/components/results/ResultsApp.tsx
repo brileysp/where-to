@@ -136,6 +136,8 @@ export function ResultsApp({ destinations, initialPreferences, initialSavedProfi
   // this resets every page load until that becomes real persisted data.
   const [favorited, setFavorited] = useState<Record<string, boolean>>({});
   const [openDetailId, setOpenDetailId] = useState<string | null>(null);
+  // Set when a place was opened from another place's Similar places card, so it opens on About in the same month.
+  const [arrived, setArrived] = useState<{ id: string; monthIdx: number } | null>(null);
   const [showStamps, setShowStamps] = useState(false);
   const [hideVisited, setHideVisited] = useState(false);
   const [showWishlistOnly, setShowWishlistOnly] = useState(false);
@@ -657,7 +659,10 @@ export function ResultsApp({ destinations, initialPreferences, initialSavedProfi
           onToggleVisited={() => toggleVisited(openDetailEntry.d.id)}
           favorited={!!favorited[openDetailEntry.d.id]}
           onToggleFavorited={() => toggleFavorited(openDetailEntry.d.id)}
-          onClose={() => setOpenDetailId(null)}
+          onClose={() => { setArrived(null); setOpenDetailId(null); }}
+          places={destinations}
+          onOpenPlace={(id, monthIdx) => { if (!rankedAll.some((r) => r.d.id === id)) return false; setArrived({ id, monthIdx }); setOpenDetailId(id); return true; }}
+          arrived={arrived && arrived.id === openDetailEntry.d.id ? arrived : undefined}
         />
       )}
 

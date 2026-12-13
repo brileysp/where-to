@@ -764,6 +764,38 @@ Enforced by checks: `src/lib/onboarding/trips.ts::rankedForLabel`, `tests/onboar
 
 Story and reasons: memory note `feedback_photo_picks_top`.
 
+### P14. Similar places cards compare the month the traveler picked, only on interests both places offer, and name the place that wins each row
+
+Owner: "this has to be within the chosen month, right? if so, need to say that somewhere" and "yes, add that coffee rule" (Sydney's coffee was set against the Great Barrier Reef); "Mexico City, weaker, i am asking wait, mexico city is weaker? or compared to mexico city, buenos aires is weaker?" then "<place> wins for", "Tie for", "Prices are similar" / "Tbilisi is more expensive" (11 Dec 2026).
+
+Enforced by checks: `src/lib/scoring/similar-places.ts::compareSimilar`, `tests/scoring/similar-places.test.ts::Sydney coffee`.
+
+Story and reasons: memory note `feedback_similar_places_region_first`.
+
+### P15. Compare and Similar places never appear in the results list, only inside a place's own page (About tab)
+
+Owner: "I don't want the compare feature to show, ever, in the results list" (11 Dec 2026).
+
+Enforced by checks: `src/components/results/AboutTab.tsx::SimilarPlaces`.
+
+Story and reasons: memory note `feedback_similar_places_region_first`.
+
+### P16. Similar places cards compare only the traveler's own interests, highest weight first in each row; none of their interests is ever left out
+
+Owner: "It seems to be showing my interests but not only my interests, and not all of my interests." Then: "yes let's use your interests only, with your top interests showing first in the emoji rows where applicable" and, on the four left-out interests, "i'm not sure i agree with all of those exclusions" (12 Dec 2026).
+
+Enforced by checks: `src/lib/scoring/similar-places.ts::myInterestKeys`, `tests/scoring/similar-places.test.ts::highest weight first`.
+
+Story and reasons: memory note `feedback_similar_places_region_first`.
+
+### P17. Similar places cards: an interest shows when either place scores 5+; a gap of the admin tie gap (0.7) or less is about even, bigger is a win, the same both ways; up to 6 icons a row; only the pricier place gets a price tag; Off season only when none of the traveler's interests reaches 5 there that month
+
+Owner: "Why not lower the threshold from 7 to 5? ... no need to cap any row at 3 interests now. Let's up that to 6." On the old 1.5-point rule: "I didn't realize it ever did that 1.5 thing. Weird." Then: "Let's do .7 or less = tie, for now. Make this an adjustable value" and, on price, "just show a pill for more expensive or much more expensive on whichever one is more expensive. If prices are similar, we show nothing." (12 Dec 2026). Off season at 5 and only her interests: answer cr-offseason on the Whole App Code Review page (12 Dec 2026).
+
+Enforced by checks: `src/lib/scoring/similar-places.ts::SIMILAR_SHOW_AT`, `src/lib/scoring/matchSettings.ts::similarTieGap`, `tests/scoring/similar-places.test.ts::a gap of 0.7 or less is about even`, `tests/scoring/similar-places.test.ts::goes only on the place that costs more`, `tests/scoring/similar-places.test.ts::uses the card bar of 5 and only the traveler`.
+
+Story and reasons: memory note `feedback_similar_places_region_first`.
+
 ### P09. Note and edit boxes on review pages start three times taller (6 lines), so nothing has to be stretched by hand
 
 Owner: "Redo the spa artifact with triple height for the edits/comment boxes. For every authoring artifact going forward, do this. Otherwise I have to manually expand every one and it's a pain." (30 Nov 2026).
@@ -989,3 +1021,9 @@ Owner: "i dont think i ever decided to keep san tropez out of french riviera. wh
 Enforced by checks: `.claude/skills/review-artifact/scripts/build_review_page.py::owner_claims`, `tests/scripts/review-page-owner-decisions.test.ts`.
 
 Judgement: Before writing that she decided, chose or agreed, find the recorded answer (review-page decisions or her chat words) and cite it; an open question stays an open question.
+
+### H13. Every example on a mockup or review page that depends on a traveler shows, next to it, the interests and month it uses
+
+Owner: "What interest profile yielded only 2 shown interests for Fiji vs French Polynesia in the mockup?" then "Be sure to show me the interest profile you are using for each example" (12 Dec 2026).
+
+Judgement: Before publishing a mockup or review page, check that each example whose result depends on the traveler (cards, scores, rankings) has its own visible line or box naming the open place, the month and every interest used; a profile shared by several examples is still repeated beside each one.
