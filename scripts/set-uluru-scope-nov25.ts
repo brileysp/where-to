@@ -1,5 +1,5 @@
 // 25 Nov 2026: the owner rejected a rename and asked for Uluru & the Outback to cover the whole Outback; then approved this exact scope note in chat ("yes, good scope for uluru").
-// Saved through changeScope (the function the admin Names & scope screen uses) and confirmed. The scope WIDENS the place (data so far was written for the Uluru area and Yulara), so the version goes up by one and data made for version 1 is listed as made for a different scope; she was told this before approving.
+// Saved through changeScope (the function the admin Names & scope screen uses) and confirmed. The scope WIDENS the place (data so far was written for the Uluru area and Yulara), so the version goes up by one and data made for version 1 is listed as made for a different scope; he was told this before approving.
 // Note for later: the surfing facts for this place use breaks on the Atlantic coast (Taghazout, Imsouane), which this scope leaves out for now.
 // Usage: npx tsx scripts/set-uluru-scope-nov25.ts
 import { readFileSync } from 'fs'; import { join } from 'path';

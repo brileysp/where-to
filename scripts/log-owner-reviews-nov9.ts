@@ -7,7 +7,7 @@ const REVIEWS: Array<{ k: string; on: string; notes: string }> = [
   { k: 'fineDining', on: '2026-11-02', notes: 'Owner read all 185 texts and scores on the review page between 1 and 2 Nov 2026 and replaced 89 overviews with shorter ones, set five flat or peak scores and ruled on the 13 not-applicable switches (Bhutan and Zion & Bryce kept applicable). Rank checks done 2 Nov.' },
   { k: 'streetFood', on: '2026-11-03', notes: 'Owner read all 179 texts and scores between 2 and 3 Nov 2026, replaced 23 overviews and set seven peaks, then reviewed the 28 over-length places (13 remain over the maximum and are approved) and ruled on the 13 not-applicable switches (Great Barrier Reef kept applicable). Ten rank moves accepted 2 Nov.' },
   { k: 'coffeeTea', on: '2026-11-04', notes: 'Owner read all 122 texts and scores between 3 and 4 Nov 2026 and edited 31 of them (overview or blurb), asked for business names to be removed, and ruled on the five not-applicable switches (Amalfi kept applicable). Six rank moves accepted 4 Nov.' },
-  { k: 'wineSpirits', on: '2026-11-09', notes: 'Owner read all 109 texts and scores between 6 and 9 Nov 2026: chose the restructured overview for 26 places, wrote 15 texts herself, asked for rewrites of 8 more and set six peak scores. Four of five rank moves accepted 9 Nov (Puglia declined).' },
+  { k: 'wineSpirits', on: '2026-11-09', notes: 'Owner read all 109 texts and scores between 6 and 9 Nov 2026: chose the restructured overview for 26 places, wrote 15 texts himself, asked for rewrites of 8 more and set six peak scores. Four of five rank moves accepted 9 Nov (Puglia declined).' },
 ];
 (async () => {
   const apply = process.argv.includes('--apply');

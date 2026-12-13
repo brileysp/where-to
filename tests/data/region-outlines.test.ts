@@ -38,7 +38,7 @@ describe('regions and coasts are measured inside their official outline (D07)', 
   });
   // Owner, 7 Dec 2026, the folk boundary: "gateway cities should still count. st george is not IN zion but its where people stay ... if the
   // place is excluded on a border technically, keep it in, but if it's excluded because it really doesn't belong or belongs to a different
-  // place, take it out." Her answers on the review page decided each town below.
+  // place, take it out." His answers on the review page decided each town below.
   it('gateway towns people treat as part of the place are inside', () => {
     const inside: Array<[string, string, number, number]> = [
       [PLACE['chilean-lake-district'], 'Pucón', -39.282, -71.954], [PLACE['rajasthan-and-the-golden-triangle'], 'New Delhi', 28.6139, 77.209],
@@ -51,7 +51,7 @@ describe('regions and coasts are measured inside their official outline (D07)', 
     ];
     expect(inside.filter(([k, , la, lo]) => !inOutline(OUT[k].wkt, la, lo)).map(([, n]) => n)).toEqual([]);
   });
-  it('the recount with her answers: Carnoustie makes Fife a two-venue place, Vesuvius leaves the Amalfi Coast, whisky as she decided', () => {
+  it('the recount with his answers: Carnoustie makes Fife a two-venue place, Vesuvius leaves the Amalfi Coast, whisky as he decided', () => {
     const after = (pid: string, col: string) => PLAN2.changes.find((c: { pid: string; col: string }) => c.pid === pid && c.col === col)?.after;
     expect(after(PLACE['st-andrews-and-fife'], 'bucketListCourses')).toBe(10);
     expect(after(PLACE['amalfi-coast'], 'volcanicLandscapes')).toBe(0);
@@ -59,9 +59,9 @@ describe('regions and coasts are measured inside their official outline (D07)', 
     expect(after(PLACE['st-andrews-and-fife'], 'whiskyCulture')).toBe(6);
     expect(PLAN2.holds).toEqual([]);
   });
-  // Round 5, her boundary-audit answers (8 Dec 2026): aud-bf, aud-rm, aud-tdf, aud-kaik, aud-cusco, aud-chiloe, aud-hl, aud-swiss,
-  // aud-basque, aud-nice ("i dont think i ever decided to keep san tropez out of french riviera"), and the Quebec scope she confirmed.
-  it('the places she added back after the boundary audit are inside', () => {
+  // Round 5, his boundary-audit answers (8 Dec 2026): aud-bf, aud-rm, aud-tdf, aud-kaik, aud-cusco, aud-chiloe, aud-hl, aud-swiss,
+  // aud-basque, aud-nice ("i dont think i ever decided to keep san tropez out of french riviera"), and the Quebec scope he confirmed.
+  it('the places he added back after the boundary audit are inside', () => {
     const inside: Array<[string, string, number, number]> = [
       [PLACE['black-forest'], 'Europa-Park', 48.266, 7.722], [PLACE['riviera-maya'], 'Cancún', 21.161, -86.851], [PLACE['riviera-maya'], 'Isla Mujeres', 21.232, -86.731],
       [PLACE['riviera-maya'], 'Holbox', 21.522, -87.379], [PLACE['tierra-del-fuego'], 'Puerto Williams', -54.934, -67.606], [PLACE['marlborough-and-abel-tasman'], 'Kaikōura', -42.4, 173.68],
@@ -75,7 +75,7 @@ describe('regions and coasts are measured inside their official outline (D07)', 
     ];
     expect(inside.filter(([k, , la, lo]) => !inOutline(OUT[k].wkt, la, lo)).map(([, n]) => n)).toEqual([]);
   });
-  it('what she kept out after the boundary audit stays outside', () => {
+  it('what he kept out after the boundary audit stays outside', () => {
     const outside: Array<[string, string, number, number]> = [
       [PLACE['monterey-and-big-sur'], 'Santa Cruz (Steamer Lane)', 36.951, -122.026], [PLACE['los-cabos'], 'La Ventana', 24.05, -109.99],
       [PLACE['chamonix-and-french-alps'], 'Grenoble', 45.188, 5.724], [PLACE['nice-and-the-french-riviera'], 'Hyères', 43.12, 6.13],

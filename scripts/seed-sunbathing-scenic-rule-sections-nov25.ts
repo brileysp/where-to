@@ -51,7 +51,7 @@ const SECTIONS: Record<string, Record<string, Item[]>> = {
       ...COMMON,
     ],
     'family.scoring': [
-      { title: 'Where the month scores come from', body: 'Month scores are the owner\'s, set through her three rank checks (by kind of landscape, all 200 together, and by the app\'s place-type tags) and the flatness check, then applied on 21 Nov 2026.' },
+      { title: 'Where the month scores come from', body: 'Month scores are the owner\'s, set through his three rank checks (by kind of landscape, all 200 together, and by the app\'s place-type tags) and the flatness check, then applied on 21 Nov 2026.' },
       { title: 'The top of the scale', body: 'Ten places sit at 10 (Zermatt, Chamonix, Iceland, Norwegian Fjords and Lofoten among them). Anchors held below 10 by decision: Milford Sound 9.9, Atacama and Salar de Uyuni 9.8, Guilin 9.7 and Greenland 9.6 (src/lib/scoring/anchors.ts). With forty places above 9, the crowd is broken by merit, never by shaving every score.' },
       { title: 'Flat curves need a reason; so do wild swings', body: 'Eight places came back flat and three polar or steppe places swung from 0 to the peak. A flatness check by comparable places (the Caribbean hurricane belt, the Alps, the Himalaya) rebuilt 16 curves, all approved. Smoke, haze, dust and a closing season are checked.' },
       { title: 'Seasonal flags change no score', body: 'Seasonal hazard flags are a reference list and a warning badge for every interest (owner decision, 21 Nov 2026). Zion & Bryce Canyon, the Scottish Highlands and Chiang Mai had Scenic removed from their flags for this reason.' },

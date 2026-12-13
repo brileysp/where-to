@@ -2,11 +2,11 @@
 
 Generated from `src/lib/authoring/standards.ts` by `npx tsx scripts/build-standards-doc.ts`. Edit the registry, not this file (a test fails if they differ).
 
-This is the one list of the owner's rules. Read it before authoring, reviewing or reporting on content. Each rule has her words and the date, the level she reads it at, and how it is enforced: named checks that exist in the repo, or JUDGEMENT, meaning no code can decide it and I must state evidence at every hand-off.
+This is the one list of the owner's rules. Read it before authoring, reviewing or reporting on content. Each rule has his words and the date, the level he reads it at, and how it is enforced: named checks that exist in the repo, or JUDGEMENT, meaning no code can decide it and I must state evidence at every hand-off.
 
 **Hand-off rule.** Before showing the owner anything, run `PLACE_ROWS_SNAPSHOT=1 npx tsx scripts/standards-report.ts --results=<file>`, paste what it finds worst-first, and answer every judgement standard it lists. Say what was not checked.
 
-**Correction rule.** When the owner corrects something, in the same turn: add or change the standard here, add her example as a failing test, make a check fail on it, then fix it. If it cannot be a check, it is a judgement standard with the evidence I must give.
+**Correction rule.** When the owner corrects something, in the same turn: add or change the standard here, add his example as a failing test, make a check fail on it, then fix it. If it cannot be a check, it is a judgement standard with the evidence I must give.
 
 ## A cell (one place, one interest)
 
@@ -38,7 +38,7 @@ Story and reasons: memory note `feedback_month_blurb_rules`.
 
 ### S05. Month scores follow what a visitor can do; only flat or trough stretches are flat; identical text does not mean identical score
 
-Owner: (9 Oct 2026, 13 Nov 2026) A gradual change shows as a gradual change; indoor interests barely swing; closed months are 0. On Scenic Landscapes (16-18 Nov 2026) she challenged every all-year-flat cell where the look or the comfort of seeing it changes: Algarve ("I would expect a modest swing"), Death Valley ("the weather is extreme, so there should be some seasonal variation"), Dubai ("still too hot to enjoy the scenery or views for part of the year"), Kruger ("greener and prettier right after the rainy season"), London ("more brown and dull in winter") and Churchill ("there must be a bit more of a curve").
+Owner: (9 Oct 2026, 13 Nov 2026) A gradual change shows as a gradual change; indoor interests barely swing; closed months are 0. On Scenic Landscapes (16-18 Nov 2026) he challenged every all-year-flat cell where the look or the comfort of seeing it changes: Algarve ("I would expect a modest swing"), Death Valley ("the weather is extreme, so there should be some seasonal variation"), Dubai ("still too hot to enjoy the scenery or views for part of the year"), Kruger ("greener and prettier right after the rainy season"), London ("more brown and dull in winter") and Churchill ("there must be a bit more of a curve").
 
 Enforced by scanner rules: `severeScore`; checks: `tests/authoring/rules.test.ts::flatAllYear`, `scripts/standards-report.ts::flatAllYear`.
 
@@ -176,7 +176,7 @@ Story and reasons: memory note `feedback_month_blurb_rules`.
 
 ### W21. Light interests are implied, never named: no "sunbathing" or "scenic landscapes" in the text
 
-Owner: "In general, sunbathing is not a sport and barely even an interest. So let's not call it out so explicitly as if it's a serious thing. Sort of like scenic landscapes, let it be implied what we're talking about a bit more." (15 Nov 2026). Her Sedona, Aruba and Cape Cod edits cut "offers sunbathing primarily through", "Sunbathing is generally out of the question", "a premier destination for sunbathing", "too cold for sunbathing" and "marginal sunbathing weather".
+Owner: "In general, sunbathing is not a sport and barely even an interest. So let's not call it out so explicitly as if it's a serious thing. Sort of like scenic landscapes, let it be implied what we're talking about a bit more." (15 Nov 2026). His Sedona, Aruba and Cape Cod edits cut "offers sunbathing primarily through", "Sunbathing is generally out of the question", "a premier destination for sunbathing", "too cold for sunbathing" and "marginal sunbathing weather".
 
 Enforced by scanner rules: `interestNamed`; checks: `tests/authoring/rules.test.ts::light interests are implied`.
 
@@ -238,7 +238,7 @@ Story and reasons: memory note `feedback_stargazing_sky_wording`.
 
 ### W28. Stargazing: the Milky Way is mentioned only as its bright core being well placed or not up, never when in the evening it can be seen
 
-Owner: On Ladakh: "What does it mean to say the Milky Way is visible early in the evening?" (16 Nov 2026). She also found my five-phrase fix too much ("it will confuse Gemini"), so the instruction is the simple one: no times at all.
+Owner: On Ladakh: "What does it mean to say the Milky Way is visible early in the evening?" (16 Nov 2026). He also found my five-phrase fix too much ("it will confuse Gemini"), so the instruction is the simple one: no times at all.
 
 Enforced by scanner rules: `milkyWayTime`; checks: `tests/authoring/rules.test.ts::does not say when in the evening the Milky Way`, `tests/authoring/scope-sheets.test.ts::never say when in the evening`.
 
@@ -254,7 +254,7 @@ Story and reasons: memory note `feedback_shared_blurbs_one_condition`.
 
 ### W30. The place is the subject, not its scenery: "Northern Ireland is known for its coastline", never "Northern Ireland's scenery is known for ..."
 
-Owner: "It is so weird how gemini keeps saying 'northern ireland's scenery is known for its...' as if 'northern ireland scenery' were an entity with its own reputation. But in reality, when we think of a place, we think of its scenery, hence the edits I have been making" (18 Nov 2026). Her edits for Lisbon, Mallorca, Ghana and Hong Kong all dropped the word "scenery" and made the place the subject.
+Owner: "It is so weird how gemini keeps saying 'northern ireland's scenery is known for its...' as if 'northern ireland scenery' were an entity with its own reputation. But in reality, when we think of a place, we think of its scenery, hence the edits I have been making" (18 Nov 2026). His edits for Lisbon, Mallorca, Ghana and Hong Kong all dropped the word "scenery" and made the place the subject.
 
 Enforced by scanner rules: `sceneryKnownFor`; checks: `tests/authoring/rules.test.ts::Northern Ireland`, `tests/authoring/scope-sheets.test.ts::the place is the subject`.
 
@@ -298,7 +298,7 @@ Story and reasons: memory note `feedback_storm_months_not_clear`.
 
 ### W35. A month with heavy smoke, haze or dust is not described as a clear, sunny or peak month, and its score is lowered for it (sunbathing and any other outdoor interest)
 
-Owner: On the B places of the Sunbathing batch she asked about Beijing and its smog, and whether haze should count (24 Nov 2026). Chiang Mai was the clear case: the text called February clear and sunny and said rain showers arrive in March and April, but the burning season runs from about February to April and peaks in March (IQAir: February averaged 47.7 and March 83.3 micrograms of fine particles per cubic metre, against a World Health Organization daily guideline of 15). Hazy months are stored in scripts/data/sunbathing-haze-nov24.json with the evidence, and the score is lowered by a stated amount.
+Owner: On the B places of the Sunbathing batch he asked about Beijing and its smog, and whether haze should count (24 Nov 2026). Chiang Mai was the clear case: the text called February clear and sunny and said rain showers arrive in March and April, but the burning season runs from about February to April and peaks in March (IQAir: February averaged 47.7 and March 83.3 micrograms of fine particles per cubic metre, against a World Health Organization daily guideline of 15). Hazy months are stored in scripts/data/sunbathing-haze-nov24.json with the evidence, and the score is lowered by a stated amount.
 
 Judgement: For every place with a smoke, haze or dust season (crop or forest burning, winter inversion smog, peat fires, Saharan dust), name the hazy months and the measured monthly average that shows it, say which months the text groups as clear or peak, and list any hazy month in a clear or peak group. Say how much the score was lowered and why that amount.
 
@@ -402,17 +402,17 @@ Owner: After the Chiapas and Cusco reads: "your 'would a human with a brain find
 
 Enforced by checks: `src/lib/authoring/rules.ts::aiTellPhrases`, `tests/authoring/rules.test.ts::catches the phrases that make a text read as machine-written`, `tests/authoring/rules.test.ts::leaves plain wording alone`, `scripts/standards-report.ts::aiTellPhrases`.
 
-Judgement: Before showing any text, read it as a skeptical stranger looking for machine-written phrasing. Say how many odd phrases you found and of what kinds, how many you fixed, and which you left (her own pasted wording is never changed). Name any context hole: a word like "the region" or "the resorts" with nothing before it, or an overview that names no place where the dark skies are, and say what source would fix it.
+Judgement: Before showing any text, read it as a skeptical stranger looking for machine-written phrasing. Say how many odd phrases you found and of what kinds, how many you fixed, and which you left (his own pasted wording is never changed). Name any context hole: a word like "the region" or "the resorts" with nothing before it, or an overview that names no place where the dark skies are, and say what source would fix it.
 
 Story and reasons: memory note `feedback_stargazing_core_and_connectors`.
 
 ### W50. A text that says a place has "a certified dark-sky place, park or reserve" names it; a sky is never called rural ("dark rural skies", "the sky is dark and rural")
 
-Owner: On the Dalmatian Coast: "what is the dark sky place? if there is just 1, but you don't name it, that leaves me wanting." On the Dolomites: "'dark rural skies' is an odd phrase for the dolomites since 'rural' implies 'not urban' but nobody thinks of the dolomites as urban in the first place."  Then, on Puerto Rico: "'where the sky is dark and rural' is a WILD phrase, please find and fix if there are any more of those" (27 Nov 2026). A sky is not rural; the land under it is. Found: 5 texts (Puerto Rico, Guilin & Yangshuo, and her own pasted Cambodia, Colombian Andes and Chiapas).
+Owner: On the Dalmatian Coast: "what is the dark sky place? if there is just 1, but you don't name it, that leaves me wanting." On the Dolomites: "'dark rural skies' is an odd phrase for the dolomites since 'rural' implies 'not urban' but nobody thinks of the dolomites as urban in the first place."  Then, on Puerto Rico: "'where the sky is dark and rural' is a WILD phrase, please find and fix if there are any more of those" (27 Nov 2026). A sky is not rural; the land under it is. Found: 5 texts (Puerto Rico, Guilin & Yangshuo, and his own pasted Cambodia, Colombian Andes and Chiapas).
 
 Enforced by checks: `src/lib/authoring/rules.ts::darkSkyUnnamed`, `tests/authoring/rules.test.ts::catches "dark rural skies" and a certified dark-sky place that is not named`, `scripts/standards-report.ts::darkSkyUnnamed`.
 
-Judgement: When the report lists a text that names no dark-sky place, name it only from a source I have read (say which); if I cannot find one, leave the claim in the fact-check list (F01) and say so. Her own pasted wording is never changed.
+Judgement: When the report lists a text that names no dark-sky place, name it only from a source I have read (say which); if I cannot find one, leave the claim in the fact-check list (F01) and say so. His own pasted wording is never changed.
 
 Story and reasons: memory note `feedback_stargazing_core_and_connectors`.
 
@@ -442,7 +442,7 @@ Owner: On Rome: "lower the peak. any time the answer is "sky is washed out in th
 
 Enforced by checks: `src/lib/authoring/rules.ts::cityOutsideSkyPeakTooHigh`, `tests/authoring/rules.test.ts::flags a city whose dark skies are somewhere else when its peak is above 5`, `scripts/standards-report.ts::cityOutsideSkyPeakTooHigh`, `scripts/data/stargazing-cleaning-nov25/sg_round3_final.py::peak ceiling (W53)`.
 
-Judgement: When a new city is added, or a text starts saying its own sky is washed out, its peak is scaled to 5.0 (every month by the same factor) and the id goes into scripts/data/stargazing-city-peak-cap-nov28.json. List every place lowered with its old and new peak, and say which drops are large so she can veto them.
+Judgement: When a new city is added, or a text starts saying its own sky is washed out, its peak is scaled to 5.0 (every month by the same factor) and the id goes into scripts/data/stargazing-city-peak-cap-nov28.json. List every place lowered with its old and new peak, and say which drops are large so he can veto them.
 
 Story and reasons: memory note `feedback_real_distances_not_stock_phrases`.
 
@@ -458,7 +458,7 @@ Story and reasons: memory note `feedback_real_distances_not_stock_phrases`.
 
 ### W55. No flowery filler: cut words that only say a place is relaxing, peaceful or a nice setting, and lead-ins about what it lacks; keep what can be booked and where
 
-Owner: "Ok, reviewed thru Amsterdam, and 4 of 4 had a fluff problem with too many words saying just flowery filler words. Review my edits and fix the whole set of place blurbs accordingly." (30 Nov 2026, Spa & Wellness). Her edits cut "providing relaxation after hiking or exploring the coast" (Acadia), "While traditional thermal bathing culture is limited," (Algarve), "The coastal setting provides a relaxing backdrop for treatments." (Amalfi Coast) and "in urban settings" (Amsterdam). Fixed in 65 texts across 55 places.
+Owner: "Ok, reviewed thru Amsterdam, and 4 of 4 had a fluff problem with too many words saying just flowery filler words. Review my edits and fix the whole set of place blurbs accordingly." (30 Nov 2026, Spa & Wellness). His edits cut "providing relaxation after hiking or exploring the coast" (Acadia), "While traditional thermal bathing culture is limited," (Algarve), "The coastal setting provides a relaxing backdrop for treatments." (Amalfi Coast) and "in urban settings" (Amsterdam). Fixed in 65 texts across 55 places.
 
 Enforced by scanner rules: `fluffFiller`; checks: `tests/authoring/rules.test.ts::catches flowery filler`.
 
@@ -496,7 +496,7 @@ Story and reasons: memory note `feedback_read_as_editor`.
 
 ### W59. Proportion words to what there is to say: state a condition once, plainly; no second sentence that restates the first, no padding
 
-Owner: On Bavaria & Munich (Spa & Wellness): "the first month blurb was bad: way too long and full of filler words for saying not very much. 1st and 2nd line repeated the same information. This is a big ai slop theme that I want to you root out every time. ... You should always proportion your words to how much there is to say." (9 Dec 2026). The blurb was "Cold weather makes the outdoor heated thermal pools and traditional saunas especially appealing. Highs stay in the 30s and 40s, providing a sharp, refreshing contrast to the hot mineral water." Her fix: "Highs in the 30s and 40s add to the draw of the outdoor heated thermal pools and traditional saunas."
+Owner: On Bavaria & Munich (Spa & Wellness): "the first month blurb was bad: way too long and full of filler words for saying not very much. 1st and 2nd line repeated the same information. This is a big ai slop theme that I want to you root out every time. ... You should always proportion your words to how much there is to say." (9 Dec 2026). The blurb was "Cold weather makes the outdoor heated thermal pools and traditional saunas especially appealing. Highs stay in the 30s and 40s, providing a sharp, refreshing contrast to the hot mineral water." His fix: "Highs in the 30s and 40s add to the draw of the outdoor heated thermal pools and traditional saunas."
 
 Enforced by scanner rules: `paddingPhrase`, `weatherTwice`, `longBlurb`; checks: `src/lib/authoring/rules.ts::paddingPhrase`, `tests/authoring/rules.test.ts::catches a baggy blurb that says the weather twice and pads it`.
 
@@ -790,7 +790,7 @@ Story and reasons: memory note `feedback_similar_places_region_first`.
 
 ### P17. Similar places cards: an interest shows when either place scores 5+; a gap of the admin tie gap (0.7) or less is about even, bigger is a win, the same both ways; up to 6 icons a row; only the pricier place gets a price tag; Off season only when none of the traveler's interests reaches 5 there that month
 
-Owner: "Why not lower the threshold from 7 to 5? ... no need to cap any row at 3 interests now. Let's up that to 6." On the old 1.5-point rule: "I didn't realize it ever did that 1.5 thing. Weird." Then: "Let's do .7 or less = tie, for now. Make this an adjustable value" and, on price, "just show a pill for more expensive or much more expensive on whichever one is more expensive. If prices are similar, we show nothing." (12 Dec 2026). Off season at 5 and only her interests: answer cr-offseason on the Whole App Code Review page (12 Dec 2026).
+Owner: "Why not lower the threshold from 7 to 5? ... no need to cap any row at 3 interests now. Let's up that to 6." On the old 1.5-point rule: "I didn't realize it ever did that 1.5 thing. Weird." Then: "Let's do .7 or less = tie, for now. Make this an adjustable value" and, on price, "just show a pill for more expensive or much more expensive on whichever one is more expensive. If prices are similar, we show nothing." (12 Dec 2026). Off season at 5 and only his interests: answer cr-offseason on the Whole App Code Review page (12 Dec 2026).
 
 Enforced by checks: `src/lib/scoring/similar-places.ts::SIMILAR_SHOW_AT`, `src/lib/scoring/matchSettings.ts::similarTieGap`, `tests/scoring/similar-places.test.ts::a gap of 0.7 or less is about even`, `tests/scoring/similar-places.test.ts::goes only on the place that costs more`, `tests/scoring/similar-places.test.ts::uses the card bar of 5 and only the traveler`.
 
@@ -840,13 +840,13 @@ Owner: After four old-name questions on Stargazing (Bora Bora in "islands like M
 
 Enforced by checks: `src/lib/gemini/renamed-places.ts::oldNameStandsAlone`, `tests/gemini/renamed-places.test.ts::does not flag an old name that is one item among other places, as in "islands like Moorea and Bora Bora"`, `tests/gemini/renamed-places.test.ts::still flags an old name that stands alone for the place`.
 
-Judgement: Before putting any flag in front of the owner, read the flagged sentence and decide it yourself; list only what you could not decide, with the sentence and why. A scanner hit is a candidate for me, not a question for her.
+Judgement: Before putting any flag in front of the owner, read the flagged sentence and decide it yourself; list only what you could not decide, with the sentence and why. A scanner hit is a candidate for me, not a question for him.
 
 Story and reasons: memory note `feedback_dont_waste_my_time`.
 
-### W46. Every blurb and overview is read as a human editor would read it (logic, awkward wording, odd pairings, excess words) before the owner sees it; no draft reaches her with broken grammar, fragments or contradictions
+### W46. Every blurb and overview is read as a human editor would read it (logic, awkward wording, odd pairings, excess words) before the owner sees it; no draft reaches him with broken grammar, fragments or contradictions
 
-Owner: After Chiapas: "i want you to pretend that you are a human editor looking for logical fallacies, awkward wording, weird juxtapositions, excess words, and just generally any poor writing in any of the blurbs. See every blurb that I changed and see if you can understand why i changed it. Then apply that same lens to every place, and clean up all the other blurbs until none are as bad as chiapas just was. tell me when you feel confident every single blurb reads well. dont cut corners, check every one." (27 Nov 2026). What her Chiapas and Chiang Mai edits taught: a core-of-the-Milky-Way line is dropped when cloud is the story (a well-placed core under overcast skies, a "not up" line in anything but a best month); a clarity superlative never sits next to haze; a sentence that repeats the one before it is cut ("obscure the stars" then "difficult to see clearly"); fluff goes ("The stars are brilliant"); typos are fixed.
+Owner: After Chiapas: "i want you to pretend that you are a human editor looking for logical fallacies, awkward wording, weird juxtapositions, excess words, and just generally any poor writing in any of the blurbs. See every blurb that I changed and see if you can understand why i changed it. Then apply that same lens to every place, and clean up all the other blurbs until none are as bad as chiapas just was. tell me when you feel confident every single blurb reads well. dont cut corners, check every one." (27 Nov 2026). What his Chiapas and Chiang Mai edits taught: a core-of-the-Milky-Way line is dropped when cloud is the story (a well-placed core under overcast skies, a "not up" line in anything but a best month); a clarity superlative never sits next to haze; a sentence that repeats the one before it is cut ("obscure the stars" then "difficult to see clearly"); fluff goes ("The stars are brilliant"); typos are fixed.
 
 Enforced by checks: `src/lib/authoring/rules.ts::editorialGlitches`, `tests/authoring/rules.test.ts::catches broken wording a word-matching scanner cannot see, each one taken from a draft that shipped`, `tests/authoring/rules.test.ts::leaves well written blurbs alone`, `scripts/standards-report.ts::editorialGlitches`.
 
@@ -866,7 +866,7 @@ Story and reasons: memory note `feedback_old_names_again`.
 
 ### D07. A place is measured inside its official boundary, never a circle around its centre point; a circle only where no official area exists, with the reason listed
 
-Owner: "Why would you be measuring from a Center point instead of a boundary? ??????!" (7 Dec 2026). Found: since 28 Oct countries, islands and states used their outlines, but the 53 regions and 13 coastal areas kept a 60 km circle round one point; Andalucía's golf counted 9 courses near Seville and missed the Costa del Sol. Remeasured inside 44 official outlines the same day (216 cells in golf, camping, mountain biking, sea kayaking, wine and geology). Then the folk boundary (same day): "gateway cities should still count. st george is not IN zion but its where people stay ... if the place is excluded on a border technically, keep it in, but if it's excluded because it really doesn't belong or belongs to a different place, take it out." Added back on her answers: Pucón and Villarrica (Chilean Lake District), Freiburg, Kaiserstuhl and Markgräflerland (Black Forest), Rioja Alavesa, Carnoustie and Dundee, Matera, Cozumel, Sorrento and Capri, and others; Edinburgh, Salzburg, Aosta and Sanremo stay out.
+Owner: "Why would you be measuring from a Center point instead of a boundary? ??????!" (7 Dec 2026). Found: since 28 Oct countries, islands and states used their outlines, but the 53 regions and 13 coastal areas kept a 60 km circle round one point; Andalucía's golf counted 9 courses near Seville and missed the Costa del Sol. Remeasured inside 44 official outlines the same day (216 cells in golf, camping, mountain biking, sea kayaking, wine and geology). Then the folk boundary (same day): "gateway cities should still count. st george is not IN zion but its where people stay ... if the place is excluded on a border technically, keep it in, but if it's excluded because it really doesn't belong or belongs to a different place, take it out." Added back on his answers: Pucón and Villarrica (Chilean Lake District), Freiburg, Kaiserstuhl and Markgräflerland (Black Forest), Rioja Alavesa, Carnoustie and Dundee, Matera, Cozumel, Sorrento and Capri, and others; Edinburgh, Salzburg, Aosta and Sanremo stay out.
 
 Enforced by checks: `tests/data/no-circle-areas.test.ts::has no 60 km region or coast radius outside the remeasure helper`, `src/lib/truths/truths.ts::id: 'FA05'`, `.claude/skills/research-a-column/scripts/geo.py::raise ValueError`, `tests/data/region-outlines.test.ts::every region or coastal place has an outline or a listed reason for a circle`, `src/lib/truths/truths.ts::id: 'PS14'`, `scripts/data/region-outlines.json::MULTIPOLYGON`, `tests/data/region-outlines.test.ts::gateway towns people treat as part of the place are inside`, `tests/data/region-outlines.test.ts::towns that belong to another place stay outside`.
 
@@ -890,7 +890,7 @@ Owner: "Capture as many as you can and say in the data how many you were able to
 
 Enforced by checks: `tests/hotel-season/summary.test.ts::recomputes from its raw quotes`, `tests/hotel-season/storage.test.ts::the traveler screens never read the hotel season tables`, `scripts/check-hotel-season.ts::All summaries match their current runs`.
 
-Judgement: Before the scoring reads hotel season data, show the owner a before-and-after report, with the old label beside the measured numbers and each thin-data flag worded in plain words. (19 Nov 2026: she approved the Cost tab card, which reads its own generated file from the reviewed drafts, not these tables.)
+Judgement: Before the scoring reads hotel season data, show the owner a before-and-after report, with the old label beside the measured numbers and each thin-data flag worded in plain words. (19 Nov 2026: he approved the Cost tab card, which reads its own generated file from the reviewed drafts, not these tables.)
 
 Story and reasons: memory note `wheretoapp_hotel_season_prices`.
 
@@ -946,7 +946,7 @@ Story and reasons: memory note `feedback_ask_before_gemini`.
 
 ### H03. After saving, I raise the review steps myself: reviewed mark, rank checks, authoring pass, fact-check note
 
-Owner: (2 Nov 2026) She should never have to look at the tracker to find out what is missing.
+Owner: (2 Nov 2026) He should never have to look at the tracker to find out what is missing.
 
 Judgement: End every save with the list of steps raised and done.
 
@@ -972,7 +972,7 @@ Story and reasons: memory note `wheretoapp_staleness_checks`.
 
 Owner: "Please never talk to me like I'm a developer... so lame!"
 
-Judgement: No command lines, flags or code in what I tell her unless she asks.
+Judgement: No command lines, flags or code in what I tell him unless he asks.
 
 Story and reasons: memory note `feedback_plain_language`.
 
@@ -1008,19 +1008,19 @@ Judgement: Show the standard, the test that fails on the owner's example, and th
 
 ### H11. A bulk pass changes only the texts a named rule flags; text the owner has already read and not changed is left alone; the report says how many were flagged and how many were changed
 
-Owner: "you changed 175? what did you do in the last overview that missed 175 problems? Or are you now just changing things for the sake of changing them to appease me?" (27 Nov 2026). Found: the skeptical read rewrote all 175 overviews, but only 113 had a phrase the new check flags; 62 were churn, some in places she had already read and accepted.
+Owner: "you changed 175? what did you do in the last overview that missed 175 problems? Or are you now just changing things for the sake of changing them to appease me?" (27 Nov 2026). Found: the skeptical read rewrote all 175 overviews, but only 113 had a phrase the new check flags; 62 were churn, some in places he had already read and accepted.
 
 Enforced by checks: `scripts/data/stargazing-cleaning-nov25/sg_freeze.py::frozen`.
 
-Judgement: Before any bulk rewrite, write the test that decides what counts as a problem, run it on the old text and say how many texts it flags. Change only those. After, report flagged against changed (they must match, or each extra change is listed with its reason). Since 27 Nov 2026 the Stargazing pipeline ends with sg_freeze.py, which puts back the month blurbs and scores of every place not named in that pass (stock-sentence rotation had shifted blurbs of places she had finished). Texts she has read and left unchanged, and her own pasted wording, are never touched unless a rule flags them, and then she is told which. Her pasted wording is used exactly except for plain typos and grammar slips (a missing word, a wrong verb ending), which are fixed and listed in the report: "why would you leave in an obvious typo?" (27 Nov 2026).
+Judgement: Before any bulk rewrite, write the test that decides what counts as a problem, run it on the old text and say how many texts it flags. Change only those. After, report flagged against changed (they must match, or each extra change is listed with its reason). Since 27 Nov 2026 the Stargazing pipeline ends with sg_freeze.py, which puts back the month blurbs and scores of every place not named in that pass (stock-sentence rotation had shifted blurbs of places he had finished). Texts he has read and left unchanged, and his own pasted wording, are never touched unless a rule flags them, and then he is told which. His pasted wording is used exactly except for plain typos and grammar slips (a missing word, a wrong verb ending), which are fixed and listed in the report: "why would you leave in an obvious typo?" (27 Nov 2026).
 
-### H12. Never say the owner decided something unless her recorded answer says so; cite the answer
+### H12. Never say the owner decided something unless his recorded answer says so; cite the answer
 
 Owner: "i dont think i ever decided to keep san tropez out of french riviera. why would i do that?" (8 Dec 2026, after a page said "as you decided").
 
 Enforced by checks: `.claude/skills/review-artifact/scripts/build_review_page.py::owner_claims`, `tests/scripts/review-page-owner-decisions.test.ts`.
 
-Judgement: Before writing that she decided, chose or agreed, find the recorded answer (review-page decisions or her chat words) and cite it; an open question stays an open question.
+Judgement: Before writing that he decided, chose or agreed, find the recorded answer (review-page decisions or his chat words) and cite it; an open question stays an open question.
 
 ### H13. Every example on a mockup or review page that depends on a traveler shows, next to it, the interests and month it uses
 
@@ -1032,4 +1032,4 @@ Judgement: Before publishing a mockup or review page, check that each example wh
 
 Owner: "the folder structure confuses me, and as you can see from this example, could lead to some messiness. what is the solution?" and then "go ahead carefully" (13 Dec 2026). Found: the home folder sat 47 commits behind the live version on an old branch, so an old chat reported 154 unsaved files that were almost all live, and seven task copies had piled up.
 
-Judgement: At the start of a task, check the home folder against origin/main (git fetch) before quoting anything about unsaved or unpushed work. When she says "wrap up": confirm the work is on origin/main, check the task copy for anything unsaved, check no other chat or running program is using it, remove the copy (the branch stays), and tell her the chat can be archived.
+Judgement: At the start of a task, check the home folder against origin/main (git fetch) before quoting anything about unsaved or unpushed work. When he says "wrap up": confirm the work is on origin/main, check the task copy for anything unsaved, check no other chat or running program is using it, remove the copy (the branch stays), and tell him the chat can be archived.

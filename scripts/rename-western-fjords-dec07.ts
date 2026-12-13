@@ -1,5 +1,5 @@
 /**
- * Owner, 7 Dec 2026: "Norwegian Fjords" claimed every fjord in Norway (Lofoten has fjords too). She approved the outline Vestland + Sunnmøre +
+ * Owner, 7 Dec 2026: "Norwegian Fjords" claimed every fjord in Norway (Lofoten has fjords too). He approved the outline Vestland + Sunnmøre +
  * Rauma + Stavanger and Ryfylke (Lysefjord), with Molde, Kristiansund and the Atlantic Road left out, and named it "let's just do western fjords".
  * Label and web address change (old ones keep resolving); the scope gains the Lysefjord and loses northern Møre og Romsdal, so the scope version
  * goes up and data written for the old area is listed as made for a different scope.

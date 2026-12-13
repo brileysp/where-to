@@ -3,7 +3,7 @@
 // Round 2 (same day): the owner's folk-boundary answers added gateway towns and towns cut off only by a line on the map; that plan carries
 // its own evidence lead.
 // Owner, 7 Dec 2026: places typed region or coastal area were measured inside a circle around one centre point (60 km for most), so
-// Andalucía's golf counted only courses near Seville and missed the Costa del Sol. She asked for every region and coast with an official
+// Andalucía's golf counted only courses near Seville and missed the Costa del Sol. He asked for every region and coast with an official
 // boundary to be remeasured inside that boundary (outlines: scripts/data/region-outlines-spec.json, from OpenStreetMap). The recount used
 // the same sources and tiers as the stored evidence, run twice: on the old circle and on the outline. A cell changes only where the two
 // differ (the boundary's own effect). Where today's recount on the old circle matches the stored value, the outline value is used; where it

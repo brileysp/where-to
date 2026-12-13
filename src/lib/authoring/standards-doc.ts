@@ -20,9 +20,9 @@ export function renderStandardsDoc(): string {
   const out: string[] = [];
   out.push('# Standards for content work', '');
   out.push('Generated from `src/lib/authoring/standards.ts` by `npx tsx scripts/build-standards-doc.ts`. Edit the registry, not this file (a test fails if they differ).', '');
-  out.push('This is the one list of the owner\'s rules. Read it before authoring, reviewing or reporting on content. Each rule has her words and the date, the level she reads it at, and how it is enforced: named checks that exist in the repo, or JUDGEMENT, meaning no code can decide it and I must state evidence at every hand-off.', '');
+  out.push('This is the one list of the owner\'s rules. Read it before authoring, reviewing or reporting on content. Each rule has his words and the date, the level he reads it at, and how it is enforced: named checks that exist in the repo, or JUDGEMENT, meaning no code can decide it and I must state evidence at every hand-off.', '');
   out.push('**Hand-off rule.** Before showing the owner anything, run `PLACE_ROWS_SNAPSHOT=1 npx tsx scripts/standards-report.ts --results=<file>`, paste what it finds worst-first, and answer every judgement standard it lists. Say what was not checked.', '');
-  out.push('**Correction rule.** When the owner corrects something, in the same turn: add or change the standard here, add her example as a failing test, make a check fail on it, then fix it. If it cannot be a check, it is a judgement standard with the evidence I must give.', '');
+  out.push('**Correction rule.** When the owner corrects something, in the same turn: add or change the standard here, add his example as a failing test, make a check fail on it, then fix it. If it cannot be a check, it is a judgement standard with the evidence I must give.', '');
   for (const l of LEVELS) {
     const list = STANDARDS.filter((s) => s.level === l.level);
     if (!list.length) continue;

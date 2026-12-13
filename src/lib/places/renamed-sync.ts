@@ -1,5 +1,5 @@
 // 18 Nov 2026 (step 6 of docs/place-naming-plan.md): docs/renamed-places.json used to be a list I kept by hand, so the "no old name in a text" check only knew the places on it. It is now BUILT from
-// the label history (place_label_history): every label a place has retired is a word that must not stand for the place in a text. The `allow` part (an old name the owner chose to keep, with her
+// the label history (place_label_history): every label a place has retired is a word that must not stand for the place in a text. The `allow` part (an old name the owner chose to keep, with him
 // reason) is the only hand-kept part and is preserved. Scripts call syncRenamedPlacesFile() before they check text; scripts/check-place-identity.ts fails when the file is out of date.
 import { readFileSync, writeFileSync, existsSync } from 'fs';
 import { join } from 'path';
@@ -7,7 +7,7 @@ import { join } from 'path';
 export interface HistoryRow { placeKey: string; label: string; isCurrent: boolean; createdAt?: Date | string | number }
 export interface RenamedDoc { _note?: string; ids: Record<string, string>; earlier?: Record<string, string[]>; allow?: unknown }
 
-const NOTE = 'Built from the label history (place_label_history) by src/lib/places/renamed-sync.ts: every label a place has retired is an old name that must not stand for the place in a text. Edit names on the admin Names & scope screen, not here. Only "allow" is kept by hand (an old name the owner chose to keep, with her reason). gemini-author-batch.ts refuses to send a renamed place to Gemini unless docs/<interest>-facts.json has a non-empty scope sheet for it (override: --allow-unscoped-renamed).';
+const NOTE = 'Built from the label history (place_label_history) by src/lib/places/renamed-sync.ts: every label a place has retired is an old name that must not stand for the place in a text. Edit names on the admin Names & scope screen, not here. Only "allow" is kept by hand (an old name the owner chose to keep, with his reason). gemini-author-batch.ts refuses to send a renamed place to Gemini unless docs/<interest>-facts.json has a non-empty scope sheet for it (override: --allow-unscoped-renamed).';
 
 export function buildRenamedDoc(currentLabels: Record<string, string>, history: HistoryRow[], existing: Partial<RenamedDoc> = {}): RenamedDoc {
   const ids: Record<string, string> = {}; const earlier: Record<string, string[]> = {};

@@ -3,7 +3,7 @@ import { join } from 'path';
 import { describe, expect, it } from 'vitest';
 import { levelFor } from '@/lib/authoring/groups';
 
-// W34, 24 Nov 2026. On Charleston she asked "what about hurricane season?": September and October were a peak group with no storm wording.
+// W34, 24 Nov 2026. On Charleston he asked "what about hurricane season?": September and October were a peak group with no storm wording.
 // The rule, applied by hand to every storm place in the Sunbathing batch: a month with more than half the worst month's storm frequency
 // scores at most 92 percent of the best month without a storm, is never in a group labelled peak, and its blurb says there is a storm season.
 // Each place's weights are stored on the place in the results file (`hazard.weights`), so this test reads them from there.
