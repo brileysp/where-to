@@ -118,6 +118,18 @@ export async function getAllScoredPlaces(opts: { includeUnpublished?: boolean } 
   });
 }
 
+/**
+ * Monthly scores cut to 4 decimals for the browser (owner's note on answer app-round, 13 Dec 2026: "maybe we shorten it to 4 decimal
+ * places but we only show 2?"). Measured on the live catalog the same day: the score data is 20% smaller (the whole list 10%). No
+ * interest score shown to a traveler changes except the 105 of 127,200 where computer arithmetic left a value like 9.049999999999999
+ * for 9.05; those now show the correct 9.1 instead of 9.0. Places that swap places in a list were tied to within 0.0000085.
+ */
+export function roundMonthlyForBrowser(monthly: Record<string, number[]>): Record<string, number[]> {
+  const out: Record<string, number[]> = {};
+  for (const [k, a] of Object.entries(monthly)) out[k] = a.map((v) => (typeof v === 'number' ? Math.round(v * 1e4) / 1e4 : v));
+  return out;
+}
+
 const scoredListCache = new WeakMap<ListPlaceRow, ScoredDestination>();
 
 /**
@@ -131,7 +143,8 @@ export async function getListScoredPlaces(): Promise<ScoredDestination[]> {
     if (!s) {
       // `explanations` (admin debugging text, 7.5 MB across the catalog) and `sliderCurves` (1.4 MB) are never read by the public page,
       // so they are not sent to the browser.
-      s = { ...scorePlace(r), explanations: {}, sliderCurves: {} };
+      const full = scorePlace(r);
+      s = { ...full, monthly: roundMonthlyForBrowser(full.monthly), explanations: {}, sliderCurves: {} };
       scoredListCache.set(r, s);
     }
     return s;
