@@ -252,9 +252,11 @@ export const TAXONOMY_RULES: TaxonomyRule[] = [
     id: 'T19',
     title: 'The one-day test: zone, location or attraction',
     status: 'decided',
-    date: '2026-11-29',
-    rule: 'If most people spend more than a day there, it is a zone. If it is somewhere you would spend about a day or base yourself, it is a location. If most people spend less than that, it is an attraction. Size of the area does not decide on its own; time spent does.',
+    date: '2026-12-13',
+    rule: 'If most people spend more than a day there, it is a zone. If it is somewhere you would spend about a day or base yourself, it is a location. If most people spend less than that, it is an attraction. Size of the area does not decide on its own; time spent does. A town people base themselves in is a location however many days they stay; a city big enough to have neighborhoods of its own is a zone, with its neighborhoods as locations (added 13 Dec 2026, answer s1-town-rule).',
     examples: [
+      'Luang Prabang, Banff, Palm Springs: locations (draw and base), even for a stay of several days',
+      'Tokyo and Kyoto in Tokyo & Kyoto: zones, with their neighborhoods as locations',
       'Joshua Tree NP: zone (two or three of them), not a location',
       'Kruger: North, Central and South Kruger zones; rest camps are attractions',
       'Pioneertown: location',

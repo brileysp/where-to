@@ -1,4 +1,4 @@
-import { DESTINATION_LOCATIONS, locationFor } from '@/lib/scoring/destinationLocations';
+import { placeLocation } from '@/lib/places/locations';
 
 /**
  * The six regions a traveler can leave in or out ("Continents" in the trip settings). Each place belongs to exactly one, worked out from
@@ -58,7 +58,7 @@ export function regionOfPlace(loc: { type: 'country' | 'us-state'; code: string 
 /** Place id to region, for every place that has coordinates. Built on the server and sent to the screens. */
 export function regionsForPlaces(coords: Record<string, { lat: number; lon: number }>): Record<string, RegionKey | null> {
   const out: Record<string, RegionKey | null> = {};
-  for (const [id, at] of Object.entries(coords)) out[id] = regionOfPlace(DESTINATION_LOCATIONS[id] ?? locationFor(id), at);
+  for (const [id, at] of Object.entries(coords)) out[id] = regionOfPlace(placeLocation(id), at);
   return out;
 }
 

@@ -1,8 +1,10 @@
 import { listDestinationsForAdmin, listRetiredPlacesForAdmin } from '@/lib/db/queries/admin-destinations';
 import { continentOf } from '@/lib/scoring/continents';
 import { PlacesGrid, type PlaceRow } from '@/components/admin/PlacesGrid';
+import { loadPlaceLocations } from '@/lib/places/locations-server';
 
 export default async function AdminDestinationsPage({ searchParams }: { searchParams: Promise<{ retired?: string }> }) {
+  await loadPlaceLocations();
   const { retired } = await searchParams;
   const showRetired = retired === '1';
   const rows = [...(await listDestinationsForAdmin()), ...(showRetired ? await listRetiredPlacesForAdmin() : [])];

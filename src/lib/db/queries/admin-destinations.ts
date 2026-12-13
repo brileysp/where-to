@@ -1,4 +1,4 @@
-import { eq } from 'drizzle-orm';
+import { and, eq, sql } from 'drizzle-orm';
 import { db } from '@/lib/db/client';
 import { places } from '@/lib/db/schema';
 import { getPrimaryPlaceRows } from './primary-place-rows';
@@ -25,7 +25,11 @@ export async function getDestinationForAdmin(id: string) {
   return row ?? null;
 }
 
-/** Places taken out of the rankings (isPrimaryDestination = false). They never appear in the cached primary rows, so they are read straight from the table. */
+/**
+ * Places taken out of the rankings (isPrimaryDestination = false). They never appear in the cached primary rows, so they are read straight from the table.
+ * A place that sits inside a destination (a zone, location or attraction, linked in place_links) is never in the rankings either, but it is not retired: it is
+ * left out here and shown on its destination's Names & scope page instead (13 Dec 2026, place model stage 1).
+ */
 export async function listRetiredPlacesForAdmin() {
-  return db.select().from(places).where(eq(places.isPrimaryDestination, false));
+  return db.select().from(places).where(and(eq(places.isPrimaryDestination, false), sql`not exists (select 1 from place_links l join place_identity i on i.key = l.to_key where i.place_id = ${places.id} and l.kind in ('contains', 'zone_member', 'attraction_of'))`));
 }

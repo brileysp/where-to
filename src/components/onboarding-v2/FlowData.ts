@@ -6,6 +6,7 @@ import type { MatchSetups } from '@/lib/onboarding/live-types';
 import type { RegionKey } from '@/lib/onboarding/regions';
 import type { MatchSettings } from '@/lib/scoring/matchSettings';
 import type { TravelFacts } from '@/lib/onboarding/travel-facts';
+import type { PlaceLocation } from '@/lib/places/locations';
 
 /** Everything the flow needs from the server. */
 export interface FlowData {
@@ -26,6 +27,8 @@ export interface FlowData {
   regions: Record<string, RegionKey | null>;
   /** Place id to its setting tags (what the place is like), for the kinds-of-place filter. */
   settingTags: Record<string, string[]>;
+  /** Place key to where it is (country or US state), from the place_countries table, for the stamps. */
+  locations: Record<string, PlaceLocation>;
   /** How much a place keeps when a chip or answer misses (the admin's Matching tab). */
   matchSettings: MatchSettings;
 }

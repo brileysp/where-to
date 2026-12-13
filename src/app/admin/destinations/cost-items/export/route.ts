@@ -4,6 +4,7 @@ import { listDestinationsForAdmin } from '@/lib/db/queries/admin-destinations';
 import { getContinent } from '@/lib/scoring/continents';
 import { costItemIcon } from '@/lib/scoring/costIcons';
 import { toCsv } from '@/lib/admin/csv';
+import { loadPlaceLocations } from '@/lib/places/locations-server';
 
 /**
  * CSV export of the Cost Items screen, matching the Matrix export's
@@ -56,6 +57,7 @@ import { toCsv } from '@/lib/admin/csv';
  */
 export async function GET(req: NextRequest) {
   await requireAdminUser();
+  await loadPlaceLocations();
 
   const onlyNotHuman = req.nextUrl.searchParams.get('onlyNotHuman') === '1';
   const rows_ = await listDestinationsForAdmin();

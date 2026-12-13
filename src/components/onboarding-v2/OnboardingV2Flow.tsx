@@ -1,5 +1,6 @@
 'use client';
 
+import { setPlaceLocations } from '@/lib/places/locations';
 import { useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { saveTravelProfile } from '@/app/onboarding-v2/actions';
@@ -82,6 +83,8 @@ export function OnboardingV2Flow({ data, entry }: { data: FlowData; entry: FlowE
   const router = useRouter();
   // The admin's emoji for each interest, applied before any screen reads an interest's icon (a state initializer runs once, ahead of the children).
   useState(() => setInterestEmojiOverrides(data.emojiOverrides));
+  // Where each place is (for the stamps), registered the same way before any screen draws one.
+  useState(() => setPlaceLocations(data.locations));
   const chips = data.chips;
   // A returning traveler's choices from last time (answers whose card no longer exists are dropped).
   // The longest-flight question is gone (flights are worked out from where you live and the trip length), so a limit saved earlier no longer applies.
