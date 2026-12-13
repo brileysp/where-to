@@ -145,3 +145,9 @@ Where the other lists live: the admin **To do** tab (site-wide items, due dates,
 - **Sunbathing reruns done (16 Nov 2026):** the 9 N/A cells (rerun keep-applicable, $0.13 est.) and bali, dubai, southeast-alaska ($0.04 est.) came back, were fixed by hand and added; the review page now has all 200 cells (190 new plus 10 from practice batches): https://claude.ai/artifact/GNCj3FuvBGA5t2CgzwX7GB. Total Sunbathing Gemini spend about $2.99. Still open: her review notes, fact-check, rank checks, save.
 
 - **Stargazing read to the end, review page v30 (28 Nov 2026):** all 200 places read; 0 blocking items. Rules added: W49 (machine-written phrasing), W50 (name the dark-sky place, no rural sky), W51/W52 (real drive times, only for cities or places whose dark skies are outside), W53 (city peak ceiling by distance), W54 (explain Magellanic Clouds), H11 (change only what a rule flags; sg_freeze.py). Next: fact check F01, rank checks, save to the app (apply-family-text), finish-interest, tracker. Not saved to the app; later work uncommitted.
+
+## 12 Dec 2026: Best Month Mismatch Audit (owner answers applied)
+- Saved approved birding/hiking/diving/wildlife/beaches month scores: Rio de Janeiro, Pakistan, Queenstown, Texas Hill Country (spring a hair above November, her note), Riviera Maya (old 12 Oct automated overrides removed), Cape Cod (her values: Feb 2.9, Mar 4.2), Red Sea & Nile.
+- Dolomites September hiking text: "making it a great time for the high routes" (her wording).
+- Left as is (her yes): the 36 small-drift museum/architecture entries.
+- Waiting: month texts for Texas Hill Country, Canary Islands, Madeira beaches, when Beaches & Swimming is authored (to-do added).
