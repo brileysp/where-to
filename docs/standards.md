@@ -1027,3 +1027,9 @@ Judgement: Before writing that she decided, chose or agreed, find the recorded a
 Owner: "What interest profile yielded only 2 shown interests for Fiji vs French Polynesia in the mockup?" then "Be sure to show me the interest profile you are using for each example" (12 Dec 2026).
 
 Judgement: Before publishing a mockup or review page, check that each example whose result depends on the traveler (cards, scores, rankings) has its own visible line or box naming the open place, the month and every interest used; a profile shared by several examples is still repeated beside each one.
+
+### H14. One chat per task; the home folder matches the live version; a task copy is removed once its work is live
+
+Owner: "the folder structure confuses me, and as you can see from this example, could lead to some messiness. what is the solution?" and then "go ahead carefully" (13 Dec 2026). Found: the home folder sat 47 commits behind the live version on an old branch, so an old chat reported 154 unsaved files that were almost all live, and seven task copies had piled up.
+
+Judgement: At the start of a task, check the home folder against origin/main (git fetch) before quoting anything about unsaved or unpushed work. When she says "wrap up": confirm the work is on origin/main, check the task copy for anything unsaved, check no other chat or running program is using it, remove the copy (the branch stays), and tell her the chat can be archived.

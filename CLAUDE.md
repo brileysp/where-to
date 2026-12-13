@@ -16,3 +16,7 @@ Before authoring, reviewing, fixing or reporting on any content (texts, scores, 
 ## Places: key, label, slug (standard D03)
 
 Every place has an unchanging key (`p0113`), an editable label (what the owner and travelers see: "Myanmar") and an editable slug (`myanmar`); old ids and retired slugs still resolve. In anything shown to the owner (chat, reports, review pages) use the label, never the key, slug or an old id. In code and tests write `PLACE.myanmar` (from `src/lib/places/keys.generated.ts`, regenerate with `scripts/generate-place-keys.ts`), never a typed key. Scripts take `--only=myanmar`, an old id or a key. Never reuse a key; a new place gets the next one automatically. `scripts/check-place-identity.ts` must pass after any place change. Plan and history: `docs/place-naming-plan.md` is in the artifact https://claude.ai/artifact/YWjoGmM5yqRAC48Wcegckn.
+
+## Folders: one home, temporary copies (standard H14)
+
+One chat per task. `where-to-app` is the home folder and should match `origin/main`; fetch and compare before saying anything is unsaved or unpushed. Extra copies live in `.claude/worktrees/` and are temporary. When the owner says "wrap up": confirm the work is live, check the copy for unsaved files and that nothing else is using it, remove the copy (keep the branch), and say the chat can be archived.
