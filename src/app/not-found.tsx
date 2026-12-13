@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { ErrorScreen, errorButton } from '@/components/errors/ErrorScreen';
 
-/** Shown for an address that doesn't exist (and for the new onboarding while it is switched off without a preview code). */
+/** Shown for an address that doesn't exist. */
 export default function NotFound() {
   return (
     <ErrorScreen title="Page not found" text="We couldn't find that page. It may have moved.">
