@@ -44,11 +44,20 @@ describe('match fits read only what is asked, and only when it changed', () => {
     expect(factReads()).toEqual([]);
   });
 
-  it('rebuilds it after a fact changes', async () => {
-    await db.execute(sql`update place_interest_facts set facts = '{"trail_count": 9}', updated_at = now() + interval '1 second' where place_id = 'test-b' and interest_key = 'hiking'`);
+  it('rebuilds it after a fact changes, even when the script did not touch updated_at', async () => {
+    await db.execute(sql`update place_interest_facts set facts = '{"trail_count": 9}' where place_id = 'test-b' and interest_key = 'hiking'`);
     vi.setSystemTime(Date.now() + 61_000);
     seen.length = 0;
     await m.getMatchFits(['hiking']);
     expect(factReads()).toHaveLength(1);
+    expect((await m.getMatchFits(['hiking'])).hiking).toBeDefined();
+  });
+
+  it('does not rebuild hiking when only diving changed', async () => {
+    await db.execute(sql`update place_interest_facts set facts = '{"reef": false}' where interest_key = 'diving'`);
+    vi.setSystemTime(Date.now() + 61_000);
+    seen.length = 0;
+    await m.getMatchFits(['hiking']);
+    expect(factReads()).toEqual([]);
   });
 });

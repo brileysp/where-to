@@ -67,23 +67,27 @@ export type MatchFits = Record<string, Record<string, PlaceMatchFits>>;
 /**
  * 13 Dec 2026 (Supabase egress over quota): this used to download all 6,468 interest facts (about 4-10 MB) whenever a traveler picked an interest, and threw
  * the copy away after a minute, so it was one of the biggest database reads. Now it reads only the interests asked for, and keeps each one until something it
- * depends on changes: once a minute at most it asks the database for a small stamp per interest (latest change and row count of that interest's facts, chips,
- * questions and question links, plus the latest place change), a few KB, and rebuilds only the interests whose stamp moved.
+ * depends on changes: once a minute at most it asks the database for a fingerprint per interest (see matchStamps), a few KB, and rebuilds only the
+ * interests whose fingerprint moved.
  */
 const cache = new Map<string, { stamp: string; value: Record<string, PlaceMatchFits> }>();
 let stamps: { at: number; byKey: Map<string, string> } | null = null;
 const STAMP_CHECK_MS = 60_000;
 
-/** One short string per interest that changes whenever anything its fits are built from changes. */
+/**
+ * One short string per interest that changes whenever anything its fits are built from changes: a fingerprint (md5) of every row of that
+ * interest's facts, chips, questions and question links, worked out inside the database so only the fingerprints travel (a few KB). It
+ * reads contents, not "last changed" times, because many scripts write facts without touching updated_at. Plus the latest place change.
+ */
 export async function matchStamps(): Promise<Map<string, string>> {
   const r = (await db.execute(sql`
     with k as (
-      select interest_key, max(updated_at)::text as t, count(*)::text as n from place_interest_facts group by 1
-      union all select interest_key, max(updated_at)::text, count(*)::text from interest_chips group by 1
-      union all select interest_key, max(updated_at)::text, count(*)::text from interest_questions group by 1
-      union all select interest_key, max(created_at)::text, count(*)::text from interest_question_chips group by 1
+      select interest_key, md5(string_agg(t::text, '|' order by t::text)) as h from place_interest_facts t group by 1
+      union all select interest_key, md5(string_agg(t::text, '|' order by t::text)) from interest_chips t group by 1
+      union all select interest_key, md5(string_agg(t::text, '|' order by t::text)) from interest_questions t group by 1
+      union all select interest_key, md5(string_agg(t::text, '|' order by t::text)) from interest_question_chips t group by 1
     )
-    select interest_key, string_agg(t || '/' || n, ',' order by t, n) || '|' || (select coalesce(max(updated_at)::text, '') from places) as stamp from k group by 1`)) as unknown as { rows?: Array<{ interest_key: string; stamp: string }> };
+    select interest_key, string_agg(h, ',' order by h) || '|' || (select coalesce(max(updated_at)::text, '') from places) as stamp from k group by 1`)) as unknown as { rows?: Array<{ interest_key: string; stamp: string }> };
   const rows = r.rows ?? (r as unknown as Array<{ interest_key: string; stamp: string }>);
   return new Map(rows.map((x) => [x.interest_key, x.stamp]));
 }
