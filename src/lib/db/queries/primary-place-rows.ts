@@ -3,6 +3,7 @@ import { dirname, resolve } from 'path';
 import { eq, inArray } from 'drizzle-orm';
 import type { InferSelectModel } from 'drizzle-orm';
 import { db } from '../client';
+import { recordPlaceDownload } from '../place-download-log';
 import { places } from '../schema';
 import { isSnapshotScript } from '../script-place-snapshot';
 
@@ -105,6 +106,7 @@ async function syncChangedRows(): Promise<void> {
       return;
     }
     const fresh = changedIds.length ? await db.select().from(places).where(inArray(places.id, changedIds)) : [];
+    if (fresh.length) await recordPlaceDownload('full rows', `places changed since the last check`, fresh);
     if (invalidations !== cache.invalidations || !cache.rows) return;
     const freshIds = new Set(fresh.map((r) => r.id));
     cache.rows = [...cache.rows.filter((r) => live.has(r.id) && !freshIds.has(r.id)), ...fresh].sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
@@ -138,12 +140,14 @@ export async function getPrimaryPlaceRows(): Promise<PlaceRow[]> {
   if (cache.inflight) return cache.inflight;
 
   const generation = cache.generation;
+  const why = cache.rows ? 'twice-a-day full refresh' : cache.fetchedAt ? 'copy cleared after a change' : 'started with no copy';
   const inflight = db
     .select()
     .from(places)
     .where(eq(places.isPrimaryDestination, true))
     .orderBy(places.id)
-    .then((rows) => {
+    .then(async (rows) => {
+      await recordPlaceDownload('full rows', why, rows);
       // An admin write committed while this was in flight — these rows may
       // predate it, so hand them to the waiting callers but don't keep them.
       if (generation === cache.generation) {

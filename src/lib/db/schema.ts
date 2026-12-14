@@ -1419,3 +1419,22 @@ export const placeCountries = pgTable(
     check('place_countries_subdivision', sql`${table.subdivision} = '' or ${table.countryCode} in ('USA', 'CAN', 'AUS')`),
   ],
 );
+
+/**
+ * One row per download of many place rows (14 Dec 2026, owner's yes: "add the measurement"). Records which copy downloaded (live site, test
+ * server or script), why (started empty, twice-a-day refresh, places changed), how many places and roughly how many bytes, so we can see what
+ * drives Supabase data transfer instead of guessing. Written fire-and-forget by place-download-log.ts; never read by the app. Admin-only (RLS on).
+ */
+export const placeDownloadLog = pgTable(
+  'place_download_log',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    at: timestamp('at', { withTimezone: true }).notNull().defaultNow(),
+    copy: text('copy').notNull(),
+    source: text('source').notNull(),
+    reason: text('reason').notNull(),
+    rows: integer('rows').notNull(),
+    bytes: integer('bytes').notNull(),
+  },
+  (table) => [index('place_download_log_at_idx').on(table.at)],
+);
