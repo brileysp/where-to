@@ -16,7 +16,9 @@ import {
   check,
   foreignKey,
   type AnyPgColumn,
+  customType,
 } from 'drizzle-orm/pg-core';
+import { packMonthStamps, unpackMonthStamps } from './month-stamps';
 import { sql } from 'drizzle-orm';
 import type { QuestionFitRule } from '../onboarding/question-fit';
 
@@ -64,6 +66,14 @@ export interface ContentStamp {
   /** Human-readable, e.g. "Gemini reauthor" or "Corrected lynx timing — expert review". */
   lastChange?: string;
 }
+
+/** jsonb column holding { interest: twelve month stamps }, stored packed (month-stamps.ts). */
+const monthStampsJsonb = customType<{ data: Record<string, (ContentStamp | null)[]>; driverData: string }>({
+  dataType: () => 'jsonb',
+  toDriver: (value) => JSON.stringify(packMonthStamps(value)),
+  fromDriver: (value) => unpackMonthStamps<ContentStamp>(typeof value === 'string' ? JSON.parse(value) : value),
+});
+
 
 // ---- Global / shared content -------------------------------------------------
 // Everything below is read-only at runtime (write access reserved for the
@@ -212,10 +222,8 @@ export const places = pgTable(
     // authored before this tracking existed), not that provenance is
     // unknown by policy.
     sliderOverviewMeta: jsonb('slider_overview_meta').notNull().default({}).$type<Record<string, ContentStamp>>(),
-    sliderMonthlyWeatherMeta: jsonb('slider_monthly_weather_meta')
-      .notNull()
-      .default({})
-      .$type<Record<string, (ContentStamp | null)[]>>(),
+    // Stored with each repeated stamp kept once (see month-stamps.ts); read and written here as the twelve-entry lists above.
+    sliderMonthlyWeatherMeta: monthStampsJsonb('slider_monthly_weather_meta').notNull().default({}),
 
     // Provenance for sliderOverview/sliderMonthlyWeather/baseScores/
     // sliderEvents above — which external page(s) were actually consulted

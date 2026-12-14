@@ -1,4 +1,4 @@
-import { eq, isNotNull } from 'drizzle-orm';
+import { eq, inArray, isNotNull, sql } from 'drizzle-orm';
 import { db } from '../client';
 import { interestChips, interestQuestionChips, interestQuestions, placeInterestFacts, places } from '../schema';
 import { factDefsFor } from '@/lib/admin/interest-pages/config';
@@ -64,16 +64,54 @@ const round1 = (n: number) => Math.round(n * 10) / 10;
 
 export type MatchFits = Record<string, Record<string, PlaceMatchFits>>;
 
-let cache: { at: number; value: Map<string, Record<string, PlaceMatchFits>> } | null = null;
+/**
+ * 13 Dec 2026 (Supabase egress over quota): this used to download all 6,468 interest facts (about 4-10 MB) whenever a traveler picked an interest, and threw
+ * the copy away after a minute, so it was one of the biggest database reads. Now it reads only the interests asked for, and keeps each one until something it
+ * depends on changes: once a minute at most it asks the database for a fingerprint per interest (see matchStamps), a few KB, and rebuilds only the
+ * interests whose fingerprint moved.
+ */
+const cache = new Map<string, { stamp: string; value: Record<string, PlaceMatchFits> }>();
+let stamps: { at: number; byKey: Map<string, string> } | null = null;
+const STAMP_CHECK_MS = 60_000;
 
-/** For each asked interest, place id to how the place does for every chip and answer option. A place with no facts on file has no entry (a pass). Kept for a minute. */
+/**
+ * One short string per interest that changes whenever anything its fits are built from changes: a fingerprint (md5) of every row of that
+ * interest's facts, chips, questions and question links, worked out inside the database so only the fingerprints travel (a few KB). It
+ * reads contents, not "last changed" times, because many scripts write facts without touching updated_at. Plus the latest place change.
+ */
+export async function matchStamps(): Promise<Map<string, string>> {
+  const r = (await db.execute(sql`
+    with k as (
+      select interest_key, md5(string_agg(t::text, '|' order by t::text)) as h from place_interest_facts t group by 1
+      union all select interest_key, md5(string_agg(t::text, '|' order by t::text)) from interest_chips t group by 1
+      union all select interest_key, md5(string_agg(t::text, '|' order by t::text)) from interest_questions t group by 1
+      union all select interest_key, md5(string_agg(t::text, '|' order by t::text)) from interest_question_chips t group by 1
+    )
+    select interest_key, string_agg(h, ',' order by h) || '|' || (select coalesce(max(updated_at)::text, '') from places) as stamp from k group by 1`)) as unknown as { rows?: Array<{ interest_key: string; stamp: string }> };
+  const rows = r.rows ?? (r as unknown as Array<{ interest_key: string; stamp: string }>);
+  return new Map(rows.map((x) => [x.interest_key, x.stamp]));
+}
+
+async function currentStamps(): Promise<Map<string, string>> {
+  if (!stamps || Date.now() - stamps.at > STAMP_CHECK_MS) stamps = { at: Date.now(), byKey: await matchStamps() };
+  return stamps.byKey;
+}
+
+/** For tests and admin writes: forget everything so the next call rebuilds. */
+export function clearMatchFitsCache(): void {
+  cache.clear();
+  stamps = null;
+}
+
+/** For each asked interest, place id to how the place does for every chip and answer option. A place with no facts on file has no entry (a pass). */
 export async function getMatchFits(interestKeys: string[]): Promise<MatchFits> {
-  if (!cache || Date.now() - cache.at > 60_000) cache = { at: Date.now(), value: new Map() };
   const wanted = [...new Set(interestKeys)];
-  const missing = wanted.filter((k) => !cache!.value.has(k));
+  const now = await currentStamps();
+  const stampOf = (k: string) => now.get(k) ?? '';
+  const missing = wanted.filter((k) => cache.get(k)?.stamp !== stampOf(k));
   if (missing.length) {
     const { chipRows, questionRows, linkRows } = await loadRows();
-    const [factRows, scored] = await Promise.all([db.select().from(placeInterestFacts), getListScoredPlaces()]);
+    const [factRows, scored] = await Promise.all([db.select().from(placeInterestFacts).where(inArray(placeInterestFacts.interestKey, missing)), getListScoredPlaces()]);
     const byId = new Map(scored.map((d) => [d.id, d]));
     // The place's best month for the interest: a defining chip scales the curve so this peak lands on the chip's rating. N/A = 0 (chips change nothing).
     const peakOf = (placeId: string, key: string) => { const d = byId.get(placeId); const m = d?.monthly[key]; return !d || !m || isSliderNA(d, key) ? null : Math.max(...m); };
@@ -104,8 +142,8 @@ export async function getMatchFits(interestKeys: string[]): Promise<MatchFits> {
         }
         perPlace[f.placeId] = fit;
       }
-      cache.value.set(key, perPlace);
+      cache.set(key, { stamp: stampOf(key), value: perPlace });
     }
   }
-  return Object.fromEntries(wanted.map((k) => [k, cache!.value.get(k) ?? {}]));
+  return Object.fromEntries(wanted.map((k) => [k, cache.get(k)?.value ?? {}]));
 }
