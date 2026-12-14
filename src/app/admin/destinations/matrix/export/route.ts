@@ -7,6 +7,7 @@ import { VISIBLE_SLIDERS } from '@/lib/scoring/constants';
 import { toCsv } from '@/lib/admin/csv';
 import { formatStamp } from '@/lib/admin/format-stamp';
 import type { ContentStamp } from '@/lib/db/schema';
+import { loadPlaceLocations } from '@/lib/places/locations-server';
 
 const MONTH_ABBR = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
 
@@ -63,6 +64,7 @@ const MONTH_ABBR = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep
  */
 export async function GET(req: NextRequest) {
   await requireAdminUser();
+  await loadPlaceLocations();
 
   const interestFilter = req.nextUrl.searchParams.get('interest');
   const sliders = interestFilter ? VISIBLE_SLIDERS.filter((s) => s.key === interestFilter) : VISIBLE_SLIDERS;

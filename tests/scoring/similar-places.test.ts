@@ -65,13 +65,13 @@ describe('compareSimilar', () => {
   });
 
   it('compares only the traveler\'s own interests, highest weight first (owner, 12 Dec 2026)', () => {
-    const weights = { hiking: 5, sunbathing: 4, diving: 3, museumsArt: 2, whaleWatching: 0 }; // 2 is neutral: museums is not one of hers
+    const weights = { hiking: 5, sunbathing: 4, diving: 3, museumsArt: 2, whaleWatching: 0 }; // 2 is neutral: museums is not one of his
     const mine = myInterestKeys(weights, KEYS);
     expect(mine).toEqual(['hiking', 'sunbathing', 'diving']);
     const a = place('A', { hiking: flat(7), sunbathing: flat(7), diving: flat(7), museumsArt: flat(7), whaleWatching: flat(7) });
     const b = place('B', { hiking: flat(9.8), sunbathing: flat(9), diving: flat(9.9), museumsArt: flat(10), whaleWatching: flat(10) });
     const c = compareSimilar(a, b, 6, KEYS, mine);
-    expect(c.theirs.map((x) => x.key)).toEqual(['hiking', 'sunbathing', 'diving']); // her order, not the size of the gap; sunbathing shows because she picked it
+    expect(c.theirs.map((x) => x.key)).toEqual(['hiking', 'sunbathing', 'diving']); // his order, not the size of the gap; sunbathing shows because he picked it
   });
 
   it('a traveler with no interests above neutral gets the general comparison', () => {
@@ -165,6 +165,6 @@ describe('Off season (owner, 12 Dec 2026, answer cr-offseason)', () => {
     expect(c.theirs.map((x) => x.key)).toEqual(['hiking']);
     expect(c.offSeason).toBe(false);
     const quiet = place('Quiet', { hiking: flat(4), museumsArt: flat(9) });
-    expect(compareSimilar(here, quiet, 6, KEYS, ['hiking']).offSeason).toBe(true); // her interest is under 5 there; the old rule said no, because museums (not hers) score 9
+    expect(compareSimilar(here, quiet, 6, KEYS, ['hiking']).offSeason).toBe(true); // his interest is under 5 there; the old rule said no, because museums (not his) score 9
   });
 });

@@ -5,8 +5,10 @@ import { VISIBLE_SLIDERS } from '@/lib/scoring/constants';
 import { MatrixGrid, type MatrixRow } from '@/components/admin/MatrixGrid';
 import type { SliderSource } from '@/components/admin/cells';
 import type { ContentStamp } from '@/lib/db/schema';
+import { loadPlaceLocations } from '@/lib/places/locations-server';
 
 export default async function AdminDestinationMatrixPage() {
+  await loadPlaceLocations();
   const [scored, adminRows] = await Promise.all([getAllScoredPlaces({ includeUnpublished: true }), listDestinationsForAdmin()]);
   const updatedAtById = new Map(adminRows.map((r) => [r.id, r.updatedAt.toISOString()]));
   // sliderSources, sliderOverview and sliderMonthlyWeather aren't part of

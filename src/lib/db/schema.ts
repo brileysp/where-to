@@ -1363,3 +1363,78 @@ export const placeSourceKeys = pgTable(
   },
   (table) => [primaryKey({ columns: [table.source, table.sourceKey] }), index('place_source_keys_key_idx').on(table.placeKey)],
 );
+
+/**
+ * 13 Dec 2026, place model stage 1 (answers pm-plan, pm-level, pm-zone; taxonomy rules T02, T09, T18, T21, T22): how places sit inside each other.
+ * Every place at every size is one row in `places` with its permanent key; this table says what contains what.
+ *  - kind 'contains': a destination holds a zone, location or attraction. `level` (zone, location, attraction) and `role` (draw, base, both; locations only) sit here,
+ *    on the link, so one place can be a zone in one destination and a location in another.
+ *  - kind 'zone_member': a zone groups a location (the location is also linked straight to the destination with 'contains').
+ *  - kind 'attraction_of': a location or zone holds an attraction.
+ *  - kind 'day_trip' and 'alternative_to': loose links with no level.
+ * Database triggers (migration 0066) refuse a place inside itself, loops, a zone in two destinations, a member that is in the results list, and an attraction holding anything.
+ */
+export const placeLinks = pgTable(
+  'place_links',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    fromKey: text('from_key').notNull().references(() => placeIdentity.key, { onDelete: 'cascade', onUpdate: 'cascade' }),
+    toKey: text('to_key').notNull().references(() => placeIdentity.key, { onDelete: 'cascade', onUpdate: 'cascade' }),
+    kind: text('kind').notNull(),
+    level: text('level'),
+    role: text('role'),
+    sortOrder: integer('sort_order').notNull().default(0),
+    note: text('note').notNull().default(''),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [
+    uniqueIndex('place_links_unique').on(table.fromKey, table.toKey, table.kind),
+    index('place_links_to_idx').on(table.toKey),
+    uniqueIndex('place_links_zone_one_destination').on(table.toKey).where(sql`${table.kind} = 'contains' and ${table.level} = 'zone'`),
+    check('place_links_not_self', sql`${table.fromKey} <> ${table.toKey}`),
+    check('place_links_kind', sql`${table.kind} in ('contains', 'zone_member', 'attraction_of', 'day_trip', 'alternative_to')`),
+    check('place_links_level', sql`(${table.kind} = 'contains') = (${table.level} is not null) and (${table.level} is null or ${table.level} in ('zone', 'location', 'attraction'))`),
+    check('place_links_role', sql`(${table.role} is null or ${table.role} in ('draw', 'base', 'both')) and (${table.role} is null or ${table.level} = 'location')`),
+  ],
+);
+
+/**
+ * 13 Dec 2026 (taxonomy rule T07, answer ps-code-to-db): every country a place lies in, so a place across a border (Glacier & Waterton Lakes) is found under both.
+ * `subdivision` is the state, province or territory, kept only in the US, Canada and Australia (T07), empty elsewhere; a place across two states has a row for each (Great Smoky Mountains). `isPrimary` marks the one used for the stamp and the region filter.
+ * Replaces the hand-kept src/lib/scoring/destinationLocations.ts.
+ */
+export const placeCountries = pgTable(
+  'place_countries',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    placeKey: text('place_key').notNull().references(() => placeIdentity.key, { onDelete: 'cascade', onUpdate: 'cascade' }),
+    countryCode: text('country_code').notNull(),
+    subdivision: text('subdivision').notNull().default(''),
+    isPrimary: boolean('is_primary').notNull().default(false),
+  },
+  (table) => [
+    uniqueIndex('place_countries_unique').on(table.placeKey, table.countryCode, table.subdivision),
+    uniqueIndex('place_countries_one_primary').on(table.placeKey).where(sql`${table.isPrimary}`),
+    check('place_countries_code', sql`${table.countryCode} ~ '^[A-Z]{3}$'`),
+    check('place_countries_subdivision', sql`${table.subdivision} = '' or ${table.countryCode} in ('USA', 'CAN', 'AUS')`),
+  ],
+);
+
+/**
+ * One row per download of many place rows (14 Dec 2026, owner's yes: "add the measurement"). Records which copy downloaded (live site, test
+ * server or script), why (started empty, twice-a-day refresh, places changed), how many places and roughly how many bytes, so we can see what
+ * drives Supabase data transfer instead of guessing. Written fire-and-forget by place-download-log.ts; never read by the app. Admin-only (RLS on).
+ */
+export const placeDownloadLog = pgTable(
+  'place_download_log',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    at: timestamp('at', { withTimezone: true }).notNull().defaultNow(),
+    copy: text('copy').notNull(),
+    source: text('source').notNull(),
+    reason: text('reason').notNull(),
+    rows: integer('rows').notNull(),
+    bytes: integer('bytes').notNull(),
+  },
+  (table) => [index('place_download_log_at_idx').on(table.at)],
+);

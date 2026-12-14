@@ -47,7 +47,7 @@ const EXTRA_SCORING: Record<string, Item[]> = {
 };
 const COMMON_LESSONS: Item[] = [
   { title: '2 Nov 2026: show length from the first version', body: 'The first review pages did not show each text\'s length against its maximum or the total word count. They now do, and only going over the max (or a flagship overview under 60% of it) is flagged.' },
-  { title: '2 Nov 2026: rebuild the review page after every save', body: 'A stale page showed Gemini\'s old text after the owner\'s edit was already saved (Raja Ampat), and she thought the edit had been lost.' },
+  { title: '2 Nov 2026: rebuild the review page after every save', body: 'A stale page showed Gemini\'s old text after the owner\'s edit was already saved (Raja Ampat), and he thought the edit had been lost.' },
   { title: '2 Nov 2026: a cap on seasonal drops was removed', body: 'A rule that capped how far a place\'s winter could fall below its peak (1.5 points for fine dining) was applied by Claude without evidence and removed after the owner questioned it. Seasonal drops are now judged one by one against sources.' },
   { title: '3 Nov 2026: kept-applicable places need a second run', body: 'When Gemini says N/A and the owner keeps the place applicable, a second run told to write modestly produces a short, low-scoring text. Seventeen places across five interests needed it.' },
 ];

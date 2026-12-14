@@ -6,10 +6,10 @@ When asked a question, answer it first and take a position. If something is fine
 
 ## Content work: read the standards first, report where the owner reads
 
-Before authoring, reviewing, fixing or reporting on any content (texts, scores, columns, review pages), read `docs/standards.md`. It is the one list of the owner's rules, each with her words, the level she reads it at (a cell, a batch on its own, an interest, a page, or how we work) and how it is enforced. It is generated from `src/lib/authoring/standards.ts`; change the rule there.
+Before authoring, reviewing, fixing or reporting on any content (texts, scores, columns, review pages), read `docs/standards.md`. It is the one list of the owner's rules, each with his words, the level he reads it at (a cell, a batch on its own, an interest, a page, or how we work) and how it is enforced. It is generated from `src/lib/authoring/standards.ts`; change the rule there.
 
-- **Before showing her anything**, run `PLACE_ROWS_SNAPSHOT=1 npx tsx scripts/standards-report.ts --results=<file>`. Paste what it finds, worst first, answer every judgement standard it lists with evidence, and say what was not checked. Never report only a catalog or batch total: she reads cells.
-- **When she corrects something**, in the same turn: add or change the standard, add her example as a failing test, make a check fail on it, then fix it. If no code can decide it, it becomes a judgement standard with the evidence I must give.
+- **Before showing him anything**, run `PLACE_ROWS_SNAPSHOT=1 npx tsx scripts/standards-report.ts --results=<file>`. Paste what it finds, worst first, answer every judgement standard it lists with evidence, and say what was not checked. Never report only a catalog or batch total: he reads cells.
+- **When he corrects something**, in the same turn: add or change the standard, add his example as a failing test, make a check fail on it, then fix it. If no code can decide it, it becomes a judgement standard with the evidence I must give.
 - Use `getActiveInterests()` for any list of interests; never name retired ones. Never run Gemini unasked, and put any cost change on its own line.
 - Progress and status come from the live database or `npm run interest:status`, never from memory notes.
 

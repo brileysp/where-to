@@ -1,5 +1,5 @@
 {
- "_note": "Built from the label history (place_label_history) by src/lib/places/renamed-sync.ts: every label a place has retired is an old name that must not stand for the place in a text. Edit names on the admin Names & scope screen, not here. Only \"allow\" is kept by hand (an old name the owner chose to keep, with her reason). gemini-author-batch.ts refuses to send a renamed place to Gemini unless docs/<interest>-facts.json has a non-empty scope sheet for it (override: --allow-unscoped-renamed).",
+ "_note": "Built from the label history (place_label_history) by src/lib/places/renamed-sync.ts: every label a place has retired is an old name that must not stand for the place in a text. Edit names on the admin Names & scope screen, not here. Only \"allow\" is kept by hand (an old name the owner chose to keep, with his reason). gemini-author-batch.ts refuses to send a renamed place to Gemini unless docs/<interest>-facts.json has a non-empty scope sheet for it (override: --allow-unscoped-renamed).",
  "ids": {
   "p0010": "Aspen Snowmass (was Aspen)",
   "p0011": "Assam & Northeast India (was Kaziranga National Park)",

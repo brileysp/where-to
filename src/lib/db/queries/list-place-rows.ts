@@ -1,5 +1,6 @@
 import { eq, inArray } from 'drizzle-orm';
 import { db } from '../client';
+import { recordPlaceDownload } from '../place-download-log';
 import { places } from '../schema';
 import type { PlaceRow } from './primary-place-rows';
 
@@ -67,6 +68,7 @@ async function syncChangedRows(): Promise<void> {
       return;
     }
     const fresh = changedIds.length ? await db.select(listColumns).from(places).where(inArray(places.id, changedIds)) : [];
+    if (fresh.length) await recordPlaceDownload('list rows', `places changed since the last check`, fresh);
     if (invalidations !== cache.invalidations || !cache.rows) return;
     const freshIds = new Set(fresh.map((r) => r.id));
     cache.rows = sortById([...cache.rows.filter((r) => live.has(r.id) && !freshIds.has(r.id)), ...(fresh as ListPlaceRow[])]);
@@ -96,8 +98,9 @@ export async function getListPlaceRows(): Promise<ListPlaceRow[]> {
     .from(places)
     .where(eq(places.isPrimaryDestination, true))
     .orderBy(places.id)
-    .then((rows) => {
+    .then(async (rows) => {
       logFullRead(rows as ListPlaceRow[], why);
+      await recordPlaceDownload('list rows', why, rows);
       // A write committed while this was in flight: hand the rows to the waiting callers but do not keep them.
       if (generation === cache.generation) {
         cache.rows = rows as ListPlaceRow[];

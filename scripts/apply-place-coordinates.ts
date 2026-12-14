@@ -22,7 +22,7 @@ for (const line of readFileSync(join(__dirname, '..', '.env.local'), 'utf8').spl
   const { places } = await import('../src/lib/db/schema');
   const { eq } = await import('drizzle-orm');
   const { milesBetween } = await import('../src/lib/onboarding/airports');
-  const { DESTINATION_LOCATIONS } = await import('../src/lib/scoring/destinationLocations');
+  const DESTINATION_LOCATIONS = await (await import('../src/lib/places/locations-server')).loadPlaceLocations();
   const data = JSON.parse(readFileSync(join(__dirname, 'data', 'place-coordinates-oct17.json'), 'utf8')) as Record<string, [number, number, string?]>;
   const rows = await db.select({ id: places.id, lat: places.latitude, lon: places.longitude }).from(places);
   const known = new Set(rows.map((r) => r.id));

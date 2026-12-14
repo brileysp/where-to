@@ -8,6 +8,7 @@ import { loadTravelProfile } from './actions';
 import { loadTrips } from './trip-actions';
 import { getMatchSetups } from '@/lib/db/queries/match-data';
 import { regionsForPlaces } from '@/lib/onboarding/regions';
+import { loadPlaceLocations } from '@/lib/places/locations-server';
 import { loadMatchSettings } from '@/lib/scoring/matchSettingsServer';
 import { getTravelFacts } from '@/lib/db/queries/travel-needs';
 
@@ -23,6 +24,8 @@ export const dynamic = 'force-dynamic';
 export default async function OnboardingV2Page({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const params = await searchParams;
   const fresh = params.fresh === '1';
+  // Where each place is, from the database; loaded first because the regions below are worked out from it.
+  const locations = await loadPlaceLocations();
   const [chips, destinations, cards, domains, dimensions, emojiOverrides, shortNames, coords, saved, name, setups, matchSettings, travelFacts, trips, settingTags] = await Promise.all([
     // (the trips load last in the list below)
     getLiveInterestChips(),
@@ -44,7 +47,7 @@ export default async function OnboardingV2Page({ searchParams }: { searchParams:
   // The refresh guard that hides the screen until progress is restored is in the root layout (RESUME_GUARD in lib/onboarding/resume.ts).
   return (
     <>
-      <OnboardingV2Flow data={{ travelFacts, chips, destinations, cards, domains, dimensions, emojiOverrides, shortNames, coords, setups, matchSettings, regions: regionsForPlaces(coords), settingTags }} entry={{ saved, name, review: params.review === '1' && !!saved, list: params.list === '1' && !!saved, fresh, trips }} />
+      <OnboardingV2Flow data={{ travelFacts, chips, destinations, cards, domains, dimensions, emojiOverrides, shortNames, coords, setups, matchSettings, regions: regionsForPlaces(coords), settingTags, locations }} entry={{ saved, name, review: params.review === '1' && !!saved, list: params.list === '1' && !!saved, fresh, trips }} />
     </>
   );
 }

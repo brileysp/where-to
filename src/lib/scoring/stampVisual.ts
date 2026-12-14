@@ -1,4 +1,4 @@
-import { locationFor } from './destinationLocations';
+import { placeLocation } from '@/lib/places/locations';
 
 export type StampShape = 'oval' | 'circle' | 'rect' | 'hex' | 'scallop';
 
@@ -75,7 +75,7 @@ function derive(hash: number, salt: number): number {
  * domestic entry stamps look plainer and more uniform than foreign ones.
  */
 export function stampVisualFor(destinationId: string): StampVisual {
-  const { type, code } = locationFor(destinationId);
+  const { type, code } = placeLocation(destinationId);
   const h = hashString(code);
   const isUsState = type === 'us-state';
 

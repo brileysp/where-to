@@ -16,7 +16,7 @@ export function IntroScreen({ onContinue }: { onContinue: () => void }) {
   const firstUp = useRef<HTMLDivElement>(null);
   const foot = useRef<HTMLDivElement>(null);
   // The globe takes only the height left over, measured on the real screen, so "First up" always sits above the button without scrolling (owner,
-  // 2 Dec 2026: a size worked out from the screen height still hid it on her iPhone). Between 70 and 250 px.
+  // 2 Dec 2026: a size worked out from the screen height still hid it on his iPhone). Between 70 and 250 px.
   useEffect(() => {
     const fit = () => {
       const c = cv.current, f = firstUp.current, b = foot.current;

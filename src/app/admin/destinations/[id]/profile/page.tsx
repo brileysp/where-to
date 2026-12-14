@@ -5,8 +5,10 @@ import { scorePlace } from '@/lib/db/queries/places';
 import { continentOf } from '@/lib/scoring/continents';
 import { VISIBLE_SLIDERS, SLIDER_GROUPS } from '@/lib/scoring/constants';
 import { PlaceProfileGrid, type ProfileCell } from '@/components/admin/PlaceProfileGrid';
+import { loadPlaceLocations } from '@/lib/places/locations-server';
 
 export default async function PlaceProfilePage({ params }: { params: Promise<{ id: string }> }) {
+  await loadPlaceLocations();
   const { id: param } = await params;
   const { key: id } = await resolveAdminPlace(param, '/profile');
   const row = await getDestinationForAdmin(id);

@@ -1,14 +1,13 @@
-import { DESTINATION_LOCATIONS, locationFor } from './destinationLocations';
+import { placeLocation } from '@/lib/places/locations';
 
 /**
- * Continent, derived from each destination's existing country/US-state code
- * (`destinationLocations.ts`) rather than hand-authored per destination —
+ * Continent, derived from each destination's country/US-state code
+ * (the place_countries table, via src/lib/places/locations.ts) rather than hand-authored per destination —
  * per `docs/final-architecture-plan.md`'s explicit preference for deriving
  * `continent` from `countryCode` ("a deterministic fact about the country,
  * not an editorial judgment call"). That doc reserves a real `continent`
- * column for the future `places` table; this file is the same kind of
- * code-level stand-in `destinationLocations.ts` already is for country
- * codes, not a new admin-editable field.
+ * column for the future `places` table. Callers on the server load the
+ * table first (loadPlaceLocations in src/lib/places/locations-server.ts).
  */
 export type Continent =
   | 'Africa'
@@ -56,7 +55,7 @@ const COUNTRY_CODE_TO_CONTINENT: Record<string, Continent> = {
  * is North America by construction, and it's the least-wrong default for
  * any future country code this table hasn't caught up with yet. */
 export function getContinent(destinationId: string): Continent {
-  const loc = DESTINATION_LOCATIONS[destinationId] ?? locationFor(destinationId);
+  const loc = placeLocation(destinationId);
   if (loc.type === 'us-state') return 'North America';
   return COUNTRY_CODE_TO_CONTINENT[loc.code] ?? 'North America';
 }
@@ -98,7 +97,7 @@ export const REGION_DISPLAY_ORDER: StampsRegion[] = [
 export function stampsRegionFor(destinationId: string): StampsRegion {
   const continent = getContinent(destinationId);
   if (continent !== 'North America') return continent;
-  const loc = DESTINATION_LOCATIONS[destinationId] ?? locationFor(destinationId);
+  const loc = placeLocation(destinationId);
   if (loc.code === 'CAN') return 'Canada';
   // Puerto Rico is a US territory but a Caribbean island: it belongs with the Caribbean, not the mainland US.
   if (loc.type === 'us-state') return loc.code === 'PR' ? 'Mexico, Central America and Caribbean' : 'US';
