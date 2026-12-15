@@ -4436,32 +4436,80 @@
   "rank": "batch",
   "name": "Churchill",
   "model": "gemini-3.1-pro-preview",
-  "tokensIn": 4661,
-  "tokensOut": 1286,
-  "cost": 0.012377,
+  "tokensIn": 4737,
+  "tokensOut": 863,
+  "cost": 0.009915,
   "parseError": null,
   "gemini": {
-   "applicable": false,
-   "na_reason": "No spa or wellness facilities exist in Churchill.",
+   "applicable": true,
    "monthly_scores": [
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0
+    1.2,
+    1.2,
+    1.2,
+    1.2,
+    1.2,
+    1.2,
+    1.2,
+    1.2,
+    1.2,
+    1.2,
+    1.2,
+    1.2
    ],
    "depth": "year",
-   "depth_why": "",
-   "best_months": [],
-   "overview": "",
-   "blurbs": []
+   "depth_why": "Spa and wellness offerings are minimal and indoors, remaining unchanged throughout the year.",
+   "best_months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "overview": "Churchill is a remote frontier town focused on wildlife and the northern lights, so dedicated spa and wellness facilities are virtually non-existent. Visitors looking to unwind after a day on the tundra might find basic massage services or a simple hotel hot tub. There are no thermal baths, day spas, or wellness resorts here.",
+   "blurbs": [
+    {
+     "months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "level": "poor",
+     "text": "Spa and wellness options are limited to basic amenities like a hotel hot tub or an independently booked massage, offering a simple way to warm up after exploring the subarctic landscape."
+    }
+   ],
+   "named_things": [],
+   "flags": [],
+   "confidence": "high",
+   "gemini_raw_scores": [
+    1.2,
+    1.2,
+    1.2,
+    1.2,
+    1.2,
+    1.2,
+    1.2,
+    1.2,
+    1.2,
+    1.2,
+    1.2,
+    1.2
+   ]
   },
   "curve": [
    0.8,
@@ -6404,35 +6452,84 @@
   "rank": "batch",
   "name": "Everglades National Park",
   "model": "gemini-3.1-pro-preview",
-  "tokensIn": 4696,
-  "tokensOut": 269,
-  "cost": 0.00631,
+  "tokensIn": 4772,
+  "tokensOut": 1014,
+  "cost": 0.010856,
   "parseError": null,
   "gemini": {
-   "applicable": false,
-   "na_reason": "No spas or wellness facilities exist in the park.",
+   "applicable": true,
+   "na_reason": "",
    "monthly_scores": [
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.9
    ],
    "depth": "year",
-   "depth_why": "",
-   "best_months": [],
-   "overview": "",
-   "blurbs": [],
-   "named_things": [],
+   "depth_why": "Spa availability in the gateway towns remains consistent across the months.",
+   "best_months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "overview": "Everglades National Park is a protected wilderness without its own spa facilities, but visitors can find day spas and massage services in the nearby gateway cities. Neighboring urban areas like Miami and Naples provide a full range of wellness treatments, from resort spas to independent massage clinics. These nearby towns serve as a place to recover after days of hiking or paddling in the wetlands.",
+   "blurbs": [
+    {
+     "months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "level": "peak",
+     "text": "Wellness options are located entirely outside the park boundaries in the surrounding coastal cities, where standard day spas and massage clinics operate on regular schedules."
+    }
+   ],
+   "named_things": [
+    "Miami",
+    "Naples"
+   ],
    "flags": [],
-   "confidence": "high"
+   "confidence": "high",
+   "gemini_raw_scores": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
   },
   "curve": [
    2,
@@ -6457,35 +6554,83 @@
   "rank": "batch",
   "name": "Falkland Islands",
   "model": "gemini-3.1-pro-preview",
-  "tokensIn": 4677,
-  "tokensOut": 293,
-  "cost": 0.006435,
+  "tokensIn": 4753,
+  "tokensOut": 1032,
+  "cost": 0.010945,
   "parseError": null,
   "gemini": {
-   "applicable": false,
-   "na_reason": "No notable spa or wellness facilities.",
+   "applicable": true,
+   "na_reason": "",
    "monthly_scores": [
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6
    ],
    "depth": "year",
-   "depth_why": "",
-   "best_months": [],
-   "overview": "",
-   "blurbs": [],
-   "named_things": [],
+   "depth_why": "The limited availability of basic wellness services does not change with the seasons.",
+   "best_months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "overview": "Spa and wellness options in the Falkland Islands are extremely limited. Visitors staying in Stanley might find basic massage services or simple relaxation amenities at a few local accommodations, but the islands are not a destination for dedicated spa treatments, thermal baths, or wellness retreats.",
+   "blurbs": [
+    {
+     "months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "level": "poor",
+     "text": "Spa facilities are virtually nonexistent, though a few hotels in Stanley may arrange basic massage services upon request."
+    }
+   ],
+   "named_things": [
+    "Stanley"
+   ],
    "flags": [],
-   "confidence": "high"
+   "confidence": "medium",
+   "gemini_raw_scores": [
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ]
   },
   "curve": [
    2,
@@ -13642,35 +13787,90 @@
   "rank": "batch",
   "name": "Petra & Wadi Rum",
   "model": "gemini-3.1-pro-preview",
-  "tokensIn": 4682,
-  "tokensOut": 149,
-  "cost": 0.005576,
+  "tokensIn": 4758,
+  "tokensOut": 498,
+  "cost": 0.007746,
   "parseError": null,
   "gemini": {
-   "applicable": false,
-   "na_reason": "No significant spa or wellness culture in this desert region.",
+   "applicable": true,
    "monthly_scores": [
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0
+    8.8,
+    8.8,
+    8.8,
+    8.8,
+    8.8,
+    8.5,
+    8.5,
+    8.5,
+    8.5,
+    8.8,
+    8.8,
+    8.8
    ],
-   "depth": "year",
-   "depth_why": "Not applicable.",
-   "best_months": [],
-   "overview": "",
-   "blurbs": [],
-   "named_things": [],
+   "depth": "groups",
+   "depth_why": "The hottest months dip slightly as extreme heat makes thermal baths and hammams less appealing.",
+   "best_months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    10,
+    11,
+    12
+   ],
+   "overview": "The region's wellness scene is anchored by the Dead Sea's clinical and medical wellness offerings, drawing visitors for therapeutic mud and mineral-rich waters. Traditional hammams and day spas are available in the towns, while wellness resorts provide structured stays. The focus is heavily on the natural healing properties of the local environment.",
+   "blurbs": [
+    {
+     "months": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "level": "peak",
+     "text": "Comfortable temperatures make this an ideal time for clinical wellness treatments and soaking in mineral-rich waters. Hammams and day spas operate normally."
+    },
+    {
+     "months": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "level": "good",
+     "text": "Afternoon highs regularly exceed 100 degrees, making hot thermal baths and hammams less appealing, though indoor clinical wellness facilities remain fully accessible."
+    },
+    {
+     "months": [
+      10,
+      11,
+      12
+     ],
+     "level": "peak",
+     "text": "As the extreme heat subsides, conditions return to ideal for both indoor hammam experiences and outdoor therapeutic mud treatments."
+    }
+   ],
+   "named_things": [
+    "Dead Sea"
+   ],
    "flags": [],
-   "confidence": "high"
+   "confidence": "medium",
+   "gemini_raw_scores": [
+    9,
+    9,
+    9,
+    9,
+    9,
+    8.5,
+    8.5,
+    8.5,
+    8.5,
+    9,
+    9,
+    9
+   ]
   },
   "curve": [
    3.5,

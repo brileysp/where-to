@@ -532,5 +532,17 @@
   },
   "p0181": {
     "why": "15 Dec, your edit applied, with \"that\" added so the sentence reads."
+  },
+  "p0045": {
+    "why": "15 Dec rerun (Gemini had marked it N/A). Gemini wrote three sentences about what is missing; I found no massage therapist or hotel hot tub in Churchill to name, so the text points to Winnipeg instead. Score 1.2, Gemini's."
+  },
+  "p0065": {
+    "why": "15 Dec rerun (Gemini had marked it N/A). Gemini pointed to Miami and Naples, which are far outside the place; I used the gateway towns, which have small day spas and massage studios (Fresha, MassageBook listings). Score 0.9, Gemini's."
+  },
+  "p0066": {
+    "why": "15 Dec rerun (Gemini had marked it N/A). Gemini said the islands have next to nothing; Stanley's main hotel has a small spa with a hot tub, sauna and steam room (Fodor's, hotel listings). Named, as you allowed for Death Valley, since it is all there is. Score raised from Gemini's 0.6 to 1.0 for that spa."
+  },
+  "p0140": {
+    "why": "15 Dec rerun (Gemini had marked it N/A). Gemini scored 8.8 because it wrote about the Dead Sea, which is outside this place. The cause was our own facts sheet: its ratings (clinical wellness 9) and its temperatures (106°F in July) were for the Dead Sea or the low desert, not Wadi Musa, which is about 1,000 m up (highs about 54°F in January, 90°F in July). Rewritten for what is there: Turkish baths in Wadi Musa and hotel spas (Rough Guides, Marriott, listings). Score set by me at 4.0 in winter down to 3.3 in summer, near Cusco (4.7) and Bhutan (4.3)."
   }
 }

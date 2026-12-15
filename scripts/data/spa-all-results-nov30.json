@@ -4446,32 +4446,80 @@
   "rank": "batch",
   "name": "Churchill",
   "model": "gemini-3.1-pro-preview",
-  "tokensIn": 4661,
-  "tokensOut": 1286,
-  "cost": 0.012377,
+  "tokensIn": 4737,
+  "tokensOut": 863,
+  "cost": 0.009915,
   "parseError": null,
   "gemini": {
-   "applicable": false,
-   "na_reason": "No spa or wellness facilities exist in Churchill.",
+   "applicable": true,
    "monthly_scores": [
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0
+    1.2,
+    1.2,
+    1.2,
+    1.2,
+    1.2,
+    1.2,
+    1.2,
+    1.2,
+    1.2,
+    1.2,
+    1.2,
+    1.2
    ],
    "depth": "year",
-   "depth_why": "",
-   "best_months": [],
-   "overview": "",
-   "blurbs": []
+   "depth_why": "Spa and wellness offerings are minimal and indoors, remaining unchanged throughout the year.",
+   "best_months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "overview": "Churchill is too small for spas; the nearest are in Winnipeg, a two-hour flight south.",
+   "blurbs": [
+    {
+     "months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "level": "peak",
+     "text": "Spa time means a stop in Winnipeg on the way in or out."
+    }
+   ],
+   "named_things": [],
+   "flags": [],
+   "confidence": "high",
+   "gemini_raw_scores": [
+    1.2,
+    1.2,
+    1.2,
+    1.2,
+    1.2,
+    1.2,
+    1.2,
+    1.2,
+    1.2,
+    1.2,
+    1.2,
+    1.2
+   ]
   },
   "curve": [
    0.8,
@@ -6450,35 +6498,84 @@
   "rank": "batch",
   "name": "Everglades National Park",
   "model": "gemini-3.1-pro-preview",
-  "tokensIn": 4696,
-  "tokensOut": 269,
-  "cost": 0.00631,
+  "tokensIn": 4772,
+  "tokensOut": 1014,
+  "cost": 0.010856,
   "parseError": null,
   "gemini": {
-   "applicable": false,
-   "na_reason": "No spas or wellness facilities exist in the park.",
+   "applicable": true,
+   "na_reason": "",
    "monthly_scores": [
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.9
    ],
    "depth": "year",
-   "depth_why": "",
-   "best_months": [],
-   "overview": "",
-   "blurbs": [],
-   "named_things": [],
+   "depth_why": "Spa availability in the gateway towns remains consistent across the months.",
+   "best_months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "overview": "Spas for Everglades visitors are in the gateway towns of Homestead and Florida City: a few small day spas and massage studios near the main entrance.",
+   "blurbs": [
+    {
+     "months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "level": "peak",
+     "text": "Day spas and massage studios in Homestead and Florida City are about 20 minutes from the main entrance."
+    }
+   ],
+   "named_things": [
+    "Miami",
+    "Naples"
+   ],
    "flags": [],
-   "confidence": "high"
+   "confidence": "high",
+   "gemini_raw_scores": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
   },
   "curve": [
    2,
@@ -6503,35 +6600,83 @@
   "rank": "batch",
   "name": "Falkland Islands",
   "model": "gemini-3.1-pro-preview",
-  "tokensIn": 4677,
-  "tokensOut": 293,
-  "cost": 0.006435,
+  "tokensIn": 4753,
+  "tokensOut": 1032,
+  "cost": 0.010945,
   "parseError": null,
   "gemini": {
-   "applicable": false,
-   "na_reason": "No notable spa or wellness facilities.",
+   "applicable": true,
+   "na_reason": "",
    "monthly_scores": [
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
    ],
    "depth": "year",
-   "depth_why": "",
-   "best_months": [],
-   "overview": "",
-   "blurbs": [],
-   "named_things": [],
+   "depth_why": "The limited availability of basic wellness services does not change with the seasons.",
+   "best_months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "overview": "Malvina House Hotel in Stanley has the islands' only spa, a small room with a hot tub, sauna and steam room.",
+   "blurbs": [
+    {
+     "months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "level": "peak",
+     "text": "A hot tub and sauna in Stanley warm visitors up after a windy day of wildlife watching."
+    }
+   ],
+   "named_things": [
+    "Stanley"
+   ],
    "flags": [],
-   "confidence": "high"
+   "confidence": "medium",
+   "gemini_raw_scores": [
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ]
   },
   "curve": [
    2,
@@ -13688,35 +13833,96 @@
   "rank": "batch",
   "name": "Petra & Wadi Rum",
   "model": "gemini-3.1-pro-preview",
-  "tokensIn": 4682,
-  "tokensOut": 149,
-  "cost": 0.005576,
+  "tokensIn": 4758,
+  "tokensOut": 498,
+  "cost": 0.007746,
   "parseError": null,
   "gemini": {
-   "applicable": false,
-   "na_reason": "No significant spa or wellness culture in this desert region.",
+   "applicable": true,
    "monthly_scores": [
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0
+    4.0,
+    4.0,
+    3.9,
+    3.7,
+    3.6,
+    3.3,
+    3.3,
+    3.3,
+    3.5,
+    3.7,
+    3.9,
+    4.0
    ],
-   "depth": "year",
-   "depth_why": "Not applicable.",
-   "best_months": [],
-   "overview": "",
-   "blurbs": [],
-   "named_things": [],
+   "depth": "groups",
+   "depth_why": "The hottest months dip slightly as extreme heat makes thermal baths and hammams less appealing.",
+   "best_months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    10,
+    11,
+    12
+   ],
+   "overview": "Petra's wellness draw is the Turkish bath: hammams in Wadi Musa and at the larger hotels, with steam, a body scrub and a massage, are a popular way to end a long day of walking at Petra. The larger hotels also have spas with massage.",
+   "blurbs": [
+    {
+     "months": [
+      11,
+      12,
+      1,
+      2,
+      3
+     ],
+     "level": "peak",
+     "text": "Highs in the 50s and 60s make a hot steam room and scrub a welcome end to a cold day at Petra."
+    },
+    {
+     "months": [
+      4,
+      5
+     ],
+     "level": "good",
+     "text": "Highs in the 70s and 80s make the evening hammam a pleasant end to a day on the trails."
+    },
+    {
+     "months": [
+      6,
+      7,
+      8
+     ],
+     "level": "good",
+     "text": "Highs near 90 make the steam rooms less of a draw; hotel spa massages are air-conditioned."
+    },
+    {
+     "months": [
+      9,
+      10
+     ],
+     "level": "good",
+     "text": "Highs in the 70s and 80s make the evening hammam a pleasant end to a day on the trails."
+    }
+   ],
+   "named_things": [
+    "Dead Sea"
+   ],
    "flags": [],
-   "confidence": "high"
+   "confidence": "medium",
+   "gemini_raw_scores": [
+    9,
+    9,
+    9,
+    9,
+    9,
+    8.5,
+    8.5,
+    8.5,
+    8.5,
+    9,
+    9,
+    9
+   ]
   },
   "curve": [
    3.5,
