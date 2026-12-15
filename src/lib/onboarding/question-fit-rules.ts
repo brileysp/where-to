@@ -197,7 +197,7 @@ export const QUESTION_FIT_RULES: Record<string, QuestionFitRule> = {
   'religiousSites.q2': R(null, atLeast(5, 'religiousDensity'), atLeast(8, 'religiousDensity')),
   'religiousSites.q3': R(null, null, has('templeStays', 'true')),
 
-  // ---- Spa & Wellness ---- (25 Oct 2026; thermal baths are built bathing culture, natural pools are Hot Springs)
+  // ---- Spa & Wellness ---- (25 Oct 2026; thermal baths are built bathing culture; natural pools are the Natural hot springs chip since 15 Dec 2026)
   'spaWellness.q1': R(atLeast(7, 'daySpas'), atLeast(6, 'thermalBaths'), atLeast(6, 'clinicalWellness')),
   'spaWellness.q2': R(has('bathingCustoms', 'swimwear'), null, has('bathingCustoms', 'private')),
   'spaWellness.q3': R(null, atLeast(6, 'daySpas', 'thermalBaths'), atLeast(7, 'wellnessResorts')),

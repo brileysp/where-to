@@ -25,7 +25,7 @@ const SECTIONS: Record<string, Item[]> = {
     { title: 'Rank checks', body: 'Round 1, kind by kind (S11): 13 moves accepted, Sedona set to 9.6, Monterey & Big Sur kept at 7.3. Round 2: top band (Phuket 9.5, Maldives 9.6, Marrakech 9.6, Seoul 9.5) and four places raised for their healer and ceremony scenes (Riviera Maya, Palm Springs & Joshua Tree, Cusco & Sacred Valley, Guatemala).' },
     { title: 'Wellness beyond bathing', body: 'A rank check names which kinds of wellness a place is known for before moving it, and does not rank on bathing alone (S18; Sedona\'s vortexes, healers and sound baths).' },
     { title: 'Even tenths', body: 'The last digits spread evenly across the interest (S01). On the 15 Dec save, 45 places that score the same all year moved by 0.1 or 0.2 to pass; no score the owner set or approved moved.' },
-    { title: 'Ratings columns', body: 'The Spa columns were drafted on 25 Oct 2026 and none is source-checked yet (to-do: source-check the data columns).' },
+    { title: 'Ratings columns', body: 'Four ratings feed the four chips: Day spas and massage, Thermal baths and hammams (built bathing: bathhouses, hammams, onsen towns, geothermal complexes, saunas, Nordic spas), Wellness resort stays, and Natural hot springs (added 15 Dec 2026, from the Hot Springs natural-pool ratings adjusted to each outline). Petra\'s Dead Sea ratings were replaced on 15 Dec 2026. None is source-checked yet (to-do: source-check the data columns).' },
   ],
 };
 (async () => {
