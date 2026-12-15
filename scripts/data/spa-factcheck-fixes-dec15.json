@@ -1,0 +1,139 @@
+{
+ "date": "2026-12-15",
+ "source": "fact check of all 197 Spa texts",
+ "changes": [
+  {
+   "name": "Azores",
+   "part": "blurb [11, 12, 1, 2, 3, 4]",
+   "old": "Cooler air temperatures in the 60s make soaking in the outdoor thermal pools of Furnas especially comforting.",
+   "new": "Highs in the 60s make the outdoor thermal pools of Furnas more inviting.",
+   "why": "15 Dec fact check: wording tightened (filler \"especially comforting\")."
+  },
+  {
+   "name": "Azores",
+   "part": "blurb [5, 6, 7, 8, 9, 10]",
+   "old": "Warmer afternoon highs approaching the upper 70s make the hot iron-rich waters slightly less appealing for long soaks. Day spas and resort treatment rooms provide comfortable indoor alternatives.",
+   "new": "Highs from the upper 60s to the upper 70s make the hot iron-rich water less inviting for long soaks; day spas and resort treatment rooms are indoors.",
+   "why": "15 Dec fact check: May's stored high is 68°F, not \"approaching the upper 70s\"."
+  },
+  {
+   "name": "Denali & the Interior",
+   "part": "blurb [10, 11, 12, 1, 2, 3, 4, 5]",
+   "old": "Snow and highs from the single digits to the low 60s make the hot geothermal pools a strong draw.",
+   "new": "Snow and cold make the hot geothermal pools a strong draw.",
+   "why": "15 Dec fact check: \"highs from the single digits to the low 60s\" covered eight very different months; cut to what holds in all of them."
+  },
+  {
+   "name": "Denali & the Interior",
+   "part": "blurb [6, 7, 8, 9]",
+   "old": "Highs in the 60s and 70s make the hot outdoor pools less of a contrast.",
+   "new": "Highs from the 50s to the low 70s make the hot outdoor pools less of a contrast.",
+   "why": "15 Dec fact check: September's stored high is 55°F, not the 60s."
+  },
+  {
+   "name": "Queenstown",
+   "part": "blurb [6, 7, 8, 9]",
+   "old": "Day spas do recovery massages for skiers, and highs in the 40s make the outdoor hot tubs a draw.",
+   "new": "Day spas do recovery massages for skiers, and highs in the 40s and low 50s make the outdoor hot tubs a draw.",
+   "why": "15 Dec fact check: September's stored high is 55°F."
+  },
+  {
+   "name": "Tbilisi & the Caucasus",
+   "part": "blurb [4, 5, 6, 7, 8, 9, 10]",
+   "old": "Highs in the 70s and 80s make the hot pools less inviting; day spas and mineral-spring resorts are unaffected.",
+   "new": "Highs from the 60s to the 80s make the hot pools less inviting; day spas and mineral-spring resorts are unaffected.",
+   "why": "15 Dec fact check: April's stored high is 65°F."
+  },
+  {
+   "name": "Texas Hill Country",
+   "part": "blurb [10, 11, 12, 1, 2, 3, 4, 5]",
+   "old": "Highs from the 60s in midwinter to the 80s in spring and fall suit outdoor gardens and heated resort pools.",
+   "new": "Highs from the 60s to the 80s suit outdoor gardens and heated resort pools.",
+   "why": "15 Dec fact check: season names inside the shared blurb removed (W29)."
+  },
+  {
+   "name": "Uluru & the Outback",
+   "part": "blurb [9, 10, 11, 12, 1, 2, 3, 4]",
+   "old": "Highs often in the 90s keep massages in air-conditioned rooms.",
+   "new": "Highs from the mid-80s to near 100 keep massages in air-conditioned rooms.",
+   "why": "15 Dec fact check: September and April are in the mid-80s (stored 84°F and 85°F), not the 90s."
+  },
+  {
+   "name": "Petra & Wadi Rum",
+   "part": "blurb [6, 7, 8]",
+   "old": "Highs near 90 make the steam rooms less of a draw; hotel spa massages are air-conditioned.",
+   "new": "Highs around 90 make the steam rooms less of a draw; hotel spa massages are air-conditioned.",
+   "why": "15 Dec fact check: Wadi Musa highs checked: about 58°F in January, 83°F in May, 90-93°F in July (weather-and-climate.com, Weather Atlas)."
+  },
+  {
+   "name": "Chicago",
+   "part": "overview",
+   "old": "Chicago has a strong selection of day spas and massage studios, Korean jjimjilbangs in the suburbs and underground thermal baths downtown.",
+   "new": "Chicago has a strong selection of day spas and massage studios, a large Korean jjimjilbang in the suburbs and ancient-style thermal baths in River North.",
+   "why": "15 Dec fact check: one jjimjilbang (in Niles), not several; the thermal baths are in River North."
+  },
+  {
+   "name": "Chicago",
+   "part": "blurb [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]",
+   "old": "Day spas, massage studios and underground thermal baths are all indoors, and the suburban jjimjilbangs have heated floors and themed sauna rooms.",
+   "new": "Day spas, massage studios and the River North thermal baths are all indoors, and the suburban jjimjilbang has heated floors and themed sauna rooms.",
+   "why": ""
+  },
+  {
+   "name": "New York City",
+   "part": "blurb [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]",
+   "old": "Treatments and bathhouses are all indoors: Korean saunas in Queens and banyas in Brooklyn for heat and water, and Manhattan day spas for massage and facials.",
+   "new": "Treatments and bathhouses are all indoors: Korean bathhouses and Russian banyas for heat and water, and Manhattan day spas for massage and facials.",
+   "why": "15 Dec fact check: \"Korean saunas in Queens\" dropped: the one big Queens bathhouse could not be confirmed open."
+  },
+  {
+   "name": "Grand Canyon",
+   "part": "overview",
+   "old": "Tusayan, just outside the park, has basic massage services for hikers, and a few lodges offer modest day spa treatments.",
+   "new": "Hotels in Tusayan, just outside the park, have indoor pools and hot tubs for sore legs after a hike.",
+   "why": "15 Dec fact check: the park lodges have no spas, and I could not confirm massage services in Tusayan; its hotels do have indoor pools and hot tubs (TripAdvisor, Expedia listings)."
+  },
+  {
+   "name": "Grand Canyon",
+   "part": "blurb [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]",
+   "old": "Massages in Tusayan and at some park lodges ease sore muscles after a hike.",
+   "new": "A hot tub in Tusayan eases sore muscles after a hike.",
+   "why": ""
+  },
+  {
+   "name": "Monterey & Big Sur",
+   "part": "blurb [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]",
+   "old": "Day spas in Monterey and Carmel offer massages, and Big Sur resorts add cliffside hot spring soaks, steam rooms and saunas.",
+   "new": "Day spas in Monterey and Carmel offer massages, and one Big Sur retreat center has cliffside hot spring baths, open to the public only late at night by reservation.",
+   "why": "15 Dec fact check: \"Big Sur resorts add cliffside hot spring soaks\" was one retreat center, Esalen, whose baths are open to the public 1-3 a.m. by reservation (Esalen, AFAR)."
+  },
+  {
+   "name": "Madeira",
+   "part": "overview",
+   "old": "Madeira is known for coastal wellness resorts and day spas using local aloe and volcanic stones, many with thalassotherapy pools, ocean-facing massage pavilions, indoor thermal suites and hammams.",
+   "new": "Madeira is known for coastal wellness resorts and day spas using local aloe and volcanic stones, with ocean-facing massage pavilions, indoor thermal suites and hammams; one Funchal resort has the island's thalassotherapy pool.",
+   "why": "15 Dec fact check: \"many with thalassotherapy pools\": the island has one, at a Funchal resort (operator fact sheet)."
+  },
+  {
+   "name": "Madeira",
+   "part": "blurb [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]",
+   "old": "Resort spas in Funchal and along the south coast use the mild climate for outdoor treatments, and most have saunas, Turkish baths and hydrotherapy circuits.",
+   "new": "Resort spas in Funchal and along the south coast use the mild climate for outdoor treatments, and the larger ones have saunas, Turkish baths and hydrotherapy circuits.",
+   "why": "\"most have\" became \"the larger ones have\" (W62)."
+  },
+  {
+   "name": "Douro Valley & Porto",
+   "part": "overview",
+   "old": "Vineyard wellness resorts over the Douro River are the main draw, with treatments using local grapes and wine extracts. Porto has day spas in historic city hotels, and a few historic bathhouses offer mineral water soaks.",
+   "new": "Vineyard wellness resorts over the Douro River are the main draw, a few using grape extracts in their treatments, and Porto has day spas, many in its hotels.",
+   "why": "15 Dec fact check: \"a few historic bathhouses offer mineral water soaks\" could not be found and is cut; the wine treatments are now a passing mention (W61)."
+  },
+  {
+   "name": "Charleston & Savannah",
+   "part": "blurb [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]",
+   "old": "Day spas and massage studios in both historic districts offer treatments, often with a steam room or sauna.",
+   "new": "Day spas and massage studios in both historic districts do massages and facials.",
+   "why": "15 Dec fact check: \"often with a steam room or sauna\" dropped: day spas there are treatment rooms (W62)."
+  }
+ ]
+}
