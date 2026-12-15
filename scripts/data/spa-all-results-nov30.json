@@ -4451,7 +4451,7 @@
   "cost": 0.009915,
   "parseError": null,
   "gemini": {
-   "applicable": true,
+   "applicable": false,
    "monthly_scores": [
     1.2,
     1.2,
@@ -4519,7 +4519,8 @@
     1.2,
     1.2,
     1.2
-   ]
+   ],
+   "na_reason": "Churchill is too small for spas; the nearest are in Winnipeg, a two-hour flight south."
   },
   "curve": [
    0.8,

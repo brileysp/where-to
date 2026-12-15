@@ -64,9 +64,9 @@ Story and reasons: memory note `feedback_coast_rule_diving_na`.
 
 ### S07. When Gemini or data says N/A and the other says applicable, keep applicable
 
-Owner: "If there is a conflict, always keep the one that isn't NA" (31 Oct 2026).
+Owner: "If there is a conflict, always keep the one that isn't NA" (31 Oct 2026). Then on Churchill (Spa & Wellness, rerun with applicable forced; I found nothing in town to name and pointed to Winnipeg): "sounds like it IS a true NA!" (15 Dec 2026).
 
-Judgement: List any cell where an N/A conflicted with applicable data and say I kept it applicable.
+Judgement: List any cell where an N/A conflicted with applicable data and say I kept it applicable. Applicable needs something real to describe in the place or its gateway town; when a search finds nothing there (Churchill: no spa or massage service, nearest in Winnipeg), mark it N/A with that as the reason and tell him, instead of writing about another city.
 
 Story and reasons: memory note `feedback_na_conflict_keep_applicable`.
 
