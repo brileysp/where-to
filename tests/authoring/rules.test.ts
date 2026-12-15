@@ -204,6 +204,26 @@ describe('season activities in one blurb (Bend & Crater Lake, 15 Dec 2026)', () 
   });
 });
 
+describe('"reopen" in a shared blurb (Dolomites, 15 Dec 2026)', () => {
+  it('flags resorts that "reopen" across June to September', () => {
+    expect(scanStructure([{ months: [6, 7, 8, 9], text: 'Wellness resorts reopen; warm weather makes saunas less inviting, but the outdoor pools are pleasant.' }])).toContain('sequenceWords');
+  });
+  it('lets his rewrite and a single month through', () => {
+    expect(scanStructure([{ months: [6, 7, 8, 9], text: 'Wellness resorts are open, and outdoor pools are pleasant.' }])).not.toContain('sequenceWords');
+    expect(scanStructure([{ months: [6], text: 'Wellness resorts reopen for the summer.' }])).not.toContain('sequenceWords');
+  });
+});
+
+describe('wine treatments played down (Bordeaux and Mendoza, 15 Dec 2026)', () => {
+  it('flags vinotherapy and spas that work wine into their treatments', () => {
+    expect(scanText('Bordeaux is known for vinotherapy, grape-based treatments at day spas and vineyard resorts.', [])).toContain('wineGimmick');
+    expect(scanText('Mendoza is known for wellness resorts and day spas that work wine into their treatments, at vineyard lodges and in the city.', [])).toContain('wineGimmick');
+  });
+  it('lets a passing mention through', () => {
+    expect(scanText('Bordeaux has day spas for massage, a few hammams, and spa hotels in the vineyards, some of which use grape extracts in their treatments.', [])).not.toContain('wineGimmick');
+  });
+});
+
 describe('flat all year (Scenic Landscapes, 18 Nov 2026)', () => {
   it('flags Death Valley, Dubai, Kruger and London as scored flat in all twelve months', () => {
     expect(flatAllYear(Array(12).fill(9.5))).toBe(true); // Death Valley before the fix

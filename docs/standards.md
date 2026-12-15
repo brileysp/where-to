@@ -246,9 +246,9 @@ Story and reasons: memory note `feedback_stargazing_sky_wording`.
 
 ### W29. A blurb shared by several months states one condition that holds in every one of them: no words that describe a change across the months
 
-Owner: On Bordeaux (April to October in one blurb: "fill in with green foliage, eventually turning gold and red by early autumn"): "Can you find what's wrong here? How did you miss it?" (17 Nov 2026). A visitor in April reads about autumn, and a visitor in October reads about the foliage filling in.
+Owner: On Bordeaux (April to October in one blurb: "fill in with green foliage, eventually turning gold and red by early autumn"): "Can you find what's wrong here? How did you miss it?" (17 Nov 2026). A visitor in April reads about autumn, and a visitor in October reads about the foliage filling in. Then on Dolomites, June to September: "Wellness resorts reopen" — "(they do not reopen in september so that was improper language for a grouping of months)" (15 Dec 2026).
 
-Enforced by scanner rules: `sequenceWords`; checks: `tests/authoring/rules.test.ts::eventually turning gold and red`.
+Enforced by scanner rules: `sequenceWords`; checks: `tests/authoring/rules.test.ts::eventually turning gold and red`, `tests/authoring/rules.test.ts::flags resorts that "reopen" across June to September`.
 
 Story and reasons: memory note `feedback_shared_blurbs_one_condition`.
 
@@ -511,6 +511,32 @@ Owner: On Bend & Crater Lake (Spa & Wellness, one blurb for the year: "Day spas 
 Enforced by scanner rules: `mixedSeasonActivities`; checks: `src/lib/authoring/rules.ts::mixedSeasonActivities`, `tests/authoring/rules.test.ts::flags "hikers and skiers" in a blurb that covers the whole year`.
 
 Judgement: The check knows common summer and winter activities. Read every year-round blurb for any other pair of seasonal visitors (divers and whale watchers, leaf peepers and skiers) and split the months where the visitors change.
+
+Story and reasons: memory note `feedback_proportion_words`.
+
+### W61. Wine and grape treatments ("vinotherapy") are a minor extra in a spa text: never the lead, never what a place is known for; at most a passing mention
+
+Owner: On Bordeaux: "vinotherapy sounds like a gimmick. can you downplay that in the main blurb?"; on Mendoza: "the wine thing again feels like a gimmick, minimize that a bit?" (15 Dec 2026, Spa & Wellness).
+
+Enforced by scanner rules: `wineGimmick`; checks: `src/lib/authoring/rules.ts::wineGimmick`, `tests/authoring/rules.test.ts::flags vinotherapy and spas that work wine into their treatments`.
+
+Judgement: Read every spa text for other gimmicks given the same weight (chocolate, beer or caviar treatments): name them in passing or not at all.
+
+Story and reasons: memory note `feedback_proportion_words`.
+
+### W62. Say where the spas and their facilities really are: pools and sauna areas belong to the hotels and resorts that have them, not to "day spas"; never "many" without a count behind it; name the main kind of spa a place has
+
+Owner: On Cornwall: "do the day spas have indoor pools, or mostly the hotels. if its mostly the hotels we need to reword." On Hudson Valley: "are there really MANY wellness resorts/day spas with indoor pools?" On Cusco & Sacred Valley: "there are lots of luxury hotels with spas, im surprised at no mention" (15 Dec 2026, Spa & Wellness).
+
+Judgement: No code can tell which business has the pool. Read every sentence that puts day spas and pools (or saunas, thermal suites) together and say which one has them; check any "many" or "most" against a source (Hudson Valley: a handful of resorts such as Mohonk have indoor pools); and say whether the overview names the main kind of spa the place has. List each change.
+
+Story and reasons: memory note `feedback_proportion_words`.
+
+### W63. Explain any spa term a general traveler would not know, in a few words, the first time it appears
+
+Owner: He asked what each of these is: thalassotherapy (Basque Country, 2 Dec), liquid-sound pools (Berlin), reflexology (Hong Kong), Soviet-era sanatoriums (Kyrgyzstan: "if it's a thing, maybe just explain it a bit more"), herbal consultation (Ladakh: "what is an herbal consultation?"), black soap (Marrakech: "what is black soap? can you add in a bit about it, what it's made of or why it's used") (15 Dec 2026, Spa & Wellness).
+
+Judgement: Read every text for words a first-time traveler would have to look up (a treatment, a bath, a local tradition, a kind of clinic) and add a few plain words on what it is, or cut it. List the terms explained.
 
 Story and reasons: memory note `feedback_proportion_words`.
 

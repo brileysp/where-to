@@ -1,0 +1,441 @@
+{
+ "date": "2026-12-15",
+ "source": "his notes Cambodia to Namibia, and texts the new checks flagged",
+ "changes": [
+  {
+   "name": "Champagne",
+   "part": "overview",
+   "old": "Champagne has a modest selection of spa hotels among the vineyards and day spas in Reims and Épernay, some with hammams and indoor pools.",
+   "new": "Champagne has a modest selection of spa hotels among the vineyards, plus day spas in Reims and Épernay, some with hammams and indoor pools.",
+   "why": "15 Dec, your edit applied."
+  },
+  {
+   "name": "Champagne",
+   "part": "blurb [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]",
+   "old": "Vineyard spa hotels and day spas in Reims offer vinotherapy and massages, and some have hammams and indoor pools.",
+   "new": "Spa hotels among the vineyards and day spas in Reims have massages and facials.",
+   "why": "Blurb: vinotherapy dropped (W61, your Bordeaux and Mendoza notes) and the pools left to the overview, where your wording has them."
+  },
+  {
+   "name": "Copenhagen",
+   "part": "blurbs",
+   "old": [
+    {
+     "months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "level": "peak",
+     "text": "Day spas and hotel wellness centers offer massages and pools, and harbor saunas pair intense heat with a cold dip in the sea."
+    }
+   ],
+   "new": [
+    [
+     [
+      11,
+      12,
+      1,
+      2,
+      3
+     ],
+     "peak",
+     "With the sea in the upper 30s and 40s, a plunge after a wood-fired harbor sauna is a sharp, cold contrast."
+    ],
+    [
+     [
+      4,
+      5
+     ],
+     "good",
+     "The sea is in the 40s and 50s, so the plunge after a harbor sauna is still bracing."
+    ],
+    [
+     [
+      6,
+      7,
+      8
+     ],
+     "good",
+     "With the sea in the upper 50s and 60s, the plunge after a harbor sauna is a mild dip, and the harbor baths fill with swimmers."
+    ],
+    [
+     [
+      9,
+      10
+     ],
+     "good",
+     "With the sea in the 50s, the plunge after a harbor sauna is bracing but not icy."
+    ]
+   ],
+   "why": "15 Dec, your note: the sauna-and-plunge contrast now follows the sea temperature (about 37-41°F in Jan-Mar, 63-66°F in Jul-Aug). Scores moved from a flat 5.4 to 5.6 in winter and 5.0 in summer; day spas and hotel pools are indoors and unaffected.",
+   "oldScores": [
+    5.4,
+    5.4,
+    5.4,
+    5.4,
+    5.4,
+    5.4,
+    5.4,
+    5.4,
+    5.4,
+    5.4,
+    5.4,
+    5.4
+   ],
+   "newScores": [
+    5.6,
+    5.6,
+    5.5,
+    5.3,
+    5.1,
+    5.0,
+    5.0,
+    5.0,
+    5.1,
+    5.3,
+    5.5,
+    5.6
+   ]
+  },
+  {
+   "name": "Cornwall",
+   "part": "overview",
+   "old": "Cornwall has a modest selection of coastal spa hotels and day spas for massage, most with indoor pools.",
+   "new": "Cornwall has a modest selection of coastal spa hotels, most with indoor pools, and day spas for massage.",
+   "why": "15 Dec, your question: the pools are at the spa hotels; day spas are treatment rooms. Reworded (W62)."
+  },
+  {
+   "name": "Cornwall",
+   "part": "blurb [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]",
+   "old": "Coastal spa hotels and day spas offer massages, facials and indoor pools.",
+   "new": "Coastal spa hotels have indoor pools, and day spas in the towns do massages and facials.",
+   "why": "Blurb reworded the same way."
+  },
+  {
+   "name": "Cusco & Sacred Valley",
+   "part": "overview",
+   "old": "Cusco and the Sacred Valley have a modest selection of day spas and massage services, some using Andean ingredients such as coca leaves and Maras salt.",
+   "new": "Cusco and the Sacred Valley have many luxury hotels with spas, most in the Sacred Valley, plus day spas and massage services in Cusco.",
+   "why": "15 Dec, your note: the luxury hotel spas are now the lead (W62)."
+  },
+  {
+   "name": "Cusco & Sacred Valley",
+   "part": "blurb [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]",
+   "old": "Day spas in Cusco and the Sacred Valley use Andean ingredients such as coca leaves, quinoa and pink Maras salt in scrubs and treatments.",
+   "new": "Hotel spas and day spas use Andean ingredients such as coca leaves, quinoa and pink Maras salt in scrubs and treatments.",
+   "why": "Blurb: \"day spas in Cusco and the Sacred Valley\" became \"hotel spas and day spas\"."
+  },
+  {
+   "name": "Death Valley National Park",
+   "part": "overview",
+   "old": "Death Valley National Park has a few oasis resorts with basic spa treatments and massages.",
+   "new": "The Inn at Death Valley has the park's one spa, with massages and a spring-fed swimming pool that stays in the mid-80s all year.",
+   "why": "15 Dec, your note: yes, it is one. The Inn at Death Valley has the spa (massages, reflexology, hot stone) beside its spring-fed pool, about 84-87°F all year (National Park Service, the Oasis's own site). Named, as you allowed, since it is all there is."
+  },
+  {
+   "name": "Death Valley National Park",
+   "part": "blurb [11, 12, 1, 2, 3, 4]",
+   "old": "Cooler weather makes the resort pools and massages more comfortable after a day in the desert.",
+   "new": "Cooler weather makes the spring-fed pool and massages more comfortable after a day in the desert.",
+   "why": "Blurbs: \"resort pools\" became the spring-fed pool."
+  },
+  {
+   "name": "Death Valley National Park",
+   "part": "blurb [5, 6, 7, 8, 9, 10]",
+   "old": "Extreme heat makes the outdoor pools less appealing; indoor massages are unaffected.",
+   "new": "Extreme heat makes the outdoor pool less appealing; indoor massages are unaffected.",
+   "why": ""
+  },
+  {
+   "name": "Denali & the Interior",
+   "part": "overview",
+   "old": "The Interior's main wellness draw is outdoor soaking in geothermal pools such as Chena Hot Springs. Fairbanks has a few day spas, and rustic lodges offer basic massage or a sauna.",
+   "new": "Interior Alaska's main wellness draw is outdoor soaking in geothermal pools such as Chena Hot Springs. Fairbanks has a few day spas, and rustic lodges sometimes offer a sauna or basic massages.",
+   "why": "15 Dec, your edit applied."
+  },
+  {
+   "name": "Dolomites",
+   "part": "blurb [6, 7, 8, 9]",
+   "old": "Wellness resorts reopen; warm weather makes saunas less inviting, but the outdoor pools are pleasant.",
+   "new": "Wellness resorts are open, and outdoor pools are pleasant.",
+   "why": "15 Dec, your edit applied (Jun-Sep). \"Reopen\" in a blurb shared by several months is now caught by the W29 check."
+  },
+  {
+   "name": "Dubai",
+   "part": "blurbs",
+   "old": [
+    {
+     "months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "level": "peak",
+     "text": "Indoor day spas and clinical wellness centers are air-conditioned, and resort pools and outdoor lounges are usable when the heat allows."
+    }
+   ],
+   "new": [
+    [
+     [
+      11,
+      12,
+      1,
+      2,
+      3
+     ],
+     "peak",
+     "Highs in the 70s and 80s suit the resort pools and outdoor lounges; day spas and clinical wellness centers are indoors."
+    ],
+    [
+     [
+      4
+     ],
+     "peak",
+     "Highs in the 90s make outdoor lounging hot by midday; the air-conditioned day spas are unaffected."
+    ],
+    [
+     [
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "good",
+     "Highs around 100 to 107 make resort pools and outdoor lounges uncomfortable by day, so spa time moves into air-conditioned treatment rooms."
+    ],
+    [
+     [
+      10
+     ],
+     "peak",
+     "Highs in the 90s make outdoor lounging hot by midday; the air-conditioned day spas are unaffected."
+    ]
+   ],
+   "why": "15 Dec, your note: split by heat. Pools and lounges suit Nov-Mar (highs 75-86°F); Apr and Oct are in the 90s; May-Sep run 100-107°F. Scores unchanged (they already dip in summer).",
+   "oldScores": [
+    9.2,
+    9.2,
+    9.1,
+    9,
+    8.9,
+    8.7,
+    8.7,
+    8.7,
+    8.9,
+    9,
+    9.1,
+    9.2
+   ],
+   "newScores": null
+  },
+  {
+   "name": "French Polynesia",
+   "part": "overview",
+   "old": "French Polynesia is known for wellness resorts and day spas built on local healing traditions, using monoi oil, vanilla and coconut, often in overwater bungalows or garden pavilions. The islands' own massage technique is taurumi.",
+   "new": "French Polynesia is known for wellness resorts and day spas built on local healing traditions, using monoi oil, vanilla and coconut, often in overwater bungalows or garden pavilions. The islands specialize in taurumi, a traditional Polynesian massage technique.",
+   "why": "15 Dec, your edit applied."
+  },
+  {
+   "name": "Glacier & Waterton Lakes",
+   "part": "overview",
+   "old": "The gateway towns around Glacier and Waterton Lakes have a modest selection of day spas and massage services, and a few lodges offer basic treatments.",
+   "new": "The gateway towns like Whitefish have a modest selection of day spas and massage services, and a few park lodges offer basic treatments.",
+   "why": "15 Dec, your edit applied."
+  },
+  {
+   "name": "Hong Kong",
+   "part": "overview",
+   "old": "Hong Kong is known for luxury day spas and traditional reflexology, from high-end treatments in skyscrapers over the harbor to neighborhood foot massage parlors, with traditional Chinese medicine alongside modern therapies.",
+   "new": "Hong Kong is known for luxury day spas and traditional foot reflexology, from high-end treatments in skyscrapers over the harbor to neighborhood foot massage parlors, with traditional Chinese medicine alongside modern therapies.",
+   "why": "15 Dec, your note: yes, reflexology here means pressing points on the feet; now \"traditional foot reflexology\"."
+  },
+  {
+   "name": "Hudson Valley",
+   "part": "overview",
+   "old": "The Hudson Valley has wellness resorts and day spas among forests and historic estates, many in country house hotels with massages, holistic treatments, indoor pools and saunas.",
+   "new": "The Hudson Valley has day spas and a handful of wellness resorts and country house hotels with spas, a few with indoor pools and saunas, for massages and holistic treatments.",
+   "why": "15 Dec, your question: no, not many. A handful of resorts (Mohonk Mountain House, for one) have indoor pools; the day spas do not. Reworded (W62)."
+  },
+  {
+   "name": "Hudson Valley",
+   "part": "blurb [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]",
+   "old": "Country inns and day spas offer massages, facials, and indoor pool access, often incorporating local botanicals into their treatments.",
+   "new": "Day spas and country inns do massages and facials, often with local botanicals.",
+   "why": "Blurb: pool access dropped from the day spas."
+  },
+  {
+   "name": "Ireland",
+   "part": "overview",
+   "old": "Ireland has a modest selection of day spas and country estate wellness resorts. Its bathing tradition is the seaweed bath, mostly on the west coast, where visitors soak in hot seawater with wild-harvested kelp. City spas offer massage and skincare.",
+   "new": "Ireland has a modest selection of day spas and country estate wellness resorts. A unique bathing tradition is the seaweed bath, mostly on the west coast, where visitors soak in hot seawater with wild-harvested kelp. City spas offer massage and skincare.",
+   "why": "15 Dec, your edit applied."
+  },
+  {
+   "name": "Ireland",
+   "part": "blurb [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]",
+   "old": "Country house hotels and city day spas offer indoor treatments and pools, and coastal bathhouses prepare hot seawater and kelp soaks.",
+   "new": "Country house hotels have indoor pools and treatment rooms, and coastal bathhouses prepare hot seawater and kelp soaks.",
+   "why": "Blurb: pools moved to the hotels (W62)."
+  },
+  {
+   "name": "Kyrgyzstan",
+   "part": "overview",
+   "old": "Kyrgyzstan's wellness scene centers on Soviet-era sanatoriums near Lake Issyk-Kul and traditional banyas in the cities. Visitors use communal steam baths in Bishkek or book basic massages at larger hotels.",
+   "new": "Kyrgyzstan's wellness scene centers on Soviet-era sanatoriums near Lake Issyk-Kul, old health resorts where guests stay several days for mineral baths, mud treatments and massage prescribed by staff doctors. The cities have traditional banyas, Russian-style communal steam baths, and larger hotels have basic massages.",
+   "why": "15 Dec, your note: sanatoriums and banyas explained (W63)."
+  },
+  {
+   "name": "Kyrgyzstan",
+   "part": "blurb [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]",
+   "old": "City banyas and hotel spas are good places to warm up, and the Issyk-Kul sanatoriums offer health treatments.",
+   "new": "City banyas and hotel spas are good places to warm up, and the Issyk-Kul sanatoriums have multi-day health programs.",
+   "why": "Blurb: \"offer health treatments\" made concrete."
+  },
+  {
+   "name": "Ladakh",
+   "part": "overview",
+   "old": "Ladakh has a modest wellness scene of basic massage services and small day spas in Leh, and traditional Tibetan medicine clinics offer herbal consultations.",
+   "new": "Ladakh has a modest wellness scene of basic massage services and small day spas in Leh, plus traditional Tibetan medicine clinics, where a doctor called an amchi reads the pulse and prescribes herbal remedies.",
+   "why": "15 Dec, your question: an \"herbal consultation\" is a visit to a Tibetan medicine doctor (an amchi), who checks the pulse and prescribes herbal pills. Explained in the text (W63)."
+  },
+  {
+   "name": "Ladakh",
+   "part": "blurb [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]",
+   "old": "Massages in Leh ease altitude fatigue, and Tibetan medicine clinics offer herbal remedies and consultations.",
+   "new": "Massages in Leh ease tired legs after trekking, and amchi clinics prescribe herbal remedies.",
+   "why": "Blurb: \"ease altitude fatigue\" was a health claim I could not back up; now \"after trekking\"."
+  },
+  {
+   "name": "Lake District",
+   "part": "overview",
+   "old": "The Lake District has a modest selection of spas, mostly in country house hotels and wellness resorts, with massages and holistic treatments, often overlooking the fells and lakes.",
+   "new": "The Lake District has a modest selection of spas, mostly in country house hotels and wellness resorts, with massages and holistic treatments.",
+   "why": "15 Dec, your edit applied."
+  },
+  {
+   "name": "Laos",
+   "part": "overview",
+   "old": "Laos is known for affordable day spas and traditional Lao massage, which uses firm pressure and stretching without oil. Its bathing tradition is the herbal sauna, with steam infused with lemongrass, galangal and eucalyptus in simple wooden huts. Luang Prabang and Vientiane have a few wellness resorts and spa hotels.",
+   "new": "Laos is known for affordable day spas and traditional Lao massage, which uses firm pressure and stretching without oil. A popular wellness tradition is the herbal sauna, with steam infused with lemongrass, galangal and eucalyptus in simple wooden huts. Luang Prabang and Vientiane have a few wellness resorts and spa hotels.",
+   "why": "15 Dec, your edit applied."
+  },
+  {
+   "name": "Marrakech & Atlas",
+   "part": "overview",
+   "old": "Marrakech is known for traditional Moroccan hammams, with steam, black soap and vigorous scrubbing, and day spas offering argan oil massages. A few lodges in the Atlas Mountains have spas.",
+   "new": "Marrakech is known for traditional Moroccan hammams, with steam, black soap (a soft paste of olive oil and crushed olives that loosens dead skin) and vigorous scrubbing with a rough glove, and day spas offering argan oil massages. A few lodges in the Atlas Mountains have spas.",
+   "why": "15 Dec, your question: black soap (savon beldi) is a soft paste made from olive oil and crushed olives, spread on in the steam to soften the skin before the scrub. Explained in the text (W63)."
+  },
+  {
+   "name": "Mendoza",
+   "part": "overview",
+   "old": "Mendoza is known for wellness resorts and day spas that work wine into their treatments, at vineyard lodges and in the city. The surrounding Andes have a few outdoor thermal baths.",
+   "new": "Mendoza has wellness resorts at vineyard lodges and day spas in the city, some of which use grape extracts in their treatments. The surrounding Andes have a few outdoor thermal baths.",
+   "why": "15 Dec, your note: wine played down (W61)."
+  },
+  {
+   "name": "Bavaria & Munich",
+   "part": "blurb [3, 4, 5]",
+   "old": "Highs in the 50s and 60s soften the contrast with the hot outdoor baths, and Alpine wellness hotels reopen their outdoor areas as the snow melts.",
+   "new": "Highs in the 50s and 60s soften the contrast with the hot outdoor baths.",
+   "why": "15 Dec, W29 \"reopen\" check: hotels reopening during Mar-May dropped."
+  },
+  {
+   "name": "Belize",
+   "part": "blurb [11, 12]",
+   "old": "The storms ease, and outdoor spa pavilions and beachside massage tables reopen.",
+   "new": "The storms have eased, and outdoor spa pavilions and beachside massage tables are in use.",
+   "why": "15 Dec, W29 \"reopen\" check."
+  },
+  {
+   "name": "Cape Cod & the Islands",
+   "part": "blurb [4, 5]",
+   "old": "Some seasonal hotel spas reopen, so there are more choices for treatments than in winter.",
+   "new": "Some seasonal hotel spas are open, so there are more treatment choices than in winter.",
+   "why": "15 Dec, W29 \"reopen\" check."
+  },
+  {
+   "name": "Mallorca",
+   "part": "blurb [4, 5, 6]",
+   "old": "Coastal wellness resorts reopen, and mild weather suits outdoor relaxation areas and garden treatment rooms.",
+   "new": "Coastal wellness resorts are open, and mild weather suits outdoor relaxation areas and garden treatment rooms.",
+   "why": "15 Dec, W29 \"reopen\" check."
+  },
+  {
+   "name": "Sardinia",
+   "part": "blurb [3, 4]",
+   "old": "Some seasonal wellness resorts reopen for thalassotherapy and massages.",
+   "new": "Some seasonal wellness resorts are open for thalassotherapy and massages.",
+   "why": "15 Dec, W29 \"reopen\" check."
+  },
+  {
+   "name": "Torres del Paine",
+   "part": "blurb [9, 10]",
+   "old": "Lodges reopen their wellness facilities for the first hikers of the season.",
+   "new": "Some lodges have their wellness facilities open for the first hikers of the season.",
+   "why": "15 Dec, W29 \"reopen\" check."
+  },
+  {
+   "name": "Douro Valley & Porto",
+   "part": "blurb [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]",
+   "old": "Porto day spas offer massages, and the valley resort spas focus on vinotherapy, with pools facing the terraced hillsides.",
+   "new": "Porto day spas do massages, and the valley resort spas have pools facing the terraced hillsides.",
+   "why": "15 Dec, W61 wine check: vinotherapy dropped."
+  },
+  {
+   "name": "Rioja",
+   "part": "overview",
+   "old": "Rioja offers a modest selection of day spas and wellness hotels, several at vineyard estates, with vinotherapy, massages and indoor pools.",
+   "new": "Rioja has a modest selection of day spas and wellness hotels, several at vineyard estates, with massages and indoor pools at the hotels.",
+   "why": "15 Dec, W61 wine check (vinotherapy dropped) and W62 (pools are at the hotels)."
+  },
+  {
+   "name": "Rioja",
+   "part": "blurb [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]",
+   "old": "Day spas and wellness hotels offer massages, vinotherapy and indoor pools.",
+   "new": "Wellness hotels have massages and indoor pools, and day spas in the towns do massages and facials.",
+   "why": ""
+  },
+  {
+   "name": "Cotswolds",
+   "part": "overview",
+   "old": "The Cotswolds is known for wellness resorts and day spas in historic manor houses and country estates, with massages, facials, indoor pools, saunas and steam rooms.",
+   "new": "The Cotswolds is known for wellness resorts in historic manor houses and country estates, with massages, facials, indoor pools, saunas and steam rooms, plus day spas in the towns.",
+   "why": "15 Dec, W62: the pools and saunas are at the manor-house resorts, not the day spas."
+  },
+  {
+   "name": "Sedona",
+   "part": "overview",
+   "old": "Sedona is known for wellness resorts and multi-day retreats set among the red rocks, with day spas offering massage and holistic therapies, resort pools and steam rooms.",
+   "new": "Sedona is known for wellness resorts and multi-day retreats set among the red rocks, with resort pools and steam rooms, and day spas offering massage and holistic therapies.",
+   "why": "15 Dec, W62: the pools and steam rooms are at the resorts."
+  },
+  {
+   "name": "Palm Springs & Joshua Tree",
+   "part": "overview",
+   "old": "Palm Springs and the surrounding desert are known for wellness resorts and day spas with desert-inspired treatments and resort pools. Desert Hot Springs has natural mineral hot springs.",
+   "new": "Palm Springs and the surrounding desert are known for wellness resorts with resort pools and day spas with desert-inspired treatments.",
+   "why": "15 Dec, W62: the pools are at the resorts."
+  }
+ ]
+}
