@@ -704,11 +704,11 @@ Judgement: For any data column built from a place's area, say which outline was 
 
 Story and reasons: memory note `feedback_whole_outline_for_country_places`.
 
-### S18. Spa & Wellness is scored on all of wellness, not on bathing alone: yoga, meditation, healers and holistic retreat scenes count as much as baths and spas
+### S18. Spa & Wellness is scored on more than bathing: healers, energy and sound healing, healing ceremonies and holistic wellness scenes count as much as baths and spas; yoga and meditation belong to the Yoga interest
 
-Owner: "you leaned heavily on bathing. sedona is a wellness mecca but not because of bathing, beacuse it's woo woo and has vortexes and crystal shops and hippies and healers and all that. so you might have missed some of its draw by focusing too tightly on bathing." (15 Dec 2026, Spa rank check). My mid-9s pass ranked places by how deep their bathing culture is.
+Owner: "you leaned heavily on bathing. sedona is a wellness mecca but not because of bathing, beacuse it's woo woo and has vortexes and crystal shops and hippies and healers and all that. so you might have missed some of its draw by focusing too tightly on bathing." (15 Dec 2026, Spa rank check). My mid-9s pass ranked places by how deep their bathing culture is. Then: "ok well we do have yoga as a different thing, so meditation might fit better there." (15 Dec 2026)
 
-Judgement: In every Spa rank check, before moving a place, say which kinds of wellness it is known for (spas and massage, bathing culture, yoga and meditation, healers and holistic retreats, medical wellness) and name places known mainly for the non-bathing kinds that score low against bathing places. The text must name the draw the score rests on.
+Judgement: In every Spa rank check, before moving a place, say which kinds of wellness it is known for (spas and massage, bathing culture, healers and holistic scenes, healing ceremonies, medical wellness; never yoga or meditation, which the Yoga interest scores) and name places known mainly for the non-bathing kinds that score low against bathing places. The text must name the draw the score rests on.
 
 ### W17. Mentioning something another interest also covers is fine and wanted; the scope boundaries stay
 
