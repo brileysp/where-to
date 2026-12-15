@@ -194,6 +194,16 @@ describe('a shared blurb describes one condition, not a change (owner, 17 Nov 20
   });
 });
 
+describe('season activities in one blurb (Bend & Crater Lake, 15 Dec 2026)', () => {
+  const all = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+  it('flags "hikers and skiers" in a blurb that covers the whole year', () => {
+    expect(scanStructure([{ months: all, text: 'Day spas in Bend focus on sports massages and facials for hikers and skiers, and resort spas have relaxation lounges.' }])).toContain('mixedSeasonActivities');
+  });
+  it('lets a winter blurb name skiers and a summer blurb name hikers', () => {
+    expect(scanStructure([{ months: [12, 1, 2, 3, 4, 5], text: 'Day spas focus on sports massages for skiers.' }, { months: [6, 7, 8, 9, 10, 11], text: 'Day spas focus on sports massages for hikers.' }])).not.toContain('mixedSeasonActivities');
+  });
+});
+
 describe('flat all year (Scenic Landscapes, 18 Nov 2026)', () => {
   it('flags Death Valley, Dubai, Kruger and London as scored flat in all twelve months', () => {
     expect(flatAllYear(Array(12).fill(9.5))).toBe(true); // Death Valley before the fix

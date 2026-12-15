@@ -504,6 +504,16 @@ Judgement: The checks catch padding words, the weather said twice and blurbs ove
 
 Story and reasons: memory note `feedback_proportion_words`.
 
+### W60. A blurb that covers both summer and winter never names the activities of both seasons ("hikers and skiers"); split the months by season instead
+
+Owner: On Bend & Crater Lake (Spa & Wellness, one blurb for the year: "Day spas in Bend focus on sports massages and facials for hikers and skiers"): "let's split the months out by hiking months and skiing months (instead of "hikers and skiers" which covers the full year)" (15 Dec 2026).
+
+Enforced by scanner rules: `mixedSeasonActivities`; checks: `src/lib/authoring/rules.ts::mixedSeasonActivities`, `tests/authoring/rules.test.ts::flags "hikers and skiers" in a blurb that covers the whole year`.
+
+Judgement: The check knows common summer and winter activities. Read every year-round blurb for any other pair of seasonal visitors (divers and whale watchers, leaf peepers and skiers) and split the months where the visitors change.
+
+Story and reasons: memory note `feedback_proportion_words`.
+
 ### W05. Never write "this interest" in a text
 
 Owner: (31 Oct 2026) Name the thing itself.

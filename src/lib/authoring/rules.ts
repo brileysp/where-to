@@ -417,9 +417,17 @@ export function driveTimeNeedsAnchor(text: string, placeType: string | null | un
   return false;
 }
 
-export const STRUCTURE_RULE_IDS = ['otherMonth', 'partialMonths', 'disparateNamed', 'nonNeighbors', 'groupTalk', 'wideGroup', 'splitConsider', 'sequenceWords'] as const;
+export const STRUCTURE_RULE_IDS = ['otherMonth', 'partialMonths', 'disparateNamed', 'nonNeighbors', 'groupTalk', 'wideGroup', 'splitConsider', 'sequenceWords', 'mixedSeasonActivities'] as const;
 /** Words that describe something changing across the months of a shared blurb (owner, 17 Nov 2026, Bordeaux: "eventually turning gold and red by early autumn" inside an April to October blurb). */
 const SEQUENCE_WORDS = /\b(eventually|gradually|slowly|toward the end|towards the end|later in|by (?:early|mid|late)[- ]?(?:spring|summer|autumn|fall|winter|season|month|week)|as the (?:season|summer|spring|autumn|fall|winter|month|week)s? (?:progress|advance|go on|goes on|wear on|wears on|continue)\w*)\b/i;
+
+/** Owner, 15 Dec 2026 (Bend & Crater Lake, Spa & Wellness, one blurb for all twelve months: "Day spas in Bend focus on sports massages and facials for hikers and skiers"): "let's split the months out by hiking months and skiing months (instead of "hikers and skiers" which covers the full year)". A blurb that runs through both summer and winter must not name activities of both seasons. */
+const SUMMER_ACTIVITY = /\b(hik(e|es|ers?|ing)|trekk(ers?|ing)|mountain bik(ers?|ing)|climb(ers?|ing)|paddl(ers?|ing)|surf(ers?|ing)|golf(ers?|ing)?)\b/i;
+const WINTER_ACTIVITY = /\b(ski(s|ers?|ing)?|snowboard(ers?|ing)?|snowshoe(rs?|ing)?|snowmobil(e|es|ers?|ing))\b/i;
+export function mixedSeasonActivities(months: number[], text: string): boolean {
+  const summer = months.some((m) => [6, 7, 8].includes(m)) && months.some((m) => [12, 1, 2].includes(m));
+  return summer && SUMMER_ACTIVITY.test(text) && WINTER_ACTIVITY.test(text);
+}
 
 export function scanStructure(blurbs: BlurbInput[], scores?: number[]): string[] {
   const hits = new Set<string>();
@@ -432,6 +440,7 @@ export function scanStructure(blurbs: BlurbInput[], scores?: number[]): string[]
     }
     if (/\bmonths\b|\b(this|that|the same) (stretch|period|season|time of year)\b|\bthe (rest|remainder) of the (year|season)\b/i.test(b.text) || (b.months.length > 1 && named.length > 0)) hits.add('groupTalk');
     if (b.months.length > 1 && SEQUENCE_WORDS.test(b.text)) hits.add('sequenceWords');
+    if (mixedSeasonActivities(b.months, b.text)) hits.add('mixedSeasonActivities');
     if (!isContiguous(b.months)) hits.add('nonNeighbors');
     if (!isContiguous(b.months) && (named.length > 0 || SEASON_WORDS.test(b.text))) hits.add('disparateNamed');
     if (scores && b.months.length > 1) { const v = b.months.map((m) => scores[m - 1]).filter((x) => typeof x === 'number'); if (v.length > 1) { const spread = Math.max(...v) - Math.min(...v); if (spread > 1.5 + 1e-9) hits.add('wideGroup'); else if (spread > 0.5 + 1e-9 && !(spread <= 1.0 + 1e-9 && isSmooth(orderedMonths(b.months).map((m) => scores[m - 1])))) hits.add('splitConsider'); } }

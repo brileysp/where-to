@@ -2509,7 +2509,7 @@
     3.3,
     3.3
    ],
-   "depth": "year",
+   "depth": "groups",
    "depth_why": "Spa facilities are indoors and services remain consistent across the seasons.",
    "best_months": [
     1,
@@ -2525,25 +2525,31 @@
     11,
     12
    ],
-   "overview": "Bend offers a modest selection of day spas and massage studios. A few local resorts provide spa treatments and relaxation spaces.",
+   "overview": "Bend has a modest selection of day spas and massage studios. A few local resorts have spa treatments and relaxation spaces.",
    "blurbs": [
     {
      "months": [
+      12,
       1,
       2,
       3,
       4,
-      5,
+      5
+     ],
+     "text": "Day spas in Bend focus on sports massages for skiers coming off Mount Bachelor, and resort spas have relaxation lounges.",
+     "level": "peak"
+    },
+    {
+     "months": [
       6,
       7,
       8,
       9,
       10,
-      11,
-      12
+      11
      ],
-     "level": "peak",
-     "text": "Day spas in Bend focus on sports massages and facials for hikers and skiers, and resort spas have relaxation lounges."
+     "text": "Day spas in Bend focus on sports massages for hikers, and resort spas have relaxation lounges.",
+     "level": "peak"
     }
    ],
    "named_things": [],
@@ -2623,7 +2629,7 @@
     11,
     12
    ],
-   "overview": "Berlin is known for its large thermal baths and sauna complexes, including Balinese-style sauna villages, liquid-sound pools and Turkish hammams. Day spas and massage studios cover shorter treatments. German saunas are nude and mixed-gender, though some set aside women-only days.",
+   "overview": "Berlin is known for its large thermal baths and sauna complexes, including a Balinese-style sauna garden and Turkish hammams. German saunas are nude and mixed-gender, though some set aside women-only days.",
    "blurbs": [
     {
      "months": [
@@ -2710,7 +2716,7 @@
    "best_months": [
     1
    ],
-   "overview": "Bhutan's wellness culture centers on the traditional Dotsho, a hot stone bath where fire-heated river rocks are dropped into wooden tubs of water infused with Artemisia leaves. Visitors can also book standard massages at day spas in Thimphu and Paro. Several wellness resorts in the valleys focus on Himalayan therapies and meditation.",
+   "overview": "Bhutan's wellness culture features the traditional Dotsho, a hot stone bath where fire-heated river rocks are dropped into wooden tubs of water infused with Artemisia leaves. Several wellness resorts in the valleys focus on Himalayan therapies and meditation. Visitors can also book standard massages at day spas in Thimphu and Paro.",
    "blurbs": [
     {
      "months": [
@@ -2825,7 +2831,7 @@
     9,
     10
    ],
-   "overview": "The Big Island's resort spas and day spas draw on Hawaiian healing traditions such as lomilomi massage. Most resort spas are on the Kohala Coast, with open-air treatment rooms by the ocean.",
+   "overview": "The Big Island's resort spas and day spas draw on Hawaiian healing traditions such as lomilomi massage. Most resort spas are on the Kohala Coast, many with open-air treatment rooms by the ocean.",
    "blurbs": [
     {
      "months": [
@@ -2923,7 +2929,7 @@
     2,
     12
    ],
-   "overview": "The Black Forest is known for thermal baths and wellness resorts, led by the spa town of Baden-Baden. Visitors soak in mineral-rich thermal water, book day spa treatments or stay at wellness hotels. Many of the thermal bath saunas are mixed-gender and nude, in the German tradition.",
+   "overview": "The Black Forest is known for thermal baths and wellness resorts, especially the famous spa town of Baden-Baden. Visitors soak in mineral-rich thermal water, book day spa treatments or stay at wellness hotels. Many of the thermal bath saunas are mixed-gender and nude, in the German tradition.",
    "blurbs": [
     {
      "months": [
@@ -3042,7 +3048,7 @@
     11,
     12
    ],
-   "overview": "Bordeaux is known for vinotherapy, grape-based treatments at day spas and vineyard resorts. The city also has day spas for massage and a few hammams.",
+   "overview": "Bordeaux has day spas for massage, a few hammams, and spa hotels in the vineyards, some of which use grape extracts in their treatments.",
    "blurbs": [
     {
      "months": [
@@ -3059,8 +3065,8 @@
       11,
       12
      ],
-     "level": "peak",
-     "text": "Vineyard resorts and day spas offer vinotherapy and classic massages, and the city has indoor hammams and thermal baths."
+     "text": "Day spas in the city and spa hotels in the vineyards focus on massages and facials.",
+     "level": "peak"
     }
    ],
    "named_things": [],
@@ -3132,7 +3138,7 @@
     2,
     12
    ],
-   "overview": "Budapest is known for its historic thermal baths fed by natural hot springs. Visitors soak in Ottoman-era hammams and neo-Baroque bathhouses or book cure treatments at clinical wellness centers, and the city has modern day spas too.",
+   "overview": "Budapest is known for its historic thermal baths fed by natural hot springs. Visitors soak in Ottoman-era hammams and neo-Baroque bathhouses. The city is also home to a variety of clinical wellness centers and modern day spas.",
    "blurbs": [
     {
      "months": [
