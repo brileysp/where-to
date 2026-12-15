@@ -330,9 +330,9 @@ Enforced by checks: `src/lib/authoring/rules.ts::zeroAllYear`, `tests/authoring/
 
 Story and reasons: memory note `feedback_zero_all_year_is_na`.
 
-### W39. The word "offer" is allowed in Sunbathing and Scenic Landscapes texts; it is not counted as a wording problem for them
+### W39. The word "offer" is allowed in Sunbathing, Scenic Landscapes and Spa & Wellness texts; it is not counted as a wording problem for them
 
-Owner: On the completeness page, where 68 Sunbathing and 77 Scenic places were listed as using "offer": "mark offer as ok everywhere it's used for this interest" (25 Nov 2026). The general rule (an occasional "offer" is fine, but do not lean on it) stays for every other interest.
+Owner: On the completeness page, where 68 Sunbathing and 77 Scenic places were listed as using "offer": "mark offer as ok everywhere it's used for this interest" (25 Nov 2026). The general rule (an occasional "offer" is fine, but do not lean on it) stays for every other interest. Spa & Wellness, when 81 saved texts were listed as using "offer": "I'm ok with offers for this one." (15 Dec 2026)
 
 Enforced by checks: `src/lib/authoring/rules.ts::OFFER_ALLOWED_INTERESTS`, `tests/authoring/rules.test.ts::offer is allowed in sunbathing and scenic texts`, `scripts/interest-status.ts::OFFER_ALLOWED_INTERESTS`.
 

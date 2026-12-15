@@ -100,7 +100,7 @@ export function endsWithRecap(overview: string): boolean {
 
 /** Rule ids broken by one overview (and blurbs). Heuristic review rules look at the overview only. */
 /** Interests where the owner allows the word "offer" in any text (25 Nov 2026, standard W39). The scanner, the review pages and the interest status skip the rule for them. */
-export const OFFER_ALLOWED_INTERESTS = ['sunbathing', 'scenicLandscapes'];
+export const OFFER_ALLOWED_INTERESTS = ['sunbathing', 'scenicLandscapes', 'spaWellness']; // spaWellness: owner, 15 Dec 2026 (W39)
 export const offerAllowed = (interestKey: string): boolean => OFFER_ALLOWED_INTERESTS.includes(interestKey);
 
 export function scanText(overview: string, blurbs: string[], opts: { drinks?: boolean; sky?: boolean; casual?: boolean; sun?: boolean; offerOk?: boolean } = {}): string[] {

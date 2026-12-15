@@ -261,6 +261,7 @@ describe('the word "offer" (W39)', () => {
   it('offer is allowed in sunbathing and scenic texts and still flagged for other interests', () => {
     expect(offerAllowed('sunbathing')).toBe(true);
     expect(offerAllowed('scenicLandscapes')).toBe(true);
+    expect(offerAllowed('spaWellness')).toBe(true); // 15 Dec 2026: "I'm ok with offers for this one."
     expect(offerAllowed('fineDining')).toBe(false);
     expect(scanText('The island offers quiet shores.', [], { offerOk: true })).not.toContain('offers');
     expect(scanText('The island offers quiet shores.', [], { offerOk: false })).toContain('offers');
