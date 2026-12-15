@@ -219,7 +219,11 @@ describe('wine treatments played down (Bordeaux and Mendoza, 15 Dec 2026)', () =
     expect(scanText('Bordeaux is known for vinotherapy, grape-based treatments at day spas and vineyard resorts.', [])).toContain('wineGimmick');
     expect(scanText('Mendoza is known for wellness resorts and day spas that work wine into their treatments, at vineyard lodges and in the city.', [])).toContain('wineGimmick');
   });
+  it('flags Prague led by its beer spas', () => {
+    expect(scanText('Prague is known for its beer spas, where visitors soak in wooden tubs with hops and malt.', [])).toContain('wineGimmick');
+  });
   it('lets a passing mention through', () => {
+    expect(scanText('Prague has day spas and clinical wellness facilities. The city also has beer spas, where visitors soak in wooden tubs with hops and malt.', [])).not.toContain('wineGimmick');
     expect(scanText('Bordeaux has day spas for massage, a few hammams, and spa hotels in the vineyards, some of which use grape extracts in their treatments.', [])).not.toContain('wineGimmick');
   });
 });

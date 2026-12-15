@@ -514,11 +514,11 @@ Judgement: The check knows common summer and winter activities. Read every year-
 
 Story and reasons: memory note `feedback_proportion_words`.
 
-### W61. Wine and grape treatments ("vinotherapy") are a minor extra in a spa text: never the lead, never what a place is known for; at most a passing mention
+### W61. Novelty treatments (wine and grape "vinotherapy", beer spas) are a minor extra in a spa text: never the lead, never what a place is known for; mention them last or in passing
 
-Owner: On Bordeaux: "vinotherapy sounds like a gimmick. can you downplay that in the main blurb?"; on Mendoza: "the wine thing again feels like a gimmick, minimize that a bit?" (15 Dec 2026, Spa & Wellness).
+Owner: On Bordeaux: "vinotherapy sounds like a gimmick. can you downplay that in the main blurb?"; on Mendoza: "the wine thing again feels like a gimmick, minimize that a bit?"; on Prague: "i would maybe mention the beer spas last, since they are likely kind of a tourist novelty vs the main wellness thing going on." (15 Dec 2026, Spa & Wellness).
 
-Enforced by scanner rules: `wineGimmick`; checks: `src/lib/authoring/rules.ts::wineGimmick`, `tests/authoring/rules.test.ts::flags vinotherapy and spas that work wine into their treatments`.
+Enforced by scanner rules: `wineGimmick`; checks: `src/lib/authoring/rules.ts::wineGimmick`, `tests/authoring/rules.test.ts::flags vinotherapy and spas that work wine into their treatments`, `tests/authoring/rules.test.ts::flags Prague led by its beer spas`.
 
 Judgement: Read every spa text for other gimmicks given the same weight (chocolate, beer or caviar treatments): name them in passing or not at all.
 
@@ -526,19 +526,27 @@ Story and reasons: memory note `feedback_proportion_words`.
 
 ### W62. Say where the spas and their facilities really are: pools and sauna areas belong to the hotels and resorts that have them, not to "day spas"; never "many" without a count behind it; name the main kind of spa a place has
 
-Owner: On Cornwall: "do the day spas have indoor pools, or mostly the hotels. if its mostly the hotels we need to reword." On Hudson Valley: "are there really MANY wellness resorts/day spas with indoor pools?" On Cusco & Sacred Valley: "there are lots of luxury hotels with spas, im surprised at no mention" (15 Dec 2026, Spa & Wellness).
+Owner: On Cornwall: "do the day spas have indoor pools, or mostly the hotels. if its mostly the hotels we need to reword." On Hudson Valley: "are there really MANY wellness resorts/day spas with indoor pools?" On Cusco & Sacred Valley: "there are lots of luxury hotels with spas, im surprised at no mention". On Provence: "indoor pools? in provence? i mean maybe some do, but yuck, i would rather an outdoor pool here." On Rioja: "multiple hotels in rioja have indoor pools? yuck id rather have an outdoor pool there". On Queenstown: "are there really multiple day spas with private outdoor hot pools?" On Upper Peninsula: "are there really more than 2 hotels with indoor pools and sauna?" (15 Dec 2026, Spa & Wellness).
 
-Judgement: No code can tell which business has the pool. Read every sentence that puts day spas and pools (or saunas, thermal suites) together and say which one has them; check any "many" or "most" against a source (Hudson Valley: a handful of resorts such as Mohonk have indoor pools); and say whether the overview names the main kind of spa the place has. List each change.
+Judgement: No code can tell which business has the pool. Read every sentence that puts day spas and pools (or saunas, thermal suites) together and say which one has them; check any "many" or "most" against a source (Hudson Valley: a handful of resorts such as Mohonk have indoor pools); and say whether the overview names the main kind of spa the place has. In a warm place, name the outdoor pools (and say when they are open), not indoor ones. List each change.
 
 Story and reasons: memory note `feedback_proportion_words`.
 
 ### W63. Explain any spa term a general traveler would not know, in a few words, the first time it appears
 
-Owner: He asked what each of these is: thalassotherapy (Basque Country, 2 Dec), liquid-sound pools (Berlin), reflexology (Hong Kong), Soviet-era sanatoriums (Kyrgyzstan: "if it's a thing, maybe just explain it a bit more"), herbal consultation (Ladakh: "what is an herbal consultation?"), black soap (Marrakech: "what is black soap? can you add in a bit about it, what it's made of or why it's used") (15 Dec 2026, Spa & Wellness).
+Owner: He asked what each of these is: thalassotherapy (Basque Country, 2 Dec), liquid-sound pools (Berlin), reflexology (Hong Kong), Soviet-era sanatoriums (Kyrgyzstan: "if it's a thing, maybe just explain it a bit more"), herbal consultation (Ladakh: "what is an herbal consultation?"), black soap (Marrakech: "what is black soap? can you add in a bit about it, what it's made of or why it's used"), Thai massage (Chiang Mai and Phuket: "explain what thai massage is"), hot springs at resorts (Chiang Mai: "what does it mean that some (wellness resorts) use local hot springs?") (15 Dec 2026, Spa & Wellness).
 
 Judgement: Read every text for words a first-time traveler would have to look up (a treatment, a bath, a local tradition, a kind of clinic) and add a few plain words on what it is, or cut it. List the terms explained.
 
 Story and reasons: memory note `feedback_proportion_words`.
+
+### W64. Keep each thing next to its own details: never list two things and then list both sets of details, and never let a list read as if one item belongs to another
+
+Owner: On Paris: "this is 2 lines with the same 2 things mentioned in both lines. restructure this so it talks about the hammams, then the day spas (or toher way around, but group it better)". On Phuket: "this is a bit of a mess, sounds like you're saying that the open air treatment rooms are by the beach, or they are in tropical gardens or they are in herbal steam rooms. please reword." On Quebec City & Montreal: "the thermal baths are hot, then they are cold, then they are rest, then they massage? redo this one." On San Miguel de Allende & Guanajuato: "this is kind of a confusing jumble. please reword to keep similar ideas together." (15 Dec 2026, Spa & Wellness).
+
+Judgement: No code can parse what each list item belongs to. Read every overview with a list or two "X and Y, with ... and ..." halves and ask: does each detail sit next to the thing it describes, and could any list item be read as part of another? Rewrite so each thing gets its own clause. List each change.
+
+Story and reasons: memory note `feedback_read_as_editor`.
 
 ### W05. Never write "this interest" in a text
 

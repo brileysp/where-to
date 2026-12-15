@@ -1,0 +1,472 @@
+{
+ "date": "2026-12-15",
+ "source": "his notes Namibia to the end",
+ "changes": [
+  {
+   "name": "Chiang Mai & Northern Thailand",
+   "part": "overview",
+   "old": "Northern Thailand is a major hub for traditional Thai massage, with day spas across Chiang Mai. Wellness resorts in the surrounding jungle and mountains have open-air garden pavilions, and some use local hot springs.",
+   "new": "Northern Thailand is a major hub for traditional Thai massage, given clothed on a floor mat, with firm pressure on points along the body and assisted stretching. Day spas are found across Chiang Mai, and wellness resorts in the surrounding jungle and mountains have open-air garden pavilions; a few sit at natural hot springs, such as San Kamphaeng and Pai, with mineral pools for soaking.",
+   "why": "15 Dec, your questions: Thai massage explained; \"some use local hot springs\" meant a few resorts are built at natural hot springs and have mineral pools, now said plainly (W63)."
+  },
+  {
+   "name": "Namibia",
+   "part": "overview",
+   "old": "Namibia has standard day spas in Windhoek and massage services at upscale safari lodges.",
+   "new": "Namibia has a few day spas in Windhoek, plus massage services at upscale safari lodges.",
+   "why": "15 Dec, your edit applied."
+  },
+  {
+   "name": "New York City",
+   "part": "overview",
+   "old": "New York City is a major hub for day spas and massage, from high-end treatments to neighborhood reflexology. Its bathing culture includes Russian banyas, Korean jjimjilbangs and modern thermal baths.",
+   "new": "New York City is a major hub for day spas and massage, from high-end treatments to neighborhood reflexology. Its bathing culture includes Russian banyas (steam baths) and Korean jjimjilbangs, big bathhouses with hot pools, saunas and heated rest rooms, plus modern thermal baths.",
+   "why": "15 Dec, your note was cut off after \"what is a\"; I guessed jjimjilbang and banya and explained both (W63). Tell me if you meant something else."
+  },
+  {
+   "name": "Paris",
+   "part": "overview",
+   "old": "Paris has a refined wellness scene of day spas and traditional hammams, with massages and beauty treatments in the central districts and North African steam baths in mosaic-tiled rooms.",
+   "new": "Paris has a refined wellness scene of day spas in the central districts, for massages and beauty treatments, and traditional hammams, North African steam baths in mosaic-tiled rooms.",
+   "why": "15 Dec, your note: day spas with their details, then hammams with theirs (W64)."
+  },
+  {
+   "name": "Paris",
+   "part": "blurb [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]",
+   "old": "Indoor day spas and traditional hammams focus on beauty treatments, massages, and steam baths.",
+   "new": "Hammams follow the steam with a body scrub and often mint tea.",
+   "why": "Blurb no longer repeats the overview's pairing."
+  },
+  {
+   "name": "Peruvian Amazon",
+   "part": "overview",
+   "old": "The Peruvian Amazon has a modest spa scene of basic day spas in the gateway towns and simple massages at jungle lodges, often using local botanicals.",
+   "new": "The Peruvian Amazon has a modest spa scene of basic day spas in the gateway towns and simple massages at jungle lodges.",
+   "why": "15 Dec, your edit applied."
+  },
+  {
+   "name": "Phuket & the Andaman Coast",
+   "part": "overview",
+   "old": "Phuket and the Andaman Coast are known for traditional Thai massage and luxury day spas. Wellness resorts run multi-day programs, with open-air treatment rooms by the beach or in tropical gardens and herbal steam rooms.",
+   "new": "Phuket and the Andaman Coast are known for traditional Thai massage, given clothed on a mat with firm pressure and assisted stretching, and for luxury day spas. Wellness resorts run multi-day programs and have herbal steam rooms, plus open-air treatment rooms by the beach or in tropical gardens.",
+   "why": "15 Dec, your note: steam rooms separated from the open-air rooms (W64) and Thai massage explained (W63)."
+  },
+  {
+   "name": "Prague",
+   "part": "overview",
+   "old": "Prague is known for its beer spas, where visitors soak in wooden tubs with hops and malt. The city also has day spas, massage centers and clinical wellness facilities, and the thermal spa town of Karlovy Vary is about two hours west.",
+   "new": "Prague has day spas, massage centers and clinical wellness facilities, and the thermal spa town of Karlovy Vary is about two hours west. The city also has beer spas, where visitors soak in wooden tubs with hops and malt.",
+   "why": "15 Dec, your note: beer spas moved last (W61 now covers beer spas)."
+  },
+  {
+   "name": "Prague",
+   "part": "blurb [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]",
+   "old": "Day spas and beer baths are indoors, with private wooden tubs for hop-infused soaks and clinical centers for therapeutic treatments.",
+   "new": "Day spas and clinical centers are indoors, and the beer spas have private wooden tubs for hop-infused soaks.",
+   "why": ""
+  },
+  {
+   "name": "Provence",
+   "part": "blurbs",
+   "old": [
+    {
+     "months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "level": "peak",
+     "text": "Day spas and wellness resorts offer massages and treatments using regional botanicals, and many spa hotels have indoor pools."
+    }
+   ],
+   "new": [
+    [
+     [
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "peak",
+     "Day spas and wellness resorts do massages and treatments with regional botanicals, and spa hotels have outdoor pools among the gardens."
+    ],
+    [
+     [
+      10,
+      11,
+      12,
+      1,
+      2,
+      3,
+      4
+     ],
+     "peak",
+     "Day spas and wellness resorts do massages and treatments with regional botanicals; most outdoor pools are closed."
+    ]
+   ],
+   "why": "15 Dec, your note: outdoor pools, not indoor, and only in the months they are open (W62). Scores unchanged: the pool is a small part of a spa visit.",
+   "oldScores": [
+    5.7,
+    5.7,
+    5.7,
+    5.7,
+    5.7,
+    5.7,
+    5.7,
+    5.7,
+    5.7,
+    5.7,
+    5.7,
+    5.7
+   ],
+   "newScores": null
+  },
+  {
+   "name": "Puglia",
+   "part": "overview",
+   "old": "Puglia's wellness scene centers on its masserie, fortified farmhouses that often house countryside spa resorts with massages and treatments. Day spas in Bari and Lecce offer standard services.",
+   "new": "Puglia's wellness scene centers on its masserie, old fortified farmhouses, some now converted into countryside resorts with spas. Day spas in Bari and Lecce have standard massages and facials.",
+   "why": "15 Dec, your note: rewritten."
+  },
+  {
+   "name": "Quebec City & Montreal",
+   "part": "overview",
+   "old": "Quebec City and Montreal are known for Nordic spas, where outdoor thermal baths follow the Scandinavian cycle of hot, cold and rest, with massage. The cities have day spas, and large bathing complexes sit in the surrounding forests.",
+   "new": "Quebec City and Montreal are known for Nordic spas, outdoor bathing complexes where visitors move from a hot pool or sauna to a cold plunge, rest, and repeat, with massage on the side. The largest are in the forests around the cities, and the cities have day spas.",
+   "why": "15 Dec, your note: the hot-cold-rest cycle is now what the visitors do, and massage is separate (W64)."
+  },
+  {
+   "name": "Queenstown",
+   "part": "overview",
+   "old": "Queenstown's day spas cater to visitors after outdoor sports, with massage and private outdoor hot pools overlooking the mountains and Lake Wakatipu. Wellness resorts outside town offer multi-day stays.",
+   "new": "Queenstown's day spas cater to visitors after outdoor sports, with massage, and one popular spot rents private outdoor hot tubs above the Shotover River canyon. Wellness resorts outside town offer multi-day stays.",
+   "why": "15 Dec, your question: no, it is essentially one business renting private outdoor hot tubs, at Arthurs Point. Reworded (W62). \"Overlooking Lake Wakatipu\" was wrong for it; it looks over the Shotover canyon."
+  },
+  {
+   "name": "Queenstown",
+   "part": "blurbs",
+   "old": [
+    {
+     "months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "level": "peak",
+     "text": "Day spas offer recovery massages for hikers and skiers, and the private outdoor hot pools are most popular when highs are in the 40s and 50s."
+    }
+   ],
+   "new": [
+    [
+     [
+      6,
+      7,
+      8,
+      9
+     ],
+     "peak",
+     "Day spas do recovery massages for skiers, and highs in the 40s make the outdoor hot tubs a draw."
+    ],
+    [
+     [
+      10,
+      11,
+      12,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "peak",
+     "Day spas do recovery massages for hikers, and the outdoor hot tubs are pleasant on cooler evenings."
+    ]
+   ],
+   "why": "Months split into ski season (Jun-Sep) and hiking months: the W60 check flagged \"hikers and skiers\" in one year-round blurb.",
+   "oldScores": [
+    6,
+    6,
+    6,
+    6.1,
+    6.2,
+    6.3,
+    6.3,
+    6.3,
+    6.2,
+    6.1,
+    6,
+    6
+   ],
+   "newScores": null
+  },
+  {
+   "name": "Rajasthan & the Golden Triangle",
+   "part": "overview",
+   "old": "Rajasthan and the Golden Triangle have luxury day spas, wellness resorts and clinical Ayurvedic centers. The cities offer traditional massages, and heritage hotels and countryside Ayurvedic centers run multi-day wellness programs.",
+   "new": "Rajasthan and the Golden Triangle are home to many luxury day spas, wellness resorts and clinical Ayurvedic centers. The cities offer traditional massages, and heritage hotels and countryside Ayurvedic centers run multi-day wellness programs.",
+   "why": "15 Dec, your edit applied."
+  },
+  {
+   "name": "Red Sea & Nile",
+   "part": "overview",
+   "old": "The Red Sea and Nile region has day spas and massage at the large beach resorts, and traditional hammams with steam rooms and scrubs.",
+   "new": "The Red Sea and Nile region has day spas and massage at the large beach resorts, plus traditional hammams with steam rooms and scrubs.",
+   "why": "15 Dec, your edit applied."
+  },
+  {
+   "name": "Redwood National and State Parks",
+   "part": "overview",
+   "old": "Gateway towns like Crescent City and Arcata have basic day spas and massage therapists.",
+   "new": "Gateway towns like Crescent City and Arcata have basic day spas and massage.",
+   "why": "15 Dec, your edit applied."
+  },
+  {
+   "name": "Rioja",
+   "part": "overview",
+   "old": "Rioja has a modest selection of day spas and wellness hotels, several at vineyard estates, with massages and indoor pools at the hotels.",
+   "new": "Rioja has a modest selection of day spas and wellness hotels, several at vineyard estates, with massages and, at the hotels, pools.",
+   "why": "15 Dec, your note: indoor pools dropped from the overview (W62)."
+  },
+  {
+   "name": "Rioja",
+   "part": "blurbs",
+   "old": [
+    {
+     "months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "level": "peak",
+     "text": "Wellness hotels have massages and indoor pools, and day spas in the towns do massages and facials."
+    }
+   ],
+   "new": [
+    [
+     [
+      6,
+      7,
+      8,
+      9
+     ],
+     "peak",
+     "Wellness hotels have massages and outdoor pools among the vines, and day spas in the towns do massages and facials."
+    ],
+    [
+     [
+      10,
+      11,
+      12,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "peak",
+     "Wellness hotels and day spas in the towns do massages and facials; outdoor pools are closed."
+    ]
+   ],
+   "why": "Outdoor pools named only in the months they are open; scores unchanged.",
+   "oldScores": [
+    4.7,
+    4.7,
+    4.7,
+    4.7,
+    4.7,
+    4.7,
+    4.7,
+    4.7,
+    4.7,
+    4.7,
+    4.7,
+    4.7
+   ],
+   "newScores": null
+  },
+  {
+   "name": "Riviera Maya",
+   "part": "overview",
+   "old": "The Riviera Maya is known for wellness resorts and day spas, with treatments in open-air palapas, beachfront pavilions and jungle gardens, often using local cacao, agave and honey. Guided temazcal sweat lodge ceremonies are a local tradition.",
+   "new": "The Riviera Maya is known for wellness resorts and day spas, with treatments in open-air palapas, beachfront pavilions and jungle gardens, often using local cacao, agave and honey. The region is also known for its temazcal tradition, a sweat lodge ceremony led by a local guide.",
+   "why": "15 Dec, your edit applied."
+  },
+  {
+   "name": "Rwanda",
+   "part": "overview",
+   "old": "Rwanda has a modest selection of day spas and massage in Kigali and at high-end safari lodges, often with local coffee or tea scrubs.",
+   "new": "Rwanda has a modest selection of day spas and massage in Kigali and at high-end safari lodges, often offering local coffee or tea scrubs.",
+   "why": "15 Dec, your edit applied."
+  },
+  {
+   "name": "San Miguel de Allende & Guanajuato",
+   "part": "overview",
+   "old": "San Miguel de Allende and Guanajuato are known for boutique day spas and wellness resorts, with massages and holistic treatments in colonial buildings or countryside spa hotels, and warm mineral pools at thermal centers just outside the towns.",
+   "new": "San Miguel de Allende and Guanajuato are known for boutique day spas in colonial buildings and wellness resorts in the countryside, both with massages and holistic treatments. Thermal centers just outside the towns have warm mineral pools.",
+   "why": "15 Dec, your note: the spas and their setting together, the thermal pools in their own sentence (W64)."
+  },
+  {
+   "name": "Sedona",
+   "part": "blurbs",
+   "old": [
+    {
+     "months": [
+      10,
+      11,
+      12,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "level": "peak",
+     "text": "Cool, dry weather suits multi-day wellness retreats, outdoor resort pools and open-air treatments."
+    },
+    {
+     "months": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "level": "good",
+     "text": "Extreme heat moves most spa time into air-conditioned day spas and indoor steam rooms."
+    }
+   ],
+   "new": [
+    [
+     [
+      10,
+      11,
+      12,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "peak",
+     "Cool, dry weather suits multi-day wellness retreats, lounging by the outdoor resort pools and open-air treatments."
+    ],
+    [
+     [
+      6,
+      7,
+      8,
+      9
+     ],
+     "good",
+     "Extreme heat makes outdoor pools and open-air treatments less appealing; air-conditioned day spas and indoor steam rooms are comfortable."
+    ]
+   ],
+   "why": "15 Dec, you picked Gemini's blurbs: its content kept (outdoor pools and open-air treatments in the heat, air-conditioned day spas and steam rooms), with its rule hits fixed (\"ideal conditions\", \"operate normally\", \"provide a comfortable escape\").",
+   "oldScores": [
+    9.6,
+    9.6,
+    9.9,
+    10,
+    9.9,
+    9.2,
+    9.1,
+    9.1,
+    9.2,
+    9.9,
+    9.6,
+    9.6
+   ],
+   "newScores": null
+  },
+  {
+   "name": "Sicily",
+   "part": "overview",
+   "old": "Sicily has a modest selection of spa hotels and day spas at coastal resorts and rural estates, and natural thermal baths near Sciacca and on the Aeolian Islands.",
+   "new": "Sicily has a modest selection of spa hotels and day spas at coastal resorts and rural estates, plus natural thermal baths near Sciacca and on the Aeolian Islands.",
+   "why": "15 Dec, your edit applied."
+  },
+  {
+   "name": "Taiwan",
+   "part": "overview",
+   "old": "Taiwan is known for its hot spring culture, a legacy of its volcanic geography and Japanese colonial history. Visitors soak in sulfur springs in Beitou, mud baths in Guanziling and clear water in Wulai, in public bathhouses or private resort rooms, and Taipei has massage and reflexology centers.",
+   "new": "Taiwan is known for its hot spring culture, a legacy of its volcanic geography and Japanese colonial history. Visitors soak in sulfur springs in Beitou, mud baths in Guanziling and clear water in Wulai, in public bathhouses or private resorts. Taipei also has many options for massage and reflexology.",
+   "why": "15 Dec, your edit applied."
+  },
+  {
+   "name": "Tasmania",
+   "part": "overview",
+   "old": "Tasmania has day spas in Hobart and Launceston for massages and standard treatments, and a few remote wilderness lodges with spas.",
+   "new": "Tasmania has day spas in Hobart and Launceston for massages and standard treatments, and a few remote wilderness lodges have spas.",
+   "why": "15 Dec, your edit applied."
+  },
+  {
+   "name": "Tierra del Fuego",
+   "part": "overview",
+   "old": "Tierra del Fuego has a few small day spas and hotel wellness rooms with simple massages.",
+   "new": "Tierra del Fuego has a few modest spa options, primarily small day spas and wellness facilities in a few hotels that offer simple massage treatments.",
+   "why": "15 Dec, your edit applied, with \"that\" added so the sentence reads."
+  },
+  {
+   "name": "Uganda",
+   "part": "overview",
+   "old": "Uganda has a modest selection of day spas and massage centers, mostly in Kampala, and a few safari lodges offer basic treatments.",
+   "new": "Uganda has a modest selection of day spas and massage centers, mostly in Kampala. A few upscale safari lodges offer basic treatments.",
+   "why": "15 Dec, your edit applied."
+  },
+  {
+   "name": "Upper Peninsula",
+   "part": "overview",
+   "old": "The Upper Peninsula has a modest spa scene: day spas with massages and facials in larger towns like Marquette, and a few resort hotels with indoor pools and saunas.",
+   "new": "The Upper Peninsula has a modest spa scene: day spas with massages and facials in larger towns like Marquette, and a Finnish sauna tradition at lodges and cabins.",
+   "why": "15 Dec, your question: many ordinary hotels there have an indoor pool and sauna, but those are not spas, and spa resorts are few. Reworded to the real draw, the Finnish sauna tradition (W62)."
+  },
+  {
+   "name": "Vancouver & Whistler",
+   "part": "overview",
+   "old": "Vancouver and Whistler are known for high-end day spas, mountain spa resorts and outdoor Nordic-style hydrotherapy baths, with massages in the city or at alpine spa hotels.",
+   "new": "Vancouver and Whistler are known for high-end day spas, mountain spa resorts and outdoor Nordic-style hydrotherapy baths.",
+   "why": "15 Dec, your edit applied (it ended in a comma; I closed the sentence there)."
+  },
+  {
+   "name": "Vietnam",
+   "part": "overview",
+   "old": "Vietnam is known for affordable day spas and massage in the cities, beach and highland wellness resorts, and hot springs near Hue and at Binh Chau.",
+   "new": "Vietnam is known for affordable day spas and massage in the cities, plus beach and highland wellness resorts, and hot springs near Hue and at Binh Chau.",
+   "why": "15 Dec, your edit applied."
+  },
+  {
+   "name": "Zion & Bryce Canyon",
+   "part": "overview",
+   "old": "Zion and Bryce Canyon have a modest selection of day spas and massage services, and a few lodges and wellness resorts with basic treatments.",
+   "new": "Zion and Bryce Canyon have a modest selection of day spas and massage services, plus a few lodges and wellness resorts with basic treatments.",
+   "why": "15 Dec, your edit applied."
+  }
+ ]
+}
