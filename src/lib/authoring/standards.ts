@@ -305,7 +305,7 @@ export const STANDARDS: Standard[] = [
   { id: 'W10', title: 'Drink overviews: biggest draw first, one topic per sentence, extras last, no season clause on the wrong topic', level: 'cell',
     words: '(6 Nov 2026) No range-summary opener.', ruleIds: ['rangeOpener', 'mixedSentence'], memory: 'feedback_overview_structure' },
   { id: 'W11', title: 'No company or venue names in texts (restaurants, hotels, clubs, spas, ranches, lodges, cafes, centres)', level: 'cell',
-    words: '"We aren\'t really going to be naming restaurants/hotels/clubs here" (3 Nov, 14 Nov 2026). Keep and flag only where the name is the point (Guinness).',
+    words: '"We aren\'t really going to be naming restaurants/hotels/clubs here" (3 Nov, 14 Nov 2026). Keep and flag only where the name is the point (Guinness). (15 Dec 2026, Spa rank check) "esalen is real and famous and major, might be good to make an exception here and mention it, alila ventana and post ranch inn have spas, plus hotels in carmel and carmel valley." A venue that is famous in its own right and defines the place for this interest may be named.',
     judgement: 'List any business name left in a text and why, and check staleness reasons and how-to-check lines also stay at place and scene level.', memory: 'feedback_no_company_names' },
   { id: 'W12', title: 'After a rename, the old name must not survive in texts, scope sheets or the place\'s own overview', level: 'cell',
     words: '(7 Oct 2026) The Punta Cana case.', ruleIds: ['oldName'], memory: 'feedback_renamed_place_old_names' },

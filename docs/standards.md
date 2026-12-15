@@ -592,7 +592,7 @@ Story and reasons: memory note `feedback_overview_structure`.
 
 ### W11. No company or venue names in texts (restaurants, hotels, clubs, spas, ranches, lodges, cafes, centres)
 
-Owner: "We aren't really going to be naming restaurants/hotels/clubs here" (3 Nov, 14 Nov 2026). Keep and flag only where the name is the point (Guinness).
+Owner: "We aren't really going to be naming restaurants/hotels/clubs here" (3 Nov, 14 Nov 2026). Keep and flag only where the name is the point (Guinness). (15 Dec 2026, Spa rank check) "esalen is real and famous and major, might be good to make an exception here and mention it, alila ventana and post ranch inn have spas, plus hotels in carmel and carmel valley." A venue that is famous in its own right and defines the place for this interest may be named.
 
 Judgement: List any business name left in a text and why, and check staleness reasons and how-to-check lines also stay at place and scene level.
 
