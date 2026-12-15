@@ -95,6 +95,9 @@ export const STANDARDS: Standard[] = [
     words: '"what if there are no bike shops period? new guinea might have no bike shops and no bike rentals, so rental can be zero, even if new guinea isnt technically NA because you could bring your own bike." (10 Dec 2026, answer mtb-zero). My rule gave rental 0 only where at least 5 bike businesses were mapped, so Papua New Guinea and the Falkland Islands stayed blank although no rental exists there.',
     checks: [{ file: 'tests/data/cycling-mtb-blanks-evidence.test.ts' }, { file: 'scripts/mtb-blanks-dec10/second_sources.json' }],
     judgement: 'For each place the map left thin, say what was searched (operator, tourism board and travel-guide pages) and either name the businesses found or quote the source that says none exist. Keep the cell blank only when neither is found.', memory: 'feedback_confirmed_none_is_zero' },
+  { id: 'S18', title: 'Spa & Wellness is scored on all of wellness, not on bathing alone: yoga, meditation, healers and holistic retreat scenes count as much as baths and spas', level: 'interest',
+    words: '"you leaned heavily on bathing. sedona is a wellness mecca but not because of bathing, beacuse it\'s woo woo and has vortexes and crystal shops and hippies and healers and all that. so you might have missed some of its draw by focusing too tightly on bathing." (15 Dec 2026, Spa rank check). My mid-9s pass ranked places by how deep their bathing culture is.',
+    judgement: 'In every Spa rank check, before moving a place, say which kinds of wellness it is known for (spas and massage, bathing culture, yoga and meditation, healers and holistic retreats, medical wellness) and name places known mainly for the non-bathing kinds that score low against bathing places. The text must name the draw the score rests on.' },
 
   // ---- Writing ----
   { id: 'W01', title: 'No filler about the year being even ("year-round", "all year", "every season")', level: 'cell',
