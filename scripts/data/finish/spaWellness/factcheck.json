@@ -1,0 +1,63 @@
+{
+ "reviewedOn": "2026-12-15",
+ "by": "Claude (web source check)",
+ "whole": "Fact check done 15 Dec 2026 (Claude, web source check). All 197 applicable Spa & Wellness texts were read. Every temperature phrase (60) was compared by computer with the stored afternoon highs, and named claims (towns, springs, venues, counts, \"many/most/only\") were looked up where not common knowledge. 19 claims in 14 places were wrong or unconfirmed and were rewritten: temperatures in the Azores, Denali, Queenstown, Tbilisi and Uluru; overstated or unconfirmed venues in Chicago, New York City, Grand Canyon, Monterey & Big Sur, Madeira, Douro Valley & Porto and Charleston & Savannah. Petra's stored highs are low-desert figures (106F in July against about 91F in Wadi Musa) and need replacing. Not checked: venue counts behind \"a few\" in small places, and ingredient lists. Sources and the full list: scripts/data/spa-factcheck-notes-dec15.md.",
+ "places": [
+  {
+   "id": "p0014",
+   "note": "15 Dec fact check: wording tightened (filler \"especially comforting\"). 15 Dec fact check: May's stored high is 68°F, not \"approaching the upper 70s\"."
+  },
+  {
+   "id": "p0056",
+   "note": "15 Dec fact check: \"highs from the single digits to the low 60s\" covered eight very different months; cut to what holds in all of them. 15 Dec fact check: September's stored high is 55°F, not the 60s."
+  },
+  {
+   "id": "p0148",
+   "note": "15 Dec fact check: September's stored high is 55°F."
+  },
+  {
+   "id": "p0179",
+   "note": "15 Dec fact check: April's stored high is 65°F."
+  },
+  {
+   "id": "p0180",
+   "note": "15 Dec fact check: season names inside the shared blurb removed (W29)."
+  },
+  {
+   "id": "p0187",
+   "note": "15 Dec fact check: September and April are in the mid-80s (stored 84°F and 85°F), not the 90s."
+  },
+  {
+   "id": "p0140",
+   "note": "15 Dec fact check: Wadi Musa highs checked: about 58°F in January, 83°F in May, 90-93°F in July (weather-and-climate.com, Weather Atlas)."
+  },
+  {
+   "id": "p0043",
+   "note": "15 Dec fact check: one jjimjilbang (in Niles), not several; the thermal baths are in River North."
+  },
+  {
+   "id": "p0118",
+   "note": "15 Dec fact check: \"Korean saunas in Queens\" dropped: the one big Queens bathhouse could not be confirmed open."
+  },
+  {
+   "id": "p0074",
+   "note": "15 Dec fact check: the park lodges have no spas, and I could not confirm massage services in Tusayan; its hotels do have indoor pools and hot tubs (TripAdvisor, Expedia listings)."
+  },
+  {
+   "id": "p0112",
+   "note": "15 Dec fact check: \"Big Sur resorts add cliffside hot spring soaks\" was one retreat center, Esalen, whose baths are open to the public 1-3 a.m. by reservation (Esalen, AFAR)."
+  },
+  {
+   "id": "p0100",
+   "note": "15 Dec fact check: \"many with thalassotherapy pools\": the island has one, at a Funchal resort (operator fact sheet). \"most have\" became \"the larger ones have\" (W62)."
+  },
+  {
+   "id": "p0059",
+   "note": "15 Dec fact check: \"a few historic bathhouses offer mineral water soaks\" could not be found and is cut; the wine treatments are now a passing mention (W61)."
+  },
+  {
+   "id": "p0040",
+   "note": "15 Dec fact check: \"often with a steam room or sauna\" dropped: day spas there are treatment rooms (W62)."
+  }
+ ]
+}
