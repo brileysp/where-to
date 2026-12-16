@@ -726,6 +726,14 @@ Enforced by checks: `tests/authoring/score-bands.test.ts::his example fails`.
 
 Judgement: Write bands as from-to in tenths (9.0 to 9.9, not "9"), store them in scripts/data/score-bands.json, and show them on the ruleset page.
 
+### S21. Skiing counts for a place only within a day trip, about 2 hours each way; skiing that is a side trip from the place tops out at 5.9
+
+Owner: "5 hours away is too far, otherwise I agree" (16 Dec 2026, pilot page answer ski-daytrips, on Mendoza and Las Leñas and on capping side-trip skiing at 5.9). The 2-hour line is the same as the earlier day-trip rule for wildlife.
+
+Enforced by checks: `tests/authoring/ski-distance.test.ts::his example`.
+
+Judgement: For every Skiing place, name the resorts that count with their travel time from the place, and the ones left out as too far (scripts/data/ski-season-months-dec16.json).
+
 ### W17. Mentioning something another interest also covers is fine and wanted; the scope boundaries stay
 
 Owner: (17 Oct 2026) Lofoten scenic text may mention the hikes.

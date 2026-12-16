@@ -107,6 +107,10 @@ export const STANDARDS: Standard[] = [
     words: '"Yes except you give rules for a 10 and then 8-9, so what fits into 9-9.9? Maybe revisit that wording." (16 Dec 2026, on the Skiing ruleset, pilot page answer ski-rules)',
     judgement: 'Write bands as from-to in tenths (9.0 to 9.9, not "9"), store them in scripts/data/score-bands.json, and show them on the ruleset page.',
     checks: [{ file: 'tests/authoring/score-bands.test.ts', symbol: 'his example fails' }] },
+  { id: 'S21', title: 'Skiing counts for a place only within a day trip, about 2 hours each way; skiing that is a side trip from the place tops out at 5.9', level: 'interest',
+    words: '"5 hours away is too far, otherwise I agree" (16 Dec 2026, pilot page answer ski-daytrips, on Mendoza and Las Leñas and on capping side-trip skiing at 5.9). The 2-hour line is the same as the earlier day-trip rule for wildlife.',
+    judgement: 'For every Skiing place, name the resorts that count with their travel time from the place, and the ones left out as too far (scripts/data/ski-season-months-dec16.json).',
+    checks: [{ file: 'tests/authoring/ski-distance.test.ts', symbol: 'his example' }] },
   // ---- Writing ----
   { id: 'W01', title: 'No filler about the year being even ("year-round", "all year", "every season")', level: 'cell',
     words: '(31 Oct 2026) Readers assume it; say only what is closed, seasonal or reduced.', ruleIds: ['filler'] },

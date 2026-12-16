@@ -13,10 +13,10 @@
    "name": "Skiing & Snowboarding",
    "sub": "64 places, no text yet",
    "stats": [
-    "64 applicable, 136 N/A",
+    "62 applicable, 138 N/A (Taiwan and the Atacama marked N/A 16 Dec)",
     "4 chips live",
     "3 questions approved",
-    "Columns filled for 63 of 64",
+    "Columns filled for all 62",
     "0 source-checked"
    ],
    "blocks": [
@@ -77,6 +77,15 @@
        "0",
        "No kind of skiing works that month: no lifts, no cross-country, no touring, no summer glacier (S12)."
       ]
+     ]
+    },
+    {
+     "type": "list",
+     "heading": "Distance (added 16 Dec after your answer)",
+     "items": [
+      "**Skiing counts only within a day trip, about 2 hours each way** (standard S21, from your note that 5 hours is too far; the same line as the earlier day-trip rule for wildlife). Skiing that is a side trip from the place tops out at 5.9.",
+      "**Mendoza** now counts only Vallecitos (about 1.5 hours): downhill 4 to 2, off-piste 5 to 3. Los Penitentes (about 2.5 hours, a small reopened park) and Las Leñas (5 to 6 hours) do not count.",
+      "**Tokyo & Kyoto and Seoul** keep their day-trip resorts (about 1 hour), capped at 5.9."
      ]
     },
     {
@@ -207,8 +216,8 @@
        "Mendoza",
        "Jul, Aug",
        "Jun, Sep",
-       "Lift-served (Las Leñas; Los Penitentes, whose recent operation is unclear)",
-       "Las Leñas opens late June and closes late September. It is in Malargüe, about 5 to 6 hours south of the city of Mendoza: a separate trip, not a day trip. **Flag: scope: the skiing is far outside the city.**"
+       "Vallecitos, a small lift-served area about 1.5 hours away",
+       "Vallecitos runs late June to late September and is the base for ski touring in the Cordón del Plata. Los Penitentes (about 2.5 hours, reopened as a small park) and Las Leñas (5 to 6 hours) do not count."
       ],
       [
        "Tierra del Fuego",
@@ -222,7 +231,7 @@
        "Jan, Feb",
        "Dec, Mar, Apr",
        "Lift-served day trips: GALA Yuzawa by Shinkansen from Tokyo, Biwako Valley about 40 minutes from Kyoto",
-       "GALA Yuzawa runs mid-December to April; Biwako Valley December to March. Both are outside the place. **Flag: scope: day trips outside the place.**"
+       "GALA Yuzawa runs mid-December to April; Biwako Valley December to March. Both are outside the place. **scope: day trips outside the place.**"
       ],
       [
        "Vermont",
@@ -264,7 +273,7 @@
        "none",
        "none",
        "None found",
-       "No ski area or ski-touring season found inside the place; San Pedro is a base for trips to resorts near Santiago. **Flag: recommend N/A.**"
+       "No ski area or ski-touring season found inside the place; San Pedro is a base for trips to resorts near Santiago. **N/A (owner, answer ski-atacama).**"
       ],
       [
        "Vancouver Island",
@@ -278,7 +287,7 @@
        "Jan, Feb",
        "Dec, Mar",
        "Lift-served day trips to Gyeonggi and Gangwon resorts (Jisan, Elysian Gangchon)",
-       "Resorts near Seoul open in early to mid-December and close in late February or early March. **Flag: scope: day trips outside the city.**"
+       "Resorts near Seoul open in early to mid-December and close in late February or early March. **scope: day trips outside the city.**"
       ],
       [
        "Piedmont",
@@ -291,7 +300,7 @@
     },
     {
      "type": "table",
-     "heading": "Done 16 Dec: columns for 3 of the 4 blank places (saved to the app as drafts)",
+     "heading": "Done 16 Dec: columns for the blank places, and Mendoza re-rated without Las Leñas (saved as drafts)",
      "head": [
       "Place",
       "Downhill",
@@ -338,15 +347,26 @@
        "Ober Mountain above Gatlinburg (December to mid-March, small); Kuwohi (Clingmans Dome) Road is closed to cars in winter and skied when snow lies. Sources: obermountain.com/winter; NPS seasonal road schedule."
       ],
       [
+       "Mendoza",
+       2,
+       3,
+       1,
+       2,
+       2,
+       1,
+       1,
+       "Re-rated 16 Dec 2026 under S21 (skiing within about 2 hours only; the owner: '5 hours away is too far'): Vallecitos (small, about 80 km, ski touring in the Cordón del Plata) only; Los Penitentes (about 2.5 hours) and Las Leñas (5 to 6 hours) no longer count. Was downhill 4, off-piste 5. Sources: skiresort.info Vallecitos; snowbrains.com on Penitentes reopening."
+      ],
+      [
        "Taiwan",
-       "left blank",
+       "N/A",
        "",
        "",
        "",
        "",
        "",
        "",
-       "No ski area operates (Hehuanshan's closed decades ago); its months are 0 all year."
+       "Marked N/A 16 Dec (answer ski-taiwan)."
       ]
      ]
     }
