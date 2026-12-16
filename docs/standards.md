@@ -710,6 +710,14 @@ Owner: "you leaned heavily on bathing. sedona is a wellness mecca but not becaus
 
 Judgement: In every Spa rank check, before moving a place, say which kinds of wellness it is known for (spas and massage, bathing culture, healers and holistic scenes, healing ceremonies, medical wellness; never yoga or meditation, which the Yoga interest scores) and name places known mainly for the non-bathing kinds that score low against bathing places. The text must name the draw the score rests on.
 
+### S19. Every interest's month rules cover weather, the state of the water, snow, trail or road, hazards, and access or season, each with the data we have; road cycling counts car traffic
+
+Owner: "beaches and swimming should also be impacted by weather and water conditions. some people like cold-water swimming, but nobody prefers swimming in stormy weather, or big riptides, or stinging jellyfish or seaweed. cycling: car traffic should also be a driver for road cycling." (16 Dec 2026, on the pilot rulesets for Skiing, Beaches, Camping and Cycling). Crowds and prices still never move a month; traffic is a riding condition, not a crowd.
+
+Enforced by checks: `tests/authoring/month-drivers.test.ts::names the owner's examples`.
+
+Judgement: Before an interest goes to Gemini, its entry in scripts/data/month-drivers.json lists what makes doing it better or worse in a given month, under all four kinds, and says where the data comes from or that it is a gap. Show the list to the owner with the ruleset.
+
 ### W17. Mentioning something another interest also covers is fine and wanted; the scope boundaries stay
 
 Owner: (17 Oct 2026) Lofoten scenic text may mention the hikes.

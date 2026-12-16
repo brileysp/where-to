@@ -1,0 +1,784 @@
+{
+ "title": "Pilot Four Rulesets",
+ "lead": "Draft rules for the next four interests, before anything goes to Gemini: what counts, what makes a place good or bad, what moves a month, and where each interest's chip columns stand. Nothing has been sent to Gemini and nothing in the app has changed.",
+ "boxes": [
+  "**How to use this page.** Each interest has its rules, its month drivers, its chip columns, and a few questions at the bottom. Answer the questions; I will turn the approved rules into the Gemini instructions and run a small sample first.",
+  "**Updated 16 Dec after your note.** Each interest's month drivers now cover four kinds: weather, the state of the water, snow, trail or road, hazards, and access or season. Your examples are in: storms, rip currents, stinging jellyfish and seaweed for Beaches, and car traffic for Cycling. Crowds and prices still never move a month; traffic is the one exception, because it is a riding condition. This is now standard S19, with a test that fails if an interest's list misses a kind or your examples.",
+  "**Rules that apply to all four** (already standards): crowds and prices never make a month worse (the traveler sets those separately); a month is 0 only when no kind of the interest can be done that month (S12); typhoon and hurricane months are never a clear peak (W34); smoke and haze months (W35) and biting-insect months (W36) count for these outdoor interests; one blurb per real condition, no filler, the place is the subject of every sentence; last digits spread evenly.",
+  "**The pilot.** 6 places per interest, 24 in all, chosen to cover a 10, a middling place and a weak one, then your review, then the rest. Measured cost of past full interests: Spa $3.00 for 198 places, Sunbathing $3.25 for 215, so about 1.5 cents a place. **Cost:** the pilot is about $0.40; all four in full (480 places) about $7.20 plus any reruns. I will ask before running either."
+ ],
+ "sections": [
+  {
+   "id": "ski",
+   "name": "Skiing & Snowboarding",
+   "sub": "64 places, no text yet",
+   "stats": [
+    "64 applicable, 136 N/A",
+    "4 chips live",
+    "3 questions approved",
+    "Columns filled for 60 of 64",
+    "0 source-checked"
+   ],
+   "blocks": [
+    {
+     "type": "list",
+     "heading": "What counts, and what does not",
+     "items": [
+      "**Counts:** lift-served downhill skiing and snowboarding, off-piste and ski touring, cross-country skiing, heli- and cat-skiing, and summer glacier skiing.",
+      "**Does not count:** snowshoeing, winter hiking and dog sledding (Hiking, Adventure Sports), and winter scenery for its own sake (Scenic Landscapes)."
+     ]
+    },
+    {
+     "type": "list",
+     "heading": "What makes a place good or bad (the place's level)",
+     "items": [
+      "**The strongest kind sets the level, not the average.** A world cross-country region (Finnish Lapland) can score high with modest lifts.",
+      "**10** is only for the six world-reference ski regions already on the list: Chamonix, Zermatt & the Swiss Alps, Hokkaido, the Dolomites, Vancouver & Whistler, Aspen Snowmass.",
+      "**8 to 9:** a major ski destination (Banff & Jasper, Queenstown, the Argentine Lake District, Piedmont). **6 to 7:** a real ski trip (Vermont, Bend). **3 to 5:** a few modest resorts. **1 to 2:** a small local hill or a few cross-country loops.",
+      "**Good:** big lift-served terrain, reliable snow, a long season, varied terrain for all levels. **Bad:** short or unreliable seasons, low altitude, one small resort, long drives from the place to the slopes."
+     ]
+    },
+    {
+     "type": "table",
+     "heading": "What moves a month (5 added 16 Dec, marked \"added\")",
+     "head": [
+      "Driver",
+      "Kind",
+      "Effect",
+      "Data we have"
+     ],
+     "rows": [
+      [
+       "Deep cold",
+       "Weather",
+       "Interior Canada, Alaska and Mongolia in January lower a little (hard, cold days), never to 0.",
+       "Afternoon highs for every place."
+      ],
+      [
+       "**Storms, wind and visibility** (added)",
+       "Weather",
+       "Stormy months bring wind holds on lifts and flat light; spring brings sun and long days. A month known for wind closures is lower.",
+       "Not stored. Gemini judges; checked in the fact check."
+      ],
+      [
+       "**Rain on snow and warm spells** (added)",
+       "Weather",
+       "Low resorts with frequent winter rain (some of Wales, the Black Forest, Seoul's hills) lose months to rain; a month with frequent thaws is lower.",
+       "Afternoon highs; otherwise judged."
+      ],
+      [
+       "**Daylight** (added)",
+       "Weather",
+       "Polar night in Finnish Lapland and northern Norway in December and January limits skiing to lit runs and a few hours; those months are lower than March and April there.",
+       "From latitude."
+      ],
+      [
+       "Snow depth and quality",
+       "Conditions",
+       "The core of the season is the peak (January to March in the north, July to August in the south; January to February powder in Hokkaido). Thin early cover, icy months (eastern North America in deep winter) and soft spring snow score lower; high altitude holds up better.",
+       "Not stored. Propose average snow depth by month from free snow climate data for each place."
+      ],
+      [
+       "**Avalanche danger** (added)",
+       "Hazard",
+       "Lowers the off-piste and touring side in the months of highest danger (after big storms, spring wet slides); it does not lower resort skiing.",
+       "Not stored. Gemini judges from the snow season; never a precise claim."
+      ],
+      [
+       "Ski season (lifts open)",
+       "Access and season",
+       "Sets which months score at all. Outside it a month is 0 unless cross-country, touring or a summer glacier still works (S12).",
+       "Season months for 52 places, set 4 Dec 2026; 12 missing."
+      ],
+      [
+       "**Share of terrain open** (added)",
+       "Access and season",
+       "Early in the season only some lifts and runs open; a month with a fraction of the terrain is lower.",
+       "Not stored. Gemini judges from the season months; checked against resort reports."
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "heading": "Chip columns",
+     "head": [
+      "Chip",
+      "Column",
+      "Status",
+      "What stands out"
+     ],
+     "rows": [
+      [
+       "Downhill resort skiing",
+       "Downhill resort rating",
+       "Filled 60 of 64; hand-judged and approved by you 4 Dec 2026",
+       "Top: Aspen, Zermatt, Chamonix, Dolomites, Whistler 10; Hokkaido, Banff 9. Looks right."
+      ],
+      [
+       "Off-piste and backcountry",
+       "Off-piste rating",
+       "Filled 60 of 64; draft",
+       "Lofoten 9 and the Caucasus 8 are high but defensible (ski touring from the sea; Gudauri freeride). Hokkaido 9 fits."
+      ],
+      [
+       "Cross-country skiing",
+       "Cross-country rating",
+       "Filled 60 of 64; draft",
+       "Bavaria & Munich at 10 looks high next to Finnish Lapland and Zermatt (Engadin); I would check it."
+      ],
+      [
+       "Heli-skiing and cat-skiing",
+       "Heli and cat (yes/no)",
+       "Filled 60 of 64; 12 yes",
+       "Fine."
+      ],
+      [
+       "(questions only)",
+       "Beginner, advanced, apres, snowboard parks",
+       "Filled 60 of 64; drafts",
+       "Feed the three questions; no chip."
+      ],
+      [
+       "Missing",
+       "All columns",
+       "4 places blank",
+       "Taiwan, Provence, Nice & the French Riviera, Great Smoky Mountains (switched on after the columns were filled)."
+      ]
+     ]
+    },
+    {
+     "type": "text",
+     "heading": "Writing notes",
+     "text": "Name ski areas and regions, not hotels or lift companies. Say when the season opens and closes in plain months, and say where altitude makes the difference. No snow-quality claims we cannot back with a source (never 'guaranteed snow')."
+    }
+   ],
+   "decisions": [
+    {
+     "id": "ski-rules",
+     "title": "Approve the Skiing rules as written?",
+     "body": "Strongest kind sets the level; 10 only for the six on the list; season months set which months score; edges of the season score lower; summer glacier and cross-country keep a month above 0.",
+     "rec": "My recommendation: yes."
+    },
+    {
+     "id": "ski-drivers",
+     "title": "Approve the added month drivers?",
+     "body": "Added after your note of 16 Dec: Storms and wind holds, rain on snow, daylight in the polar night, share of terrain open, and avalanche danger for off-piste.",
+     "rec": "My recommendation: yes."
+    },
+    {
+     "id": "ski-gaps",
+     "title": "Fill the 4 blank places and the 12 missing season months before the pilot?",
+     "body": "Gemini needs both to score months. This is my research, no Gemini cost.",
+     "rec": "My recommendation: yes, before the pilot."
+    }
+   ]
+  },
+  {
+   "id": "beach",
+   "name": "Beaches & Swimming",
+   "sub": "125 places, 105 have old texts",
+   "stats": [
+    "125 applicable, 75 N/A",
+    "5 chips live (all bonus)",
+    "4 questions approved",
+    "Columns filled for all 125",
+    "0 source-checked"
+   ],
+   "blocks": [
+    {
+     "type": "list",
+     "heading": "What counts, and what does not",
+     "items": [
+      "**Counts:** swimming in the sea, lakes and rivers; the beaches themselves (sand, water clarity, calm water, empty beaches, resort beaches); city swimming (harbor baths, lidos, river swimming); and wild coastline walked or driven for its own sake.",
+      "**Does not count:** lying in the sun and pool days (Sunbathing), snorkeling and diving (Snorkeling & Diving), surfing (Surfing), boat trips (Sailing & Boating)."
+     ]
+    },
+    {
+     "type": "list",
+     "heading": "What makes a place good or bad",
+     "items": [
+      "**The best swimming beach sets the level:** water you would happily swim in, clear and calm, with good sand or rock to swim from.",
+      "**10** is only for the ten already listed: Turks & Caicos, Maldives, French Polynesia, Seychelles, Bahamas, Barbados, Palawan, Fiji, Maui, Mauritius.",
+      "**A wild coast with cold water** (Ireland, Lofoten, Big Sur) scores for the coast, not the swim: I suggest it tops out around 7.",
+      "**City and lake swimming** (Copenhagen, Vienna, Munich) tops out around 7 to 8 in summer.",
+      "**Good:** warm clear water, calm entry, good sand, beaches near where you stay or easy to reach. **Bad:** cold or murky water, strong surf and rips, few swimmable beaches, pollution."
+     ]
+    },
+    {
+     "type": "table",
+     "heading": "What moves a month (9 added 16 Dec, marked \"added\")",
+     "head": [
+      "Driver",
+      "Kind",
+      "Effect",
+      "Data we have"
+     ],
+     "rows": [
+      [
+       "Air temperature and sun",
+       "Weather",
+       "Warm, sunny days lift a month; cool, gray months lower it.",
+       "Afternoon highs and dry and wet months for every place."
+      ],
+      [
+       "Rain and monsoon",
+       "Weather",
+       "Wet months lower a month; where swimming is banned in the monsoon (Goa and Kerala beaches) the month drops near 0.",
+       "Dry and wet months stored."
+      ],
+      [
+       "**Storms: hurricanes, cyclones and stormy weather** (added)",
+       "Weather",
+       "Nobody swims in a storm. Hurricane and cyclone months lower a month and are never a clear peak (W34); months of frequent stormy seas or afternoon thunderstorms lower it a little.",
+       "Storm months stored as seasonal hazards for most coastal places (from Sunbathing)."
+      ],
+      [
+       "**Wind and chop** (added)",
+       "Weather",
+       "Strong seasonal winds make the water rough and the beach unpleasant: the meltemi in the Cyclades (July to August), the levante at Tarifa, Cape Town's southeaster in summer. A windy month is lower, more so where the calm-water rating is the draw.",
+       "Not stored. Gemini names known seasonal winds; I check them in the fact check. Could add a windy-months list."
+      ],
+      [
+       "Sea or lake temperature",
+       "Conditions",
+       "The main driver, on one smooth scale: about 80 F and up best, 75 good, 70 refreshing, 65 cold for most (about half the peak), below about 60 low (1 to 2). Cold-water swimmers are served by the water-temperature question, not by the score. Lakes and lidos swim only in summer. This is the sea temperature by month.",
+       "Gap: one figure per place. Fetch twelve monthly figures from free marine climate data (no Gemini cost)."
+      ],
+      [
+       "**Surf, swell and rip currents** (added)",
+       "Conditions",
+       "Big seasonal swell brings rip currents and closes swimming: Hawaii's north shores in winter, the Algarve's west coast in winter, monsoon swell in Sri Lanka and Bali's west coast. A month with big surf and rips is lower; places with sheltered bays lose less.",
+       "Partly in swim-hazard months; the rest not stored. Propose a rough-surf months list per place, researched by hand."
+      ],
+      [
+       "**Water clarity through the year** (added)",
+       "Conditions",
+       "Rainy-season runoff, river plumes, plankton blooms and glacial melt cloud the water in some months; a murky month is lower.",
+       "Not stored. Gemini judges from wet months; spot-checked in the fact check."
+      ],
+      [
+       "**Stinging jellyfish** (added)",
+       "Hazard",
+       "Stinger seasons lower a month sharply where they keep people out of the water: box jellyfish off northern Australia (about November to May), Portuguese man o' war on Atlantic coasts in some months, mauve stingers in the Mediterranean in summer. Stinger suits and nets soften it a little.",
+       "Swim-hazard months stored for some places. Propose a jellyfish months list per place."
+      ],
+      [
+       "**Sargassum seaweed** (added)",
+       "Hazard",
+       "Sargassum seasons on Caribbean and Mexican beaches (about April to September in heavy years) lower a month; the amount varies by year, so it lowers moderately, not to 0.",
+       "Stored as a seasonal hazard for some Caribbean places (seaweed)."
+      ],
+      [
+       "**Red tide and water quality after rain** (added)",
+       "Hazard",
+       "Algal blooms (red tide on Florida's Gulf coast) and sewage advisories after heavy rain (city beaches and harbor baths) lower the months they are common.",
+       "Not stored. Propose adding to the hazard list where a source shows a season."
+      ],
+      [
+       "**Lifeguard and lido season** (added)",
+       "Access and season",
+       "Many beaches are lifeguarded only in summer, and city lidos and harbor baths open only in summer. Outside it the month is lower; it is 0 only if no beach or water is swimmable at all.",
+       "Not stored. Gemini judges from the climate; spot-checked."
+      ],
+      [
+       "**Short days** (added)",
+       "Access and season",
+       "Far-north beaches in winter have little daylight; it lowers only places already cold.",
+       "From latitude."
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "heading": "Chip columns",
+     "head": [
+      "Chip",
+      "Column",
+      "Status",
+      "What stands out"
+     ],
+     "rows": [
+      [
+       "Calm swimming water",
+       "Calm water rating",
+       "Filled 125 of 125; draft",
+       "Top: French Polynesia, Turks & Caicos, Maldives 10. Dubai 9 and Vienna 8 (the Old Danube) fit the definition."
+      ],
+      [
+       "White sand",
+       "White sand rating",
+       "Filled; draft",
+       "Lofoten 8 is real (pale sand beaches) but surprising; fine."
+      ],
+      [
+       "Remote and empty beaches",
+       "Remote beaches rating",
+       "Filled; draft",
+       "Falkland Islands 10 and Scottish Highlands 9 are empty but cold; the rating is about emptiness, so it stands."
+      ],
+      [
+       "Resort beaches",
+       "Resort beaches rating",
+       "Filled; draft",
+       "Top: Dominican Republic, Maldives, Riviera Maya 10. Fine."
+      ],
+      [
+       "Wild, dramatic coastlines",
+       "Wild coast rating",
+       "Filled; draft",
+       "Ireland, Lofoten, Madeira, Big Sur, Cornwall, Faroes 10. Fine."
+      ],
+      [
+       "(questions)",
+       "Sea temperature, beach access, shore type",
+       "Sea temperature 121 of 125, access 122 of 125",
+       "Sea temperature is one figure; question 1 reads the warmest month, so monthly figures would also make that answer exact."
+      ]
+     ]
+    },
+    {
+     "type": "text",
+     "heading": "Writing notes",
+     "text": "Name beaches and bays. Say the water temperature in plain words, and say when the water is coldest and warmest. Never call a beach the best (W37). The 105 old texts were written before today's rules; I recommend Gemini rewrite all 125 rather than patch them."
+    }
+   ],
+   "decisions": [
+    {
+     "id": "beach-rules",
+     "title": "Approve the Beaches rules as written?",
+     "body": "Best swimming beach sets the level; 10 only for the ten listed; water temperature is the main month driver on one smooth scale; storms, monsoon and hazards lower a month.",
+     "rec": "My recommendation: yes."
+    },
+    {
+     "id": "beach-drivers",
+     "title": "Approve the added month drivers?",
+     "body": "Added after your note of 16 Dec: Storms, wind and chop, surf and rip currents, water clarity, stinging jellyfish, sargassum seaweed, red tide and water quality after rain, lifeguard and lido season, and short days.",
+     "rec": "My recommendation: yes."
+    },
+    {
+     "id": "beach-caps",
+     "title": "Cap cold wild coasts at about 7 and city or lake swimming at 7 to 8?",
+     "body": "Without a cap, a famous cold coast like Ireland could outscore a warm swimming island.",
+     "rec": "My recommendation: yes."
+    },
+    {
+     "id": "beach-seatemp",
+     "title": "Fetch twelve monthly sea temperatures per place before the pilot?",
+     "body": "It is the main driver of the months and is not stored yet. Free data, my time only.",
+     "rec": "My recommendation: yes. Without it Gemini guesses the curve."
+    },
+    {
+     "id": "beach-rewrite",
+     "title": "Rewrite all 125 Beaches texts instead of keeping the 105 old ones?",
+     "body": "The old texts predate every writing rule since November.",
+     "rec": "My recommendation: yes, rewrite all."
+    }
+   ]
+  },
+  {
+   "id": "camp",
+   "name": "Camping & Backcountry",
+   "sub": "94 places, no text yet",
+   "stats": [
+    "94 applicable, 106 N/A",
+    "4 chips live",
+    "4 questions approved",
+    "Columns mostly filled",
+    "0 source-checked"
+   ],
+   "blocks": [
+    {
+     "type": "list",
+     "heading": "What counts, and what does not",
+     "items": [
+      "**Counts:** car camping at campgrounds, backpacking and backcountry camping, wild camping where legal, glamping and safari-style tented camps, and campervan travel.",
+      "**Does not count:** the hiking itself (Hiking & Trekking), lodges and huts with beds (no tent), and the wildlife or night sky seen from camp (their own interests)."
+     ]
+    },
+    {
+     "type": "list",
+     "heading": "What makes a place good or bad",
+     "items": [
+      "**The strongest kind sets the level.** I suggest car camping or glamping on their own top out around 8, and **10** stays for multi-day wilderness camping, as the current definition says. The 10 list: Yosemite, Sequoia & Kings Canyon, Glacier, Denali, Yellowstone, North Cascades, Banff & Jasper, Torres del Paine, El Chaltén, Nepal, Greenland, Mongolia.",
+      "**Good:** beautiful wild land with campsites or legal wild camping, good routes for multi-day trips, mild nights in season, easy permits. **Bad:** little open land, wild camping banned, hard permits, dangerous wildlife that makes camping guided-only, too hot or too cold most of the year."
+     ]
+    },
+    {
+     "type": "table",
+     "heading": "What moves a month (5 added 16 Dec, marked \"added\")",
+     "head": [
+      "Driver",
+      "Kind",
+      "Effect",
+      "Data we have"
+     ],
+     "rows": [
+      [
+       "Night temperature",
+       "Weather",
+       "The main driver: lows above about 50 F best; 35 to 50 cool but fine; near freezing only for prepared campers (about a third of the peak); well below freezing near 0 unless the place has a real winter-camping culture.",
+       "Gap: one summary per place. Fetch twelve monthly lows from the same free climate data (no Gemini cost)."
+      ],
+      [
+       "Daytime heat",
+       "Weather",
+       "Desert summers (Arches, Death Valley, Wadi Rum) lower a month sharply.",
+       "Afternoon highs."
+      ],
+      [
+       "Rain, monsoon and storms",
+       "Weather",
+       "Wet and monsoon months lower a month; cyclone months never a clear peak (W34); afternoon lightning on exposed high camps (Colorado, July and August) lowers the backcountry side a little.",
+       "Dry and wet months, storm months."
+      ],
+      [
+       "**Wind** (added)",
+       "Weather",
+       "Tent-flattening seasonal wind (Patagonia's summer, Iceland's highlands) lowers a month.",
+       "Not stored. Gemini judges; checked in the fact check."
+      ],
+      [
+       "Snow on high routes and river crossings",
+       "Conditions",
+       "High routes in the Sierra, Rockies and Alps clear in mid-summer; snowmelt makes river crossings dangerous earlier (Alaska and Patagonia in early summer). Earlier months lower the backcountry side.",
+       "Hiking best and worst months stored."
+      ],
+      [
+       "**Water sources** (added)",
+       "Conditions",
+       "In deserts and dry seasons, streams and springs dry up and backcountry trips need carried water; those months are lower for backpacking.",
+       "Not stored. Gemini judges from dry months."
+      ],
+      [
+       "Biting insects",
+       "Hazard",
+       "Mosquito, midge and black-fly months lower a month (W36); evenings count for camping, unlike Sunbathing.",
+       "Stored as seasonal hazards for some places."
+      ],
+      [
+       "Wildfire smoke, fire danger and fire bans",
+       "Hazard",
+       "Smoke months lower a month (W35); fire closures can shut areas; a campfire ban is mentioned but barely lowers it.",
+       "Stored as seasonal hazards for some places."
+      ],
+      [
+       "**Flash floods** (added)",
+       "Hazard",
+       "Monsoon flash-flood season in desert canyons (the Southwest, July to September) lowers the backcountry side.",
+       "Not stored. Gemini judges; checked."
+      ],
+      [
+       "**Ticks and active wildlife** (added)",
+       "Hazard",
+       "Tick season and the months bears are most active near camps are mentioned and lower a month slightly where they change how people camp.",
+       "Dangerous wildlife column (38 of 94); seasons judged."
+      ],
+      [
+       "Campground and road season",
+       "Access and season",
+       "Many park campgrounds and roads close in winter (Yellowstone, Glacier, Denali, Tioga Pass); a month when none is open is 0 if wild camping is not possible either.",
+       "Inaccessible months stored for some places; campground seasons to be added for the park places."
+      ],
+      [
+       "**Daylight** (added)",
+       "Access and season",
+       "Short winter days lower a month; midnight sun does not.",
+       "From latitude."
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "heading": "Chip columns: the main problem",
+     "head": [
+      "Chip",
+      "Column",
+      "Status",
+      "What stands out"
+     ],
+     "rows": [
+      [
+       "Car camping",
+       "Campgrounds (a count of mapped campsites)",
+       "Filled 91 of 94",
+       "**Counts, not quality.** Taiwan, Provence, Wales, Cornwall and the Dolomites score 10, above Yosemite. Density of campsites is not how good a camping trip is."
+      ],
+      [
+       "Backpacking",
+       "Backcountry (a count of mapped backcountry sites)",
+       "Filled 74 of 94",
+       "**Mapping habits, not quality.** Petra & Wadi Rum, Nova Scotia and Aspen at 10; 20 places blank."
+      ],
+      [
+       "Glamping",
+       "Glamping (names found on the map)",
+       "Filled 82 of 94",
+       "Ireland, Kyrgyzstan, Wales, Cornwall 10; misses names in other languages."
+      ],
+      [
+       "Free wild camping allowed (bonus)",
+       "Wild camping law",
+       "Filled 75 of 94; one source per place",
+       "19 places have no source."
+      ],
+      [
+       "(questions)",
+       "How remote, night temps, dangerous wildlife",
+       "Remote 91, nights 94, wildlife 38 of 94",
+       "Dangerous wildlife is filled for only 38; Maasai Mara and Okavango show as very remote, where camping is guided."
+      ]
+     ]
+    },
+    {
+     "type": "text",
+     "heading": "Writing notes",
+     "text": "Name parks, campgrounds by area, and routes, not private campsites. Say when permits or reservations are needed and how far ahead, from a source. Use the night temperature in plain words."
+    }
+   ],
+   "decisions": [
+    {
+     "id": "camp-rules",
+     "title": "Approve the Camping rules as written?",
+     "body": "Strongest kind sets the level; car camping and glamping alone top out around 8; 10 stays for multi-day wilderness; night temperature is the main month driver.",
+     "rec": "My recommendation: yes."
+    },
+    {
+     "id": "camp-drivers",
+     "title": "Approve the added month drivers?",
+     "body": "Added after your note of 16 Dec: Wind, water sources, daylight, flash floods, and ticks and active wildlife.",
+     "rec": "My recommendation: yes."
+    },
+    {
+     "id": "camp-quality",
+     "title": "Re-score Car camping, Backpacking and Glamping by hand-judged quality before the pilot?",
+     "body": "They are map counts today, which put Taiwan and Cornwall above Yosemite. Like the primates and downhill columns, I would research each place and judge 0 to 10 with anchors, on a review page for you. Gemini reads these columns, so wrong columns mean wrong scores.",
+     "rec": "My recommendation: yes, before the pilot. Camping goes last in the pilot so the other three are not held up."
+    },
+    {
+     "id": "camp-months",
+     "title": "Fetch twelve monthly night lows and add campground seasons for the park places?",
+     "body": "Free data plus my research; no Gemini cost.",
+     "rec": "My recommendation: yes."
+    }
+   ]
+  },
+  {
+   "id": "cycle",
+   "name": "Cycling",
+   "sub": "197 places, no text yet (road, gravel and mountain biking)",
+   "stats": [
+    "197 applicable, 3 N/A",
+    "5 chips live",
+    "6 questions approved",
+    "Columns filled for 196 of 197",
+    "0 source-checked"
+   ],
+   "blocks": [
+    {
+     "type": "list",
+     "heading": "What counts, and what does not",
+     "items": [
+      "**Counts:** road riding and famous climbs, gravel, mountain biking (trails and lift-served bike parks), multi-day touring and bikepacking, and easy scenic rides on bike paths.",
+      "**Does not count:** getting around a city by bike as transport, and spectating races (Festivals & Live Events), though a famous race on the place's roads can be named."
+     ]
+    },
+    {
+     "type": "list",
+     "heading": "What makes a place good or bad",
+     "items": [
+      "**The strongest kind sets the level.** Easy rides and bike paths on their own top out around 7, because the current definition says city cycling does not earn a 10.",
+      "**10:** a place riders fly to. The list has 17 places (Mallorca, the Dolomites, Provence, Tuscany, Chamonix, Zermatt, Andalucía, the Colombian Andes, Whistler, Arches & Canyonlands, Queenstown, Bend, North Island, Tasmania, Sedona, Vermont, Cape Town). That is long; I suggest a 10 needs a world reputation in road or mountain biking, and I would review the list in the rank check.",
+      "**Good:** quiet roads, famous climbs, trail networks, good rental and support. **Bad:** heavy traffic, few routes, no rentals, extreme heat or a long wet season."
+     ]
+    },
+    {
+     "type": "table",
+     "heading": "What moves a month (6 added 16 Dec, marked \"added\")",
+     "head": [
+      "Driver",
+      "Kind",
+      "Effect",
+      "Data we have"
+     ],
+     "rows": [
+      [
+       "Temperature",
+       "Weather",
+       "Highs of about 55 to 80 F best; below about 45 road riding is for the hardy; above about 90 lowers a month, with a floor for early-morning riding.",
+       "Afternoon highs for every place."
+      ],
+      [
+       "Rain and wet season",
+       "Weather",
+       "Wet and monsoon months lower a month.",
+       "Dry and wet months stored."
+      ],
+      [
+       "**Wind** (added)",
+       "Weather",
+       "Strong seasonal winds make riding hard and on exposed roads dangerous: the mistral in Provence (worst in winter and spring), Patagonia's summer gales, the meltemi on Greek islands, Iceland. A windy month is lower.",
+       "Not stored. Gemini names known seasonal winds; checked in the fact check."
+      ],
+      [
+       "**Storms and lightning** (added)",
+       "Weather",
+       "Cyclone months are never a clear peak (W34); daily afternoon thunderstorms on high passes and trails (Colorado and the Alps in July and August) lower a month slightly and push riding to mornings.",
+       "Storm months stored as seasonal hazards."
+      ],
+      [
+       "**Daylight** (added)",
+       "Weather",
+       "Short winter days in the far north limit ride length and lower a month.",
+       "From latitude."
+      ],
+      [
+       "**Car traffic** (added)",
+       "Conditions",
+       "Road riding is better on quiet roads. Months of heavy holiday or tourist traffic on the roads riders use lower a month: coast roads in August (the Amalfi Coast, the Riviera), park roads in high summer (Going-to-the-Sun Road), ski-season traffic in mountain towns. Car-free windows raise it: park roads open only to bikes in spring before cars are allowed (Glacier's Going-to-the-Sun Road while it is being plowed). Traffic counts for road and gravel riding only, not for trail riding.",
+       "Not stored. Propose a busy-road months list for places with road riding 6 or more, researched by hand (holiday periods, park traffic counts, car-free seasons)."
+      ],
+      [
+       "Snow, ice and high-pass openings",
+       "Conditions",
+       "High road passes (the Alps, the Dolomites, the Rockies) open about June to October; valley riding continues, so the month is lower, not 0. Snow on the ground stops trail riding except fat-biking.",
+       "Months without snow stored; pass opening months not stored (propose adding for the places with famous climbs)."
+      ],
+      [
+       "Trail mud and closures",
+       "Conditions",
+       "Mud seasons close some trail networks (Vermont's Kingdom Trails in spring) and many trails close when wet; very dry, loose months make trails worse in some deserts.",
+       "Not stored. Propose a trail-closure months list for mountain-bike places."
+      ],
+      [
+       "**Heat, smoke and insects** (added)",
+       "Hazard",
+       "Wildfire-smoke months lower a month (W35); biting-insect months (W36) lower trail riding.",
+       "Stored as seasonal hazards for some places."
+      ],
+      [
+       "Bike park season",
+       "Access and season",
+       "Lift-served bike parks run roughly June to September (Whistler from May to October); outside it only trail riding counts.",
+       "Not stored. Propose months for the places with lift-served parks."
+      ],
+      [
+       "**Rental and tour season** (added)",
+       "Access and season",
+       "In some places bike shops and guided tours close for winter; a month with no rental or support is lower for travelers who do not bring a bike.",
+       "Not stored. Gemini judges; spot-checked."
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "heading": "Chip columns",
+     "head": [
+      "Chip",
+      "Column",
+      "Status",
+      "What stands out"
+     ],
+     "rows": [
+      [
+       "Road riding",
+       "Road riding rating (the old Road & Gravel score)",
+       "Filled 197 of 197",
+       "Top: Provence, the Colombian Andes, Tuscany, Mallorca, Andalucía, Zermatt, Chamonix, the Dolomites 10. Looks right."
+      ],
+      [
+       "Gravel biking",
+       "Gravel rating",
+       "Filled 196 of 197; draft",
+       "Tuscany and Bend 10, Kyrgyzstan and Mongolia 9, Rwanda 8. Plausible."
+      ],
+      [
+       "Mountain biking",
+       "Mountain biking rating (the old Mountain Biking score)",
+       "Filled 197 of 197",
+       "Arches & Canyonlands, Madeira, Tasmania, Sedona, Whistler and others 10; 16 places at 0."
+      ],
+      [
+       "Bike paths & easy rides",
+       "Quiet scenic road riding",
+       "Filled 196 of 197; draft",
+       "**Mismatch:** the chip says bike paths and easy rides, the column says quiet scenic roads. Amsterdam 9 fits the chip, not the column. I suggest a column of its own for bike paths."
+      ],
+      [
+       "Multi-day touring",
+       "Multi-day touring (yes/no) or bikepacking routes",
+       "Filled; 90 yes",
+       "Touring support is filled for only 83 places (question 4)."
+      ],
+      [
+       "(questions)",
+       "Ride levels, rentals, trail grades, flow trails, bike parks",
+       "Trail grades 92, flow trails 134, bike parks 139 of 197",
+       "Gaps mostly where there is little mountain biking."
+      ]
+     ]
+    },
+    {
+     "type": "text",
+     "heading": "Writing notes",
+     "text": "Name climbs, routes and trail networks, not shops. Give real distances or climb heights from a source, never stock phrases (W51). Say when the high passes open."
+    }
+   ],
+   "decisions": [
+    {
+     "id": "cycle-rules",
+     "title": "Approve the Cycling rules as written?",
+     "body": "Strongest kind sets the level; easy rides alone top out around 7; temperature, rain, pass closures and bike-park season move the months.",
+     "rec": "My recommendation: yes."
+    },
+    {
+     "id": "cycle-drivers",
+     "title": "Approve the added month drivers?",
+     "body": "Added after your note of 16 Dec: Car traffic (road and gravel only), wind, storms and lightning, daylight, rental and tour season, and smoke and insects.",
+     "rec": "My recommendation: yes."
+    },
+    {
+     "id": "cycle-paths",
+     "title": "Give Bike paths & easy rides a column of its own?",
+     "body": "Today the chip reads the quiet-scenic-roads rating, so a place with great country roads and no paths matches it. A separate rating fixes that; my research, no Gemini cost.",
+     "rec": "My recommendation: yes, but after the pilot. It changes the chip, not the Gemini text."
+    },
+    {
+     "id": "cycle-tens",
+     "title": "Trim the Cycling 10 list in the rank check?",
+     "body": "Seventeen places may hold a 10, more than any other interest.",
+     "rec": "My recommendation: yes, judge it in the rank check after the full run."
+    }
+   ]
+  },
+  {
+   "id": "order",
+   "name": "Order of work",
+   "sub": "my suggestion",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "**1. Data first (no Gemini cost):** monthly sea temperatures, monthly night lows, the 12 missing ski season months and 4 blank ski places, campground seasons, bike-park seasons. Proposed lists researched by hand, one month list per place where a source shows a season: rough surf and rip currents, jellyfish, busy-road months for road cycling, high-pass openings, trail closures, and snow depth by month from free snow data.",
+      "**2. Camping quality columns** re-scored by hand on their own review page.",
+      "**3. Pilot:** 6 places each for Skiing, Beaches and Cycling (about $0.30), then Camping when its columns are done (about $0.10). Your review of all 24.",
+      "**4. Full runs** after your yes on cost, then the usual fact check, rank checks and save."
+     ]
+    }
+   ],
+   "decisions": [
+    {
+     "id": "order-lists",
+     "title": "Research the proposed month lists (surf and rips, jellyfish, busy roads, pass openings, trail closures, snow depth) before the full runs?",
+     "body": "Without them Gemini judges these from general knowledge and I check them in the fact check. With them the scores rest on sourced months. My time only, no Gemini cost; it adds a few days.",
+     "rec": "My recommendation: yes for sea temperature, night lows, snow depth, jellyfish and busy roads (they move many months); let Gemini judge the rest and check them in the fact check."
+    },
+    {
+     "id": "order-ok",
+     "title": "Go ahead with steps 1 and 2 now?",
+     "body": "No Gemini cost. I will come back with the pilot places and the cost line before running anything.",
+     "rec": "My recommendation: yes."
+    }
+   ]
+  }
+ ]
+}
