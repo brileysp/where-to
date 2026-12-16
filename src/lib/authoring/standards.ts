@@ -103,6 +103,10 @@ export const STANDARDS: Standard[] = [
     words: '"beaches and swimming should also be impacted by weather and water conditions. some people like cold-water swimming, but nobody prefers swimming in stormy weather, or big riptides, or stinging jellyfish or seaweed. cycling: car traffic should also be a driver for road cycling." (16 Dec 2026, on the pilot rulesets for Skiing, Beaches, Camping and Cycling). Crowds and prices still never move a month; traffic is a riding condition, not a crowd.',
     judgement: 'Before an interest goes to Gemini, its entry in scripts/data/month-drivers.json lists what makes doing it better or worse in a given month, under all four kinds, and says where the data comes from or that it is a gap. Show the list to the owner with the ruleset.',
     checks: [{ file: 'tests/authoring/month-drivers.test.ts', symbol: "names the owner's examples" }] },
+  { id: 'S20', title: 'A ruleset\'s score bands cover the whole scale from 0 to 10 in tenths, with no gap: every score a place can get has a written meaning', level: 'interest',
+    words: '"Yes except you give rules for a 10 and then 8-9, so what fits into 9-9.9? Maybe revisit that wording." (16 Dec 2026, on the Skiing ruleset, pilot page answer ski-rules)',
+    judgement: 'Write bands as from-to in tenths (9.0 to 9.9, not "9"), store them in scripts/data/score-bands.json, and show them on the ruleset page.',
+    checks: [{ file: 'tests/authoring/score-bands.test.ts', symbol: 'his example fails' }] },
   // ---- Writing ----
   { id: 'W01', title: 'No filler about the year being even ("year-round", "all year", "every season")', level: 'cell',
     words: '(31 Oct 2026) Readers assume it; say only what is closed, seasonal or reduced.', ruleIds: ['filler'] },

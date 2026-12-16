@@ -1,0 +1,13 @@
+{
+ "_note": "Standard S20 (16 Dec 2026): what each score means for an interest, as continuous bands in tenths from 0 to 10. A place's peak months sit in its band; other months are lower by the month drivers (scripts/data/month-drivers.json).",
+ "skiingSnowboarding": [
+  {"from": 10, "to": 10, "means": "Only the six world-reference ski regions (Chamonix, Zermatt & the Swiss Alps, Hokkaido, the Dolomites, Vancouver & Whistler, Aspen Snowmass), and only in their best one to three months."},
+  {"from": 9.0, "to": 9.9, "means": "World-class skiing: those six in the rest of their core season, and the few regions just below them (Banff & Jasper at its best)."},
+  {"from": 8.0, "to": 8.9, "means": "A major ski destination people fly to: big lift-served terrain and a reliable season (Queenstown, the Argentine Lake District, Piedmont's Via Lattea)."},
+  {"from": 6.0, "to": 7.9, "means": "A real ski trip: several good resorts or one big one, or a top cross-country region (Vermont, Bend, the Caucasus)."},
+  {"from": 3.0, "to": 5.9, "means": "A few modest resorts, or skiing as a side trip from the place."},
+  {"from": 1.0, "to": 2.9, "means": "A small local hill, a few cross-country loops, or skiing only in snowy years."},
+  {"from": 0.1, "to": 0.9, "means": "A month at the very edge of the season, when barely anything is open."},
+  {"from": 0, "to": 0, "means": "No kind of skiing works that month: no lifts, no cross-country, no touring, no summer glacier (S12)."}
+ ]
+}

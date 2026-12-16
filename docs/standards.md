@@ -718,6 +718,14 @@ Enforced by checks: `tests/authoring/month-drivers.test.ts::names the owner's ex
 
 Judgement: Before an interest goes to Gemini, its entry in scripts/data/month-drivers.json lists what makes doing it better or worse in a given month, under all four kinds, and says where the data comes from or that it is a gap. Show the list to the owner with the ruleset.
 
+### S20. A ruleset's score bands cover the whole scale from 0 to 10 in tenths, with no gap: every score a place can get has a written meaning
+
+Owner: "Yes except you give rules for a 10 and then 8-9, so what fits into 9-9.9? Maybe revisit that wording." (16 Dec 2026, on the Skiing ruleset, pilot page answer ski-rules)
+
+Enforced by checks: `tests/authoring/score-bands.test.ts::his example fails`.
+
+Judgement: Write bands as from-to in tenths (9.0 to 9.9, not "9"), store them in scripts/data/score-bands.json, and show them on the ruleset page.
+
 ### W17. Mentioning something another interest also covers is fine and wanted; the scope boundaries stay
 
 Owner: (17 Oct 2026) Lofoten scenic text may mention the hikes.

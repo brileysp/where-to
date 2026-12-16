@@ -16,7 +16,7 @@
     "64 applicable, 136 N/A",
     "4 chips live",
     "3 questions approved",
-    "Columns filled for 60 of 64",
+    "Columns filled for 63 of 64",
     "0 source-checked"
    ],
    "blocks": [
@@ -33,9 +33,50 @@
      "heading": "What makes a place good or bad (the place's level)",
      "items": [
       "**The strongest kind sets the level, not the average.** A world cross-country region (Finnish Lapland) can score high with modest lifts.",
-      "**10** is only for the six world-reference ski regions already on the list: Chamonix, Zermatt & the Swiss Alps, Hokkaido, the Dolomites, Vancouver & Whistler, Aspen Snowmass.",
-      "**8 to 9:** a major ski destination (Banff & Jasper, Queenstown, the Argentine Lake District, Piedmont). **6 to 7:** a real ski trip (Vermont, Bend). **3 to 5:** a few modest resorts. **1 to 2:** a small local hill or a few cross-country loops.",
+      "**What each score means** is in the table below: continuous bands from 0 to 10, so every score has a meaning (your note: what fits 9.0 to 9.9).",
       "**Good:** big lift-served terrain, reliable snow, a long season, varied terrain for all levels. **Bad:** short or unreliable seasons, low altitude, one small resort, long drives from the place to the slopes."
+     ]
+    },
+    {
+     "type": "table",
+     "heading": "Score bands (rewritten 16 Dec after your note)",
+     "head": [
+      "Score",
+      "Means"
+     ],
+     "rows": [
+      [
+       "10.0",
+       "Only the six world-reference ski regions (Chamonix, Zermatt & the Swiss Alps, Hokkaido, the Dolomites, Vancouver & Whistler, Aspen Snowmass), and only in their best one to three months."
+      ],
+      [
+       "9.0 to 9.9",
+       "World-class skiing: those six in the rest of their core season, and the few regions just below them (Banff & Jasper at its best)."
+      ],
+      [
+       "8.0 to 8.9",
+       "A major ski destination people fly to: big lift-served terrain and a reliable season (Queenstown, the Argentine Lake District, Piedmont's Via Lattea)."
+      ],
+      [
+       "6.0 to 7.9",
+       "A real ski trip: several good resorts or one big one, or a top cross-country region (Vermont, Bend, the Caucasus)."
+      ],
+      [
+       "3.0 to 5.9",
+       "A few modest resorts, or skiing as a side trip from the place."
+      ],
+      [
+       "1.0 to 2.9",
+       "A small local hill, a few cross-country loops, or skiing only in snowy years."
+      ],
+      [
+       "0.1 to 0.9",
+       "A month at the very edge of the season, when barely anything is open."
+      ],
+      [
+       "0",
+       "No kind of skiing works that month: no lifts, no cross-country, no touring, no summer glacier (S12)."
+      ]
      ]
     },
     {
@@ -150,6 +191,164 @@
      "type": "text",
      "heading": "Writing notes",
      "text": "Name ski areas and regions, not hotels or lift companies. Say when the season opens and closes in plain months, and say where altitude makes the difference. No snow-quality claims we cannot back with a source (never 'guaranteed snow')."
+    },
+    {
+     "type": "table",
+     "heading": "Done 16 Dec: season months for the 12 missing places (drafts from resort and park pages)",
+     "head": [
+      "Place",
+      "Best months",
+      "Open but thinner",
+      "Kind of skiing",
+      "Note"
+     ],
+     "rows": [
+      [
+       "Mendoza",
+       "Jul, Aug",
+       "Jun, Sep",
+       "Lift-served (Las Leñas; Los Penitentes, whose recent operation is unclear)",
+       "Las Leñas opens late June and closes late September. It is in Malargüe, about 5 to 6 hours south of the city of Mendoza: a separate trip, not a day trip. **Flag: scope: the skiing is far outside the city.**"
+      ],
+      [
+       "Tierra del Fuego",
+       "Jul, Aug, Sep",
+       "Jun, Oct",
+       "Lift-served (Cerro Castor) and cross-country valleys near Ushuaia",
+       "Cerro Castor runs from mid-June to early October, the longest season in Argentina."
+      ],
+      [
+       "Tokyo & Kyoto",
+       "Jan, Feb",
+       "Dec, Mar, Apr",
+       "Lift-served day trips: GALA Yuzawa by Shinkansen from Tokyo, Biwako Valley about 40 minutes from Kyoto",
+       "GALA Yuzawa runs mid-December to April; Biwako Valley December to March. Both are outside the place. **Flag: scope: day trips outside the place.**"
+      ],
+      [
+       "Vermont",
+       "Jan, Feb, Mar",
+       "Nov, Dec, Apr, May",
+       "Lift-served (Killington, Stowe, Jay Peak) and cross-country",
+       "Killington opens in mid-November and has run to late May or early June; most resorts close in April."
+      ],
+      [
+       "Wales",
+       "none",
+       "Jan, Feb",
+       "Ski touring on natural snow in Eryri and the Brecon Beacons after storms only; no lift-served snow skiing (dry slopes do not count)",
+       "Skiable snow comes in some winters, mostly January and February, and does not last."
+      ],
+      [
+       "Yellowstone National Park",
+       "Jan, Feb",
+       "Dec, Mar",
+       "Cross-country (about 70 miles of trails at Old Faithful, ski shuttles from Mammoth)",
+       "The winter season runs mid-December to early March; Old Faithful is reached only by snowcoach."
+      ],
+      [
+       "Black Forest",
+       "Jan, Feb",
+       "Dec, Mar",
+       "Lift-served (Feldberg) and cross-country",
+       "Feldberg runs from late November to early April when snow allows; low elevation makes the edges unreliable."
+      ],
+      [
+       "Beijing & Great Wall",
+       "Jan, Feb",
+       "Dec, Mar",
+       "Lift-served on machine-made snow (Nanshan, Jundushan, Badaling)",
+       "Resorts open in late November or early December and close between late February and mid-March."
+      ],
+      [
+       "Atacama Desert",
+       "none",
+       "none",
+       "None found",
+       "No ski area or ski-touring season found inside the place; San Pedro is a base for trips to resorts near Santiago. **Flag: recommend N/A.**"
+      ],
+      [
+       "Vancouver Island",
+       "Jan, Feb, Mar",
+       "Dec, Apr",
+       "Lift-served (Mount Washington) and cross-country at Mount Washington",
+       "Opened December 12, 2025 and closed April 12, 2026."
+      ],
+      [
+       "Seoul",
+       "Jan, Feb",
+       "Dec, Mar",
+       "Lift-served day trips to Gyeonggi and Gangwon resorts (Jisan, Elysian Gangchon)",
+       "Resorts near Seoul open in early to mid-December and close in late February or early March. **Flag: scope: day trips outside the city.**"
+      ],
+      [
+       "Piedmont",
+       "Jan, Feb, Mar",
+       "Dec, Apr",
+       "Lift-served (the Via Lattea, Prali) and cross-country",
+       "Sestriere opened December 6, 2025 and closed April 13, 2026."
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "heading": "Done 16 Dec: columns for 3 of the 4 blank places (saved to the app as drafts)",
+     "head": [
+      "Place",
+      "Downhill",
+      "Off-piste",
+      "Cross-country",
+      "Beginner",
+      "Advanced",
+      "Apres",
+      "Parks",
+      "From"
+     ],
+     "rows": [
+      [
+       "Nice & the French Riviera",
+       5,
+       4,
+       3,
+       5,
+       4,
+       2,
+       4,
+       "Isola 2000 (120 km of pistes, about 1.5 hours), Auron (135 km) and Valberg (90 km) in the Alpes-Maritimes; heli-skiing is banned in France. Sources: alti-mag.com ski resorts near Nice; explorenicecotedazur.com."
+      ],
+      [
+       "Provence",
+       2,
+       1,
+       1,
+       2,
+       1,
+       1,
+       1,
+       "Mont Serein on Mont Ventoux: 7 to 8 surface lifts, about 12 km of runs, open roughly late December to mid-March when snow allows. Sources: skiresort.info Mont Serein; provenceguide.com."
+      ],
+      [
+       "Great Smoky Mountains",
+       2,
+       0,
+       2,
+       3,
+       1,
+       1,
+       2,
+       "Ober Mountain above Gatlinburg (December to mid-March, small); Kuwohi (Clingmans Dome) Road is closed to cars in winter and skied when snow lies. Sources: obermountain.com/winter; NPS seasonal road schedule."
+      ],
+      [
+       "Taiwan",
+       "left blank",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "No ski area operates (Hehuanshan's closed decades ago); its months are 0 all year."
+      ]
+     ]
     }
    ],
    "decisions": [
@@ -166,10 +365,28 @@
      "rec": "My recommendation: yes."
     },
     {
-     "id": "ski-gaps",
-     "title": "Fill the 4 blank places and the 12 missing season months before the pilot?",
-     "body": "Gemini needs both to score months. This is my research, no Gemini cost.",
-     "rec": "My recommendation: yes, before the pilot."
+     "id": "ski-bands",
+     "title": "Approve the rewritten score bands?",
+     "body": "10.0 only the six in their best one to three months; 9.0 to 9.9 those six in the rest of their core season and the few just below them; 8.0 to 8.9 a major destination; down to 0, which means no kind of skiing works that month.",
+     "rec": "My recommendation: yes."
+    },
+    {
+     "id": "ski-taiwan",
+     "title": "Mark Taiwan N/A for Skiing?",
+     "body": "No ski area operates there; the old Hehuanshan lift closed decades ago and snow there is for viewing, not skiing. Its months are already 0 all year, and your rule W38 says that means N/A.",
+     "rec": "My recommendation: yes."
+    },
+    {
+     "id": "ski-atacama",
+     "title": "Mark the Atacama Desert N/A for Skiing?",
+     "body": "I found no ski area or ski-touring season inside the place, yet it shows 3.0 in June and July.",
+     "rec": "My recommendation: yes."
+    },
+    {
+     "id": "ski-daytrips",
+     "title": "Score skiing that is a day trip or a separate trip from the place in the 3.0 to 5.9 band at most?",
+     "body": "Tokyo & Kyoto and Seoul ski at resorts an hour or more outside the city; Mendoza's Las Leñas is 5 to 6 hours away. Today Seoul peaks at 6.7 and Beijing at 6.0 although their downhill ratings are 3 and 2.",
+     "rec": "My recommendation: yes, side-trip skiing tops out at 5.9; Mendoza lower still unless you want Las Leñas counted as part of Mendoza."
     }
    ]
   },
