@@ -9,6 +9,7 @@ for (const line of readFileSync(join(__dirname, '..', '.env.local'), 'utf8').spl
   const { getActiveInterests } = await import('../src/lib/scoring/active-interests'); const ACTIVE = await getActiveInterests(); // the active list (code + admin overrides), not the raw SLIDERS
   const { factDefsFor } = await import('../src/lib/admin/interest-pages/config');
   const keys = ACTIVE.map((s) => s.key);
+  const { SLIDERS } = await import('../src/lib/scoring/constants'); const ICON = new Map(SLIDERS.map((s) => [s.key, s.icon])); // raw-sliders-ok: icons only, looked up for keys already taken from getActiveInterests(); 16 Dec 2026, the active list no longer carries icons, so the page printed 'undefined'
   const rows = (r: unknown) => ((r as { rows?: unknown[] }).rows ?? r) as Record<string, unknown>[];
   const arr = sql.raw(`ARRAY[${keys.map((k) => `'${k}'`).join(',')}]::text[]`);
   const places = rows(await db.execute(sql`
@@ -53,7 +54,7 @@ for (const line of readFileSync(join(__dirname, '..', '.env.local'), 'utf8').spl
       cells += defs.length; filled += got; if (defs.length && (got / defs.length >= 0.25 || f.drawSourceChecked === true)) placesFilled++;
     }
     return {
-      key: s.key, label: s.label, icon: s.icon, group: s.group, tier: s.audienceTier,
+      key: s.key, label: s.label, icon: (s as { icon?: string }).icon ?? ICON.get(s.key) ?? '', group: s.group, tier: s.audienceTier,
       applicable, na: n(p.na), naReason: n(p.na_reason), scored: n(p.scored), curve: n(p.curve), text: n(p.text), months: n(p.months), gemini: n(p.gemini),
       defs: defs.length, factRows: fr.length, placesFilled, cellFill: cells ? filled / cells : 0, checked,
       chips: n(C.get(s.key)?.total), chipsApproved: n(C.get(s.key)?.approved), chipsLive: n(C.get(s.key)?.live),

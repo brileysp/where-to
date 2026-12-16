@@ -10,6 +10,9 @@
 // It reports and exits 0: on 4 Dec 2026 it found about 800 gaps, most of them "chips low" where the interest's strength is a kind that has no chip
 // (Athens architecture is ancient, and Architecture has no ancient chip). Read the "chip high" lines first; they are the ones that make scores jump.
 const GAP = 3;
+// Gaps the owner looked at and accepted: printed as accepted, not counted. Chilean Lake District, Spa (16 Dec 2026, owner: "accept the gap"): its natural
+// springs are among the world's best (chip 10) while the rest of its spa scene is modest (score 6.8, which he set).
+const ACCEPTED = new Set(['spaWellness|Chilean Lake District|Natural hot springs']);
 (async () => {
   const only = process.argv.find((a) => a.startsWith('--interest='))?.split('=')[1];
   const all = process.argv.includes('--all');
@@ -33,7 +36,7 @@ const GAP = 3;
       const rated = defs.map((c) => ({ label: c.label, r: f.chips[c.key] })).filter((x): x is { label: string; r: number } => typeof x.r === 'number');
       if (!rated.length) continue;
       const name = placeLabel.get(placeId) ?? placeId;
-      for (const x of rated) if (x.r - peak >= GAP) { high++; hits.push({ gap: x.r - peak, line: `${name}: ${x.label} ${x.r} but ${labelOf.get(k)} peaks at ${peak.toFixed(1)} (chip high)` }); }
+      for (const x of rated) if (x.r - peak >= GAP) { if (ACCEPTED.has(`${k}|${name}|${x.label}`)) { console.log(`  accepted by the owner: ${name}: ${x.label} ${x.r}, ${labelOf.get(k)} peaks at ${peak.toFixed(1)}`); continue; } high++; hits.push({ gap: x.r - peak, line: `${name}: ${x.label} ${x.r} but ${labelOf.get(k)} peaks at ${peak.toFixed(1)} (chip high)` }); }
       const best = rated.reduce((a, b) => (b.r > a.r ? b : a));
       if (peak - best.r >= GAP) hits.push({ gap: peak - best.r, line: `${name}: ${labelOf.get(k)} peaks at ${peak.toFixed(1)} but its best kind, ${best.label}, is ${best.r} (chips low)` });
     }

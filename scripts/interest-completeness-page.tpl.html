@@ -46,10 +46,20 @@ tfoot td.name{z-index:4;background:var(--head)}
 .notes{margin:16px 0 0;color:var(--muted);font-size:13px;max-width:100ch}
 .notes li{margin:0 0 4px}
 td.clk{cursor:pointer}td.clk:hover{background:var(--head)}
+.hero{display:grid;grid-template-columns:auto 1fr;gap:6px 24px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:4px 0 16px}
+.hero .big{font:600 44px/1 Fraunces,Georgia,serif;font-variant-numeric:tabular-nums}
+.hero .big small{font:500 18px Inter,sans-serif;color:var(--muted)}
+.hero .cap{font-size:13px;color:var(--muted);grid-column:1}
+.hero .viz{grid-column:2;grid-row:1/span 2;min-width:0}
+.hero .meter{height:12px;border-radius:6px;background:var(--barbg);overflow:hidden}
+.hero .meter b{display:block;height:100%;background:var(--bar)}
+.hero .names{font-size:12.5px;color:var(--muted);margin-top:8px;line-height:1.45}
+@media(max-width:640px){.hero{grid-template-columns:1fr}.hero .viz{grid-column:1;grid-row:auto}}
 </style>
 <div class="wrap">
 <h1>Interest completeness</h1>
 <p class="lead">One row per interest, one column per main step, read from the live database on <span id="asof"></span>. Most complete at the top. A tick means the step is done for the interest; an amber pill shows how much is done; a faint dot means not started. Hover or long-press a cell for the exact numbers.</p>
+<div class="hero" id="hero" aria-live="polite"></div>
 <div class="bar">
   <div class="legend"><span><span class="ck">✓</span> done</span><span><span class="pt">63%</span> part done</span><span><span class="no">·</span> not started</span><span><span class="na">n/a</span> nothing to do</span></div>
   <div class="sort" role="group" aria-label="Sort"><button type="button" data-s="done" aria-pressed="true">Most to least complete</button><button type="button" data-s="name" aria-pressed="false">A to Z</button><button type="button" data-s="todos" aria-pressed="false">Most open to-dos</button></div>
@@ -116,8 +126,17 @@ function calc(){ DATA.forEach(r=>{
   r.doneN=r.res.filter(x=>x.t==='done').length; r.usedN=used.length;
 }); }
 calc();
+function hero(){
+  const top=DATA.filter(r=>r.score>=0.8).sort((a,b)=>b.score-a.score), pct=Math.round(top.length/DATA.length*100);
+  const h=document.getElementById('hero'); h.textContent='';
+  const big=document.createElement('div'); big.className='big'; big.textContent=pct+'%'; const sm=document.createElement('small'); sm.textContent=' '+top.length+' of '+DATA.length; big.appendChild(sm);
+  const cap=document.createElement('div'); cap.className='cap'; cap.textContent='of interests are 80% or more done';
+  const viz=document.createElement('div'); viz.className='viz'; const m=document.createElement('div'); m.className='meter'; const b=document.createElement('b'); b.style.width=pct+'%'; m.appendChild(b); viz.appendChild(m);
+  const n=document.createElement('div'); n.className='names'; n.textContent=top.length?top.map(r=>r.label+' '+Math.round(r.score*100)+'%').join(' · '):'None yet'; viz.appendChild(n);
+  h.append(big,cap,viz);
+}
 const root=document.getElementById('t'); document.getElementById('asof').textContent=ASOF;
-function render(mode){
+function render(mode){ hero();
   const rows=[...DATA];
   if(mode==='name') rows.sort((a,b)=>a.label.localeCompare(b.label));
   else if(mode==='todos') rows.sort((a,b)=>b.todosOpen-a.todosOpen||b.score-a.score);
