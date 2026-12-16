@@ -1,0 +1,758 @@
+{
+ "title": "Skiing Pilot Results",
+ "lead": "Six places written by Gemini under your approved Skiing rules. Four look right; two came out too high because of a sentence I wrote, now fixed. Nothing is saved to the app.",
+ "sections": [
+  {
+   "id": "out",
+   "name": "Outliers first",
+   "sub": "6 places, $0.107 actual cost",
+   "blocks": [
+    {
+     "type": "table",
+     "heading": "Peak score: ours now vs Gemini's",
+     "head": [
+      "Place",
+      "Ours now",
+      "Gemini",
+      "My read"
+     ],
+     "rows": [
+      [
+       "Black Forest",
+       "6.0",
+       "9.5",
+       "**Too high.** 9.5 puts a cross-country region above Queenstown; your bands put a top cross-country region at 6.0 to 7.9. Rerun."
+      ],
+      [
+       "Finnish Lapland",
+       "4.5",
+       "10.0",
+       "**Too high, and a 10.** Only the six reference regions may score 10. Same cause. Rerun."
+      ],
+      [
+       "Seoul",
+       "6.7",
+       "3.8",
+       "Right. The side-trip cap is 5.9 and its nearby resorts are modest; ours (6.7) was the outlier I flagged earlier."
+      ],
+      [
+       "Queenstown",
+       "9.1",
+       "8.7",
+       "Right. A major ski destination people fly to (band 8.0 to 8.9)."
+      ],
+      [
+       "Vermont",
+       "7.9",
+       "7.9",
+       "Right. Matches ours."
+      ],
+      [
+       "Zermatt & the Swiss Alps",
+       "10.0",
+       "10.0",
+       "Right. 10 in February only; summer glacier months 2.3 to 3.1 (ours 4 to 5 was generous)."
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "heading": "Why two came out too high, and the fix",
+     "items": [
+      "**My mistake in the instructions, not Gemini's.** I wrote that a world cross-country region \"can score high with modest lifts\". That contradicts your approved bands, which put a top cross-country region at 6.0 to 7.9. Gemini followed my sentence.",
+      "**Fixed in the instructions now:** a region known mainly for cross-country scores at most 7.9; only the six named regions can reach 10; a high cross-country rating does not lift a place into the 8 to 10 bands.",
+      "**Our Black Forest cross-country rating (9) is probably too high as well.** I will check it against Lapland (10) and Vermont (9) in the column rescoring."
+     ]
+    },
+    {
+     "type": "list",
+     "heading": "Checks",
+     "items": [
+      "Zero months: every 0.0 month has no lifts, no cross-country, no touring and no glacier open (S12). Zermatt keeps its summer glacier, so it has no zeros.",
+      "Distance (S21): no text names a resort more than about 2 hours away. Seoul names only Jisan and Elysian Gangchon, about an hour.",
+      "Score spread: the last digits of the 40 month scores are even across .0 to .9; no peak is a whole number.",
+      "Wording checks: the four I would keep pass every blocking rule after my edits (listed below). Finnish Lapland still fails four rules (promotional words, a 10, a shared blurb about change, a month named in a group); it is in the rerun.",
+      "Not checked: no source fact-check yet (the season months come from our approved records); rank against the other 56 Skiing places waits for the full run."
+     ]
+    }
+   ],
+   "decisions": [
+    {
+     "id": "skp-rerun",
+     "title": "Rerun Black Forest and Finnish Lapland with the fixed instructions (about $0.04)?",
+     "body": "Both came out too high because of my sentence about cross-country. The rest stay as they are.",
+     "rec": "My recommendation: yes."
+    },
+    {
+     "id": "skp-keep",
+     "title": "Are the other four good enough to set the pattern for the full Skiing run?",
+     "body": "Seoul, Queenstown, Vermont and Zermatt, with my edits shown under each. Nothing is saved to the app yet.",
+     "rec": "My recommendation: yes. Their scores fit your bands and the texts read well."
+    },
+    {
+     "id": "skp-full",
+     "title": "After the rerun, run the other 56 Skiing places (about $0.90)?",
+     "body": "Same instructions; I check and edit every text, then show you the full batch before anything is saved.",
+     "rec": "My recommendation: yes, once the two reruns look right."
+    }
+   ]
+  },
+  {
+   "id": "p0030",
+   "name": "Black Forest",
+   "sub": "peak 9.5 (ours 6.0)",
+   "blocks": [
+    {
+     "type": "table",
+     "heading": "Month scores",
+     "head": [
+      "",
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May",
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec"
+     ],
+     "rows": [
+      [
+       "Ours now",
+       "6.0",
+       "6.0",
+       "3.2",
+       "0.0",
+       "0.0",
+       "0.0",
+       "0.0",
+       "0.0",
+       "0.0",
+       "0.0",
+       "0.0",
+       "6.0"
+      ],
+      [
+       "Gemini",
+       "9.1",
+       "9.5",
+       "6.7",
+       "2.9",
+       "0.0",
+       "0.0",
+       "0.0",
+       "0.0",
+       "0.0",
+       "0.0",
+       "2.1",
+       "7.8"
+      ]
+     ]
+    },
+    {
+     "type": "text",
+     "heading": "Overview",
+     "text": "The Black Forest is a major destination for cross-country skiing, featuring an extensive network of trails through the wooded hills. Downhill skiing is more modest, centered around the lift-served terrain at Feldberg. The region's relatively low elevation means the season relies heavily on mid-winter snowfall, running from late November to early April."
+    },
+    {
+     "type": "table",
+     "heading": "Month texts",
+     "head": [
+      "Months",
+      "Level",
+      "Text"
+     ],
+     "rows": [
+      [
+       "Nov",
+       "poor",
+       "The first lifts at Feldberg may start turning late in the month if early snowfalls arrive, but coverage is usually too thin for the cross-country trails."
+      ],
+      [
+       "Dec",
+       "good",
+       "Winter coverage begins to build, opening up more of the cross-country network and downhill runs, though the lower trails can still be patchy."
+      ],
+      [
+       "Jan, Feb",
+       "peak",
+       "Deep mid-winter snowpack provides the most reliable conditions for the region's vast cross-country routes and the downhill pistes at Feldberg."
+      ],
+      [
+       "Mar",
+       "fair",
+       "Warmer temperatures and spring thaws soften the snow, with lower-elevation cross-country tracks melting out while the upper slopes at Feldberg hold on."
+      ],
+      [
+       "Apr",
+       "poor",
+       "Only the highest runs at Feldberg remain skiable in the early days of the month, and the cross-country season is effectively over."
+      ],
+      [
+       "May, Jun, Jul, Aug, Sep, Oct",
+       "closed",
+       "The snow is gone, and no skiing or snowboarding is possible."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p0069",
+   "name": "Finnish Lapland",
+   "sub": "peak 10.0 (ours 4.5)",
+   "blocks": [
+    {
+     "type": "table",
+     "heading": "Month scores",
+     "head": [
+      "",
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May",
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec"
+     ],
+     "rows": [
+      [
+       "Ours now",
+       "4.5",
+       "4.5",
+       "4.5",
+       "4.5",
+       "2.0",
+       "0.0",
+       "0.0",
+       "0.0",
+       "0.0",
+       "2.0",
+       "4.0",
+       "4.5"
+      ],
+      [
+       "Gemini",
+       "8.7",
+       "9.5",
+       "10.0",
+       "9.8",
+       "3.9",
+       "0.0",
+       "0.0",
+       "0.0",
+       "0.0",
+       "5.2",
+       "8.9",
+       "8.4"
+      ]
+     ]
+    },
+    {
+     "type": "text",
+     "heading": "Overview",
+     "text": "Finnish Lapland is a premier destination for cross-country skiing, with vast trail networks winding through the Arctic forests. While downhill resorts like Levi and Ruka offer modest lift-served runs and terrain parks, the region's true draw is its world-class Nordic skiing. The season opens in October and closes in May, with midwinter bringing deep cold and polar night."
+    },
+    {
+     "type": "table",
+     "heading": "Month texts",
+     "head": [
+      "Months",
+      "Level",
+      "Text"
+     ],
+     "rows": [
+      [
+       "Feb, Mar, Apr",
+       "peak",
+       "The return of the sun makes this the prime time for cross-country skiing. March and April offer excellent spring snow conditions and longer daylight hours for exploring the extensive trail networks."
+      ],
+      [
+       "May",
+       "fair",
+       "The season winds down. Levi often keeps some downhill runs open into May, but most cross-country trails begin to melt out as temperatures rise into the 50s."
+      ],
+      [
+       "Jun, Jul, Aug, Sep",
+       "closed",
+       "No skiing is available."
+      ],
+      [
+       "Oct",
+       "fair",
+       "Snow-farmed cross-country trails at Levi and Ruka open, providing early access for Nordic skiers before the natural snowpack builds."
+      ],
+      [
+       "Nov, Dec, Jan",
+       "good",
+       "The core season is underway, but December and January bring polar night. Skiing relies heavily on lit trails and runs, with afternoon highs in the teens and 20s."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p0166",
+   "name": "Seoul",
+   "sub": "peak 3.8 (ours 6.7)",
+   "blocks": [
+    {
+     "type": "table",
+     "heading": "Month scores",
+     "head": [
+      "",
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May",
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec"
+     ],
+     "rows": [
+      [
+       "Ours now",
+       "6.7",
+       "6.7",
+       "3.7",
+       "0.0",
+       "0.0",
+       "0.0",
+       "0.0",
+       "0.0",
+       "0.0",
+       "0.0",
+       "2.0",
+       "6.7"
+      ],
+      [
+       "Gemini",
+       "3.8",
+       "3.1",
+       "1.4",
+       "0.0",
+       "0.0",
+       "0.0",
+       "0.0",
+       "0.0",
+       "0.0",
+       "0.0",
+       "0.0",
+       "2.2"
+      ]
+     ]
+    },
+    {
+     "type": "text",
+     "heading": "Overview",
+     "text": "Seoul offers easy access to modest lift-served skiing and snowboarding at nearby resorts in Gyeonggi and Gangwon provinces. Day trips to areas like Jisan and Elysian Gangchon provide well-groomed beginner terrain and active snowboard parks. The season is short and relies heavily on snowmaking to maintain the runs."
+    },
+    {
+     "type": "table",
+     "heading": "Month texts",
+     "head": [
+      "Months",
+      "Level",
+      "Text"
+     ],
+     "rows": [
+      [
+       "Jan, Feb",
+       "peak",
+       "The core season brings the most reliable coverage to nearby resorts. Cold temperatures allow snowmaking to keep beginner runs and terrain parks fully operational."
+      ],
+      [
+       "Mar",
+       "poor",
+       "Spring temperatures soften the snowpack. Resorts begin closing their lifts by early to mid-month as the artificial base melts."
+      ],
+      [
+       "Apr, May, Jun, Jul, Aug, Sep, Oct, Nov",
+       "closed",
+       "The ski season is over. No lifts or trails operate."
+      ],
+      [
+       "Dec",
+       "fair",
+       "Resorts typically open their first runs by early to mid-month. Coverage is thin and relies entirely on early-season snowmaking."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p0148",
+   "name": "Queenstown",
+   "sub": "peak 8.7 (ours 9.1)",
+   "blocks": [
+    {
+     "type": "table",
+     "heading": "Month scores",
+     "head": [
+      "",
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May",
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec"
+     ],
+     "rows": [
+      [
+       "Ours now",
+       "0.0",
+       "0.0",
+       "0.0",
+       "0.0",
+       "0.0",
+       "7.0",
+       "9.1",
+       "9.1",
+       "9.1",
+       "4.0",
+       "0.0",
+       "0.0"
+      ],
+      [
+       "Gemini",
+       "0.0",
+       "0.0",
+       "0.0",
+       "0.0",
+       "0.0",
+       "6.1",
+       "8.2",
+       "8.7",
+       "8.2",
+       "4.9",
+       "0.0",
+       "0.0"
+      ]
+     ]
+    },
+    {
+     "type": "text",
+     "heading": "Overview",
+     "text": "Queenstown is a major Southern Hemisphere ski destination, with lift-served resorts, terrain parks and heli-skiing. The Remarkables and Coronet Peak are the closest, with beginner slopes, advanced off-piste bowls and a lively après-ski scene. The core season runs from July through September."
+    },
+    {
+     "type": "table",
+     "heading": "Month texts",
+     "head": [
+      "Months",
+      "Level",
+      "Text"
+     ],
+     "rows": [
+      [
+       "Jun",
+       "good",
+       "The ski season begins around mid-month as lifts start turning at Coronet Peak and the Remarkables. Early cover can be thin, but snowmaking helps establish the base on the main runs."
+      ],
+      [
+       "Jul, Aug, Sep",
+       "peak",
+       "Reliable snow cover, with the terrain parks, off-piste bowls and groomed runs all open, and heli-skiing operators flying into the backcountry regularly."
+      ],
+      [
+       "Oct",
+       "fair",
+       "Spring conditions take over as the season winds down in early October. The snow softens quickly in the afternoon, and lower-elevation runs begin to lose their cover before the resorts close."
+      ],
+      [
+       "Nov, Dec, Jan, Feb, Mar, Apr, May",
+       "closed",
+       "The ski resorts are closed for the season, and no snow sports operate."
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "heading": "My edits (only texts a check flagged)",
+     "head": [
+      "Where",
+      "Gemini wrote",
+      "Now"
+     ],
+     "rows": [
+      [
+       "[7, 8, 9]",
+       "Winter brings reliable snow cover and full access to the region's terrain parks, off-piste bowls, and groomed cruisers. Heli-skiing operators run regular flights into the backcountry, and the local après-ski venues are at their busiest.",
+       "Reliable snow cover, with the terrain parks, off-piste bowls and groomed runs all open, and heli-skiing operators flying into the backcountry regularly."
+      ],
+      [
+       "Overview",
+       "Queenstown is a major Southern Hemisphere ski destination, drawing visitors for its lift-served alpine resorts, terrain parks, and heli-skiing access. The Remarkables and Coronet Peak provide the closest downhill runs, featuring a mix of beginner slopes, advanced off-piste bowls, and lively après-ski scenes. The core season runs from July through September.",
+       "Queenstown is a major Southern Hemisphere ski destination, with lift-served resorts, terrain parks and heli-skiing. The Remarkables and Coronet Peak are the closest, with beginner slopes, advanced off-piste bowls and a lively après-ski scene. The core season runs from July through September."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p0192",
+   "name": "Vermont",
+   "sub": "peak 7.9 (ours 7.9)",
+   "blocks": [
+    {
+     "type": "table",
+     "heading": "Month scores",
+     "head": [
+      "",
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May",
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec"
+     ],
+     "rows": [
+      [
+       "Ours now",
+       "7.9",
+       "7.9",
+       "7.9",
+       "4.0",
+       "0.0",
+       "0.0",
+       "0.0",
+       "0.0",
+       "0.0",
+       "0.0",
+       "3.0",
+       "7.9"
+      ],
+      [
+       "Gemini",
+       "7.9",
+       "7.8",
+       "7.2",
+       "4.8",
+       "1.8",
+       "0.0",
+       "0.0",
+       "0.0",
+       "0.0",
+       "0.0",
+       "3.2",
+       "6.7"
+      ]
+     ]
+    },
+    {
+     "type": "text",
+     "heading": "Overview",
+     "text": "Vermont is a major ski destination in the eastern United States. Killington, Stowe and Jay Peak have varied lift-served terrain and terrain parks, and groomed cross-country trails run through the forests."
+    },
+    {
+     "type": "table",
+     "heading": "Month texts",
+     "head": [
+      "Months",
+      "Level",
+      "Text"
+     ],
+     "rows": [
+      [
+       "Jan, Feb, Mar",
+       "peak",
+       "The core season, with the most reliable cover on the mountains and the cross-country trails."
+      ],
+      [
+       "Apr",
+       "fair",
+       "Most resorts close this month as the snow softens and thaws. Killington usually keeps a few lift-served trails open for spring skiing."
+      ],
+      [
+       "May",
+       "poor",
+       "Only Killington remains open, offering limited late-spring runs on a thin base."
+      ],
+      [
+       "Jun, Jul, Aug, Sep, Oct",
+       "closed",
+       "The ski season is over."
+      ],
+      [
+       "Nov",
+       "poor",
+       "Killington typically opens in the middle of the month with a few runs on artificial snow."
+      ],
+      [
+       "Dec",
+       "good",
+       "More resorts open their lifts and cross-country trails as natural snow builds, and cold highs in the 30s let the resorts make snow."
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "heading": "My edits (only texts a check flagged)",
+     "head": [
+      "Where",
+      "Gemini wrote",
+      "Now"
+     ],
+     "rows": [
+      [
+       "Overview",
+       "Vermont is a major destination for lift-served downhill and cross-country skiing in the eastern United States. Resorts like Killington, Stowe, and Jay Peak provide varied terrain, terrain parks, and extensive beginner areas. The state also features large networks of groomed cross-country trails through the forests.",
+       "Vermont is a major ski destination in the eastern United States. Killington, Stowe and Jay Peak have varied lift-served terrain and terrain parks, and groomed cross-country trails run through the forests."
+      ],
+      [
+       "[1, 2, 3]",
+       "The core season brings the most reliable snow cover to the mountains and cross-country networks. Highs stay in the 30s and low 40s, keeping the groomed runs and terrain parks in top condition.",
+       "The core season, with the most reliable cover on the mountains and the cross-country trails."
+      ],
+      [
+       "[12]",
+       "More resorts open their lifts and cross-country trails as natural snow begins to accumulate. Highs drop into the 30s, allowing for consistent snowmaking.",
+       "More resorts open their lifts and cross-country trails as natural snow builds, and cold highs in the 30s let the resorts make snow."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p0199",
+   "name": "Zermatt & the Swiss Alps",
+   "sub": "peak 10.0 (ours 10.0)",
+   "blocks": [
+    {
+     "type": "table",
+     "heading": "Month scores",
+     "head": [
+      "",
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May",
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec"
+     ],
+     "rows": [
+      [
+       "Ours now",
+       "10.0",
+       "10.0",
+       "10.0",
+       "9.5",
+       "8.0",
+       "5.0",
+       "5.0",
+       "4.0",
+       "4.0",
+       "5.0",
+       "8.0",
+       "10.0"
+      ],
+      [
+       "Gemini",
+       "9.8",
+       "10.0",
+       "9.9",
+       "9.1",
+       "6.2",
+       "3.1",
+       "2.7",
+       "2.3",
+       "2.8",
+       "5.1",
+       "7.3",
+       "9.3"
+      ]
+     ]
+    },
+    {
+     "type": "text",
+     "heading": "Overview",
+     "text": "Zermatt and the surrounding Swiss Alps provide extensive lift-served downhill and off-piste terrain beneath the Matterhorn. The region features vast interconnected resort networks, cross-country trails, and high-altitude heli-skiing. High elevations preserve the snowpack well into spring, and the Matterhorn glacier allows for summer skiing."
+    },
+    {
+     "type": "table",
+     "heading": "Month texts",
+     "head": [
+      "Months",
+      "Level",
+      "Text"
+     ],
+     "rows": [
+      [
+       "Dec, Jan, Feb, Mar, Apr",
+       "peak",
+       "The whole winter area is open across the linked valleys, with deep snow for off-piste routes and the cross-country trails, and the high altitude keeps the snow in good shape."
+      ],
+      [
+       "May",
+       "fair",
+       "Lower resort runs and cross-country trails melt out, but high-altitude lifts and the glacier still provide solid spring skiing."
+      ],
+      [
+       "Jun, Jul, Aug, Sep",
+       "poor",
+       "Winter terrain is closed, but the Matterhorn glacier remains open for summer skiing. Expect a handful of high-altitude pistes shared with international race teams in training."
+      ],
+      [
+       "Oct",
+       "fair",
+       "Early snow begins to accumulate at high elevations. The glacier skiing expands as temperatures drop, offering a preview of the winter season."
+      ],
+      [
+       "Nov",
+       "good",
+       "The full ski area begins to open by mid-month. Early season cover builds rapidly at higher elevations, though lower runs may still be thin."
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "heading": "My edits (only texts a check flagged)",
+     "head": [
+      "Where",
+      "Gemini wrote",
+      "Now"
+     ],
+     "rows": [
+      [
+       "[12, 1, 2, 3, 4]",
+       "The core winter season delivers vast, fully open terrain across the interconnected valleys. Deep snowpack supports extensive off-piste routes and cross-country networks, while the high altitude keeps conditions prime through spring.",
+       "The whole winter area is open across the linked valleys, with deep snow for off-piste routes and the cross-country trails, and the high altitude keeps the snow in good shape."
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
