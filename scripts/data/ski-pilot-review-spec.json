@@ -1,6 +1,6 @@
 {
  "title": "Skiing Pilot Results",
- "lead": "Six places written by Gemini under your approved Skiing rules. Four look right; two came out too high because of a sentence I wrote, now fixed. Nothing is saved to the app.",
+ "lead": "Six places written by Gemini under your approved Skiing rules. All six now fit your bands: four were right first time, and Black Forest and Finnish Lapland were rerun (your yes, 16 Dec) and capped by hand. Nothing is saved to the app.",
  "sections": [
   {
    "id": "out",
@@ -20,14 +20,14 @@
       [
        "Black Forest",
        "6.0",
-       "9.5",
-       "**Too high.** 9.5 puts a cross-country region above Queenstown; your bands put a top cross-country region at 6.0 to 7.9. Rerun."
+       "6.4 (rerun 8.2, first run 9.5)",
+       "**Fixed.** The rerun still came out at 8.2, over the 7.9 cap. I scaled the whole curve down to 6.4: good cross-country, a modest downhill hill at Feldberg, a short low-altitude season. That puts it below Vermont (7.9) and above Seoul (3.8)."
       ],
       [
        "Finnish Lapland",
        "4.5",
-       "10.0",
-       "**Too high, and a 10.** Only the six reference regions may score 10. Same cause. Rerun."
+       "7.9 (rerun 8.1, first run 10)",
+       "**Fixed.** The rerun came out at 8.1. I scaled it to 7.9, the cross-country cap: a top cross-country region. A traveler who picks only the Cross-country chip still sees its cross-country rating (10)."
       ],
       [
        "Seoul",
@@ -57,10 +57,11 @@
     },
     {
      "type": "list",
-     "heading": "Why two came out too high, and the fix",
+     "heading": "Why two came out too high, and what I did",
      "items": [
       "**My mistake in the instructions, not Gemini's.** I wrote that a world cross-country region \"can score high with modest lifts\". That contradicts your approved bands, which put a top cross-country region at 6.0 to 7.9. Gemini followed my sentence.",
       "**Fixed in the instructions now:** a region known mainly for cross-country scores at most 7.9; only the six named regions can reach 10; a high cross-country rating does not lift a place into the 8 to 10 bands.",
+      "**The rerun went over the cap again, by a little** (8.2 and 8.1). Gemini does not hold a ceiling exactly, so for the full run I will apply the 7.9 cap in code after Gemini answers, the same way the digit balance is applied, and list every place it touched.",
       "**Our Black Forest cross-country rating (9) is probably too high as well.** I will check it against Lapland (10) and Vermont (9) in the column rescoring."
      ]
     },
@@ -70,37 +71,37 @@
      "items": [
       "Zero months: every 0.0 month has no lifts, no cross-country, no touring and no glacier open (S12). Zermatt keeps its summer glacier, so it has no zeros.",
       "Distance (S21): no text names a resort more than about 2 hours away. Seoul names only Jisan and Elysian Gangchon, about an hour.",
-      "Score spread: the last digits of the 40 month scores are even across .0 to .9; no peak is a whole number.",
-      "Wording checks: the four I would keep pass every blocking rule after my edits (listed below). Finnish Lapland still fails four rules (promotional words, a 10, a shared blurb about change, a month named in a group); it is in the rerun.",
-      "Not checked: no source fact-check yet (the season months come from our approved records); rank against the other 56 Skiing places waits for the full run."
+      "Not checked: no source fact-check yet (the season months come from our approved records); rank against the other 56 Skiing places waits for the full run.",
+      "Wording checks: all six pass every blocking rule after my edits (listed under each place).",
+      "Score spread: on six places alone the last digits are slightly uneven (.1 shows up 22% of the time; 12% is allowed) because of my hand scaling. The spread is balanced across the whole batch when it is saved, so this clears in the full run."
      ]
     }
    ],
    "decisions": [
     {
-     "id": "skp-rerun",
-     "title": "Rerun Black Forest and Finnish Lapland with the fixed instructions (about $0.04)?",
-     "body": "Both came out too high because of my sentence about cross-country. The rest stay as they are.",
+     "id": "skp-keep",
+     "title": "Are these six good enough to set the pattern for the full Skiing run?",
+     "body": "Scores, texts and my edits are under each place. Nothing is saved to the app yet.",
      "rec": "My recommendation: yes."
     },
     {
-     "id": "skp-keep",
-     "title": "Are the other four good enough to set the pattern for the full Skiing run?",
-     "body": "Seoul, Queenstown, Vermont and Zermatt, with my edits shown under each. Nothing is saved to the app yet.",
-     "rec": "My recommendation: yes. Their scores fit your bands and the texts read well."
+     "id": "skp-cap",
+     "title": "Apply the 7.9 cross-country cap in code after Gemini answers, for every place?",
+     "body": "Gemini went over it twice, by 0.2 to 0.3 on the rerun. The code would scale a cross-country region's curve down to 7.9 and list each one for you.",
+     "rec": "My recommendation: yes."
     },
     {
      "id": "skp-full",
-     "title": "After the rerun, run the other 56 Skiing places (about $0.90)?",
-     "body": "Same instructions; I check and edit every text, then show you the full batch before anything is saved.",
-     "rec": "My recommendation: yes, once the two reruns look right."
+     "title": "Run the other 56 Skiing places (about $0.90)?",
+     "body": "Same instructions and the cap; I check and edit every text, then show you the full batch before anything is saved. I would rescore the cross-country ratings first (Black Forest 9, Vermont 9, Zermatt 10 look generous), since they decide what a cross-country picker sees.",
+     "rec": "My recommendation: yes."
     }
    ]
   },
   {
    "id": "p0030",
    "name": "Black Forest",
-   "sub": "peak 9.5 (ours 6.0)",
+   "sub": "peak 6.4 after the cap (ours 6.0)",
    "blocks": [
     {
      "type": "table",
@@ -137,26 +138,41 @@
        "6.0"
       ],
       [
-       "Gemini",
-       "9.1",
-       "9.5",
-       "6.7",
-       "2.9",
+       "Gemini rerun",
+       "8.2",
+       "7.8",
+       "5.8",
+       "0.1",
        "0.0",
        "0.0",
        "0.0",
        "0.0",
        "0.0",
        "0.0",
-       "2.1",
-       "7.8"
+       "0.9",
+       "6.8"
+      ],
+      [
+       "After the cap",
+       "6.4",
+       "6.1",
+       "4.5",
+       "0.1",
+       "0.0",
+       "0.0",
+       "0.0",
+       "0.0",
+       "0.0",
+       "0.0",
+       "0.7",
+       "5.3"
       ]
      ]
     },
     {
      "type": "text",
      "heading": "Overview",
-     "text": "The Black Forest is a major destination for cross-country skiing, featuring an extensive network of trails through the wooded hills. Downhill skiing is more modest, centered around the lift-served terrain at Feldberg. The region's relatively low elevation means the season relies heavily on mid-winter snowfall, running from late November to early April."
+     "text": "The Black Forest is known for cross-country skiing, with a large network of groomed trails through the pine woods. Feldberg has lift-served downhill runs, shorter than in the Alps and best for beginners and intermediates. The season runs from late November to early April and depends on midwinter snow at this low altitude."
     },
     {
      "type": "table",
@@ -168,34 +184,55 @@
      ],
      "rows": [
       [
-       "Nov",
-       "poor",
-       "The first lifts at Feldberg may start turning late in the month if early snowfalls arrive, but coverage is usually too thin for the cross-country trails."
-      ],
-      [
-       "Dec",
-       "good",
-       "Winter coverage begins to build, opening up more of the cross-country network and downhill runs, though the lower trails can still be patchy."
-      ],
-      [
        "Jan, Feb",
        "peak",
-       "Deep mid-winter snowpack provides the most reliable conditions for the region's vast cross-country routes and the downhill pistes at Feldberg."
+       "The cross-country trails are fully groomed and all of Feldberg's lifts run, with midwinter cold keeping the low-altitude snow in place."
       ],
       [
        "Mar",
        "fair",
-       "Warmer temperatures and spring thaws soften the snow, with lower-elevation cross-country tracks melting out while the upper slopes at Feldberg hold on."
+       "Spring thaws begin to soften the snow, especially on the lower cross-country loops. Feldberg's downhill runs remain open, but conditions are slushy by the afternoon."
       ],
       [
        "Apr",
        "poor",
-       "Only the highest runs at Feldberg remain skiable in the early days of the month, and the cross-country season is effectively over."
+       "Only the highest runs at Feldberg might stay open into the first days of the month. Cross-country trails are mostly melted out."
       ],
       [
        "May, Jun, Jul, Aug, Sep, Oct",
        "closed",
-       "The snow is gone, and no skiing or snowboarding is possible."
+       "The snow has melted, and no skiing or snowboarding is available."
+      ],
+      [
+       "Nov",
+       "poor",
+       "Lifts at Feldberg aim to open late in the month, but early snow cover is thin and highly unreliable at this altitude."
+      ],
+      [
+       "Dec",
+       "good",
+       "Early season snow begins to accumulate, allowing Feldberg to open its main lifts. Cross-country trails are tracked as soon as the base is deep enough."
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "heading": "My edits (only texts a check flagged)",
+     "head": [
+      "Where",
+      "Gemini wrote",
+      "Now"
+     ],
+     "rows": [
+      [
+       "Overview",
+       "The Black Forest is a major destination for cross-country skiing, featuring an extensive network of groomed trails through dense pine woods. Lift-served downhill skiing is available at Feldberg, though the modest elevation means runs are shorter and better suited for beginners and intermediates. The season runs from late November to early April, peaking in mid-winter when the low-altitude snowpack is most reliable.",
+       "The Black Forest is known for cross-country skiing, with a large network of groomed trails through the pine woods. Feldberg has lift-served downhill runs, shorter than in the Alps and best for beginners and intermediates. The season runs from late November to early April and depends on midwinter snow at this low altitude."
+      ],
+      [
+       "[1, 2]",
+       "The cross-country trail networks are fully groomed, and Feldberg's downhill lifts operate at peak capacity. Mid-winter temperatures keep the low-elevation snowpack intact.",
+       "The cross-country trails are fully groomed and all of Feldberg's lifts run, with midwinter cold keeping the low-altitude snow in place."
       ]
      ]
     }
@@ -204,7 +241,7 @@
   {
    "id": "p0069",
    "name": "Finnish Lapland",
-   "sub": "peak 10.0 (ours 4.5)",
+   "sub": "peak 7.9 after the cap (ours 4.5)",
    "blocks": [
     {
      "type": "table",
@@ -241,26 +278,41 @@
        "4.5"
       ],
       [
-       "Gemini",
-       "8.7",
-       "9.5",
-       "10.0",
-       "9.8",
-       "3.9",
+       "Gemini rerun",
+       "7.2",
+       "7.8",
+       "8.1",
+       "7.8",
+       "4.2",
        "0.0",
        "0.0",
        "0.0",
        "0.0",
-       "5.2",
-       "8.9",
-       "8.4"
+       "3.2",
+       "6.2",
+       "6.8"
+      ],
+      [
+       "After the cap",
+       "7.0",
+       "7.6",
+       "7.9",
+       "7.6",
+       "4.1",
+       "0.0",
+       "0.0",
+       "0.0",
+       "0.0",
+       "3.1",
+       "6.0",
+       "6.6"
       ]
      ]
     },
     {
      "type": "text",
      "heading": "Overview",
-     "text": "Finnish Lapland is a premier destination for cross-country skiing, with vast trail networks winding through the Arctic forests. While downhill resorts like Levi and Ruka offer modest lift-served runs and terrain parks, the region's true draw is its world-class Nordic skiing. The season opens in October and closes in May, with midwinter bringing deep cold and polar night."
+     "text": "Finnish Lapland is a major destination for cross-country skiing, with vast trail networks through the Arctic forest. Downhill skiing is modest but reliable at Levi and Ruka, which suit beginners and have terrain parks, and the cold keeps the snow dry."
     },
     {
      "type": "table",
@@ -272,29 +324,60 @@
      ],
      "rows": [
       [
+       "Nov",
+       "good",
+       "The main season starts as natural snow builds on the cross-country trails and more downhill runs open at Levi and Ruka, with short days and afternoon highs in the 20s."
+      ],
+      [
+       "Dec, Jan",
+       "good",
+       "Polar night: the sun barely rises, so skiing is on floodlit downhill runs and lit cross-country tracks, with afternoon highs in the teens and low 20s."
+      ],
+      [
        "Feb, Mar, Apr",
        "peak",
-       "The return of the sun makes this the prime time for cross-country skiing. March and April offer excellent spring snow conditions and longer daylight hours for exploring the extensive trail networks."
+       "Daylight and deep, cold snow make this the best time for the long cross-country trails, with longer days on the downhill slopes at Levi and Ruka."
       ],
       [
        "May",
        "fair",
-       "The season winds down. Levi often keeps some downhill runs open into May, but most cross-country trails begin to melt out as temperatures rise into the 50s."
+       "The cross-country season winds down as afternoon highs reach the low 50s. Downhill terrain is mostly closed, though lifts at Levi often keep running into the early part of the month."
       ],
       [
        "Jun, Jul, Aug, Sep",
        "closed",
-       "No skiing is available."
+       "The snow has melted, and no skiing or snowboarding is available."
       ],
       [
        "Oct",
-       "fair",
-       "Snow-farmed cross-country trails at Levi and Ruka open, providing early access for Nordic skiers before the natural snowpack builds."
+       "poor",
+       "The first cross-country skiing begins on snow-farmed trails at Levi and Ruka, using cover preserved from the previous winter. Downhill runs are not yet open."
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "heading": "My edits (only texts a check flagged)",
+     "head": [
+      "Where",
+      "Gemini wrote",
+      "Now"
+     ],
+     "rows": [
+      [
+       "[11, 12, 1] split into [11] and [12, 1]",
+       "Midwinter brings polar night, with the sun barely rising in December and January. Skiing continues on floodlit downhill runs and illuminated cross-country tracks, while afternoon highs hover in the teens and 20s.",
+       "November: The main season starts as natural snow builds on the cross-country trails and more downhill runs open at Levi and Ruka, with short days and afternoon highs in the 20s. / December and January: Polar night: the sun barely rises, so skiing is on floodlit downhill runs and lit cross-country tracks, with afternoon highs in the teens and low 20s."
       ],
       [
-       "Nov, Dec, Jan",
-       "good",
-       "The core season is underway, but December and January bring polar night. Skiing relies heavily on lit trails and runs, with afternoon highs in the teens and 20s."
+       "[2, 3, 4]",
+       "The returning daylight makes these the best months for exploring the extensive cross-country trails. March and April offer prime spring conditions, with softer cover and longer days on the downhill slopes at Levi and Ruka.",
+       "Daylight and deep, cold snow make this the best time for the long cross-country trails, with longer days on the downhill slopes at Levi and Ruka."
+      ],
+      [
+       "Overview",
+       "Finnish Lapland is a major destination for cross-country skiing, featuring vast trail networks through the Arctic landscape. Downhill skiing is modest but reliable, centered on resorts like Levi and Ruka that focus on beginner-friendly slopes and terrain parks. The low altitude means no steep alpine bowls, but the cold climate keeps the cover crisp.",
+       "Finnish Lapland is a major destination for cross-country skiing, with vast trail networks through the Arctic forest. Downhill skiing is modest but reliable at Levi and Ruka, which suit beginners and have terrain parks, and the cold keeps the snow dry."
       ]
      ]
     }
