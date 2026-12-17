@@ -122,9 +122,13 @@ function useDnaCount(dna: { from: number; to: number } | undefined, blank: boole
   const [pct, setPct] = useState<number | null>(null);
   const [locked, setLocked] = useState(false);
   const doneRef = useRef(onDone);
-  doneRef.current = onDone;
+  useEffect(() => {
+    doneRef.current = onDone;
+  }, [onDone]);
   useEffect(() => {
     if (!blank) {
+      // Resetting when the board fills again is the point of this effect.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setPct(null);
       setLocked(false);
       return;
@@ -193,7 +197,9 @@ export function DpScrambleBoard({ names, clarity, frozen, rows = ROWS, words = [
   // activate right when the letters clear out"): the Sorting label goes and the page is told, so Continue waits for this moment.
   const [blank, setBlank] = useState(false);
   const clearedRef = useRef(onCleared);
-  clearedRef.current = onCleared;
+  useEffect(() => {
+    clearedRef.current = onCleared;
+  }, [onCleared]);
 
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -325,11 +331,15 @@ export function DpBoard({ ranked, ms, frozen, onCleared, dna }: { ranked: string
     frozenRef.current = frozen;
   }, [frozen]);
   const clearedRef = useRef(onCleared);
-  clearedRef.current = onCleared;
+  useEffect(() => {
+    clearedRef.current = onCleared;
+  }, [onCleared]);
   const [blank, setBlank] = useState(false);
 
   useEffect(() => {
     if (reduced) {
+      // Reduced motion: no animation to run, so the board goes straight to blank.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setShown(Array.from({ length: ROWS }, () => pad('')));
       setBlank(true);
       return;
