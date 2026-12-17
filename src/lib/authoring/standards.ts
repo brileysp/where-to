@@ -659,6 +659,12 @@ export const STANDARDS: Standard[] = [
   { id: 'P97', title: 'Welcome back (Departures look): the Travel DNA box is built as in the welcome-dna mockup: Interests (one row of icons, Top ones ringed and first; one line naming the Top ones + how many more; "See all interests" opens one row each with a TOP tag and its picks), a thin rule, then Travel style as whole pills; no "no need to answer all that again" line; the P63 edit pencils stay in the open view', level: 'page',
     words: '"yes, build it how it is in the mockup, except don\'t say \u201cno need to answer all that again....\u201d blurb. Remove that." (17 Dec 2026).',
     checks: [{ file: 'tests/components/welcome-dna-dec17d.test.ts', symbol: 'welcomeBoxProblems' }] },
+  { id: 'P98', title: 'The Travel DNA saves itself while the traveler is on the list, a moment after anything in it changes (never on a ?fresh=1 test run); the list has no "Save to my Travel DNA" button, and the 🧬 button is where it is seen and edited', level: 'page',
+    words: '"Why is there a button here that says \u201csave to my travel dna?\u201d Does that make sense?" then "yes, auto-save it and remove the button." (17 Dec 2026).',
+    checks: [{ file: 'tests/components/dna-autosave-dec17e.test.ts', symbol: 'autosaveProblems' }] },
+  { id: 'P99', title: 'Round interest pills (results list and place card) are 36px circles with a 20px emoji, 12px apart, so each is easy to tap', level: 'page',
+    words: '"the new round interest emoji pills are a bit too small. make them a hair bigger/more spaced out. it a little hard to tap them right." (17 Dec 2026).',
+    checks: [{ file: 'tests/components/dna-autosave-dec17e.test.ts', symbol: 'pillSizeProblems' }] },
   // ---- How we work ----
   { id: 'P09', title: 'Note and edit boxes on review pages start three times taller (6 lines), so nothing has to be stretched by hand', level: 'page',
     words: '"Redo the spa artifact with triple height for the edits/comment boxes. For every authoring artifact going forward, do this. Otherwise I have to manually expand every one and it\'s a pain." (30 Nov 2026).',
