@@ -1386,6 +1386,12 @@ Owner: "what i was seeing had the tickets themselves sometimes partially show ab
 
 Enforced by checks: `tests/components/basics-dec17c.test.ts::ticketAboveListProblems`.
 
+### P97. Welcome back (Departures look): the Travel DNA box is built as in the welcome-dna mockup: Interests (one row of icons, Top ones ringed and first; one line naming the Top ones + how many more; "See all interests" opens one row each with a TOP tag and its picks), a thin rule, then Travel style as whole pills; no "no need to answer all that again" line; the P63 edit pencils stay in the open view
+
+Owner: "yes, build it how it is in the mockup, except don't say “no need to answer all that again....” blurb. Remove that." (17 Dec 2026).
+
+Enforced by checks: `tests/components/welcome-dna-dec17d.test.ts::welcomeBoxProblems`.
+
 ### P09. Note and edit boxes on review pages start three times taller (6 lines), so nothing has to be stretched by hand
 
 Owner: "Redo the spa artifact with triple height for the edits/comment boxes. For every authoring artifact going forward, do this. Otherwise I have to manually expand every one and it's a pain." (30 Nov 2026).

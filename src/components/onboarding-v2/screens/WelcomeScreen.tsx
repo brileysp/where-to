@@ -2,14 +2,17 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { COMPANIONS } from '@/lib/onboarding/care';
 import { MONTH_NAMES } from '@/lib/scoring/constants';
 import { WhoCard } from '../WhoCard';
+import { useSkin } from '@/lib/skin';
+import { welcomeSummary, type dnaWelcome } from '@/lib/onboarding/dna-rows';
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
 /** The returning traveler's two questions (spec 4.12): when, and who’s coming. Everything else comes from the saved Travel DNA. */
-export function WelcomeScreen({ name, tags, groups, month, who, ages, lastTime, onUseLast, onMonth, onWho, onAge, onContinue, onEdit, dnaSheet, onCloseDna }: { name: string | null; tags: string[]; groups: { interests: string[]; other: string[] }; onEdit: (focus: 'all' | 'ints') => void; dnaSheet?: ReactNode | null; onCloseDna?: () => void; month: number | null; who: string[]; ages: string[]; lastTime: { month: number | null; who: string[] } | null; onUseLast: () => void; onMonth: (m: number) => void; onWho: (k: string) => void; onAge: (option: string) => void; onContinue: () => void }) {
+export function WelcomeScreen({ name, tags, groups, dna, month, who, ages, lastTime, onUseLast, onMonth, onWho, onAge, onContinue, onEdit, dnaSheet, onCloseDna }: { name: string | null; tags: string[]; groups: { interests: string[]; other: string[] }; dna?: ReturnType<typeof dnaWelcome>; onEdit: (focus: 'all' | 'ints') => void; dnaSheet?: ReactNode | null; onCloseDna?: () => void; month: number | null; who: string[]; ages: string[]; lastTime: { month: number | null; who: string[] } | null; onUseLast: () => void; onMonth: (m: number) => void; onWho: (k: string) => void; onAge: (option: string) => void; onContinue: () => void }) {
   // The month row scrolls sideways, so the chosen month is brought into view (it may be Sep or Oct).
   const row = useRef<HTMLDivElement>(null);
   const [all, setAll] = useState(false);
+  const departures = useSkin() === 'departures';
   useEffect(() => {
     const el = row.current;
     const on = el?.querySelector<HTMLElement>('.on');
@@ -21,6 +24,9 @@ export function WelcomeScreen({ name, tags, groups, month, who, ages, lastTime, 
       <div className="ob2-scr">
         <div className="ob2-brand">Where To?</div>
         <h2>{name ? `Welcome back, ${name}. Planning something?` : 'Welcome back. Planning something?'}</h2>
+        {departures && dna ? (
+          <WelcomeDna dna={dna} open={all} onToggle={() => setAll((a) => !a)} onEdit={onEdit} />
+        ) : (
         <div className="ob2-dna">
           <div className="ob2-wb-head">
             <div className="ob2-lbl" style={{ margin: 0 }}>Starting from your Travel DNA</div>
@@ -59,6 +65,7 @@ export function WelcomeScreen({ name, tags, groups, month, who, ages, lastTime, 
             {all ? 'Show less ▴' : 'Show all ▾'}
           </button>
         </div>
+        )}
         {lastText && (
           <button type="button" className="ob2-last" onClick={onUseLast}>
             <span aria-hidden="true">↺</span>
@@ -105,5 +112,62 @@ function EditPencil({ label, onClick }: { label: string; onClick: () => void }) 
         <path d="M9.6 3.9l2.5 2.5" />
       </svg>
     </button>
+  );
+}
+
+/**
+ * The Travel DNA box as in the welcome-back mockup (owner, 17 Dec 2026, P97): Interests first (one row of icons, Top ones ringed and first,
+ * one line naming them and counting the rest, "See all interests" opening one row per interest with a TOP tag and its picks), then a thin
+ * rule and Travel style as whole pills. The mockup's reassurance line under them is left out (his words). The P63 edit pencils stay in the open view.
+ */
+function WelcomeDna({ dna, open, onToggle, onEdit }: { dna: ReturnType<typeof dnaWelcome>; open: boolean; onToggle: () => void; onEdit: (focus: 'all' | 'ints') => void }) {
+  const sum = welcomeSummary(dna.interests);
+  return (
+    <section className={`ob2-dna wb2${open ? ' open' : ''}`} aria-label="Your Travel DNA">
+      <div className="ob2-wb-head">
+        <div className="ob2-lbl" style={{ margin: 0 }}>Starting from your Travel DNA</div>
+        {open && <EditPencil label="Edit your Travel DNA" onClick={() => onEdit('all')} />}
+      </div>
+      <div className="ob2-wb-head">
+        <p className="wb2-sub">Interests</p>
+        {open && <EditPencil label="Edit your interests" onClick={() => onEdit('ints')} />}
+      </div>
+      {dna.interests.length ? (
+        <>
+          <div className="wb2-ems" aria-hidden="true">
+            {dna.interests.map((x) => <span key={x.key} className={`wb2-em${x.top ? ' top' : ''}`}>{x.icon}</span>)}
+          </div>
+          <p className="wb2-sum"><b>{sum.named}</b>{sum.more > 0 ? ` + ${sum.more} more` : ''}</p>
+          {open && (
+            <div className="wb2-det" id="wb2-det">
+              {dna.interests.map((x) => (
+                <div key={x.key} className="wb2-dr">
+                  <span className="e" aria-hidden="true">{x.icon}</span>
+                  <b>{x.label}{x.top && <i>Top</i>}</b>
+                  {x.picks.length > 0 && <small>{x.picks.join(', ')}</small>}
+                </div>
+              ))}
+            </div>
+          )}
+          <button type="button" className="wb2-more" aria-expanded={open} aria-controls="wb2-det" onClick={onToggle}>
+            <span>{open ? 'Hide' : 'See'} all interests</span>
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+          </button>
+        </>
+      ) : (
+        <p className="wb2-sum">None picked yet</p>
+      )}
+      {dna.style.length > 0 && (
+        <>
+          <hr className="wb2-hr" />
+          <p className="wb2-sub">Travel style</p>
+          <div className="wb2-sty">{dna.style.map((t) => {
+            // A leading icon gets its own box so the pill's gap sits between it and the words, as in the mockup.
+            const m = /^(\P{L}+?)\s(.+)$/u.exec(t);
+            return m ? <span key={t} className="wb2-sc"><span aria-hidden="true">{m[1]}</span>{m[2]}</span> : <span key={t} className="wb2-sc">{t}</span>;
+          })}</div>
+        </>
+      )}
+    </section>
   );
 }
