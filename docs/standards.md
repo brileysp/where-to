@@ -1356,6 +1356,24 @@ Owner: "stamps page: boxes should not hide text, existing country/state stamps s
 
 Enforced by checks: `tests/components/stamps-dec17b.test.ts::stampPageProblems`, `src/lib/places/entry-stamps.ts::textClear`.
 
+### P92. The passport's visa box has no paper of its own: the stamps page's own paper shows through it, darkened, inside the thin double rule; the heading's dashed rule does not cross it
+
+Owner: "Stamps page, instead of a whole new background for the passport stamps section, how about we use the background that's already one the page (that is more passport-y) but just dark it inside the stamps box." (17 Dec 2026).
+
+Enforced by checks: `tests/components/place-card-dec17b.test.ts::visaBackgroundProblems`.
+
+### P93. A helper tip shows only once the button it points at has held still (STILL_MS); while the list re-sorts it hides instead of flashing at the wrong spot
+
+Owner: "Changing sort pills in the results list, in dark mode, while the tip 2 of 3 is showing, gives a glitch" (17 Dec 2026). The ring and box jumped about 125px off their stamp twice during the re-sort.
+
+Enforced by checks: `tests/components/place-card-dec17b.test.ts::tipStillProblems`.
+
+### P94. Tapping months on a place card never moves the page: the line under the name stays one 22px line (the place gives way with "…"), each month text box is as tall as its longest month, and an open card never gets shorter
+
+Owner: "on the place card, tapping different months on the for you tab is causing the page to jump up and down slightly" (17 Dec 2026). Causes found: the header line wrapped for long months; the For You and About month texts and the Similar places postcards changed height with the month.
+
+Enforced by checks: `tests/components/place-card-dec17b.test.ts::monthJumpProblems`.
+
 ### P09. Note and edit boxes on review pages start three times taller (6 lines), so nothing has to be stretched by hand
 
 Owner: "Redo the spa artifact with triple height for the edits/comment boxes. For every authoring artifact going forward, do this. Otherwise I have to manually expand every one and it's a pain." (30 Nov 2026).

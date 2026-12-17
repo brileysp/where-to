@@ -11,7 +11,8 @@ export function visaPageProblems(src: string, css: string): string[] {
   if (!/className="dp-entry dp-visa"/.test(src)) out.push('no visa page behind the stamps');
   if (!/<span className="dp-visa__lbl">VISAS<\/span>/.test(src)) out.push('no VISAS line');
   if (!/if \(!stamps\.length\) return null;/.test(src)) out.push('an empty region still draws a page');
-  if (!/\.dp-visa \{[\s\S]{0,200}border: 1px solid[\s\S]{0,700}inset 0 0 0 4px/.test(css)) out.push('no thin double rule');
+  // The inner rule is an outline since P92 (the page shows through the box).
+  if (!/\.dp-visa \{[\s\S]{0,500}border: 1px solid[\s\S]{0,700}(inset 0 0 0 4px|outline: 1px solid[\s\S]{0,80}outline-offset: -\d+px)/.test(css)) out.push('no thin double rule');
   return out;
 }
 

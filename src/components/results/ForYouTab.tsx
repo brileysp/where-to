@@ -389,7 +389,22 @@ function InterestDetail({
           <div className={`month-detail-score score-${monthQuality.cls}`}>{score.toFixed(1)}</div>
         </div>
         )}
-        {monthBlurb && <p className="card-monthly-blurb"><EmphasisText text={monthBlurb} /></p>}
+        {skin === 'departures' ? (
+          // Every month's text in one stacked cell, only this month's seen, so the card is as tall as the longest and the page under it never
+          // moves as months are tapped (P94).
+          <div className="dp-month-blurbs">
+            {MONTH_NAMES.map((_, m) => {
+              const b = dest.sliderMonthlyWeather[slider.key]?.[m];
+              return b ? (
+                <p key={m} className={`card-monthly-blurb${m === previewIdx ? '' : ' dp-month-blurb-off'}`} aria-hidden={m !== previewIdx}>
+                  <EmphasisText text={b} />
+                </p>
+              ) : null;
+            })}
+          </div>
+        ) : (
+          monthBlurb && <p className="card-monthly-blurb"><EmphasisText text={monthBlurb} /></p>
+        )}
       </div>
     </div>
   );
