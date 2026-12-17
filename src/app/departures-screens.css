@@ -1,0 +1,2358 @@
+/* Trial "Departures" look, stage 3: the other screens (place page, passport, results header and search, question screens).
+   Every rule is scoped to html[data-skin="departures"], so the normal look is unchanged. Same data as the normal look:
+   only shapes, type and color change. Design system: Departures (README "Screen by screen"). */
+
+/* ---------- Shared pieces ---------- */
+
+/* Large split-flap tiles (the place page score). */
+html[data-skin='departures'] .dp-flaps--lg .dp-flap {
+  width: 36px;
+  height: 48px;
+  font-size: 30px;
+  border-radius: 4px;
+}
+html[data-skin='departures'] .dp-flaps--lg .dp-flap--dot {
+  width: 14px;
+}
+html[data-skin='departures'] .dp-flaps--lg .dp-flap--dot::after {
+  left: 4px;
+  bottom: 8px;
+  width: 6px;
+  height: 6px;
+}
+
+/* Two heading styles only (owner, 15 Dec 2026, review A12): poster capitals for page titles, and one bold heading for every section
+   inside a page, easy to find while scrolling. The small blue capitals stay only for the Top interests / Also liked group labels. */
+html[data-skin='departures'] .detail-section-title,
+html[data-skin='departures'] .stamps-collection-title,
+html[data-skin='departures'] .ob2-card2 h3,
+html[data-skin='departures'] .ob2-card2 h4,
+html[data-skin='departures'] .ob2-card2 .ob2-lbl {
+  font: 700 17px/22px var(--dp-font-body), sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--dp-ink);
+}
+html[data-skin='departures'] .mi-sep {
+  color: var(--dp-clipper);
+  font: 700 13px/18px var(--dp-font-body), sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* ---------- Place page (the sheet that rises from a ticket) ---------- */
+
+/* Card stock with the red-over-blue livery stripe on its top edge. */
+html[data-skin='departures'] .detail-sheet {
+  background: var(--dp-paper-200);
+  box-shadow: var(--dp-shadow-ticket);
+  overflow: hidden;
+}
+html[data-skin='departures'] .detail-sheet:not(.stamps-sheet)::before {
+  content: '';
+  display: block;
+  flex: none;
+  height: 10px;
+  background: linear-gradient(var(--dp-livery) 0 6px, var(--dp-clipper) 6px 10px);
+}
+html[data-skin='departures'] .detail-sheet-handle {
+  background: var(--dp-rule-strong);
+  opacity: 0.6;
+}
+
+/* Poster headline for the place, typed ticket line under it. */
+html[data-skin='departures'] .detail-sheet-name {
+  font: 600 26px/30px var(--dp-font-display), 'Arial Narrow', sans-serif;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--dp-ink);
+}
+html[data-skin='departures'] .detail-sheet-region {
+  color: var(--dp-ink-muted);
+  font: 400 13px/18px var(--dp-font-body), sans-serif;
+}
+html[data-skin='departures'] .detail-sheet-region button,
+html[data-skin='departures'] .month-chip {
+  color: var(--dp-clipper);
+  font-family: var(--dp-font-body), sans-serif;
+  font-weight: 600;
+  text-transform: none;
+}
+html[data-skin='departures'] .detail-sheet-emoji {
+  display: none;
+}
+html[data-skin='departures'][data-dp-emoji] .detail-sheet-emoji {
+  display: revert;
+}
+
+/* Bookmark and close: plain line buttons on the ticket. */
+html[data-skin='departures'] .card-bookmark-btn,
+html[data-skin='departures'] .detail-close-btn {
+  border-color: var(--dp-rule-strong);
+  background: transparent;
+  color: var(--dp-ink);
+}
+
+/* Tabs: poster caps, red bar under the open one. */
+html[data-skin='departures'] .detail-tabs {
+  border-bottom: 1px solid var(--dp-rule);
+}
+html[data-skin='departures'] .detail-tab-btn {
+  position: relative;
+  border-bottom: 0;
+  color: var(--dp-ink-muted);
+  font: 600 15px/20px var(--dp-font-body), sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+}
+html[data-skin='departures'] .detail-tab-btn.active {
+  color: var(--dp-ink);
+}
+html[data-skin='departures'] .detail-tab-btn.active::after {
+  content: '';
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: -1px;
+  height: 4px;
+  border-radius: 2px 2px 0 0;
+  background: var(--dp-livery);
+}
+
+/* Month bars (owner, 14 Dec 2026, picked "Keep the colours" for the chosen month): no tracks, no box, no narrower bar. Every bar keeps
+   its score colour; the other months fade back and the chosen one stays full strength, its letter in bold ink. One mark, not three. */
+html[data-skin='departures'] .months-chart-bar-wrap,
+html[data-skin='departures'] .months-chart-bar-wrap-selected {
+  background: transparent;
+  border-radius: 3px;
+  outline: none;
+}
+html[data-skin='departures'] .months-chart-bar-wrap:focus-visible {
+  outline: 2px solid var(--dp-clipper);
+  outline-offset: 2px;
+}
+html[data-skin='departures'] .months-chart-bar,
+html[data-skin='departures'] .months-chart-bar-wrap-selected .months-chart-bar {
+  width: 78%;
+  border-radius: 3px;
+}
+html[data-skin='departures'] .months-chart .months-chart-bar-wrap:not(.months-chart-bar-wrap-selected) .months-chart-bar {
+  opacity: 0.32;
+}
+html[data-skin='departures'] .months-chart .months-chart-bar-wrap:not(.months-chart-bar-wrap-selected):hover .months-chart-bar {
+  opacity: 0.6;
+}
+html[data-skin='departures'] .months-chart-label {
+  color: var(--dp-ink-muted);
+  border-radius: 3px;
+  font: 500 13px/16px var(--dp-font-mono), monospace;
+}
+html[data-skin='departures'] .months-chart-label-active {
+  background: none;
+  color: var(--dp-ink);
+  font-weight: 700;
+}
+
+/* The score on the board; the verdict in plain text coloured by quality, as in the normal look (owner, 15 Dec 2026, review A2: "revert
+   back to the classic: colored and normal writing. we'll find other places to the script"). */
+html[data-skin='departures'] .dna-summary {
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+html[data-skin='departures'] .dna-summary b {
+  font: 600 17px/22px var(--dp-font-body), sans-serif;
+}
+html[data-skin='departures'] .dna-summary-month {
+  color: var(--dp-ink-muted);
+  font: 500 13px/16px var(--dp-font-body), sans-serif;
+  text-transform: none;
+}
+html[data-skin='departures'] .dna-lower-chip {
+  border-radius: 6px;
+  font-family: var(--dp-font-body), sans-serif;
+}
+
+/* Interest rows: the normal look's full coloured bars (owner, 15 Dec 2026, review A6: "revert to the classic version of this feature. i
+   never wanted to remove the color bars, I just said the colors looked muddy"), with clearer colours at night (below). Kept from the trial:
+   one fixed height for every bar (P19) and a column of its own for the number, so a bar end never cuts through it (P21). */
+html[data-skin='departures'] .mi-row {
+  /* The number has its own column at the right, behind a printed rule; bars stop at that rule so they never run under the
+     number (owner, 14 Dec 2026: a dashed bar end cut through "51%"). */
+  --mi-track: calc(100% - 64px);
+  height: 46px;
+  border-radius: 8px;
+  padding-right: 0;
+}
+html[data-skin='departures'] .mi-fill {
+  opacity: 0.34;
+}
+html[data-skin='departures'] .mi-nm {
+  font-weight: 500;
+}
+html[data-skin='departures'] .mi-row.two {
+  height: 46px;
+  min-height: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+html[data-skin='departures'] .mi-row.two .mi-nm {
+  white-space: nowrap;
+}
+html[data-skin='departures'] .mi-nm small {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 1px;
+}
+html[data-skin='departures'] .mi-pc {
+  flex: 0 0 64px;
+  margin-left: 2px;
+  text-align: center;
+  font: 600 15px/18px var(--dp-font-mono), monospace;
+}
+html[data-skin='departures'] .mi-pc-info {
+  justify-content: center;
+  align-self: stretch;
+  gap: 3px;
+}
+html[data-skin='departures'] .mi-info {
+  margin: -2px 2px 8px;
+  color: var(--dp-ink-muted, var(--text-dim));
+  font: 400 13px/1.45 var(--dp-font-body), sans-serif;
+}
+html[data-skin='departures'] .mi-row.na .mi-pc {
+  font-size: 11px;
+  letter-spacing: 0;
+  line-height: 13px;
+  white-space: normal;
+  padding: 0 6px;
+}
+
+/* Dark mode: a warm tint over navy turned muddy (owner, 14 Dec 2026). The fix is clearer score colours, not taking the colour away
+   (review A6, 15 Dec 2026). */
+@media (prefers-color-scheme: dark) {
+  /* Clearer score colours at night: the old ones were half-faded onto near-black and went grey-brown. */
+  html[data-skin='departures'] {
+    --good-soft: #6fbf8e;
+    --okay: #e2b24a;
+    --poor: #ec8467;
+  }
+  html[data-skin='departures'] .months-chart .months-chart-bar-wrap:not(.months-chart-bar-wrap-selected) .months-chart-bar {
+    opacity: 0.4;
+  }
+  html[data-skin='departures'] .mi-fill {
+    opacity: 0.42;
+  }
+  html[data-skin='departures'] .mi-ghost {
+    border-right-color: color-mix(in srgb, var(--poor) 70%, transparent);
+    background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--poor) 14%, transparent) 0 4px, transparent 4px 8px);
+  }
+}
+
+/* Interest chips (on the place page and above the results list): round pills in ticket stock (owner, 13 Dec 2026: he liked them
+   round better than squared); the chosen one in Hawaii Yellow. */
+html[data-skin='departures'] .ichip {
+  border-radius: 999px;
+  /* Quieter (owner, 14 Dec 2026: "keep the same design but make it 10% quieter in subtle ways"): a lighter outline, a softer yellow. */
+  border: 1px solid var(--dp-rule-strong);
+  background: var(--dp-paper-200);
+}
+html[data-skin='departures'] .ichip.active {
+  background: color-mix(in srgb, var(--dp-mustard) 78%, var(--dp-paper-200));
+  border-color: transparent;
+  color: var(--dp-on-mustard);
+}
+html[data-skin='departures'] .ichip-label {
+  font-weight: 600;
+}
+html[data-skin='departures'] .ichip-bubble {
+  height: 20px;
+  min-width: 20px;
+  border-radius: 999px;
+  background: var(--dp-board);
+  color: var(--dp-board-ink);
+  font-family: var(--dp-font-mono), monospace;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* P88 (owner, 17 Dec 2026): "the emoji pills that filter the results list and the emoji pills that control the place cards for you tab are
+   supposed to be the same feature. but they look way different ... come up with one final design that's consistent, closer to the small
+   size than the bigger one, and without strong borders on the non-selected round emoji pills." Then, on the artifact "Interest pills: one
+   design for the list and the place card": "yes, do this. the score for the selected interest should still sit on the pill border, like
+   today". So one pill in both places: a 32px circle, emoji 18px, no outline (an unpicked pill is a soft tint of the ink), the picked one the
+   soft yellow with its name; on the place card each score is a small tag on the pill's corner, the picked one's too. */
+html[data-skin='departures'] :is(.lq-chipstick, .lq-how-stage, .interest-chip-row) .ichip {
+  min-width: 32px;
+  height: 32px;
+  border: 0;
+  background: color-mix(in srgb, currentColor 8%, transparent);
+}
+html[data-skin='departures'] :is(.lq-chipstick, .lq-how-stage, .interest-chip-row) .ichip:not(.active) {
+  width: 32px;
+  padding: 0;
+}
+html[data-skin='departures'] :is(.lq-chipstick, .lq-how-stage, .interest-chip-row) .ichip.active {
+  padding: 0 12px 0 9px;
+  box-shadow: none;
+  background: color-mix(in srgb, var(--dp-mustard) 78%, var(--dp-paper-200));
+}
+html[data-skin='departures'] :is(.lq-chipstick, .lq-how-stage, .interest-chip-row) .ichip-emoji {
+  font-size: 18px;
+}
+html[data-skin='departures'] :is(.lq-chipstick, .lq-how-stage, .interest-chip-row) .ichip-label {
+  font-size: 13px;
+}
+html[data-skin='departures'] :is(.lq-chipstick, .lq-how-stage, .interest-chip-row) .ichip.active .ichip-reveal {
+  margin-left: 5px;
+}
+/* A full-height tap area without a bigger circle. */
+html[data-skin='departures'] :is(.lq-chipstick, .lq-how-stage, .interest-chip-row) .ichip::before {
+  content: '';
+  position: absolute;
+  inset: -6px -3px;
+}
+/* The place card's row: room above for the corner tags, no more. */
+html[data-skin='departures'] .interest-chip-row {
+  gap: 8px;
+  padding: 10px 22px 4px 16px;
+}
+html[data-skin='departures'] .interest-chip-row .ichip-bubble {
+  top: -7px;
+  right: -8px;
+  height: 17px;
+  min-width: 17px;
+  padding: 0 4px;
+  font-size: 9.5px;
+  border-width: 1.5px;
+}
+html[data-skin='departures'] :is(.lq-chipstick, .lq-how-stage) .ichip.active {
+  width: auto;
+}
+
+/* About tab: plain badges with a typed label; month lines in the body face. */
+html[data-skin='departures'] .badge {
+  border-radius: 6px;
+  font: 600 13px/16px var(--dp-font-body), sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Costs: a fare table, typed prices, dashed rules between rows. */
+html[data-skin='departures'] .price-row {
+  border-bottom: 1px dashed var(--dp-rule-strong);
+}
+html[data-skin='departures'] .price-val {
+  font: 500 17px/22px var(--dp-font-mono), monospace;
+  color: var(--dp-ink);
+}
+html[data-skin='departures'] .price-icon {
+  color: var(--dp-clipper);
+}
+html[data-skin='departures'] .cost-range-label,
+html[data-skin='departures'] .cost-key-toggle {
+  font-family: var(--dp-font-body), sans-serif;
+  font-weight: 600;
+  text-transform: none;
+}
+
+/* Costs as a receipt (owner, 14 Dec 2026: "keep the overall blurb at the top ... receipt is the cost items + hotel costs, and make the
+   hotel costs look a bit more like a bar code. But still clearly a month chart."). The range and the cost note stay above it on the
+   page. Receipt paper is cream in light and dark alike, so it prints in daylight inks. */
+html[data-skin='departures'] .cost-receipt {
+  --dp-ink: #1b2433;
+  --dp-ink-muted: #5a6170;
+  --dp-rule-strong: #9aa3b2;
+  --dp-clipper: #1f4e8c;
+  --text: #1b2433;
+  --text-dim: #3c4453;
+  --text-faint: #6b7383;
+  --border: #c9ced6;
+  display: block;
+  position: relative;
+  /* Thinner margins so an item such as "Surf lesson, Tofino, per person" fits on one line (owner, 15 Dec 2026, review A10: "The wrapping
+     is mostly due to the receipt styling and its margins, can we make the margins thinner first?"). */
+  margin: 18px 0 22px;
+  padding: 16px 10px 18px;
+  background: #f3eee2;
+  color: #1b2433;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+}
+html[data-skin='departures'] .cost-receipt::before,
+html[data-skin='departures'] .cost-receipt::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 9px;
+  background-repeat: repeat-x;
+  background-size: 12px 9px;
+}
+html[data-skin='departures'] .cost-receipt::before {
+  top: -9px;
+  background-image: linear-gradient(45deg, #f3eee2 50%, transparent 50%), linear-gradient(315deg, #f3eee2 50%, transparent 50%);
+}
+html[data-skin='departures'] .cost-receipt::after {
+  bottom: -9px;
+  background-image: linear-gradient(135deg, #f3eee2 50%, transparent 50%), linear-gradient(225deg, #f3eee2 50%, transparent 50%);
+}
+html[data-skin='departures'] .cost-receipt .detail-plain {
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+html[data-skin='departures'] .cost-receipt .price-list::before {
+  content: 'What things cost';
+  display: block;
+  text-align: center;
+  font: 600 11px/14px var(--dp-font-mono), monospace;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--dp-ink-muted);
+  padding-bottom: 10px;
+  margin-bottom: 6px;
+  border-bottom: 1.5px dashed var(--dp-rule-strong);
+}
+/* Typed lines with dotted leaders to the price. */
+html[data-skin='departures'] .cost-receipt .price-row {
+  border-bottom: 0;
+  padding: 5px 0;
+  align-items: baseline;
+}
+html[data-skin='departures'] .cost-receipt .price-item {
+  display: flex;
+  flex: 1;
+  align-items: baseline;
+  gap: 5px;
+  font: 500 13px/19px var(--dp-font-mono), monospace;
+}
+html[data-skin='departures'] .cost-receipt .price-item::after {
+  content: '';
+  flex: 1 0 4px;
+  border-bottom: 1.5px dotted var(--dp-rule-strong);
+  transform: translateY(-4px);
+}
+html[data-skin='departures'] .cost-receipt .price-val {
+  padding-left: 4px;
+  font: 500 13px/19px var(--dp-font-mono), monospace;
+}
+/* Hotel prices: printed into the receipt under a dashed tear line, the weeks as a barcode of thin black bars; month letters and the
+   average line keep it readable as a chart. */
+html[data-skin='departures'] .cost-receipt .cost-season {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1.5px dashed var(--dp-rule-strong);
+}
+html[data-skin='departures'] .cost-receipt .cost-season-head .detail-section-title,
+html[data-skin='departures'] .cost-receipt .cost-season-badge {
+  font: 600 11px/14px var(--dp-font-mono), monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dp-ink-muted);
+}
+html[data-skin='departures'] .cost-receipt .cost-season-head {
+  justify-content: flex-start;
+  gap: 6px;
+}
+html[data-skin='departures'] .cost-receipt .cost-season-badge {
+  margin-left: 0;
+}
+html[data-skin='departures'] .cost-receipt .cost-season-head .detail-section-title {
+  flex: 0 0 auto;
+}
+html[data-skin='departures'] .cost-receipt .cost-season-badge::before {
+  content: '· ';
+}
+html[data-skin='departures'] .cost-receipt .cost-season-text {
+  font-size: 13.5px;
+  color: var(--text-dim);
+  margin-bottom: 10px;
+}
+html[data-skin='departures'] .cost-receipt .cost-season-bars {
+  gap: 1.5px;
+  height: 46px;
+  border-bottom: 0;
+}
+html[data-skin='departures'] .cost-receipt .cost-season-bars i {
+  border-radius: 0;
+  background: #1b2433;
+}
+html[data-skin='departures'] .cost-receipt .cost-season-bars i:nth-child(3n) {
+  transform: scaleX(0.5);
+}
+html[data-skin='departures'] .cost-receipt .cost-season-bars i.faded {
+  opacity: 0.3;
+}
+html[data-skin='departures'] .cost-receipt .cost-season-axis span,
+html[data-skin='departures'] .cost-receipt .cost-season-legend {
+  font: 500 11px/14px var(--dp-font-mono), monospace;
+  color: var(--dp-ink-muted);
+}
+
+/* Similar places as postcards (owner, 13 Dec 2026; no flip when swiping, no "Greetings from"): card stock with square-ish corners
+   and a perforated postage stamp with the place's emoji, stuck on at its own angle and spot (14 Dec 2026). A place the traveler
+   has been to gets a postmark over its stamp; it is printed there, never animated (stamping is the "I've been here" moment). */
+html[data-skin='departures'] .sim-card {
+  /* A postcard is cream card stock in light and dark alike, so it always prints in the daylight inks (dark mode had light text on
+     cream, 14 Dec 2026). */
+  --dp-ink: #1b2433;
+  --dp-ink-muted: #5a6170;
+  --dp-rule: #ddd5c3;
+  --text: #1b2433;
+  --text-dim: #5a6170;
+  --text-faint: #6b7383;
+  --good: #1d4a37;
+  --okay: #a8781a;
+  --poor: #b5523a;
+  --accent: #1f4e8c;
+  color: var(--text);
+  position: relative;
+  border: 0;
+  border-radius: 4px;
+  background: #fffdf7;
+  box-shadow: 0 1px 2px rgba(27, 36, 51, 0.1), 0 6px 14px rgba(27, 36, 51, 0.1), inset 0 0 0 1px var(--dp-rule);
+}
+/* A thin printed frame just inside the postcard's edge (owner, 14 Dec 2026: "put a little postcardish border around them, just inside
+   the edge"), inside the padding so no text room is lost. */
+html[data-skin='departures'] .sim-card::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 1px solid #d9cdb3;
+  outline: 1px solid rgba(217, 205, 179, 0.55);
+  outline-offset: -3px;
+  border-radius: 2px;
+  pointer-events: none;
+}
+/* The month in script at the top, like the date written on a postcard, so every score below reads as "in May". */
+html[data-skin='departures'] .sim-month {
+  display: block;
+  margin: -3px 0 -2px 1px;
+  font: 400 21px/1.05 var(--dp-font-script), cursive;
+  color: #1f4e8c;
+  transform: rotate(-3deg);
+  transform-origin: left center;
+}
+html[data-skin='departures'] .sim-detail-month {
+  display: inline;
+}
+/* The details as an envelope: manila with an airmail edge, tucked under the postcard and sliding down from beneath it. The track keeps
+   room below the cards for it (the dots sit in that room until an envelope covers them), so opening one never moves the page. */
+html[data-skin='departures'] .sim-track {
+  position: relative;
+  z-index: 1;
+  padding-bottom: 86px;
+}
+html[data-skin='departures'] .sim-track + .sim-dots {
+  margin-top: -74px;
+  position: relative;
+}
+html[data-skin='departures'] .sim-card .sim-detail {
+  position: absolute;
+  z-index: -1;
+  left: 10px;
+  right: 10px;
+  top: calc(100% - 8px);
+  margin: 0;
+  padding: 16px 12px 10px;
+  border-radius: 0 0 4px 4px;
+  background:
+    repeating-linear-gradient(135deg, #c2362b 0 7px, #f3ead6 7px 12px, #1f4e8c 12px 19px, #f3ead6 19px 24px) bottom / 100% 4px no-repeat,
+    #ead9b3;
+  box-shadow: 0 4px 10px rgba(27, 36, 51, 0.14);
+  animation: dp-envelope 0.32s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+@keyframes dp-envelope {
+  from { transform: translateY(-70%); }
+  to { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-skin='departures'] .sim-card .sim-detail { animation: none; }
+}
+html[data-skin='departures'] .sim-card .sim-detail b {
+  font: 600 13px/1.25 var(--dp-font-body), sans-serif;
+}
+html[data-skin='departures'] .sim-card .sim-detail small {
+  color: #4a4535;
+  font: 400 13px/1.35 var(--dp-font-body), sans-serif;
+}
+html[data-skin='departures'] .sim-card .sim-head:not(.sim-head-here) {
+  padding-right: 64px;
+}
+
+/* Both places on a postcard print the same way (owner, 14 Dec 2026): the name in the display face, the region in the tickets'
+   typewriter capitals after the red pin. */
+html[data-skin='departures'] .sim-head-text b {
+  font-family: var(--dp-font-display), sans-serif;
+  font-weight: 600;
+  font-size: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+html[data-skin='departures'] .sim-head-text small {
+  color: var(--dp-ink-muted);
+  font: 400 13px/17px var(--dp-font-body), sans-serif;
+}
+html[data-skin='departures'] .sim-post {
+  display: block;
+  position: absolute;
+  top: calc(6px + var(--sim-dy, 4px));
+  right: calc(6px + var(--sim-dx, 4px));
+  width: 44px;
+  height: 52px;
+  pointer-events: none;
+}
+/* The stamp: white paper with a scalloped (perforated) edge, a navy frame inside, the place's emoji in the middle. */
+html[data-skin='departures'] .sim-post-stamp {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 44px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  background: radial-gradient(circle at 3px 3px, transparent 2px, #fff 2.4px) -3px -3px / 6px 6px;
+  filter: drop-shadow(0 1px 1px rgba(27, 36, 51, 0.25));
+  transform: rotate(var(--sim-tilt, 3deg));
+}
+/* Postmark: a double ring over the stamp's top-left corner with wavy lines running off to the left, in post-office ink. */
+html[data-skin='departures'] .sim-post-cancel {
+  position: absolute;
+  top: -5px;
+  left: -14px;
+  width: 32px;
+  height: 32px;
+  border: 1.6px solid rgba(34, 49, 79, 0.7);
+  border-radius: 999px;
+  transform: rotate(-12deg);
+}
+html[data-skin='departures'] .sim-post-cancel::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(34, 49, 79, 0.55);
+  border-radius: 999px;
+}
+html[data-skin='departures'] .sim-post-cancel::after {
+  content: '';
+  position: absolute;
+  left: 22px;
+  top: 7px;
+  width: 34px;
+  height: 16px;
+  background: repeating-linear-gradient(180deg, rgba(34, 49, 79, 0.55) 0 1.5px, transparent 1.5px 5px);
+  -webkit-mask: radial-gradient(10px 4px at 50% 50%, #000 98%, transparent) 0 0 / 10px 5px;
+  mask: radial-gradient(10px 4px at 50% 50%, #000 98%, transparent) 0 0 / 10px 5px;
+}
+html[data-skin='departures'] .sim-post-stamp::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 1.5px solid var(--dp-navy, #22314f);
+  background: #eef3f8;
+  z-index: -1;
+}
+html[data-skin='departures'] .sim-label {
+  font: 600 13px/18px var(--dp-font-body), sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+}
+html[data-skin='departures'] .sim-tag {
+  border-radius: 6px;
+  font-family: var(--dp-font-body), sans-serif;
+  font-weight: 600;
+  text-transform: none;
+}
+
+/* ---------- Passport ("My Stamps"), alternate idea: on with ?passport=1 ---------- */
+
+/* The cover line: navy passport band with the title in poster caps and the count typed. */
+/* Bright new-old-stock paper, not the normal look's aged cream with grain and waves (design system: don't age the paper). */
+html[data-skin='departures'][data-dp-passport] .stamps-sheet {
+  background: var(--dp-paper-100);
+  --text: var(--dp-ink);
+  --text-faint: var(--dp-ink-muted);
+  --text-dim: var(--dp-ink-muted);
+  --border: var(--dp-rule);
+  color: var(--dp-ink);
+}
+html[data-skin='departures'][data-dp-passport] .stamps-sheet::after {
+  display: none;
+}
+html[data-skin='departures'][data-dp-passport] .stamps-sheet .stamps-body-content {
+  background: none;
+}
+html[data-skin='departures'][data-dp-passport] .stamps-sheet .detail-sheet-handle {
+  background: var(--dp-rule-strong);
+}
+html[data-skin='departures'][data-dp-passport] .stamps-sheet .detail-sheet-header {
+  margin: 0 12px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #1f2f4d;
+  color: #f3e7c6;
+}
+html[data-skin='departures'][data-dp-passport] .stamps-sheet .detail-sheet-name {
+  color: #f3e7c6;
+  font-size: 24px;
+  letter-spacing: 2px;
+}
+html[data-skin='departures'][data-dp-passport] .stamps-sheet .detail-sheet-name::before {
+  content: 'Passport · ';
+  font: 600 11px/14px var(--dp-font-body), sans-serif;
+  letter-spacing: 1.6px;
+  vertical-align: 4px;
+  color: #c9b98f;
+}
+html[data-skin='departures'][data-dp-passport] .stamps-sheet .detail-sheet-region {
+  color: #c9b98f;
+}
+html[data-skin='departures'][data-dp-passport] .stamps-sheet .detail-close-btn {
+  border-color: #c9b98f;
+  color: #f3e7c6;
+}
+
+/* The map sits on its own card. */
+html[data-skin='departures'][data-dp-passport] .stamps-sheet .stamps-body-content > :first-child {
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--dp-shadow-ticket);
+}
+
+html[data-skin='departures'][data-dp-passport] .stamps-toggle-link {
+  font-weight: 600;
+  color: var(--dp-clipper);
+}
+
+/* Each region is a visa page: white card stock, region in poster caps, the count typed. */
+html[data-skin='departures'][data-dp-passport] .stamps-list {
+  gap: 16px;
+}
+html[data-skin='departures'][data-dp-passport] .stamps-region {
+  padding: 12px 12px 16px;
+  border-radius: 12px;
+  background: var(--dp-paper-200);
+  box-shadow: var(--dp-shadow-ticket);
+}
+html[data-skin='departures'][data-dp-passport] .stamps-continent-header {
+  margin: 0 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 2px dashed var(--dp-rule);
+  color: var(--dp-ink);
+  font: 500 17px/22px var(--dp-font-display), 'Arial Narrow', sans-serif;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+html[data-skin='departures'][data-dp-passport] .stamps-continent-count {
+  color: var(--dp-ink-muted);
+  font: 500 13px/16px var(--dp-font-mono), monospace;
+}
+html[data-skin='departures'][data-dp-passport] .stamps-region-items {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px 8px;
+  justify-items: center;
+}
+
+/* A rubber stamp: double ring of ink, rotated a little, in red, blue or maroon. */
+html[data-skin='departures'][data-dp-passport] .dp-pstamp {
+  --dp-ink-c: var(--dp-livery);
+  appearance: none;
+  width: 96px;
+  height: 96px;
+  padding: 10px 8px;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 3px;
+  text-align: center;
+  border: 2.5px solid var(--dp-ink-c);
+  box-shadow: inset 0 0 0 3px var(--dp-paper-200), inset 0 0 0 4.5px var(--dp-ink-c);
+  background: transparent;
+  color: var(--dp-ink-c);
+  cursor: pointer;
+  transform: rotate(var(--dp-tilt, 0deg));
+  opacity: 0.9;
+}
+html[data-skin='departures'][data-dp-passport] .dp-pstamp--round {
+  border-radius: 999px;
+}
+html[data-skin='departures'][data-dp-passport] .dp-pstamp--rect {
+  height: 80px;
+  border-radius: 4px;
+}
+html[data-skin='departures'][data-dp-passport] .dp-pstamp--blue {
+  --dp-ink-c: var(--dp-clipper);
+}
+html[data-skin='departures'][data-dp-passport] .dp-pstamp--maroon {
+  --dp-ink-c: var(--dp-maroon);
+}
+html[data-skin='departures'][data-dp-passport] .dp-pstamp__name {
+  max-width: 100%;
+  font: 600 13px/14px var(--dp-font-display), 'Arial Narrow', sans-serif;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+html[data-skin='departures'][data-dp-passport] .dp-pstamp__region {
+  max-width: 100%;
+  font: 500 8.5px/10px var(--dp-font-mono), monospace;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Not visited yet: a dashed outline of the stamp to come, no tilt, no ink. */
+html[data-skin='departures'][data-dp-passport] .dp-pstamp--pending {
+  --dp-ink-c: var(--dp-rule-strong);
+  border-style: dashed;
+  border-width: 1.5px;
+  box-shadow: none;
+  color: var(--dp-ink-muted);
+  opacity: 0.55;
+}
+html[data-skin='departures'][data-dp-passport] .dp-pstamp--pending.is-confirming {
+  --dp-ink-c: var(--dp-clipper);
+  color: var(--dp-clipper);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-skin='departures'][data-dp-passport] .dp-pstamp.is-pressing {
+    animation: dp-press 360ms cubic-bezier(0.2, 0.9, 0.3, 1.2);
+  }
+}
+@keyframes dp-press {
+  0% {
+    transform: rotate(var(--dp-tilt, 0deg)) scale(1.35);
+    opacity: 0;
+  }
+  60% {
+    transform: rotate(var(--dp-tilt, 0deg)) scale(0.94);
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(var(--dp-tilt, 0deg)) scale(1);
+  }
+}
+
+/* ---------- Results header and search ---------- */
+
+/* Trip line typed like a ticket field. */
+html[data-skin='departures'] .lq-lh span {
+  font: 600 13px/16px var(--dp-font-body), sans-serif;
+  color: var(--dp-ink-muted);
+}
+
+/* Design B2 in the Departures look: the chosen tab underlined in Hawaii Yellow (chosen = yellow, P39), the switch Clipper Blue when on (P39),
+   the counts typewritten like the ticket numbers. */
+html[data-skin='departures'] .lq-tab {
+  font: 600 13px/16px var(--dp-font-body), sans-serif;
+  color: var(--dp-ink-muted);
+}
+html[data-skin='departures'] .lq-tab small {
+  font: 500 11px/16px var(--dp-font-mono), monospace;
+}
+html[data-skin='departures'] .lq-tab[aria-pressed='true'] {
+  color: var(--dp-ink);
+  border-bottom-color: var(--dp-mustard);
+}
+html[data-skin='departures'] .lq-tabs {
+  border-bottom-color: color-mix(in srgb, var(--dp-ink) 14%, transparent);
+}
+html[data-skin='departures'] .lq-hidev {
+  font: 500 13px/16px var(--dp-font-body), sans-serif;
+  color: var(--dp-ink-muted);
+}
+html[data-skin='departures'] .lq-vtoggle[aria-checked='true'] {
+  background: var(--dp-clipper);
+}
+
+/* Search: a boarding-pass field. */
+html[data-skin='departures'] .results-search-box {
+  border: 1.5px solid var(--dp-clipper);
+  border-radius: 6px;
+  background: var(--dp-paper-200);
+}
+html[data-skin='departures'] .results-search-box input {
+  font: 400 16px/22px var(--dp-font-body), sans-serif;
+}
+html[data-skin='departures'] .results-search-box input::placeholder {
+  text-transform: none;
+  font-family: var(--dp-font-body), sans-serif;
+}
+html[data-skin='departures'] .results-search-dropdown {
+  border-radius: 6px;
+  border: 1px solid var(--dp-rule-strong);
+  background: var(--dp-paper-200);
+  box-shadow: var(--dp-shadow-ticket);
+}
+html[data-skin='departures'] .search-dropdown-row {
+  border-bottom: 1px dashed var(--dp-rule);
+}
+html[data-skin='departures'] .search-dropdown-name {
+  font: 500 15px/20px var(--dp-font-display), sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+/* Regions in sentence case, typewritten, as on the tickets (review A11; this spot was missed until the light-mode pass, 15 Dec 2026). */
+html[data-skin='departures'] .search-dropdown-rank {
+  font-family: var(--dp-font-mono), monospace;
+}
+
+/* The passport map in the same blue paper and steel as the rest; pins in livery red. */
+html[data-skin='departures'][data-dp-passport] .stamps-map {
+  border: 0;
+  border-radius: 12px;
+  background: var(--dp-paper-200);
+}
+html[data-skin='departures'][data-dp-passport] .stamps-map path {
+  fill: var(--dp-paper-300);
+  stroke: var(--dp-paper-200);
+}
+html[data-skin='departures'][data-dp-passport] .stamps-pin circle:first-of-type {
+  fill: var(--dp-livery);
+  stroke: none;
+}
+html[data-skin='departures'][data-dp-passport] .stamps-map-sel {
+  font: 600 13px/16px var(--dp-font-body), sans-serif;
+  text-transform: none;
+}
+html[data-skin='departures'][data-dp-passport] .stamps-sheet .stamps-body-content::before {
+  display: none;
+}
+
+/* ---------- Question screens (onboarding) ---------- */
+
+/* Screen headline already in poster caps (stage 1). The step counter typed, like a ticket's leg number. */
+html[data-skin='departures'] .ob2-step {
+  color: var(--dp-clipper);
+  font: 600 13px/16px var(--dp-font-mono), monospace;
+  letter-spacing: 1px;
+}
+
+/* The You / This trip chapters: typed codes on the route line. */
+html[data-skin='departures'] .ob2 .ob2-chap {
+  font: 600 11px/14px var(--dp-font-mono), monospace;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+html[data-skin='departures'] .ob2 .ob2-chap-sep {
+  height: 0;
+  background: none;
+  border-top: 2px dashed var(--dp-rule-strong);
+}
+html[data-skin='departures'] .ob2 .ob2-chap-ch b {
+  border-radius: 3px;
+  font-family: var(--dp-font-mono), monospace;
+}
+/* A finished chapter in the app's own score green, the one the bars and month charts use (owner, 16 Dec 2026: "the green is too dark, doesn't
+   look green. Use the real green from somewhere else in the app"). By day the deep trial green read as black. */
+html[data-skin='departures'] .ob2 .ob2-chap-ch.done {
+  color: var(--good-ink, var(--good));
+}
+html[data-skin='departures'] .ob2 .ob2-chap-ch.done b,
+html[data-skin='departures'] .ob2 .ob2-chap-ch.done .ob2-chap-dots i {
+  background: var(--good);
+  border-color: var(--good);
+  color: #fff;
+}
+@media (prefers-color-scheme: dark) {
+  html[data-skin='departures'] .ob2 .ob2-chap-ch.done b {
+    color: var(--dp-paper-100);
+  }
+}
+
+/* Primary button: Clipper Blue with a printed lower edge, poster caps. Not ready yet: a steel well, still readable. */
+html[data-skin='departures'] .ob2-btn {
+  min-height: 52px;
+  border-radius: 6px;
+  font: 500 17px/20px var(--dp-font-display), 'Arial Narrow', sans-serif;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.22);
+}
+html[data-skin='departures'] .ob2-btn[disabled] {
+  opacity: 1;
+  background: var(--dp-paper-300);
+  color: var(--dp-ink-muted);
+  box-shadow: none;
+}
+html[data-skin='departures'] .ob2-btn.ghost {
+  box-shadow: none;
+}
+html[data-skin='departures'] .ob2-link {
+  color: var(--dp-clipper);
+  text-underline-offset: 3px;
+}
+html[data-skin='departures'] .ob2-foot {
+  border-top: 1px solid var(--dp-rule);
+  background: var(--dp-paper-100);
+}
+
+/* Answer cards: ticket stubs. Icon in a stub behind a perforation, a punch hole for the radio. */
+html[data-skin='departures'] .ob2-tile {
+  position: relative;
+  min-height: 80px;
+  padding: 0 14px 0 0;
+  gap: 0;
+  border: 1.5px solid var(--dp-rule-strong);
+  border-radius: 12px;
+  background: var(--dp-paper-200);
+  box-shadow: var(--dp-shadow-ticket);
+}
+html[data-skin='departures'] .ob2-tile .ic {
+  align-self: stretch;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  border-right: 2px dashed var(--dp-rule);
+}
+html[data-skin='departures'] .ob2-tile .tx {
+  padding: 12px 14px;
+}
+html[data-skin='departures'] .ob2-tile .tx b {
+  font-weight: 600;
+}
+html[data-skin='departures'] .ob2-tile .chk {
+  border-color: var(--dp-rule-strong);
+  background: var(--dp-paper-100);
+  color: transparent;
+}
+/* Chosen: Hawaii Yellow, with a light yellow fill so it stands out from the other cards (owner, 15 Dec 2026, review A4 "let's keep
+   yellow for chosen" and A5). */
+html[data-skin='departures'] .ob2-tile.on {
+  /* Same 1.5px border as an unpicked card, the extra weight drawn inside, so a card never grows when picked (P64). */
+  border: 1.5px solid var(--dp-mustard);
+  box-shadow: inset 0 0 0 0.5px var(--dp-mustard), var(--dp-shadow-ticket);
+  background: color-mix(in srgb, var(--dp-mustard) 16%, var(--dp-paper-200));
+}
+html[data-skin='departures'] .ob2-tile.on .chk {
+  border: 0;
+  background: var(--dp-mustard);
+  box-shadow: inset 0 0 0 5px var(--dp-mustard), inset 0 0 0 7px var(--dp-on-mustard);
+}
+
+/* Cards that hold a question: white ticket stock, no hard outline. */
+html[data-skin='departures'] .ob2-card2 {
+  border: 0;
+  border-radius: 12px;
+  background: var(--dp-paper-200);
+  box-shadow: var(--dp-shadow-ticket);
+}
+
+/* Option pills and month tiles: typed, squared; the chosen one in Hawaii Yellow. */
+html[data-skin='departures'] .ob2-opill {
+  border-radius: 6px;
+  border-color: var(--dp-rule-strong);
+  background: var(--dp-paper-200);
+}
+/* Two states only (owner, 15 Dec 2026, review A3 and A4). One thing chosen from a set (a month, a week, a trip length): Hawaii Yellow.
+   Several switches that can each be on or off (.soft, and the interest chips): on is a blue outline with a light blue fill; off has no
+   outline and dim text, so an off switch never looks brighter than an on one. */
+html[data-skin='departures'] .ob2-opill.on,
+html[data-skin='departures'] .ob2 .ob2-opill.on:not(.soft),
+html[data-skin='departures'] .ob2 .ob2-lnt.on,
+/* (the map's "All" pill is a .lq-tp.sm too, but it switches continents on and off, so it stays a blue switch: seen in light mode, 15 Dec) */
+html[data-skin='departures'] .lq-seg:not(:has(.reg)) .lq-tp.sm.on {
+  background: var(--dp-mustard);
+  border: 1.5px solid var(--dp-mustard);
+}
+/* A trip-sheet pill is 1px unpicked, so its picked border stays 1px and the rest is drawn inside (P64: a pill never grows when picked). */
+html[data-skin='departures'] .lq-seg:not(:has(.reg)) .lq-tp.sm.on {
+  border-width: 1px;
+  box-shadow: inset 0 0 0 0.5px var(--dp-mustard);
+}
+html[data-skin='departures'] .ob2-opill.on,
+html[data-skin='departures'] .ob2 .ob2-opill.on:not(.soft),
+html[data-skin='departures'] .ob2 .ob2-lnt.on,
+html[data-skin='departures'] .lq-seg:not(:has(.reg)) .lq-tp.sm.on {
+  color: var(--dp-on-mustard);
+  -webkit-text-stroke: 0;
+}
+html[data-skin='departures'] .ob2 .ob2-lnt.on b,
+html[data-skin='departures'] .ob2 .ob2-lnt.on small,
+html[data-skin='departures'] .ob2 .ob2-lnt.on span {
+  color: inherit;
+}
+html[data-skin='departures'] .ob2-opill.soft {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--dp-ink) 5%, var(--dp-paper-200));
+  color: var(--dp-ink-muted);
+}
+html[data-skin='departures'] .ob2-opill.soft.on,
+html[data-skin='departures'] .ob2 .ob2-opill.soft.on {
+  background: color-mix(in srgb, var(--dp-clipper) 18%, var(--dp-paper-200));
+  border: 1.5px solid var(--dp-clipper);
+  color: var(--dp-ink);
+  -webkit-text-stroke: 0;
+}
+html[data-skin='departures'] .ob2-mgrid .ob2-opill.on,
+html[data-skin='departures'] .ob2 .ob2-mgrid .ob2-opill.on:not(.soft) {
+  background: var(--dp-mustard);
+  border-color: var(--dp-mustard);
+  color: var(--dp-on-mustard);
+}
+html[data-skin='departures'] .ob2-mgrid .ob2-opill {
+  border-radius: 6px;
+  font: 600 15px/20px var(--dp-font-body), sans-serif;
+  text-transform: none;
+}
+
+/* Drop-downs and text boxes: boarding-pass fields with a plain grey edge, so an empty field never looks chosen (review A4), the value
+   typed in sentence case (review A11). */
+html[data-skin='departures'] .ob2 select,
+html[data-skin='departures'] .ob2 input[type='text'],
+html[data-skin='departures'] .ob2 input[type='search'] {
+  border: 1.5px solid var(--dp-rule-strong);
+  border-radius: 6px;
+  background-color: var(--dp-paper-200);
+  color: var(--dp-ink);
+  font-family: var(--dp-font-body), sans-serif;
+}
+
+/* Small caps tags such as OPTIONAL. */
+html[data-skin='departures'] .ob2-opt {
+  border-radius: 3px;
+  font: 600 11px/12px var(--dp-font-body), sans-serif;
+  letter-spacing: 0.3px;
+  text-transform: none;
+}
+
+/* Chips (interest picker and elsewhere): ticket-stock tiles, the chosen one in Hawaii Yellow. */
+html[data-skin='departures'] .ob2-chip {
+  border-radius: 6px;
+  border-color: var(--dp-rule-strong);
+  background: var(--dp-paper-200);
+}
+/* Chosen chips are a solid blue fill with white letters (owner, 16 Dec 2026: "the chosen chips and unchosen are hard to tell apart / white with
+   no border vs gray with a border look about equally 'chosen'"). The border stays 1px, picked or not, so a chip never grows and the row never
+   rewraps (owner, same day: "picking chips still forces a wrap. There was supposed to be a rule that all pills have a fixed width"). */
+html[data-skin='departures'] .ob2-chip.on {
+  background: var(--dp-clipper);
+  border: 1px solid var(--dp-clipper);
+  /* The page colour: near-white on the navy by day, near-black on the light blue at night. */
+  color: var(--dp-paper-100);
+  -webkit-text-stroke: 0;
+}
+
+/* "Which of these feels like you?" tiles: flat poster panels instead of soft gradients (design system: paper, not glass;
+   posters are 3-5 flat colour planes). Sky, land and a dark title band, each tile its own pair of palette colours. */
+html[data-skin='departures'] .ob2-vt {
+  --sky: #3f7fb5;
+  --land: #e8c27a;
+  background: linear-gradient(var(--sky) 0 30%, var(--land) 30%) !important;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  box-shadow: var(--dp-shadow-ticket);
+}
+html[data-skin='departures'] .ob2-vt::before {
+  display: none;
+}
+html[data-skin='departures'] .ob2-vt b {
+  font: 500 15px/17px var(--dp-font-display), 'Arial Narrow', sans-serif;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  text-shadow: none;
+  color: #fbf8f0;
+  padding: 9px 12px 10px;
+  background: #1b2433;
+}
+html[data-skin='departures'] .ob2-vt .big {
+  top: 6px;
+  font-size: 30px;
+}
+html[data-skin='departures'] .ob2-vt {
+  min-height: 112px;
+}
+html[data-skin='departures'] .ob2-vt:nth-child(2) { --sky: #b5472f; --land: #e8ad2e; }
+html[data-skin='departures'] .ob2-vt:nth-child(3) { --sky: #2c3e66; --land: #9c5a6a; }
+html[data-skin='departures'] .ob2-vt:nth-child(4) { --sky: #6b9bc8; --land: #3f6b4f; }
+html[data-skin='departures'] .ob2-vt:nth-child(5) { --sky: #c9a56b; --land: #7a5a3a; }
+html[data-skin='departures'] .ob2-vt:nth-child(6) { --sky: #1f2f4d; --land: #7a2232; }
+html[data-skin='departures'] .ob2-vt:nth-child(7) { --sky: #e8ad2e; --land: #8a6d2b; }
+html[data-skin='departures'] .ob2-vt:nth-child(8) { --sky: #9cc0c9; --land: #2f5d55; }
+html[data-skin='departures'] .ob2-vt.on {
+  box-shadow: 0 0 0 3px var(--dp-mustard), var(--dp-shadow-ticket);
+}
+html[data-skin='departures'] .ob2-vt .tick {
+  background: var(--dp-mustard);
+  color: var(--dp-on-mustard);
+}
+
+/* "Mapping your Travel DNA": the label in poster caps, the % typed, and the bar as a route line (dashed track, Hawaii Yellow
+   for the distance covered). The dotted globe itself is unchanged in this trial. */
+html[data-skin='departures'] .gm-label {
+  color: var(--dp-ink);
+  font: 500 17px/22px var(--dp-font-display), 'Arial Narrow', sans-serif;
+  letter-spacing: 1px;
+}
+html[data-skin='departures'] .gm-meter b {
+  color: var(--dp-clipper);
+  font: 600 15px/18px var(--dp-font-mono), monospace;
+}
+html[data-skin='departures'] .gm-bar {
+  height: 4px;
+  background: repeating-linear-gradient(90deg, var(--dp-rule-strong) 0 6px, transparent 6px 10px);
+  border-radius: 2px;
+}
+html[data-skin='departures'] .gm-bar i {
+  background: var(--dp-mustard);
+}
+html[data-skin='departures'] .gm-next small {
+  font: 600 11px/14px var(--dp-font-body), sans-serif;
+  letter-spacing: 1.2px;
+  color: var(--dp-clipper);
+}
+html[data-skin='departures'] .gm-next b {
+  font: 500 20px/24px var(--dp-font-display), 'Arial Narrow', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+html[data-skin='departures'] .gm-next .ob2-btn {
+  color: var(--dp-on-clipper);
+}
+
+/* The question card above the results: a ticket with the livery stripe on top; DNA progress in Hawaii Yellow on a steel track. */
+html[data-skin='departures'] .lq-win {
+  border: 0;
+  border-radius: 12px;
+  padding-top: 19px;
+  background: linear-gradient(var(--dp-livery) 0 6px, var(--dp-clipper) 6px 10px, var(--dp-paper-200) 10px);
+  box-shadow: var(--dp-shadow-ticket), inset 0 0 0 1px var(--dp-rule);
+}
+html[data-skin='departures'] .lq {
+  --lq-sunken: var(--dp-paper-300);
+  --lq-gold: var(--dp-mustard);
+}
+html[data-skin='departures'] .lq-fill {
+  background: var(--dp-mustard);
+}
+html[data-skin='departures'] .lq-btn {
+  border-radius: 6px;
+}
+html[data-skin='departures'] .lq-prof {
+  border-radius: 6px;
+}
+
+/* "Your places" stays on one line; the typed line beside it wraps instead. */
+html[data-skin='departures'] .lq-lh b {
+  white-space: nowrap;
+}
+html[data-skin='departures'] .lq-lh span {
+  font-size: 11px;
+  line-height: 14px;
+}
+
+/* ---------- Stamps page (the owner's pick: the existing page, freshened) ----------
+   Same structure as the live page (title, map, Collection with Show all, a region heading and a list of rows per region, the
+   app's own stamps). The owner liked the passport texture but found the yellowed cream musty (13 Dec 2026): "something that
+   looks less like it might smell old. but keep the passport texture." So the paper is a crisp, cool new-passport white with
+   a fine grain and multi-colour security lines, and it borrows from the passport mockup: the navy cover band, and each region
+   on its own white page. The passport mockup itself is still there with ?passport=1. */
+html[data-skin='departures']:not([data-dp-passport]) .stamps-sheet {
+  --dp-fresh-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .30  0 0 0 0 .38  0 0 0 0 .50  0 0 0 .26 -.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23p%29'/%3E%3C/svg%3E");
+  --dp-fresh-waves: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='60' viewBox='0 0 200 60'%3E%3Cpolyline points='0%2C30.0 4%2C31.6 8%2C33.2 12%2C34.8 16%2C36.3 20%2C37.6 24%2C38.9 28%2C40.0 32%2C41.0 36%2C41.8 40%2C42.4 44%2C42.8 48%2C43.0 52%2C43.0 56%2C42.8 60%2C42.4 64%2C41.8 68%2C41.0 72%2C40.0 76%2C38.9 80%2C37.6 84%2C36.3 88%2C34.8 92%2C33.2 96%2C31.6 100%2C30.0 104%2C28.4 108%2C26.8 112%2C25.2 116%2C23.7 120%2C22.4 124%2C21.1 128%2C20.0 132%2C19.0 136%2C18.2 140%2C17.6 144%2C17.2 148%2C17.0 152%2C17.0 156%2C17.2 160%2C17.6 164%2C18.2 168%2C19.0 172%2C20.0 176%2C21.1 180%2C22.4 184%2C23.7 188%2C25.2 192%2C26.8 196%2C28.4 200%2C30.0' fill='none' stroke='%231f4e8c' stroke-width='.5' opacity='.6'/%3E%3Cpolyline points='0%2C37.2 4%2C38.8 8%2C40.2 12%2C41.5 16%2C42.6 20%2C43.6 24%2C44.3 28%2C44.7 32%2C45.0 36%2C45.0 40%2C44.7 44%2C44.3 48%2C43.6 52%2C42.7 56%2C41.6 60%2C40.3 64%2C38.8 68%2C37.3 72%2C35.6 76%2C33.8 80%2C31.9 84%2C30.0 88%2C28.2 92%2C26.3 96%2C24.5 100%2C22.8 104%2C21.2 108%2C19.8 112%2C18.5 116%2C17.4 120%2C16.4 124%2C15.7 128%2C15.3 132%2C15.0 136%2C15.0 140%2C15.3 144%2C15.7 148%2C16.4 152%2C17.3 156%2C18.4 160%2C19.7 164%2C21.2 168%2C22.7 172%2C24.4 176%2C26.2 180%2C28.1 184%2C30.0 188%2C31.8 192%2C33.7 196%2C35.5 200%2C37.2' fill='none' stroke='%23c2362b' stroke-width='.5' opacity='.6'/%3E%3Cpolyline points='0%2C44.3 4%2C45.3 8%2C46.1 12%2C46.7 16%2C47.0 20%2C47.0 24%2C46.7 28%2C46.2 32%2C45.4 36%2C44.4 40%2C43.2 44%2C41.7 48%2C40.1 52%2C38.3 56%2C36.3 60%2C34.3 64%2C32.2 68%2C30.1 72%2C28.0 76%2C25.9 80%2C23.8 84%2C21.9 88%2C20.1 92%2C18.4 96%2C17.0 100%2C15.7 104%2C14.7 108%2C13.9 112%2C13.3 116%2C13.0 120%2C13.0 124%2C13.3 128%2C13.8 132%2C14.6 136%2C15.6 140%2C16.8 144%2C18.3 148%2C19.9 152%2C21.7 156%2C23.7 160%2C25.7 164%2C27.8 168%2C29.9 172%2C32.0 176%2C34.1 180%2C36.2 184%2C38.1 188%2C39.9 192%2C41.6 196%2C43.0 200%2C44.3' fill='none' stroke='%231f4e8c' stroke-width='.5' opacity='.6'/%3E%3Cpolyline points='0%2C43.0 4%2C43.0 8%2C42.8 12%2C42.4 16%2C41.8 20%2C41.0 24%2C40.1 28%2C39.0 32%2C37.7 36%2C36.4 40%2C34.9 44%2C33.3 48%2C31.7 52%2C30.1 56%2C28.5 60%2C26.9 64%2C25.3 68%2C23.8 72%2C22.4 76%2C21.2 80%2C20.0 84%2C19.1 88%2C18.3 92%2C17.7 96%2C17.3 100%2C17.0 104%2C17.0 108%2C17.2 112%2C17.6 116%2C18.2 120%2C19.0 124%2C19.9 128%2C21.0 132%2C22.3 136%2C23.6 140%2C25.1 144%2C26.7 148%2C28.3 152%2C29.9 156%2C31.5 160%2C33.1 164%2C34.7 168%2C36.2 172%2C37.6 176%2C38.8 180%2C40.0 184%2C40.9 188%2C41.7 192%2C42.3 196%2C42.7 200%2C43.0' fill='none' stroke='%232b8a8a' stroke-width='.5' opacity='.6'/%3E%3Cpolyline points='0%2C43.6 4%2C42.7 8%2C41.7 12%2C40.4 16%2C38.9 20%2C37.4 24%2C35.7 28%2C33.9 32%2C32.0 36%2C30.2 40%2C28.3 44%2C26.4 48%2C24.6 52%2C22.9 56%2C21.3 60%2C19.8 64%2C18.5 68%2C17.4 72%2C16.5 76%2C15.8 80%2C15.3 84%2C15.0 88%2C15.0 92%2C15.2 96%2C15.7 100%2C16.4 104%2C17.3 108%2C18.3 112%2C19.6 116%2C21.1 120%2C22.6 124%2C24.3 128%2C26.1 132%2C28.0 136%2C29.8 140%2C31.7 144%2C33.6 148%2C35.4 152%2C37.1 156%2C38.7 160%2C40.2 164%2C41.5 168%2C42.6 172%2C43.5 176%2C44.2 180%2C44.7 184%2C45.0 188%2C45.0 192%2C44.8 196%2C44.3 200%2C43.6' fill='none' stroke='%231f4e8c' stroke-width='.5' opacity='.6'/%3E%3Cpolyline points='0%2C40.2 4%2C38.4 8%2C36.5 12%2C34.4 16%2C32.4 20%2C30.2 24%2C28.1 28%2C26.0 32%2C24.0 36%2C22.0 40%2C20.2 44%2C18.5 48%2C17.0 52%2C15.8 56%2C14.7 60%2C13.9 64%2C13.3 68%2C13.0 72%2C13.0 76%2C13.3 80%2C13.8 84%2C14.5 88%2C15.5 92%2C16.8 96%2C18.2 100%2C19.8 104%2C21.6 108%2C23.5 112%2C25.6 116%2C27.6 120%2C29.8 124%2C31.9 128%2C34.0 132%2C36.0 136%2C38.0 140%2C39.8 144%2C41.5 148%2C43.0 152%2C44.2 156%2C45.3 160%2C46.1 164%2C46.7 168%2C47.0 172%2C47.0 176%2C46.7 180%2C46.2 184%2C45.5 188%2C44.5 192%2C43.2 196%2C41.8 200%2C40.2' fill='none' stroke='%23c2362b' stroke-width='.5' opacity='.6'/%3E%3Cpolyline points='0%2C31.8 4%2C30.2 8%2C28.6 12%2C27.0 16%2C25.4 20%2C23.9 24%2C22.5 28%2C21.3 32%2C20.1 36%2C19.1 40%2C18.3 44%2C17.7 48%2C17.3 52%2C17.0 56%2C17.0 60%2C17.2 64%2C17.6 68%2C18.2 72%2C18.9 76%2C19.9 80%2C21.0 84%2C22.2 88%2C23.6 92%2C25.0 96%2C26.6 100%2C28.2 104%2C29.8 108%2C31.4 112%2C33.0 116%2C34.6 120%2C36.1 124%2C37.5 128%2C38.7 132%2C39.9 136%2C40.9 140%2C41.7 144%2C42.3 148%2C42.7 152%2C43.0 156%2C43.0 160%2C42.8 164%2C42.4 168%2C41.8 172%2C41.1 176%2C40.1 180%2C39.0 184%2C37.8 188%2C36.4 192%2C35.0 196%2C33.4 200%2C31.8' fill='none' stroke='%231f4e8c' stroke-width='.5' opacity='.6'/%3E%3C/svg%3E");
+  --dp-fresh-paper: #f7f9fa;
+  --dp-fresh-line: rgba(31, 78, 140, 0.22);
+  background-color: var(--dp-fresh-paper);
+  --paper-ink: #1b2433;
+  --paper-dim: #5a6476;
+  --text: #1b2433;
+  --text-faint: #5a6476;
+  --text-dim: #5a6476;
+  --border: var(--dp-fresh-line);
+}
+/* The page: cool white stock, a faint blue-to-mint wash like a new passport page, fine grain. No brown, no aged edges. */
+html[data-skin='departures']:not([data-dp-passport]) .stamps-sheet .stamps-body-content {
+  background-color: var(--dp-fresh-paper);
+  background-image:
+    linear-gradient(180deg, rgba(31, 78, 140, 0.08) 0, rgba(43, 138, 138, 0.05) 320px, rgba(231, 150, 120, 0.05) 720px, rgba(31, 78, 140, 0.06) 1100px),
+    radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.8), transparent 60%),
+    var(--dp-fresh-grain);
+  background-size: auto, auto, 200px 200px;
+}
+/* The security lines, in the theme's blue, teal and a thread of red. */
+html[data-skin='departures']:not([data-dp-passport]) .stamps-sheet .stamps-body-content::before {
+  background: var(--dp-fresh-waves);
+  background-size: 200px 60px;
+  opacity: 0.2;
+}
+html[data-skin='departures']:not([data-dp-passport]) .stamps-sheet::after {
+  border-color: var(--dp-fresh-line);
+}
+html[data-skin='departures']:not([data-dp-passport]) .stamps-sheet .detail-sheet-handle {
+  background: rgba(31, 78, 140, 0.3);
+}
+
+/* The cover band (from the passport mockup): navy, title in poster caps, count typed. */
+/* A thin band (owner, 16 Dec 2026: "Make the my stamps sticky header bar substantially thinner"): title and count on one line. */
+html[data-skin='departures']:not([data-dp-passport]) .stamps-sheet .detail-sheet-header {
+  margin: 0 14px 4px;
+  padding: 5px 8px 5px 14px;
+  border-radius: 10px;
+  background: #1f2f4d;
+}
+html[data-skin='departures']:not([data-dp-passport]) .stamps-sheet .detail-sheet-title-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+html[data-skin='departures']:not([data-dp-passport]) .stamps-sheet .detail-sheet-region {
+  margin-top: 0;
+}
+html[data-skin='departures']:not([data-dp-passport]) .stamps-sheet .detail-close-btn {
+  width: 30px;
+  height: 30px;
+}
+html[data-skin='departures']:not([data-dp-passport]) .stamps-sheet .detail-sheet-name {
+  color: #f4f6f8;
+  font: 600 20px/24px var(--dp-font-display), 'Arial Narrow', sans-serif;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+}
+html[data-skin='departures']:not([data-dp-passport]) .stamps-sheet .detail-sheet-region {
+  color: #aebbd0;
+  font: 400 13px/16px var(--dp-font-body), sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+}
+html[data-skin='departures']:not([data-dp-passport]) .stamps-sheet .detail-close-btn {
+  border-color: rgba(244, 246, 248, 0.45);
+  color: #f4f6f8;
+}
+
+/* The map on its own white card, land in pale steel, pins in livery red. */
+html[data-skin='departures']:not([data-dp-passport]) .stamps-sheet .stamps-body-content > :first-child {
+  border-radius: 12px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.6);
+  box-shadow: inset 0 0 0 1px var(--dp-fresh-line);
+}
+html[data-skin='departures']:not([data-dp-passport]) .stamps-sheet .stamps-map {
+  border-color: transparent;
+  background: transparent;
+}
+html[data-skin='departures']:not([data-dp-passport]) .stamps-sheet .stamps-map path {
+  fill: #d5dfea;
+  stroke: #f7f9fa;
+}
+html[data-skin='departures']:not([data-dp-passport]) .stamps-sheet .stamps-pin circle:first-of-type {
+  fill: #c2362b;
+  stroke: none;
+}
+
+html[data-skin='departures']:not([data-dp-passport]) .stamps-sheet .stamps-collection-title {
+  color: #1f4e8c;
+}
+html[data-skin='departures']:not([data-dp-passport]) .stamps-sheet .stamps-toggle-link {
+  color: #1f4e8c;
+  text-underline-offset: 3px;
+  font: 600 15px/20px var(--dp-font-body), sans-serif;
+}
+
+/* Each region on its own white page (from the passport mockup), with the same list of rows as the live page. */
+/* Each region is a light page panel: white enough to read on, thin enough that the texture shows through. */
+html[data-skin='departures']:not([data-dp-passport]) .stamps-sheet .stamps-region {
+  margin-top: 14px;
+  padding: 4px 14px 6px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.42);
+  box-shadow: inset 0 0 0 1px var(--dp-fresh-line);
+}
+html[data-skin='departures']:not([data-dp-passport]) .stamps-sheet .stamps-continent-header {
+  margin-top: 8px;
+  padding-bottom: 8px;
+  border-bottom: 2px dashed var(--dp-fresh-line);
+  font: 500 17px/22px var(--dp-font-display), 'Arial Narrow', sans-serif;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: #1b2433;
+}
+html[data-skin='departures']:not([data-dp-passport]) .stamps-sheet .stamps-continent-count {
+  white-space: nowrap;
+  flex-shrink: 0;
+  color: #5a6476;
+  font: 500 13px/16px var(--dp-font-mono), monospace;
+  letter-spacing: 0.4px;
+}
+html[data-skin='departures']:not([data-dp-passport]) .stamps-sheet .stamps-row {
+  border-bottom: 1px dashed rgba(31, 78, 140, 0.14);
+}
+html[data-skin='departures']:not([data-dp-passport]) .stamps-sheet .stamps-region-items > :last-child .stamps-row,
+html[data-skin='departures']:not([data-dp-passport]) .stamps-sheet .stamps-region-items > .stamps-row:last-child {
+  border-bottom: 0;
+}
+html[data-skin='departures']:not([data-dp-passport]) .stamps-sheet .stamps-row-name {
+  font: 600 15px/20px var(--dp-font-body), sans-serif;
+  color: #1b2433;
+}
+html[data-skin='departures']:not([data-dp-passport]) .stamps-sheet .stamps-row-name-ghost {
+  color: #6b7383;
+  font-weight: 500;
+}
+html[data-skin='departures']:not([data-dp-passport]) .stamps-sheet .stamps-row-region {
+  color: #5a6476;
+  font: 400 13px/16px var(--dp-font-body), sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+}
+html[data-skin='departures']:not([data-dp-passport]) .stamps-sheet .stamp-ghost-circle {
+  border-color: rgba(31, 78, 140, 0.38);
+}
+
+/* ---------- Mockup: the stamps page's passport paper on other screens (on with ?paper=1) ----------
+   The owner likes the stamps page's textured paper and asked where else it could go (13 Dec 2026). The proposal: paper is for
+   things about the traveler (their answers, their Travel DNA, their stamps); places stay on ticket stock. Not on by default. */
+html[data-skin='departures'][data-dp-paper] {
+  --dp-paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .46  0 0 0 0 .40  0 0 0 0 .28  0 0 0 .55 -.18'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23p%29'/%3E%3C/svg%3E");
+  --dp-paper-waves: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='60' viewBox='0 0 200 60'%3E%3Cpolyline points='0%2C30.0 4%2C31.6 8%2C33.2 12%2C34.8 16%2C36.3 20%2C37.6 24%2C38.9 28%2C40.0 32%2C41.0 36%2C41.8 40%2C42.4 44%2C42.8 48%2C43.0 52%2C43.0 56%2C42.8 60%2C42.4 64%2C41.8 68%2C41.0 72%2C40.0 76%2C38.9 80%2C37.6 84%2C36.3 88%2C34.8 92%2C33.2 96%2C31.6 100%2C30.0 104%2C28.4 108%2C26.8 112%2C25.2 116%2C23.7 120%2C22.4 124%2C21.1 128%2C20.0 132%2C19.0 136%2C18.2 140%2C17.6 144%2C17.2 148%2C17.0 152%2C17.0 156%2C17.2 160%2C17.6 164%2C18.2 168%2C19.0 172%2C20.0 176%2C21.1 180%2C22.4 184%2C23.7 188%2C25.2 192%2C26.8 196%2C28.4 200%2C30.0' fill='none' stroke='%233b8f99' stroke-width='.5' opacity='.6'/%3E%3Cpolyline points='0%2C37.2 4%2C38.8 8%2C40.2 12%2C41.5 16%2C42.6 20%2C43.6 24%2C44.3 28%2C44.7 32%2C45.0 36%2C45.0 40%2C44.7 44%2C44.3 48%2C43.6 52%2C42.7 56%2C41.6 60%2C40.3 64%2C38.8 68%2C37.3 72%2C35.6 76%2C33.8 80%2C31.9 84%2C30.0 88%2C28.2 92%2C26.3 96%2C24.5 100%2C22.8 104%2C21.2 108%2C19.8 112%2C18.5 116%2C17.4 120%2C16.4 124%2C15.7 128%2C15.3 132%2C15.0 136%2C15.0 140%2C15.3 144%2C15.7 148%2C16.4 152%2C17.3 156%2C18.4 160%2C19.7 164%2C21.2 168%2C22.7 172%2C24.4 176%2C26.2 180%2C28.1 184%2C30.0 188%2C31.8 192%2C33.7 196%2C35.5 200%2C37.2' fill='none' stroke='%238b72b3' stroke-width='.5' opacity='.6'/%3E%3Cpolyline points='0%2C44.3 4%2C45.3 8%2C46.1 12%2C46.7 16%2C47.0 20%2C47.0 24%2C46.7 28%2C46.2 32%2C45.4 36%2C44.4 40%2C43.2 44%2C41.7 48%2C40.1 52%2C38.3 56%2C36.3 60%2C34.3 64%2C32.2 68%2C30.1 72%2C28.0 76%2C25.9 80%2C23.8 84%2C21.9 88%2C20.1 92%2C18.4 96%2C17.0 100%2C15.7 104%2C14.7 108%2C13.9 112%2C13.3 116%2C13.0 120%2C13.0 124%2C13.3 128%2C13.8 132%2C14.6 136%2C15.6 140%2C16.8 144%2C18.3 148%2C19.9 152%2C21.7 156%2C23.7 160%2C25.7 164%2C27.8 168%2C29.9 172%2C32.0 176%2C34.1 180%2C36.2 184%2C38.1 188%2C39.9 192%2C41.6 196%2C43.0 200%2C44.3' fill='none' stroke='%233b8f99' stroke-width='.5' opacity='.6'/%3E%3Cpolyline points='0%2C43.0 4%2C43.0 8%2C42.8 12%2C42.4 16%2C41.8 20%2C41.0 24%2C40.1 28%2C39.0 32%2C37.7 36%2C36.4 40%2C34.9 44%2C33.3 48%2C31.7 52%2C30.1 56%2C28.5 60%2C26.9 64%2C25.3 68%2C23.8 72%2C22.4 76%2C21.2 80%2C20.0 84%2C19.1 88%2C18.3 92%2C17.7 96%2C17.3 100%2C17.0 104%2C17.0 108%2C17.2 112%2C17.6 116%2C18.2 120%2C19.0 124%2C19.9 128%2C21.0 132%2C22.3 136%2C23.6 140%2C25.1 144%2C26.7 148%2C28.3 152%2C29.9 156%2C31.5 160%2C33.1 164%2C34.7 168%2C36.2 172%2C37.6 176%2C38.8 180%2C40.0 184%2C40.9 188%2C41.7 192%2C42.3 196%2C42.7 200%2C43.0' fill='none' stroke='%235aa07a' stroke-width='.5' opacity='.6'/%3E%3Cpolyline points='0%2C43.6 4%2C42.7 8%2C41.7 12%2C40.4 16%2C38.9 20%2C37.4 24%2C35.7 28%2C33.9 32%2C32.0 36%2C30.2 40%2C28.3 44%2C26.4 48%2C24.6 52%2C22.9 56%2C21.3 60%2C19.8 64%2C18.5 68%2C17.4 72%2C16.5 76%2C15.8 80%2C15.3 84%2C15.0 88%2C15.0 92%2C15.2 96%2C15.7 100%2C16.4 104%2C17.3 108%2C18.3 112%2C19.6 116%2C21.1 120%2C22.6 124%2C24.3 128%2C26.1 132%2C28.0 136%2C29.8 140%2C31.7 144%2C33.6 148%2C35.4 152%2C37.1 156%2C38.7 160%2C40.2 164%2C41.5 168%2C42.6 172%2C43.5 176%2C44.2 180%2C44.7 184%2C45.0 188%2C45.0 192%2C44.8 196%2C44.3 200%2C43.6' fill='none' stroke='%233b8f99' stroke-width='.5' opacity='.6'/%3E%3Cpolyline points='0%2C40.2 4%2C38.4 8%2C36.5 12%2C34.4 16%2C32.4 20%2C30.2 24%2C28.1 28%2C26.0 32%2C24.0 36%2C22.0 40%2C20.2 44%2C18.5 48%2C17.0 52%2C15.8 56%2C14.7 60%2C13.9 64%2C13.3 68%2C13.0 72%2C13.0 76%2C13.3 80%2C13.8 84%2C14.5 88%2C15.5 92%2C16.8 96%2C18.2 100%2C19.8 104%2C21.6 108%2C23.5 112%2C25.6 116%2C27.6 120%2C29.8 124%2C31.9 128%2C34.0 132%2C36.0 136%2C38.0 140%2C39.8 144%2C41.5 148%2C43.0 152%2C44.2 156%2C45.3 160%2C46.1 164%2C46.7 168%2C47.0 172%2C47.0 176%2C46.7 180%2C46.2 184%2C45.5 188%2C44.5 192%2C43.2 196%2C41.8 200%2C40.2' fill='none' stroke='%238b72b3' stroke-width='.5' opacity='.6'/%3E%3Cpolyline points='0%2C31.8 4%2C30.2 8%2C28.6 12%2C27.0 16%2C25.4 20%2C23.9 24%2C22.5 28%2C21.3 32%2C20.1 36%2C19.1 40%2C18.3 44%2C17.7 48%2C17.3 52%2C17.0 56%2C17.0 60%2C17.2 64%2C17.6 68%2C18.2 72%2C18.9 76%2C19.9 80%2C21.0 84%2C22.2 88%2C23.6 92%2C25.0 96%2C26.6 100%2C28.2 104%2C29.8 108%2C31.4 112%2C33.0 116%2C34.6 120%2C36.1 124%2C37.5 128%2C38.7 132%2C39.9 136%2C40.9 140%2C41.7 144%2C42.3 148%2C42.7 152%2C43.0 156%2C43.0 160%2C42.8 164%2C42.4 168%2C41.8 172%2C41.1 176%2C40.1 180%2C39.0 184%2C37.8 188%2C36.4 192%2C35.0 196%2C33.4 200%2C31.8' fill='none' stroke='%233b8f99' stroke-width='.5' opacity='.6'/%3E%3C/svg%3E");
+  --dp-pp-cream: #f3eedc;
+  --dp-pp-line: rgba(31, 78, 140, 0.3);
+}
+/* The paper itself: cream stock, fine grain, a soft light in the middle and the wavy security lines. */
+html[data-skin='departures'][data-dp-paper] .ob2,
+html[data-skin='departures'][data-dp-paper] .gm,
+html[data-skin='departures'][data-dp-paper] .lq-win {
+  background-color: var(--dp-pp-cream);
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.6), transparent 55%),
+    radial-gradient(ellipse at 50% 110%, rgba(140, 112, 60, 0.12), transparent 60%),
+    var(--dp-paper-grain);
+  background-size: auto, auto, 200px 200px;
+  position: relative;
+  isolation: isolate;
+}
+/* The wavy security lines, faint, as on the stamps page. */
+html[data-skin='departures'][data-dp-paper] .ob2::after,
+html[data-skin='departures'][data-dp-paper] .gm::after,
+html[data-skin='departures'][data-dp-paper] .lq-win::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--dp-paper-waves);
+  background-size: 200px 60px;
+  opacity: 0.17;
+  pointer-events: none;
+  z-index: -1;
+}
+/* 1. The opening questions: the page behind them is paper (the traveler's own record); the answer stubs stay white ticket stock on
+   top of it. The footer bar gets the same cream so the page reads as one sheet. */
+html[data-skin='departures'][data-dp-paper] .ob2::after {
+  position: fixed;
+}
+html[data-skin='departures'][data-dp-paper] .ob2 .ob2-foot,
+html[data-skin='departures'][data-dp-paper] .ob2 .ob2-footer {
+  background: color-mix(in srgb, var(--dp-pp-cream) 92%, transparent);
+}
+/* 2. The DNA moment: the traveler's record being issued, the globe printed on the page. */
+html[data-skin='departures'][data-dp-paper] .gm {
+  box-shadow: inset 0 0 0 10px var(--dp-paper-100), inset 0 0 0 11px var(--dp-pp-line);
+}
+/* 3. The question card above the results: keeps its stripe, the body becomes paper. */
+html[data-skin='departures'][data-dp-paper] .lq-win {
+  background-image:
+    linear-gradient(var(--dp-livery) 0 6px, var(--dp-clipper) 6px 10px, transparent 10px),
+    radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.6), transparent 55%),
+    var(--dp-paper-grain);
+  background-size: auto, auto, 200px 200px;
+}
+
+/* Ivory and navy (owner's pick of three, 13 Dec 2026: between the old cream, "old musty library", and the cool white, "police
+   immigration checkpoint"): warm white stock (not yellow), a faint blush at the top, rose-and-navy security lines, a softer navy
+   band. These rules come after the cool-white ones above and win over them. */
+html[data-skin='departures']:not([data-dp-passport]) .stamps-sheet {
+  --dp-fresh-paper: #fbf9f4;
+  --dp-fresh-line: rgba(34, 49, 79, 0.2);
+  --dp-fresh-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45  0 0 0 0 .42  0 0 0 0 .38  0 0 0 .24 -.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23p%29'/%3E%3C/svg%3E");
+  --dp-fresh-waves: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='60' viewBox='0 0 200 60'%3E%3Cpolyline points='0%2C30.0 4%2C31.6 8%2C33.2 12%2C34.8 16%2C36.3 20%2C37.6 24%2C38.9 28%2C40.0 32%2C41.0 36%2C41.8 40%2C42.4 44%2C42.8 48%2C43.0 52%2C43.0 56%2C42.8 60%2C42.4 64%2C41.8 68%2C41.0 72%2C40.0 76%2C38.9 80%2C37.6 84%2C36.3 88%2C34.8 92%2C33.2 96%2C31.6 100%2C30.0 104%2C28.4 108%2C26.8 112%2C25.2 116%2C23.7 120%2C22.4 124%2C21.1 128%2C20.0 132%2C19.0 136%2C18.2 140%2C17.6 144%2C17.2 148%2C17.0 152%2C17.0 156%2C17.2 160%2C17.6 164%2C18.2 168%2C19.0 172%2C20.0 176%2C21.1 180%2C22.4 184%2C23.7 188%2C25.2 192%2C26.8 196%2C28.4 200%2C30.0' fill='none' stroke='%2322314f' stroke-width='.5' opacity='.6'/%3E%3Cpolyline points='0%2C37.2 4%2C38.8 8%2C40.2 12%2C41.5 16%2C42.6 20%2C43.6 24%2C44.3 28%2C44.7 32%2C45.0 36%2C45.0 40%2C44.7 44%2C44.3 48%2C43.6 52%2C42.7 56%2C41.6 60%2C40.3 64%2C38.8 68%2C37.3 72%2C35.6 76%2C33.8 80%2C31.9 84%2C30.0 88%2C28.2 92%2C26.3 96%2C24.5 100%2C22.8 104%2C21.2 108%2C19.8 112%2C18.5 116%2C17.4 120%2C16.4 124%2C15.7 128%2C15.3 132%2C15.0 136%2C15.0 140%2C15.3 144%2C15.7 148%2C16.4 152%2C17.3 156%2C18.4 160%2C19.7 164%2C21.2 168%2C22.7 172%2C24.4 176%2C26.2 180%2C28.1 184%2C30.0 188%2C31.8 192%2C33.7 196%2C35.5 200%2C37.2' fill='none' stroke='%23b8645a' stroke-width='.5' opacity='.6'/%3E%3Cpolyline points='0%2C44.3 4%2C45.3 8%2C46.1 12%2C46.7 16%2C47.0 20%2C47.0 24%2C46.7 28%2C46.2 32%2C45.4 36%2C44.4 40%2C43.2 44%2C41.7 48%2C40.1 52%2C38.3 56%2C36.3 60%2C34.3 64%2C32.2 68%2C30.1 72%2C28.0 76%2C25.9 80%2C23.8 84%2C21.9 88%2C20.1 92%2C18.4 96%2C17.0 100%2C15.7 104%2C14.7 108%2C13.9 112%2C13.3 116%2C13.0 120%2C13.0 124%2C13.3 128%2C13.8 132%2C14.6 136%2C15.6 140%2C16.8 144%2C18.3 148%2C19.9 152%2C21.7 156%2C23.7 160%2C25.7 164%2C27.8 168%2C29.9 172%2C32.0 176%2C34.1 180%2C36.2 184%2C38.1 188%2C39.9 192%2C41.6 196%2C43.0 200%2C44.3' fill='none' stroke='%2322314f' stroke-width='.5' opacity='.6'/%3E%3Cpolyline points='0%2C43.0 4%2C43.0 8%2C42.8 12%2C42.4 16%2C41.8 20%2C41.0 24%2C40.1 28%2C39.0 32%2C37.7 36%2C36.4 40%2C34.9 44%2C33.3 48%2C31.7 52%2C30.1 56%2C28.5 60%2C26.9 64%2C25.3 68%2C23.8 72%2C22.4 76%2C21.2 80%2C20.0 84%2C19.1 88%2C18.3 92%2C17.7 96%2C17.3 100%2C17.0 104%2C17.0 108%2C17.2 112%2C17.6 116%2C18.2 120%2C19.0 124%2C19.9 128%2C21.0 132%2C22.3 136%2C23.6 140%2C25.1 144%2C26.7 148%2C28.3 152%2C29.9 156%2C31.5 160%2C33.1 164%2C34.7 168%2C36.2 172%2C37.6 176%2C38.8 180%2C40.0 184%2C40.9 188%2C41.7 192%2C42.3 196%2C42.7 200%2C43.0' fill='none' stroke='%23a08a5c' stroke-width='.5' opacity='.6'/%3E%3Cpolyline points='0%2C43.6 4%2C42.7 8%2C41.7 12%2C40.4 16%2C38.9 20%2C37.4 24%2C35.7 28%2C33.9 32%2C32.0 36%2C30.2 40%2C28.3 44%2C26.4 48%2C24.6 52%2C22.9 56%2C21.3 60%2C19.8 64%2C18.5 68%2C17.4 72%2C16.5 76%2C15.8 80%2C15.3 84%2C15.0 88%2C15.0 92%2C15.2 96%2C15.7 100%2C16.4 104%2C17.3 108%2C18.3 112%2C19.6 116%2C21.1 120%2C22.6 124%2C24.3 128%2C26.1 132%2C28.0 136%2C29.8 140%2C31.7 144%2C33.6 148%2C35.4 152%2C37.1 156%2C38.7 160%2C40.2 164%2C41.5 168%2C42.6 172%2C43.5 176%2C44.2 180%2C44.7 184%2C45.0 188%2C45.0 192%2C44.8 196%2C44.3 200%2C43.6' fill='none' stroke='%2322314f' stroke-width='.5' opacity='.6'/%3E%3Cpolyline points='0%2C40.2 4%2C38.4 8%2C36.5 12%2C34.4 16%2C32.4 20%2C30.2 24%2C28.1 28%2C26.0 32%2C24.0 36%2C22.0 40%2C20.2 44%2C18.5 48%2C17.0 52%2C15.8 56%2C14.7 60%2C13.9 64%2C13.3 68%2C13.0 72%2C13.0 76%2C13.3 80%2C13.8 84%2C14.5 88%2C15.5 92%2C16.8 96%2C18.2 100%2C19.8 104%2C21.6 108%2C23.5 112%2C25.6 116%2C27.6 120%2C29.8 124%2C31.9 128%2C34.0 132%2C36.0 136%2C38.0 140%2C39.8 144%2C41.5 148%2C43.0 152%2C44.2 156%2C45.3 160%2C46.1 164%2C46.7 168%2C47.0 172%2C47.0 176%2C46.7 180%2C46.2 184%2C45.5 188%2C44.5 192%2C43.2 196%2C41.8 200%2C40.2' fill='none' stroke='%23b8645a' stroke-width='.5' opacity='.6'/%3E%3Cpolyline points='0%2C31.8 4%2C30.2 8%2C28.6 12%2C27.0 16%2C25.4 20%2C23.9 24%2C22.5 28%2C21.3 32%2C20.1 36%2C19.1 40%2C18.3 44%2C17.7 48%2C17.3 52%2C17.0 56%2C17.0 60%2C17.2 64%2C17.6 68%2C18.2 72%2C18.9 76%2C19.9 80%2C21.0 84%2C22.2 88%2C23.6 92%2C25.0 96%2C26.6 100%2C28.2 104%2C29.8 108%2C31.4 112%2C33.0 116%2C34.6 120%2C36.1 124%2C37.5 128%2C38.7 132%2C39.9 136%2C40.9 140%2C41.7 144%2C42.3 148%2C42.7 152%2C43.0 156%2C43.0 160%2C42.8 164%2C42.4 168%2C41.8 172%2C41.1 176%2C40.1 180%2C39.0 184%2C37.8 188%2C36.4 192%2C35.0 196%2C33.4 200%2C31.8' fill='none' stroke='%2322314f' stroke-width='.5' opacity='.6'/%3E%3C/svg%3E");
+}
+html[data-skin='departures']:not([data-dp-passport]) .stamps-sheet .stamps-body-content {
+  background-image:
+    linear-gradient(180deg, rgba(214, 160, 140, 0.08) 0, rgba(255, 255, 255, 0) 360px, rgba(34, 49, 79, 0.03) 1100px),
+    radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.8), transparent 60%),
+    var(--dp-fresh-grain);
+}
+html[data-skin='departures']:not([data-dp-passport]) .stamps-sheet .stamps-body-content::before { opacity: 0.16; }
+html[data-skin='departures']:not([data-dp-passport]) .stamps-sheet .detail-sheet-header { background: #22314f; }
+html[data-skin='departures']:not([data-dp-passport]) .stamps-sheet .detail-sheet-name { color: #fbf6ea; }
+html[data-skin='departures']:not([data-dp-passport]) .stamps-sheet .detail-sheet-region { color: #d6c7a6; }
+html[data-skin='departures']:not([data-dp-passport]) .stamps-sheet .stamps-region { background: rgba(255, 255, 255, 0.5); }
+html[data-skin='departures']:not([data-dp-passport]) .stamps-sheet .stamps-map path { fill: #e4dfd4; stroke: #fbf9f4; }
+
+/* ---------- Mockup: "Mapping your Travel DNA" as a departures board (owner, 13 Dec 2026) ----------
+   DpBoard.tsx stands in for the dot globe in this look only; the DNA meter under it is unchanged. */
+html[data-skin='departures'] .dpb {
+  width: 100%;
+  max-width: 360px;
+  padding: 10px 10px 12px;
+  border-radius: 10px;
+  background: #08090b;
+  box-shadow: inset 0 0 0 1px #2a2d33, 0 10px 24px rgba(16, 20, 28, 0.22);
+}
+html[data-skin='departures'] .dpb-head {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 2px 8px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid #2a2d33;
+  font: 600 10px/1 'IBM Plex Mono', ui-monospace, monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #f2c14e;
+}
+html[data-skin='departures'] .dpb-row {
+  display: grid;
+  grid-template-columns: 18px 1fr 8px;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 0;
+}
+/* The row's number appears as it locks, typed like the rank receipts. */
+html[data-skin='departures'] .dpb-no {
+  font: 600 10px/1 'IBM Plex Mono', ui-monospace, monospace;
+  color: #f2c14e;
+  text-align: right;
+}
+/* As many tiles as the longest final name needs; they shrink to fit rather than cut a name. */
+html[data-skin='departures'] .dpb-cells {
+  display: grid;
+  grid-template-columns: repeat(var(--dpb-cells, 15), 1fr);
+  gap: 2px;
+}
+html[data-skin='departures'] .dpb-cell {
+  position: relative;
+  height: calc(min(24px, 400px / var(--dpb-cells, 15)));
+  display: grid;
+  place-items: center;
+  border-radius: 2px;
+  background: linear-gradient(#2c2f35 50%, #222429 50%);
+  color: var(--dp-board-ink);
+  font: 600 calc(min(14px, 230px / var(--dpb-cells, 15)))/1 'IBM Plex Mono', ui-monospace, monospace;
+}
+html[data-skin='departures'] .dpb-cell::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: rgba(0, 0, 0, 0.6);
+}
+html[data-skin='departures'] .dpb-lamp {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #3a3d44;
+}
+html[data-skin='departures'] .dpb-lamp.on {
+  background: #f2c14e;
+  box-shadow: 0 0 6px #f2c14e;
+}
+html[data-skin='departures'] .dpb-lamp.done {
+  background: #5fd08a;
+  box-shadow: 0 0 5px rgba(95, 208, 138, 0.8);
+}
+
+/* ---------- Mockup: flip tiles on the app's own boards (owner, 13 Dec 2026) ----------
+   DpFlapText.tsx: the DNA % in the top corner. Small tiles, same board black as the scores. */
+html[data-skin='departures'] .dp-ft {
+  display: inline-flex;
+  gap: 1.5px;
+  vertical-align: middle;
+}
+html[data-skin='departures'] .dp-ft .dp-ft-tile {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  min-width: 13px;
+  height: 18px;
+  padding: 0 1px;
+  border-radius: 2px;
+  background: linear-gradient(var(--dp-board-top) 50%, var(--dp-board) 50%);
+  color: var(--dp-board-ink);
+  font: 600 11.5px/1 var(--dp-font-mono), monospace;
+  letter-spacing: 0;
+}
+html[data-skin='departures'] .dp-ft-tile::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: rgba(0, 0, 0, 0.6);
+}
+html[data-skin='departures'] .dp-ft-tile.sp {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-skin='departures'] .dp-ft-tile.mv {
+    animation: dp-spin-flap 90ms ease-in-out infinite;
+  }
+}
+html[data-skin='departures'] .dp-pct {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  /* The % sign matches the flip tiles' typewriter face and size (owner, 16 Dec 2026: "the % next to the dna ticker looks too big/ takes up too much horizontal space"); 11px is the nearest size on the type scale, P48). */
+  font: 600 11px/1 var(--dp-font-mono), monospace;
+  letter-spacing: 0;
+}
+
+
+/* ---------- My Stamps as a stamp album (owner, 13 Dec 2026 mockup; the Departures design from 14 Dec 2026) ----------
+   StampsSheet.tsx: three postage stamps to a row; each the place's emoji in a navy frame on perforated white paper. Collected
+   (visited): the stamp sits in its space, slightly askew, with a wavy cancellation and ring postmark over a corner; the postmark
+   thumps on when you mark it. Not yet visited: the empty printed space, dashed, with the emoji faint inside. */
+html[data-skin='departures'] .dp-album-page {
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px 6px;
+  padding: 6px 0 4px;
+}
+html[data-skin='departures'] .dp-album {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+}
+html[data-skin='departures'] .dp-album__space {
+  position: relative;
+  width: 64px;
+  height: 76px;
+  display: grid;
+  place-items: center;
+  border-radius: 3px;
+  border: 1.5px dashed rgba(34, 49, 79, 0.28);
+  background: rgba(34, 49, 79, 0.03);
+}
+html[data-skin='departures'] .dp-album__stamp {
+  position: relative;
+  width: 58px;
+  height: 70px;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 3px 3px, transparent 2.1px, #fffdf8 2.5px) -3px -3px / 6px 6px;
+  opacity: 0;
+}
+html[data-skin='departures'] .dp-album__stamp::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 1.5px solid #22314f;
+  background: linear-gradient(#eef3f8, #e2eaf2);
+}
+html[data-skin='departures'] .dp-album__emoji {
+  position: relative;
+  font-size: 28px;
+  line-height: 1;
+}
+/* The empty space shows what will go there, faint and grey. */
+html[data-skin='departures'] .dp-album:not(.in) .dp-album__stamp {
+  opacity: 0.32;
+  filter: grayscale(1);
+  background: none;
+}
+html[data-skin='departures'] .dp-album:not(.in) .dp-album__stamp::before {
+  border-color: transparent;
+  background: none;
+}
+html[data-skin='departures'] .dp-album.in .dp-album__space {
+  border-color: transparent;
+  background: none;
+}
+html[data-skin='departures'] .dp-album.in .dp-album__stamp {
+  opacity: 1;
+  transform: rotate(var(--dp-album-tilt, -2deg));
+  filter: drop-shadow(0 1px 1.5px rgba(27, 36, 51, 0.3));
+}
+html[data-skin='departures'] .dp-album:nth-child(3n + 2).in .dp-album__stamp {
+  --dp-album-tilt: 2.5deg;
+}
+html[data-skin='departures'] .dp-album:nth-child(3n).in .dp-album__stamp {
+  --dp-album-tilt: -0.5deg;
+}
+/* Cancellation: a ring and wavy lines over the stamp's top-right corner, in post-office ink. */
+html[data-skin='departures'] .dp-album__cancel {
+  position: absolute;
+  top: 2px;
+  right: -2px;
+  width: 34px;
+  height: 34px;
+  border: 1.6px solid rgba(34, 49, 79, 0.72);
+  border-radius: 999px;
+  opacity: 0;
+  pointer-events: none;
+}
+html[data-skin='departures'] .dp-album__cancel::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 1px solid rgba(34, 49, 79, 0.6);
+  border-radius: 999px;
+}
+html[data-skin='departures'] .dp-album__cancel::after {
+  content: '';
+  position: absolute;
+  right: 24px;
+  top: 8px;
+  width: 30px;
+  height: 17px;
+  background: repeating-linear-gradient(180deg, rgba(34, 49, 79, 0.6) 0 1.5px, transparent 1.5px 5px);
+  -webkit-mask: radial-gradient(10px 4px at 50% 50%, #000 98%, transparent) 0 0 / 10px 5px;
+  mask: radial-gradient(10px 4px at 50% 50%, #000 98%, transparent) 0 0 / 10px 5px;
+}
+html[data-skin='departures'] .dp-album.in .dp-album__cancel {
+  opacity: 1;
+  transform: rotate(-14deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-skin='departures'] .dp-album.is-pressing .dp-album__stamp {
+    animation: dp-album-in 260ms cubic-bezier(0.3, 1.4, 0.5, 1);
+  }
+  html[data-skin='departures'] .dp-album.is-pressing .dp-album__cancel {
+    animation: dp-album-cancel 320ms cubic-bezier(0.3, 1.6, 0.5, 1) 160ms backwards;
+  }
+}
+@keyframes dp-album-in {
+  from { transform: rotate(-8deg) scale(1.15); opacity: 0; }
+}
+@keyframes dp-album-cancel {
+  0% { transform: rotate(-14deg) scale(1.6); opacity: 0; }
+  60% { transform: rotate(-14deg) scale(0.92); opacity: 1; }
+  100% { transform: rotate(-14deg) scale(1); opacity: 1; }
+}
+html[data-skin='departures'] .dp-album.is-confirming .dp-album__space {
+  border-color: var(--dp-livery);
+}
+/* The album page is light paper in dark mode too, so its names print in fixed dark inks (owner, 14 Dec 2026: names were nearly
+   invisible on his phone in dark mode). A stamp collected: near-black and bold; a space still empty: a clear mid-grey. */
+html[data-skin='departures'] .dp-album__name {
+  max-width: 100%;
+  text-align: center;
+  color: #141b27;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3; /* two lines for all but the very longest name (San Miguel de Allende & Guanajuato) */
+  overflow: hidden;
+  font: 700 11px/13px var(--dp-font-body), sans-serif;
+}
+html[data-skin='departures'] .dp-album:not(.in) .dp-album__name {
+  color: #5d6573;
+  font-weight: 500;
+}
+/* Where it is: the red pin and the region in the tickets' typewriter capitals, as on the postcards. Name and region may each take
+   two lines (owner, 14 Dec 2026), so a long region ("British Columbia, Canada") is never cut off. */
+html[data-skin='departures'] .dp-album__region {
+  max-width: 100%;
+  margin-top: -4px;
+  text-align: center;
+  color: #4d5564;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  font: 400 11px/13px var(--dp-font-body), sans-serif;
+}
+html[data-skin='departures'] .dp-album:not(.in) .dp-album__region {
+  color: #7a8190;
+}
+/* Album sections keep less side padding, so three stamps a row leave each name and region room for two lines. */
+html[data-skin='departures'] .stamps-region:has(> .dp-album-page) {
+  padding-left: 8px;
+  padding-right: 8px;
+}
+html[data-skin='departures'] .stamps-region:has(> .dp-album-page) .stamps-continent-header {
+  margin-left: 6px;
+  margin-right: 6px;
+}
+/* Passport entry stamps across the top of each page (owner, 15 Dec 2026, rounds 2-3; built 16 Dec 2026): one per state or country you have
+   a stamped place in, overlapping each other and the page title "the way real passport stamps are a bit all over the place". Rubber-stamp
+   ink: a little see-through and multiplied into the paper. The room under the title keeps them off the place names. */
+html[data-skin='departures'] .stamps-sheet .stamps-region { position: relative; }
+html[data-skin='departures'] .dp-entry {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  /* Low enough that the page title still reads through the ink. */
+  top: 22px;
+  z-index: 2;
+  pointer-events: none;
+}
+html[data-skin='departures'] .dp-entry__stamp {
+  position: absolute;
+  display: grid;
+  justify-items: center;
+  padding: 5px 8px;
+  border: 2px solid currentColor;
+  color: var(--dp-entry-ink);
+  opacity: 0.78;
+  mix-blend-mode: multiply;
+  text-align: center;
+  white-space: nowrap;
+  font: 700 15px/1.05 var(--dp-font-mono), monospace;
+  letter-spacing: 0.04em;
+}
+html[data-skin='departures'] .dp-entry__stamp small {
+  font: 600 8px/1.3 var(--dp-font-mono), monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-top: 1px;
+}
+html[data-skin='departures'] .dp-entry--rect { border-radius: 4px; outline: 1px solid currentColor; outline-offset: 2px; }
+html[data-skin='departures'] .dp-entry--oval { border-radius: 40px; padding: 7px 13px; }
+html[data-skin='departures'] .dp-entry--round { border-radius: 50%; width: 70px; height: 70px; place-content: center; border-style: double; border-width: 4px; padding: 0; white-space: normal; }
+html[data-skin='departures'] .dp-entry--round small { max-width: 58px; }
+html[data-skin='departures'] .dp-entry--violet { --dp-entry-ink: #5b4b8a; }
+html[data-skin='departures'] .dp-entry--red { --dp-entry-ink: #a23b2c; }
+html[data-skin='departures'] .dp-entry--green { --dp-entry-ink: #2f6b4f; }
+html[data-skin='departures'] .dp-entry--blue { --dp-entry-ink: #1f4e8c; }
+html[data-skin='departures'] .dp-entry--orange { --dp-entry-ink: #a8601a; }
+
+/* The scrambled board (early moments) has no rank numbers, so no number column either. */
+html[data-skin='departures'] .dpb-scramble .dpb-row {
+  grid-template-columns: 1fr 8px;
+}
+/* Light mode: a lighter slate-grey board (owner, 14 Dec 2026: "make the whole thing more gray/lighter for light mode"). Same parts,
+   same yellow header; tiles, frame and rules a few steps lighter. Dark mode keeps the black board. */
+@media (prefers-color-scheme: light) {
+  html[data-skin='departures'] .dpb {
+    background: #555b65;
+    box-shadow: inset 0 0 0 1px #6a707a, 0 8px 20px rgba(16, 20, 28, 0.14);
+  }
+  html[data-skin='departures'] .dpb-head {
+    border-bottom-color: #6c727c;
+    color: #f6cf6b;
+  }
+  html[data-skin='departures'] .dpb-cell {
+    background: linear-gradient(#727883 50%, #686e79 50%);
+  }
+  html[data-skin='departures'] .dpb-cell::after {
+    background: rgba(0, 0, 0, 0.28);
+  }
+  html[data-skin='departures'] .dpb-lamp {
+    background: #7a808a;
+  }
+}
+
+
+/* ---------- The animation page, simpler (owner, 14 Dec 2026: "a weird jumble of effects and information ... re-envision so the page is
+   simpler and there aren't so many things competing for your eyes. Keep the basic place board animation") ----------
+   GlobeMoment renders .gm-dp in this look: the board, one Travel DNA row with a hairline that fills, one plain sentence; the Next up
+   card waits in a footer whose space is always kept, so nothing shifts when it fades in. */
+html[data-skin='departures'] .gm.gm-dp {
+  justify-content: space-between;
+  gap: 0;
+  padding: 0 18px max(18px, env(safe-area-inset-bottom));
+}
+html[data-skin='departures'] .gm-dp-stage {
+  flex: 1;
+  width: 100%;
+  max-width: 360px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  padding-top: 24px;
+}
+html[data-skin='departures'] .gm-dp-dna {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 2px;
+  color: var(--dp-ink-muted);
+  font: 600 11px/1 var(--dp-font-mono), monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+html[data-skin='departures'] .gm-dp-dna span:last-child {
+  color: var(--dp-ink);
+  font-variant-numeric: tabular-nums;
+  min-width: 4ch;
+  text-align: right;
+}
+html[data-skin='departures'] .gm-dp-dna i {
+  flex: 1;
+  height: 2px;
+  background: var(--dp-rule);
+  border-radius: 1px;
+  overflow: hidden;
+}
+html[data-skin='departures'] .gm-dp-dna i b {
+  display: block;
+  height: 100%;
+  background: var(--dp-mustard);
+}
+html[data-skin='departures'] .gm-dp-line {
+  margin: 0;
+  padding: 0 2px;
+  color: var(--dp-ink-muted);
+  font: 400 15px/1.45 var(--dp-font-body), sans-serif;
+}
+html[data-skin='departures'] .gm-dp-foot {
+  width: 100%;
+  max-width: 360px;
+  min-height: 132px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 2px;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+html[data-skin='departures'] .gm-dp-foot.on {
+  opacity: 1;
+  transform: none;
+}
+html[data-skin='departures'] .gm-dp-foot small {
+  color: var(--dp-clipper);
+  font: 600 11px/1 var(--dp-font-mono), monospace;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+html[data-skin='departures'] .gm-dp-foot b {
+  color: var(--dp-ink);
+  font: 500 20px/1.15 var(--dp-font-display), 'Arial Narrow', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+html[data-skin='departures'] .gm-dp-foot > span:not(.gm-dp-tap) {
+  font-size: 14px;
+  color: var(--dp-ink-muted);
+}
+html[data-skin='departures'] .gm-dp-foot .ob2-btn {
+  margin-top: 14px;
+  width: 100%;
+}
+html[data-skin='departures'] .gm-dp-tap {
+  text-align: center;
+  font: 500 13px/1 var(--dp-font-body), sans-serif;
+  color: var(--dp-ink-muted);
+}
+/* The intro has the top bar above it, so it takes the height that is left rather than a full screen (Continue stays on screen). */
+html[data-skin='departures'] .gm.gm-dp-intro {
+  min-height: 0;
+  flex: 1;
+}
+
+/* The intro's two steps under the board (owner, 15 Dec 2026, review A7: "revert to closer to the old text"). */
+html[data-skin='departures'] .gm-dp-steps {
+  list-style: none;
+  margin: 2px 0 0;
+  padding: 0 2px;
+  display: grid;
+  gap: 10px;
+  counter-reset: step;
+  text-align: left;
+}
+html[data-skin='departures'] .gm-dp-steps li {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 26px 1fr;
+  column-gap: 10px;
+  color: var(--dp-ink-muted);
+  font: 400 15px/1.4 var(--dp-font-body), sans-serif;
+}
+html[data-skin='departures'] .gm-dp-steps li::before {
+  content: counter(step);
+  grid-row: span 2;
+  width: 24px;
+  height: 24px;
+  border: 1.5px solid var(--dp-rule-strong);
+  border-radius: 4px;
+  display: grid;
+  place-items: center;
+  color: var(--dp-ink);
+  font: 600 13px/1 var(--dp-font-mono), monospace;
+}
+html[data-skin='departures'] .gm-dp-steps b {
+  font-weight: 600;
+  color: var(--dp-ink);
+}
+
+/* The trip editor's months match the When screen's tiles: squared and typewritten, the chosen one in Hawaii Yellow (review A14). */
+html[data-skin='departures'] .lq-seg:not(:has(.reg)) .lq-tp.sm {
+  border-radius: 6px;
+  font-family: var(--dp-font-body), sans-serif;
+  font-weight: 600;
+  text-transform: none;
+}
+
+/* The postcard's postmark marks a place you have been; the normal look's stamp is not shown here. */
+html[data-skin='departures'] .sim-been {
+  display: none;
+}
+
+
+/* Dimmed cream at night (owner, 15 Dec 2026, review A10 mockup: "ok, let's do that"): the receipt and the postcards keep their paper and
+   daylight inks, but the paper is a shade down so it no longer glares on the dark page. */
+@media (prefers-color-scheme: dark) {
+  html[data-skin='departures'] .cost-receipt {
+    --dp-paper-night: #cfc7b4;
+    --dp-ink-muted: #4c5260;
+    --dp-rule-strong: #8a8f98;
+    --text-dim: #343b48;
+    background: var(--dp-paper-night);
+  }
+  html[data-skin='departures'] .cost-receipt::before {
+    background-image: linear-gradient(45deg, #cfc7b4 50%, transparent 50%), linear-gradient(315deg, #cfc7b4 50%, transparent 50%);
+  }
+  html[data-skin='departures'] .cost-receipt::after {
+    background-image: linear-gradient(135deg, #cfc7b4 50%, transparent 50%), linear-gradient(225deg, #cfc7b4 50%, transparent 50%);
+  }
+  html[data-skin='departures'] .sim-card {
+    --dp-rule: #b9af99;
+    --dp-ink-muted: #4c5260;
+    --text-dim: #4c5260;
+    background: #d6cfbe;
+  }
+  html[data-skin='departures'] .sim-card::before {
+    border-color: #ad9f82;
+  }
+}
+
+/* Daylight: unchosen tiles, cards and chips take the light outline, as the trip-length tiles already did, so the one chosen tile is not
+   competing with eleven dark boxes (owner, 15 Dec 2026, light-mode review L2: "agree"). Night keeps its outlines. */
+@media (prefers-color-scheme: light) {
+  html[data-skin='departures'] .ob2-tile:not(.on),
+  html[data-skin='departures'] .ob2-opill:not(.on):not(.soft),
+  html[data-skin='departures'] .ob2-chip:not(.on),
+  html[data-skin='departures'] .lq-tp:not(.on) {
+    border-color: var(--dp-rule);
+  }
+}
+
+/* A clear space between each receipt emoji and its item (owner, 15 Dec 2026, L5: "let's add a space back in between the emojis and the item
+   descriptions on the receipt"). The emoji drew wider than its 16 px box in the typewriter line and ran into the words. */
+html[data-skin='departures'] .cost-receipt .price-icon {
+  width: 20px;
+  font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+}
+
+/* ---------- Font roles (owner, 15 Dec 2026: "go ahead and make the font changes you proposed"; styling ideas, L4/L5). One job per typeface:
+   Oswald capitals for titles and place names only; Libre Franklin for everything you read (headings, labels, badges, tabs, fields, regions);
+   IBM Plex Mono only for what a machine prints (the board, scores and numbers, rank slips, the receipt, chart month letters, step counters);
+   Yellowtail only for the postcard month. Sizes from one scale: 11, 13, 15, 17, 20, 26 px (inputs stay 16 px so phones don't zoom in). Small
+   spaced capitals only on the board and the receipt's headings. ---------- */
+html[data-skin='departures'] .search-dropdown-region {
+  font: 400 13px/17px var(--dp-font-body), sans-serif;
+}
+
+/* "Where have you been?" (owner, 15 Dec 2026, r6-been; style 1 of round 5, his pick): each region is a postage stamp from the My stamps album.
+   Unpicked, it is a faded stamp in a dashed space; tapped, it is stuck down at a tilt and postmarked, the same ring and wavy lines as a postcard
+   or ticket stamp. No checkmarks (r4-been). */
+html[data-skin='departures'] .been-grid { gap: 14px 6px; }
+html[data-skin='departures'] .been-tile { min-height: 0; padding: 4px 0 6px; border: 0; border-radius: 6px; background: none; gap: 7px; }
+html[data-skin='departures'] .been-tile.on { background: none; }
+html[data-skin='departures'] .been-stamp {
+  width: 64px;
+  height: 76px;
+  border-radius: 3px;
+  border: 1.5px dashed color-mix(in srgb, var(--dp-ink) 28%, transparent);
+  background: color-mix(in srgb, var(--dp-ink) 3%, transparent);
+}
+html[data-skin='departures'] .been-stamp::before {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  background: radial-gradient(circle at 3px 3px, transparent 2.1px, #fffdf8 2.5px) -3px -3px / 6px 6px;
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+html[data-skin='departures'] .been-stamp::after {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 1.5px solid #22314f;
+  background: linear-gradient(#eef3f8, #e2eaf2);
+  opacity: 0.3;
+}
+html[data-skin='departures'] .been-emoji { position: relative; z-index: 1; font-size: 28px; filter: grayscale(1); opacity: 0.35; }
+html[data-skin='departures'] .been-tile.on .been-stamp { border-color: transparent; background: none; transform: rotate(var(--been-tilt, -2deg)); filter: drop-shadow(0 1px 1.5px rgba(27, 36, 51, 0.3)); }
+html[data-skin='departures'] .been-tile.on .been-stamp::before { opacity: 1; }
+html[data-skin='departures'] .been-tile.on .been-stamp::after { opacity: 1; }
+html[data-skin='departures'] .been-tile.on .been-emoji { opacity: 1; transform: none; }
+html[data-skin='departures'] .been-cancel {
+  display: block;
+  position: absolute;
+  z-index: 2;
+  top: 2px;
+  right: -2px;
+  width: 34px;
+  height: 34px;
+  border: 1.6px solid rgba(34, 49, 79, 0.72);
+  border-radius: 999px;
+  opacity: 0;
+  transform: rotate(-12deg) scale(1.6);
+  pointer-events: none;
+}
+html[data-skin='departures'] .been-cancel::before { content: ''; position: absolute; inset: 4px; border: 1px solid rgba(34, 49, 79, 0.58); border-radius: 999px; }
+html[data-skin='departures'] .been-cancel::after {
+  content: '';
+  position: absolute;
+  right: 24px;
+  top: 8px;
+  width: 30px;
+  height: 17px;
+  background: repeating-linear-gradient(180deg, rgba(34, 49, 79, 0.6) 0 1.5px, transparent 1.5px 5px);
+  -webkit-mask: radial-gradient(10px 4px at 50% 50%, #000 98%, transparent) 0 0 / 10px 5px;
+  mask: radial-gradient(10px 4px at 50% 50%, #000 98%, transparent) 0 0 / 10px 5px;
+}
+html[data-skin='departures'] .been-tile.on .been-cancel { opacity: 1; transform: rotate(-12deg); transition: transform 0.22s cubic-bezier(0.3, 1.6, 0.5, 1), opacity 0.1s; }
+html[data-skin='departures'] .been-name { font: 600 11px/1.25 var(--dp-font-body), sans-serif; color: var(--dp-ink-muted); max-width: 100px; }
+html[data-skin='departures'] .been-tile.on .been-name { color: var(--dp-ink); }
+html[data-skin='departures'] .been-tile:focus-visible { outline: 2px solid var(--dp-clipper); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  html[data-skin='departures'] .been-tile.on .been-cancel { transition: none; }
+}
+/* A folded passport page keeps the album's side spacing, so its header lines up with the open pages around it. */
+html[data-skin='departures'] .stamps-region.folded { padding-left: 8px; padding-right: 8px; }
+html[data-skin='departures'] .stamps-region.folded .stamps-continent-header { margin-left: 6px; margin-right: 6px; }
+
+/* The go-lamp on Continue, board pages only (owner, 16 Dec 2026): the board's own row lamp, dark while the letters spin, green the moment the
+   board is blank and Continue switches on. Hidden in the normal look. */
+.dp-golamp { display: none; }
+html[data-skin='departures'] .ob2-btn.dp-go {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+html[data-skin='departures'] .dp-go .dp-golamp {
+  display: inline-block;
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: #7a808a;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.18);
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+html[data-skin='departures'] .dp-go:not(:disabled) .dp-golamp {
+  background: #5fd08a;
+  box-shadow: 0 0 7px rgba(95, 208, 138, 0.9);
+}
+
+/* One chip for every picker that switches things on and off (owner, 16 Dec 2026: "why are some chips squared and some rounded? Propose one
+   unified style for everywhere" ... "yeah let's go with round. it matches the emoji filters and round pills in the main app"): round, solid
+   navy with page-coloured letters when on, paper with a thin rule when off, 1px border both ways so nothing grows or rewraps (P64). Budget,
+   Climate, kinds of place, who's going, the interest chips, the continent pills and the trip sheet's switches all use it. Picking ONE thing
+   from a set (a month, a week, a trip length) keeps its Hawaii Yellow tile. */
+html[data-skin='departures'] .ob2-opill.soft,
+html[data-skin='departures'] .ob2 .ob2-opill.soft,
+html[data-skin='departures'] .ob2 .ob2-opill.ob2-all,
+html[data-skin='departures'] .ob2-chip,
+html[data-skin='departures'] .lq-tp:not(.sm),
+html[data-skin='departures'] .lq-seg:has(.reg) .lq-tp {
+  border-radius: 999px;
+  border: 1px solid var(--dp-rule-strong);
+  background: var(--dp-paper-200);
+  color: var(--dp-ink);
+  box-shadow: none;
+  -webkit-text-stroke: 0;
+}
+html[data-skin='departures'] .ob2-opill.soft.on,
+html[data-skin='departures'] .ob2 .ob2-opill.soft.on,
+html[data-skin='departures'] .ob2-chip.on,
+html[data-skin='departures'] .lq-tp.on:not(.sm),
+html[data-skin='departures'] .lq-seg:has(.reg) .lq-tp.on {
+  background: var(--dp-clipper);
+  border: 1px solid var(--dp-clipper);
+  color: var(--dp-paper-100);
+}
+/* The continent pills' colour dots: a ring of page colour keeps them readable on the navy; off, the dot is grey like its map shape. */
+html[data-skin='departures'] .lq-tp.reg.on i { box-shadow: 0 0 0 1.5px var(--dp-paper-100); }
+@media (prefers-color-scheme: light) {
+  html[data-skin='departures'] .ob2-opill.soft:not(.on),
+  html[data-skin='departures'] .ob2 .ob2-opill.ob2-all,
+  html[data-skin='departures'] .ob2-chip:not(.on),
+  html[data-skin='departures'] .lq-tp:not(.sm):not(.on),
+  html[data-skin='departures'] .lq-seg:has(.reg) .lq-tp:not(.on) {
+    border-color: #b9c2cf;
+    background: #fff;
+  }
+}
+
+/* The Travel DNA count in the board's bottom row, right-aligned, in the header's yellow (owner, 16 Dec 2026). */
+html[data-skin='departures'] .dpb-row.dna .dpb-cell {
+  color: #f6cf6b;
+}
+html[data-skin='departures'] .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Hand-stamped album and real-looking entry stamps (owner, 17 Dec 2026) ----------
+   Album: each stamp sits and each postmark lands a little differently, per place, using the ticket's numbers (handStampStyle): its own
+   tilt and a few px of wander for the stamp; its own angle, spot, size and ink strength for the postmark; and the crisp second strike
+   pushed to one side that reads as a smudge. Overrides the three fixed tilts and the fixed -14deg postmark above. */
+html[data-skin='departures'] .dp-album.in .dp-album__stamp {
+  transform: translate(calc(var(--dp-st-x, -4px) + 4px), calc(var(--dp-st-y, 5px) - 5px)) rotate(var(--dp-st-r, -2deg));
+}
+html[data-skin='departures'] .dp-album.in .dp-album__cancel {
+  opacity: var(--dp-pm-ink, 0.8);
+  transform: translate(calc(var(--dp-pm-x, -8px) + 8px), calc(var(--dp-pm-y, 3px) - 3px)) rotate(var(--dp-pm-r, -12deg)) scale(var(--dp-pm-s, 1));
+  filter: drop-shadow(var(--dp-pm-sx, 0.6px) var(--dp-pm-sy, 0.4px) 0 rgba(34, 49, 79, 0.55));
+}
+@keyframes dp-album-cancel {
+  0% { transform: rotate(var(--dp-pm-r, -12deg)) scale(1.6); opacity: 0; }
+  60% { transform: rotate(var(--dp-pm-r, -12deg)) scale(0.92); opacity: 1; }
+  100% { transform: translate(calc(var(--dp-pm-x, -8px) + 8px), calc(var(--dp-pm-y, 3px) - 3px)) rotate(var(--dp-pm-r, -12deg)) scale(var(--dp-pm-s, 1)); opacity: var(--dp-pm-ink, 0.8); }
+}
+
+/* Entry stamps: rubber-stamp ink, not printed boxes. Every shape is an outline; the ink is speckled where the rubber missed the paper;
+   it prints heaviest on the side the stamp was rocked onto and fades across (--dp-ent-heavy, --dp-ent-fade), with that side's edges a
+   little thick from a second, crisp strike. They start under the page title and only nick it and each other at the edges. */
+/* The first row starts on the page title's dashed rule (56px), so stamps only nick its edge, never the title itself. */
+html[data-skin='departures'] .dp-entry { top: 50px; }
+html[data-skin='departures'] .dp-entry__stamp {
+  opacity: 0.86;
+  gap: 1px;
+  filter: drop-shadow(var(--dp-ent-sx, 0.4px) var(--dp-ent-sy, 0.3px) 0 var(--dp-entry-ink));
+  -webkit-mask-image:
+    linear-gradient(var(--dp-ent-heavy, 90deg), #000 0%, #000 22%, rgba(0, 0, 0, var(--dp-ent-fade, 0.45)) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.9 1.62'/%3E%3C/filter%3E%3Crect width='90' height='90' filter='url(%23n)'/%3E%3C/svg%3E");
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(var(--dp-ent-heavy, 90deg), #000 0%, #000 22%, rgba(0, 0, 0, var(--dp-ent-fade, 0.45)) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.9 1.62'/%3E%3C/filter%3E%3Crect width='90' height='90' filter='url(%23n)'/%3E%3C/svg%3E");
+  mask-composite: intersect;
+}
+html[data-skin='departures'] .dp-entry__stamp .dp-entry__word {
+  font: 700 7px/1 var(--dp-font-mono), monospace;
+  letter-spacing: 0.22em;
+  margin: 0 0 1px;
+}
+/* The framed stamp: a heavy outer rule and a thin inner one, both in ink. */
+html[data-skin='departures'] .dp-entry--framed { border-width: 2.5px; border-radius: 2px; padding: 6px 11px; }
+html[data-skin='departures'] .dp-entry--framed::before { content: ''; position: absolute; inset: 2px; border: 1px solid currentColor; border-radius: 1px; }
+
+/* Each country's own stamp (owner, 17 Dec 2026: "let's use different fonts and different text styles and sizes and placements within them.
+   look at real passport stamps for each country if you can. All EU or shengen stamps look similar"). The size, outline, faces and lines
+   come from entryDesign(); these rules set them in ink. P77. */
+html[data-skin='departures'] .dp-entry__stamp {
+  box-sizing: border-box;
+  padding: 3px 5px;
+  border: 1.8px solid currentColor;
+  border-radius: 0;
+  outline: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 1px;
+  color: var(--dp-entry-ink);
+  white-space: nowrap;
+  overflow: visible;
+  line-height: 1.05;
+}
+html[data-skin='departures'] .dp-entry__stamp::before { content: none; }
+html[data-skin='departures'] .dp-entry__stamp small { margin: 0; font-size: 6px; letter-spacing: 0.08em; line-height: 1.2; font-weight: 600; text-transform: none; }
+html[data-skin='departures'] .dp-entry__main { color: var(--dp-entry-ink2); font-weight: 700; letter-spacing: 0.03em; }
+/* Outlines */
+html[data-skin='departures'] .dp-entry--rrect { border-radius: 7px; }
+html[data-skin='departures'] .dp-entry--framed { border-width: 2.4px; border-radius: 1px; }
+html[data-skin='departures'] .dp-entry--framed::before { content: ''; position: absolute; inset: 2px; border: 0.8px solid currentColor; }
+html[data-skin='departures'] .dp-entry--oval { border-radius: 50%; padding: 4px 9px; }
+html[data-skin='departures'] .dp-entry--round { border-radius: 50%; border-style: solid; border-width: 1.8px; padding: 6px; place-content: center; }
+html[data-skin='departures'] .dp-entry--round::before { content: ''; position: absolute; inset: 3px; border-radius: 50%; border: 0.8px solid currentColor; }
+html[data-skin='departures'] :is(.dp-entry--tri, .dp-entry--oct, .dp-entry--hex) { border: 0; }
+html[data-skin='departures'] .dp-entry__outline { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+html[data-skin='departures'] .dp-entry__outline polygon { fill: none; stroke: currentColor; stroke-width: 1.8px; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+html[data-skin='departures'] .dp-entry--tri { align-content: end; padding-bottom: 6px; }
+html[data-skin='departures'] .dp-entry--tri .dp-entry__top { font-size: 5.5px; }
+/* Faces: the same handful that real stamps use, all built into the phone (no downloads). */
+html[data-skin='departures'] .dp-ef--sans { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+html[data-skin='departures'] .dp-ef--mono { font-family: var(--dp-font-mono), monospace; }
+html[data-skin='departures'] .dp-ef--type { font-family: 'American Typewriter', 'Courier New', Courier, monospace; }
+html[data-skin='departures'] .dp-ef--serif { font-family: 'Times New Roman', Times, Georgia, serif; }
+html[data-skin='departures'] .dp-ef--serif .dp-entry__main { letter-spacing: 0.06em; }
+html[data-skin='departures'] .dp-ef--cond { font-family: var(--dp-font-display), 'Arial Narrow', sans-serif; }
+html[data-skin='departures'] .dp-ef--cond .dp-entry__main { font-weight: 500; letter-spacing: 0.06em; }
+html[data-skin='departures'] .dp-ef--type .dp-entry__main { font-weight: 400; }
+/* Left-set stamps (Peru, the Spanish-speaking countries, New Zealand). */
+html[data-skin='departures'] .dp-ea--left { justify-items: start; padding-left: 7px; }
+/* Corner numbers and sideways text. */
+html[data-skin='departures'] .dp-entry__stamp .dp-entry__num { position: absolute; right: 4px; bottom: 2px; font-size: 6.5px; letter-spacing: 0.04em; }
+html[data-skin='departures'] .dp-entry--round .dp-entry__num { right: auto; bottom: -9px; left: 50%; transform: translateX(-50%); font-size: 7px; }
+html[data-skin='departures'] .dp-entry__side { position: absolute; left: 1px; top: 50%; transform: translateY(-50%) rotate(-90deg); font: 700 6.5px/1 'Helvetica Neue', Arial, sans-serif; letter-spacing: 0.1em; }
+html[data-skin='departures'] .dp-deco--side { padding-left: 14px; }
+html[data-skin='departures'] .dp-deco--side::after { content: ''; position: absolute; left: 10px; top: 3px; bottom: 3px; border-left: 0.8px solid currentColor; }
+/* Schengen: ring of stars with the country letters top left, a plane top right, the entry arrow bottom left, the country in red. */
+html[data-skin='departures'] .dp-entry__ring { position: absolute; left: 3px; top: 3px; width: 15px; height: 15px; border-radius: 50%; border: 1.4px dotted currentColor; display: grid; place-items: center; font: 700 5.5px/1 'Helvetica Neue', Arial, sans-serif; letter-spacing: 0; }
+html[data-skin='departures'] .dp-entry__plane { position: absolute; right: 4px; top: 1px; font-size: 10px; line-height: 1; }
+html[data-skin='departures'] .dp-deco--schengen .dp-entry__main { font-family: var(--dp-font-mono), monospace; margin-top: 8px; }
+html[data-skin='departures'] .dp-entry__arrow { font-weight: 700; font-size: 7px; letter-spacing: -0.1em; margin-right: 2px; }
+html[data-skin='departures'] .dp-deco--schengen .dp-entry__foot { justify-self: start; padding-left: 1px; }
+/* Canada: the flag mark leads the band at the top; the place in red. */
+html[data-skin='departures'] .dp-deco--canada .dp-entry__top { font-size: 7px; font-weight: 700; letter-spacing: 0; justify-self: start; }
+html[data-skin='departures'] .dp-entry__flag { font-size: 6px; letter-spacing: -0.15em; margin-right: 2px; }
+/* Peru: "Perú" in a hand script, top left; the Spanish-speaking countries: the country name in italic. */
+html[data-skin='departures'] .dp-fam--ownper .dp-entry__top,
+html[data-skin='departures'] .dp-fam--latin .dp-entry__top { font: italic 600 10px/1 'Snell Roundhand', 'Apple Chancery', 'Brush Script MT', cursive; letter-spacing: 0; }
+html[data-skin='departures'] .dp-fam--latin .dp-entry__top { font: italic 700 9px/1 'Times New Roman', Georgia, serif; }
+/* Big lines that are names, not words, get the stamp's small caps. */
+html[data-skin='departures'] .dp-fam--state-seal .dp-entry__main { white-space: normal; text-align: center; max-width: 48px; line-height: 1; }
+html[data-skin='departures'] .dp-entry__stamp .dp-entry__top { letter-spacing: 0.1em; }
+/* Nothing prints past its own outline. */
+html[data-skin='departures'] .dp-entry__stamp > :is(small, .dp-entry__main) { max-width: 100%; overflow: hidden; }
+html[data-skin='departures'] .dp-ef--serif .dp-entry__top { letter-spacing: 0.02em; font-size: 5.5px; }
+html[data-skin='departures'] .dp-entry--round > small { max-width: 50px; }
+html[data-skin='departures'] .dp-deco--side .dp-entry__top { font-size: 5px; letter-spacing: 0.02em; }
+html[data-skin='departures'] .dp-entry__stamp.dp-deco--canada .dp-entry__top { letter-spacing: 0; }
+
+/* P84 (owner, 17 Dec 2026, pick A): the stamps land on a visa page. A thin double rule, a faint wave pattern, "VISAS" and a page number
+   along the bottom edge; no seal or emblem. Drawn only when the region has stamps, so an empty region stays thin. */
+html[data-skin='departures'] .dp-visa {
+  border: 1px solid rgba(34, 49, 79, 0.28);
+  border-radius: 4px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='24'%3E%3Cpath d='M0 12 C15 0 15 24 30 12 S45 0 60 12' fill='none' stroke='%231f4e8c' stroke-opacity='.09' stroke-width='.8'/%3E%3Cpath d='M0 16 C15 4 15 28 30 16 S45 4 60 16' fill='none' stroke='%231f4e8c' stroke-opacity='.06' stroke-width='.8'/%3E%3C/svg%3E") 0 0 / 60px 24px,
+    #fdfbf6;
+  box-shadow: inset 0 0 0 3px #fdfbf6, inset 0 0 0 4px rgba(34, 49, 79, 0.12);
+}
+html[data-skin='departures'] .dp-visa__lbl,
+html[data-skin='departures'] .dp-visa__pg { position: absolute; bottom: 5px; font: 600 11px var(--dp-font-mono), monospace; color: rgba(31, 78, 140, 0.38); }
+html[data-skin='departures'] .dp-visa__lbl { left: 10px; letter-spacing: 0.3em; }
+html[data-skin='departures'] .dp-visa__pg { right: 8px; }
+
+/* P86 (owner, 17 Dec 2026, pick A): the Travel DNA page's meter is the results page's black board with the figure on flip tiles. */
+html[data-skin='departures'] .dp-dnaboard {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  background: var(--dp-board); color: var(--dp-board-ink); border-radius: 10px; padding: 10px 12px;
+}
+html[data-skin='departures'] .dp-dnaboard > span:first-child { font: 600 11px/1.2 var(--dp-font-mono), monospace; letter-spacing: 0.12em; text-transform: uppercase; color: #b7bcc6; }
+html[data-skin='departures'] .dp-dnaboard .dp-pct { color: var(--dp-mustard); }
+/* P87 (owner, 17 Dec 2026, pick A): four level words in place of the dots; Top in the Top yellow. */
+html[data-skin='departures'] .dp-lvseg {
+  display: grid; grid-template-columns: repeat(4, 1fr); margin: 8px 0 2px;
+  border: 1px solid var(--dp-rule-strong); border-radius: 999px; overflow: hidden;
+}
+html[data-skin='departures'] .dp-lvseg button {
+  all: unset; cursor: pointer; text-align: center; padding: 7px 0; font: 600 13px/1 var(--dp-font-body), sans-serif; color: var(--dp-ink);
+  border-left: 1px solid var(--dp-rule);
+}
+html[data-skin='departures'] .dp-lvseg button:first-child { border-left: 0; }
+html[data-skin='departures'] .dp-lvseg button.on { background: var(--dp-clipper); color: var(--dp-on-clipper); }
+html[data-skin='departures'] .dp-lvseg button.on.top { background: var(--dp-mustard); color: var(--dp-on-mustard); }
+html[data-skin='departures'] .dp-lvseg button:focus-visible { outline: 2px solid var(--dp-clipper); outline-offset: -2px; }

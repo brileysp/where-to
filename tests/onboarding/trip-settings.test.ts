@@ -8,18 +8,18 @@ import { PLACE } from '@/lib/places/keys.generated';
 
 describe('regions', () => {
   it('puts places in the region the owner chose', () => {
-    expect(regionOfPlace({ type: 'country', code: 'MEX' }, { lat: 19, lon: -99 })).toBe('na');
-    expect(regionOfPlace({ type: 'country', code: 'CRI' }, { lat: 10, lon: -84 })).toBe('csa');
-    expect(regionOfPlace({ type: 'country', code: 'JAM' }, { lat: 18, lon: -77 })).toBe('csa');
-    expect(regionOfPlace({ type: 'us-state', code: 'HI' }, { lat: 20, lon: -156 })).toBe('na');
-    expect(regionOfPlace({ type: 'us-state', code: 'AK' }, { lat: 64, lon: -150 })).toBe('na');
-    expect(regionOfPlace({ type: 'us-state', code: 'PR' }, { lat: 18, lon: -66 })).toBe('csa');
+    expect(regionOfPlace({ type: 'country', code: 'MEX' }, { lat: 19, lon: -99 })).toBe('mca');
+    expect(regionOfPlace({ type: 'country', code: 'CRI' }, { lat: 10, lon: -84 })).toBe('mca');
+    expect(regionOfPlace({ type: 'country', code: 'JAM' }, { lat: 18, lon: -77 })).toBe('mca');
+    expect(regionOfPlace({ type: 'us-state', code: 'HI' }, { lat: 20, lon: -156 })).toBe('us');
+    expect(regionOfPlace({ type: 'us-state', code: 'AK' }, { lat: 64, lon: -150 })).toBe('us');
+    expect(regionOfPlace({ type: 'us-state', code: 'PR' }, { lat: 18, lon: -66 })).toBe('mca');
     expect(regionOfPlace({ type: 'country', code: 'EGY' }, { lat: 27, lon: 33 })).toBe('af');
     expect(regionOfPlace({ type: 'country', code: 'JOR' }, { lat: 30, lon: 35 })).toBe('as');
     expect(regionOfPlace({ type: 'country', code: 'GEO' }, { lat: 41.7, lon: 44.8 })).toBe('eu');
     expect(regionOfPlace({ type: 'country', code: 'FJI' }, { lat: -17, lon: 178 })).toBe('oc');
     expect(regionOfPlace({ type: 'country', code: 'PYF' }, { lat: -17, lon: -149 })).toBe('oc');
-    expect(regionOfPlace({ type: 'country', code: 'ATA' }, { lat: -65, lon: -62 })).toBeNull();
+    expect(regionOfPlace({ type: 'country', code: 'ATA' }, { lat: -65, lon: -62 })).toBe('an');
   });
   it('splits Turkey and Russia by where the place really is', () => {
     expect(regionOfPlace({ type: 'country', code: 'TUR' }, { lat: 41.0, lon: 28.98 })).toBe('eu'); // Istanbul
@@ -43,8 +43,8 @@ describe('regions', () => {
   it('gives every real place a region or a deliberate none', () => {
     const r = regionsForPlaces({ [PLACE.istanbul]: { lat: 41, lon: 28.98 }, [PLACE['antarctic-peninsula']]: { lat: -65, lon: -62 }, [PLACE.maui]: { lat: 20.8, lon: -156.3 } });
     expect(r[PLACE.istanbul]).toBe('eu');
-    expect(r[PLACE['antarctic-peninsula']]).toBeNull();
-    expect(r[PLACE.maui]).toBe('na');
+    expect(r[PLACE['antarctic-peninsula']]).toBe('an'); // its own part since 16 Dec 2026
+    expect(r[PLACE.maui]).toBe('us');
   });
 });
 
@@ -127,7 +127,7 @@ describe('trip length settings', () => {
 
 describe('tripAdjust', () => {
   const coords = { near: { lat: 41, lon: -87 }, far: { lat: -8.4, lon: 115.2 }, ice: { lat: 64, lon: -21 } };
-  const regions = { near: 'na', far: 'as', ice: 'eu' } as const;
+  const regions = { near: 'us', far: 'as', ice: 'eu' } as const;
   const origin = resolveOrigin({ country: 'US', sub: 'IL' });
   it('lowers far places for a short trip and leaves near ones alone', async () => {
     const { tripAdjust } = await import('@/lib/onboarding/trip-adjust');

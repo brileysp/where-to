@@ -48,7 +48,8 @@ describe('the Birds chip follows Birding month by month', () => {
   });
   it('no month chosen: counts as its best month, like a plain chip', () => {
     const f = matchFromFits({ content, fits: fits(kruger, 0), ticked: ['birds'], answers: {} }).factor;
-    expect(Math.round(9.5 * f * 10) / 10).toBe(8.1);
+    // S18 (15 Dec 2026): the chip level carries the place's own decimal; Kruger's best birding month is 9.5, so 8.1 lands on 7.6.
+    expect(Math.round(9.5 * f * 10) / 10).toBe(7.6);
   });
   it('the month chart and the ranking read each month\'s own factor', () => {
     const setups = { wildlifeViewing: { content, questions: [] } } as never;

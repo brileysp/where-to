@@ -139,7 +139,8 @@ export function PingTips({ steps, scope, onDone, delayMs = TIP_DELAY_MS }: { ste
           {/* Beside the button with a pointer, never on top of it or of the headers around it (owner, 2 Dec 2026: the bottom dock was too easy to miss). */}
           {zone && (() => {
             const room = { above: zone.top, below: window.innerHeight - zone.bottom };
-            const LABEL_H = 84; // a little more than the tallest box (two lines of text)
+            // A little more than the box: two lines of text, or one for a short tip (P89: the one-line sort tip fits over the trip name, 17 Dec 2026).
+            const LABEL_H = step.text.length <= 44 ? 62 : 84;
             const fits = (sd: 'above' | 'below') => (sd === 'below' ? room.below : room.above) >= LABEL_H + 20;
             const pref = step.place ?? (room.below >= room.above ? 'below' : 'above');
             const other = pref === 'below' ? 'above' : 'below';

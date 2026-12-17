@@ -107,7 +107,7 @@ describe('where you live, how long, and which continents', () => {
     expect(kept.continents).toEqual(['eu', 'af']);
   });
   it('saves "all continents" as an empty list', () => {
-    const all = toTravelProfile({ ...trip, continents: ['na', 'csa', 'eu', 'af', 'as', 'oc'] }, { when: true }, false);
+    const all = toTravelProfile({ ...trip, continents: ['can', 'us', 'mca', 'sa', 'eu', 'af', 'as', 'oc', 'an'] }, { when: true }, false);
     expect(all.continents).toEqual([]);
   });
   it('can be switched to this trip only', () => {

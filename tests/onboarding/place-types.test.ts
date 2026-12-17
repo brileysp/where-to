@@ -38,13 +38,15 @@ describe('what kind of place (owner, 22 Nov 2026)', () => {
     expect(placeTypesText(togglePlaceType(ALL_PLACE_TYPES, 'city'))).toBe('All except City');
     expect(placeTypesText(['island', 'city'])).toBe('City, Island');
   });
-  it('trip adjustment leaves out the places with none of the kinds on, and says which', () => {
+  it('trip adjustment marks down (never hides) the places with none of the kinds on, and says which (owner, 16 Dec 2026)', () => {
     const settingTags = { paris: ['city'], bali: ['island', 'beach-coast'], tuscany: ['town-countryside'], nowhere: [] as string[] };
     const adj = tripAdjust({ coords: {}, regions: {}, origin: null, length: null, continents: [], settingTags, placeTypes: ['island', 'beach-coast'] });
-    expect([...adj.leftOut].sort()).toEqual(['paris', 'tuscany']);
-    expect([...adj.leftOutKinds].sort()).toEqual(['paris', 'tuscany']);
+    expect(adj.leftOut.size).toBe(0);
+    expect(adj.kindFactors).toEqual({ paris: 0.2, tuscany: 0.2 });
+    expect(adj.kindsOff).toEqual({ paris: ['city'], tuscany: ['town-countryside'] });
     const none = tripAdjust({ coords: {}, regions: {}, origin: null, length: null, continents: [], settingTags, placeTypes: [] });
     expect(none.leftOut.size).toBe(0);
+    expect(none.kindFactors).toEqual({});
   });
 });
 

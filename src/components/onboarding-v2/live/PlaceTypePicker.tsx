@@ -5,6 +5,12 @@ export function PlaceTypePicker({ on, onChange }: { on: readonly string[]; onCha
   const all = on.length === ALL_PLACE_TYPES.length;
   return (
     <div className="ob2-otp">
+      {/* All comes first, as in the Regions list (owner, 17 Dec 2026: "ok"). */}
+      {!all && (
+        <button type="button" className="ob2-opill ob2-all" onClick={() => onChange([...ALL_PLACE_TYPES])}>
+          All
+        </button>
+      )}
       {PLACE_TYPES.map((t) => {
         const isOn = on.includes(t.key);
         return (
@@ -13,11 +19,6 @@ export function PlaceTypePicker({ on, onChange }: { on: readonly string[]; onCha
           </button>
         );
       })}
-      {!all && (
-        <button type="button" className="ob2-opill" onClick={() => onChange([...ALL_PLACE_TYPES])}>
-          All
-        </button>
-      )}
     </div>
   );
 }

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { DotSphere, themePalette } from '../dotSphere';
+import { DpScrambleBoard } from '../DpBoard';
 
 /**
  * The page before "What do you love to do?" (owner, 30 Nov 2026, from the approved mockup): says what is coming, interests first (the Travel DNA, kept for
@@ -11,7 +12,8 @@ import { DotSphere, themePalette } from '../dotSphere';
 /** Where the Travel DNA meter ends on this page; the animation after the interest picker starts from here. */
 export const INTRO_DNA_PERCENT = 5;
 
-export function IntroScreen({ onContinue }: { onContinue: () => void }) {
+export function IntroScreen({ onContinue, names }: { onContinue: () => void; /** Every place name: given only in the trial Departures look, where a scrambled departures board stands in for the dot globe (owner, 14 Dec 2026). */ names?: string[] }) {
+  const board = !!names?.length;
   const cv = useRef<HTMLCanvasElement>(null);
   const firstUp = useRef<HTMLDivElement>(null);
   const foot = useRef<HTMLDivElement>(null);
@@ -35,17 +37,24 @@ export function IntroScreen({ onContinue }: { onContinue: () => void }) {
   const [pct, setPct] = useState(0);
   // Like every animation screen, "First up" and Continue appear once the count ends (owner, 2 Dec 2026).
   const counted = pct >= INTRO_DNA_PERCENT;
+  // Continue waits until the board has spun to blank (owner, 16 Dec 2026).
+  const [cleared, setCleared] = useState(false);
+  useEffect(() => {
+    if (!counted) return;
+    const t = setTimeout(() => setCleared(true), 8000);
+    return () => clearTimeout(t);
+  }, [counted]);
   // The same dot globe as the animations, almost empty: the first handful of dots fills in from the bottom, the way the later animations fill it
   // (owner, 30 Nov 2026; an earlier version scattered them over the whole globe).
   useEffect(() => {
     const canvas = cv.current;
-    if (!canvas) return;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const sphere = new DotSphere(canvas, { spin: reduced ? 0 : 1 });
+    // With the departures board there is no globe; the meter still counts, so "First up" and Continue still appear.
+    const sphere = canvas ? new DotSphere(canvas, { spin: reduced ? 0 : 1 }) : null;
     let raf = 0;
-    if (reduced) { sphere.instant(INTRO_DNA_PERCENT); raf = requestAnimationFrame(() => setPct(INTRO_DNA_PERCENT)); }
+    if (reduced) { sphere?.instant(INTRO_DNA_PERCENT); raf = requestAnimationFrame(() => setPct(INTRO_DNA_PERCENT)); }
     else {
-      sphere.add(INTRO_DNA_PERCENT, 5, 0.3);
+      sphere?.add(INTRO_DNA_PERCENT, 5, 0.3);
       const t0 = performance.now();
       const tick = (now: number) => {
         const k = Math.min(1, Math.max(0, (now - t0 - 300) / 5000));
@@ -54,10 +63,37 @@ export function IntroScreen({ onContinue }: { onContinue: () => void }) {
       };
       raf = requestAnimationFrame(tick);
     }
-    sphere.start();
-    const theme = setInterval(() => { sphere.palette = themePalette(); }, 1500);
-    return () => { clearInterval(theme); cancelAnimationFrame(raf); sphere.stop(); };
+    sphere?.start();
+    const theme = setInterval(() => { if (sphere) sphere.palette = themePalette(); }, 1500);
+    return () => { clearInterval(theme); cancelAnimationFrame(raf); sphere?.stop(); };
   }, []);
+  if (board) {
+    // Trial Departures look: the same simple page as the animation moments (owner, 14 Dec 2026: "simplify the intro page the same way ...
+    // all those similar pages should look similar"). The board, the Travel DNA row, one sentence for the two steps, First up in the footer.
+    return (
+      <div className="gm gm-dp gm-dp-intro" role="status" aria-live="polite">
+        <div className="gm-dp-stage">
+          <DpScrambleBoard names={names!} clarity={0.1} frozen={counted} onCleared={() => setCleared(true)} dna={{ from: 0, to: INTRO_DNA_PERCENT }} />
+          {/* Travel DNA is counted in the board's bottom row once the letters leave (owner, 16 Dec 2026); this line is for screen readers. */}
+          <span className="sr-only">Travel DNA {INTRO_DNA_PERCENT}%</span>
+          {/* Closer to the old text (owner, 15 Dec 2026, review A7: "revert to closer to the old text"): both steps, and that the
+              interests are kept for every trip. */}
+          <ol className="gm-dp-steps">
+            <li><b>First, we&apos;ll get to know you</b><span>Log your interests to map your Travel DNA. We&apos;ll store it for the future.</span></li>
+            <li><b>Then, this trip</b><span>Share what you&apos;re thinking for your upcoming trip.</span></li>
+          </ol>
+        </div>
+        <div className={`gm-dp-foot${counted ? ' on' : ''}`} aria-hidden={!counted}>
+          <small>First up</small>
+          <b>Pick everything that interests you in a vacation</b>
+          <button type="button" className="ob2-btn dp-go" disabled={!(counted && cleared)} tabIndex={counted && cleared ? 0 : -1} onClick={onContinue}>
+            <span className="dp-golamp" aria-hidden="true" />
+            Continue
+          </button>
+        </div>
+      </div>
+    );
+  }
   return (
     <>
       <div className="ob2-scr ob2-intro">

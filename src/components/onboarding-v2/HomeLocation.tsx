@@ -1,6 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
+import { PlaneIcon } from './PlaneIcon';
 import { airportByCode } from '@/lib/onboarding/airports';
 import { HOME_COUNTRIES, airportsFor, hasSubStep, resolveOrigin, subChoices, subLabel } from '@/lib/onboarding/origin';
 import { HomePicker } from './HomePicker';
@@ -56,7 +57,7 @@ export function HomeLocation({
   const chosenRow = (
     <div className="ob2-hpset">
       <span className="hpc">
-        📍 <b>{chosen ? chosen.city : airport}</b> <em>{chosen ? chosen.code : ''}</em>
+        <PlaneIcon /> <b>{chosen ? chosen.city : airport}</b> <em>{chosen ? chosen.code : ''}</em>
       </span>
       <button type="button" className="ob2-link" onClick={onClearAirport}>Change</button>
     </div>
@@ -67,7 +68,8 @@ export function HomeLocation({
       if (hasSubStep(country)) return `Choose your ${subLabel(country).toLowerCase()} so we can estimate flights.`;
       return 'Choose where you live so we can estimate flights.';
     }
-    if (chosen) return 'We estimate flights from your airport.';
+    // Nothing to say once an airport is picked (owner, 16 Dec 2026: remove "we estimate flights from your airport", we don't do that yet).
+    if (chosen) return '';
     const exact = near.length ? ' Pick an airport to be exact.' : '';
     if (country === 'US') return `We estimate flights from the middle of ${origin.label}.${exact}`;
     if (country === 'CA') {
@@ -122,7 +124,7 @@ export function HomeLocation({
           </div>
         </>
       ))}
-      <div className="ob2-fine">{hint()}</div>
+      {hint() && <div className="ob2-fine">{hint()}</div>}
     </div>
   );
 }

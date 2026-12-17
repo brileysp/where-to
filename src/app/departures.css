@@ -1,0 +1,761 @@
+/* Trial "Departures" look (design system: Departures, 1950s travel desk). Every rule here is scoped to
+   html[data-skin="departures"], set only when the switch is on (see src/lib/skin-script.ts), so the normal look is unchanged.
+   Stage 1: colors and fonts, light (Daylight Ticket) and dark (Night Board). Stage 2: result cards as tickets (bottom). */
+
+/* ---------- Stage 1: design tokens ---------- */
+
+/* Night Board (dark), the app's default. */
+html[data-skin='departures'] {
+  --dp-paper-100: #16181c;
+  --dp-paper-200: #202329;
+  --dp-paper-300: #101114;
+  --dp-ink: #efe6d2;
+  --dp-ink-muted: #a9a293;
+  --dp-rule: #33363d;
+  --dp-rule-strong: #6c6759;
+  --dp-clipper: #8db2e8;
+  --dp-on-clipper: #121418;
+  --dp-livery: #ef6a5a;
+  --dp-on-livery: #16181c;
+  --dp-mustard: #e9b949;
+  --dp-on-mustard: #16181c;
+  --dp-maroon: #e0959e;
+  --dp-board: #0b0c0e;
+  --dp-board-top: #1d1f23;
+  --dp-board-ink: #fbf8f0;
+  --dp-score-high: #a6d9b6;
+  --dp-score-mid: #c48a2a;
+  --dp-score-low: #a14b36;
+  --dp-shadow-ticket: 0 1px 0 rgba(0, 0, 0, 0.5), 0 4px 12px rgba(0, 0, 0, 0.35);
+
+  /* The app's own names, pointed at the Departures tokens. */
+  --bg: var(--dp-paper-100);
+  --bg-elevated: var(--dp-paper-200);
+  --bg-card: var(--dp-paper-200);
+  --border: var(--dp-rule);
+  --text: var(--dp-ink);
+  --text-dim: var(--dp-ink-muted);
+  --text-faint: #8a8476;
+  --accent: var(--dp-clipper);
+  --accent-soft: rgba(141, 178, 232, 0.2);
+  --good: var(--dp-score-high);
+  --good-soft: #86c29b;
+  --okay: var(--dp-score-mid);
+  --poor: #d9785e;
+  --bad: var(--dp-livery);
+  --heart: var(--dp-livery);
+  --card-bg: rgba(239, 230, 210, 0.05);
+  --font-geist-mono: var(--dp-font-mono);
+}
+
+/* Daylight Ticket (light). */
+@media (prefers-color-scheme: light) {
+  html[data-skin='departures'] {
+    --dp-paper-100: #eaf1f7;
+    --dp-paper-200: #ffffff;
+    --dp-paper-300: #dbe5ee;
+    --dp-ink: #1b2433;
+    --dp-ink-muted: #5a6170;
+    --dp-rule: #c9d6e3;
+    --dp-rule-strong: #7d8696;
+    --dp-clipper: #1f4e8c;
+    --dp-on-clipper: #ffffff;
+    --dp-livery: #c2362b;
+    --dp-on-livery: #ffffff;
+    --dp-mustard: #e8ad2e;
+    --dp-on-mustard: #1b2433;
+    --dp-maroon: #7a2232;
+    --dp-board: #141518;
+    --dp-board-top: #24262b;
+    --dp-board-ink: #fbf8f0;
+    --dp-score-high: #1d4a37;
+    --dp-score-mid: #a8781a;
+    --dp-score-low: #d98b6a;
+    --dp-shadow-ticket: 0 1px 0 rgba(27, 36, 51, 0.08), 0 3px 8px rgba(27, 36, 51, 0.06);
+
+    --text-faint: #6b7383;
+    --accent-soft: rgba(31, 78, 140, 0.12);
+    /* Daylight scores take the normal look's colours everywhere (bars, month charts, dots), with the darker inks for text: the trial's own
+       deep green (#1d4a37) made the chosen month a black bar and good results look uncoloured (light-mode review L1, 15 Dec 2026). */
+    --good: #4caf7d;
+    --good-soft: #7fbf8f;
+    --okay: #d8b45c;
+    --poor: #d97b4f;
+    --bad: #c25a5a;
+    --good-ink: #2e7d52;
+    --good-soft-ink: #4b7a2e;
+    --okay-ink: #8a6a10;
+    --poor-ink: #b0532c;
+    --bad-ink: #b23b3b;
+    --card-bg: rgba(27, 36, 51, 0.04);
+  }
+}
+
+/* Onboarding's own color names. */
+html[data-skin='departures'] .ob2 {
+  --ob-on-accent: var(--dp-on-clipper);
+  --ob-blue: var(--dp-clipper);
+  --ob-blue-soft: var(--accent-soft);
+}
+
+/* Text on Clipper Blue fills. The normal look puts dark text on its orange accent (some buttons inherit the page text
+   colour); on blue that is unreadable, so every accent-filled control gets on-clipper text here. */
+html[data-skin='departures'] .ob2 .ob2-btn:not(.ghost):not([disabled]),
+html[data-skin='departures'] .ob2 .ob2-seg2 button.on,
+html[data-skin='departures'] .ob2 .ob2-opill.on:not(.soft),
+html[data-skin='departures'] .ob2 .lq-cta,
+html[data-skin='departures'] .ob2 .lq-btn:not(.ghost):not(:disabled),
+html[data-skin='departures'] .ob2 .lq-link.lq-next,
+html[data-skin='departures'] .btn-primary,
+html[data-skin='departures'] .band-btn.active,
+html[data-skin='departures'] .month-btn.active,
+html[data-skin='departures'] .resort-callout {
+  color: var(--dp-on-clipper);
+}
+
+/* Tip bubbles (owner, 14 Dec 2026: "loud and jarring ... a little less loud and fit in with the page a little better"): a small card in
+   the page's own paper and ink, a thin outline and a Clipper Blue edge like the tickets' livery edge, a typed label, a soft shadow.
+   The ring around the thing it points at is thin Clipper Blue and pulses faintly. No solid red. */
+/* The ring (owner, 14 Dec 2026: "the circles radiating out of it, looks cheap and basic"): no rings flying outward. A thin steady outline,
+   and a short bright arc that travels slowly round it, like a light running round a sign. Still for reduced motion. */
+@property --dp-sweep {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+html[data-skin='departures'] .ping-ring { box-shadow: 0 0 0 1px color-mix(in srgb, var(--dp-clipper) 55%, transparent); }
+html[data-skin='departures'] .ping-ring i { display: none; }
+html[data-skin='departures'] .ping-ring::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  padding: 2px;
+  background: conic-gradient(from var(--dp-sweep), transparent 0 62%, color-mix(in srgb, var(--dp-clipper) 40%, transparent) 78%, var(--dp-clipper) 92%, transparent 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: dp-sweep 2.4s linear infinite;
+}
+html[data-skin='departures'] .ping-ring.calm::before { animation: none; background: none; }
+@keyframes dp-sweep { to { --dp-sweep: 360deg; } }
+html[data-skin='departures'] .ping-label {
+  background: var(--dp-paper-200);
+  color: var(--dp-ink);
+  border: 1px solid var(--dp-rule-strong);
+  border-left: 3px solid var(--dp-clipper);
+  border-radius: 8px;
+  padding: 9px 12px 10px 12px;
+  font: 500 15px/1.4 var(--dp-font-body), sans-serif;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+}
+html[data-skin='departures'] .ping-label::after {
+  width: 11px;
+  height: 11px;
+  left: calc(var(--arrow-x) - 6px);
+  background: var(--dp-paper-200);
+  border: 1px solid var(--dp-rule-strong);
+  border-radius: 1px;
+}
+html[data-skin='departures'] .ping-label.below::after { top: -6.5px; border-right: 0; border-bottom: 0; }
+html[data-skin='departures'] .ping-label.above::after { bottom: -6.5px; border-left: 0; border-top: 0; }
+html[data-skin='departures'] .ping-label small {
+  color: var(--dp-clipper);
+  font: 600 11px/14px var(--dp-font-mono), monospace;
+  letter-spacing: 0.14em;
+}
+/* Dark mode (owner, 14 Dec 2026: "too subtle, at least on dark mode"): the card lifts off the page, a lighter slate with a full blue
+   outline and a deeper shadow. Light mode gets the blue outline too, a little fainter. */
+html[data-skin='departures'] .ping-label {
+  background: #2d3139;
+  border-color: color-mix(in srgb, var(--dp-clipper) 70%, transparent);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+}
+html[data-skin='departures'] .ping-label::after {
+  background: #2d3139;
+  border-color: color-mix(in srgb, var(--dp-clipper) 70%, transparent);
+}
+@media (prefers-color-scheme: light) {
+  html[data-skin='departures'] .ping-label { background: var(--dp-paper-200); border-color: color-mix(in srgb, var(--dp-clipper) 45%, transparent); box-shadow: 0 6px 18px rgba(16, 28, 48, 0.16); }
+  html[data-skin='departures'] .ping-label::after { background: var(--dp-paper-200); border-color: color-mix(in srgb, var(--dp-clipper) 45%, transparent); }
+}
+html[data-skin='departures'] .ping-label button {
+  color: var(--dp-ink-muted);
+  font: 500 13px var(--dp-font-body), sans-serif;
+}
+
+/* ---------- Stage 1: fonts ---------- */
+
+/* Libre Franklin for all reading text and controls. */
+html[data-skin='departures'] body,
+html[data-skin='departures'] .ob2,
+html[data-skin='departures'] button,
+html[data-skin='departures'] input,
+html[data-skin='departures'] select,
+html[data-skin='departures'] textarea {
+  font-family: var(--dp-font-body), 'Franklin Gothic Medium', system-ui, sans-serif;
+}
+
+/* Oswald caps for screen questions and titles only; never paragraphs. */
+html[data-skin='departures'] .ob2-scr h2,
+html[data-skin='departures'] .ob2-gname,
+html[data-skin='departures'] .lq-lh b {
+  font-family: var(--dp-font-display), 'Arial Narrow', sans-serif;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ---------- Stage 2: result cards as destination tickets ----------
+   White ticket on the blue ground, livery-red left edge, perforation, and a tear-off stub holding the score on
+   split-flap tiles (same score as the normal card, nothing added). Rendered by DestinationCard when the switch is on. */
+
+/* The ticket height lives on the page, not only on the results list: the blurred preview before the unlock draws tickets outside the list,
+   and without it they had no height, so their stamps floated up over "Your places" and the quiz box (owner, 16 Dec 2026: "The list should
+   start with #1 below the quiz box"). */
+html[data-skin='departures'] {
+  --dp-ticket-h: 120px;
+}
+
+html[data-skin='departures'] .results-list {
+  gap: 16px;
+}
+
+html[data-skin='departures'] .dp-ticket {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  flex-direction: row;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: var(--dp-paper-200);
+  box-shadow: var(--dp-shadow-ticket);
+  color: var(--dp-ink);
+  overflow: visible;
+  /* P18: every ticket is the same height, whatever its name. */
+  height: var(--dp-ticket-h);
+}
+
+/* Night tickets: "all the way to gray" (owner, 15 Dec 2026, r4-shade), notches kept. Only the tickets; other night cards keep their shade. */
+@media (prefers-color-scheme: dark) {
+  html[data-skin='departures'] .dp-ticket {
+    --dp-paper-200: #3b3b3c;
+    --dp-rule: #5a5a5c;
+  }
+}
+
+html[data-skin='departures'] .dp-ticket:hover {
+  border-color: transparent;
+  box-shadow: var(--dp-shadow-ticket), 0 0 0 1.5px var(--dp-clipper);
+}
+
+html[data-skin='departures'] .dp-ticket:focus-visible {
+  outline: 2px solid var(--dp-clipper);
+  outline-offset: 2px;
+}
+
+/* Notches at the top and bottom of the perforation, cut with the page colour. */
+html[data-skin='departures'] .dp-ticket::before,
+html[data-skin='departures'] .dp-ticket::after {
+  content: '';
+  position: absolute;
+  right: 80px;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: var(--dp-paper-100);
+  z-index: 1;
+}
+html[data-skin='departures'] .dp-ticket::before { top: -8px; }
+html[data-skin='departures'] .dp-ticket::after { bottom: -8px; }
+
+html[data-skin='departures'] .dp-ticket__main {
+  position: relative;
+  min-width: 0;
+  height: 100%;
+  border-left: 6px solid var(--dp-livery);
+  border-radius: 12px 0 0 12px;
+}
+
+/* Option D (owner, 15 Dec 2026, r5-numbers: "we print both the score and the rank on the ticket" — the stapled receipt is gone), laid out
+   over mockup rounds 7-13 (16 Dec 2026): "No." on its own row with the number under it, top-left; "SCORE" on the stub at the same height,
+   the score the same size as the rank. Both printed in the typewriter face. */
+html[data-skin='departures'] .dp-ticket__rank {
+  position: absolute;
+  top: 8px;
+  left: 16px;
+  display: grid;
+  justify-items: start;
+  gap: 1px;
+  color: var(--dp-ink);
+}
+html[data-skin='departures'] .dp-ticket__label {
+  display: block;
+  font: 600 9px/9px var(--dp-font-mono), monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dp-ink-muted);
+}
+html[data-skin='departures'] .dp-ticket__num,
+html[data-skin='departures'] .dp-ticket__score {
+  display: block;
+  font: 600 21px/21px var(--dp-font-mono), monospace;
+  letter-spacing: 0.5px;
+}
+html[data-skin='departures'] .dp-ticket__num {
+  color: var(--dp-ink);
+}
+
+html[data-skin='departures'] .dp-ticket__emoji {
+  display: none;
+}
+
+html[data-skin='departures'][data-dp-emoji] .dp-ticket__emoji {
+  display: block;
+  flex: none;
+  font-size: 16px;
+  line-height: 18px;
+}
+
+/* The place name's own line sits on the ticket's middle line (owner, 16 Dec 2026, round 9: "the place name (not the whole place name/locator
+   place combo) is vertically centered"); the region hangs below it on the same left edge. A two-line name comes up close under the rank,
+   which he accepted (round 10). */
+html[data-skin='departures'] .dp-ticket__text {
+  position: absolute;
+  left: 16px;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  min-width: 0;
+}
+
+/* A long name wraps onto a second line at full size (owner's pick over shrinking, 13 Dec 2026), never a third: the ticket keeps
+   its one height (P18), and the receipt may overlap the first line a little. */
+html[data-skin='departures'] .dp-ticket__name {
+  font: 500 20px/22px var(--dp-font-display), 'Arial Narrow', sans-serif;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: var(--dp-ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+html[data-skin='departures'] .dp-ticket__meta {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  /* Sentence case, still typewritten (owner, 15 Dec 2026, review A11): "British Columbia, Canada" reads faster than spaced capitals. */
+  color: var(--dp-ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  font: 400 13px/18px var(--dp-font-body), sans-serif;
+}
+
+html[data-skin='departures'] .dp-ticket__region {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+html[data-skin='departures'] .dp-ticket__stub {
+  position: relative;
+  width: 88px;
+  border-left: 2px dashed var(--dp-rule);
+}
+html[data-skin='departures'] .dp-ticket__stub .dp-score {
+  position: absolute;
+  top: 8px;
+  left: 0;
+  right: 0;
+  display: grid;
+  justify-items: center;
+  gap: 1px;
+}
+
+html[data-skin='departures'] .dp-score {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+}
+
+/* Split-flap tiles: same near-black in both looks, so the board reads as an object. */
+html[data-skin='departures'] .dp-flaps {
+  display: inline-flex;
+  gap: 2px;
+}
+
+html[data-skin='departures'] .dp-flap {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 27px;
+  height: 40px;
+  border-radius: 3px;
+  background: linear-gradient(var(--dp-board-top) 50%, var(--dp-board) 50%);
+  color: var(--dp-board-ink);
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.6), 0 1px 2px rgba(0, 0, 0, 0.25);
+  font: 600 25px/1 var(--dp-font-mono), monospace;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+html[data-skin='departures'] .dp-flap::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(50% - 0.5px);
+  height: 1px;
+  background: #000;
+  opacity: 0.6;
+  z-index: -1;
+}
+
+/* A perfect 10.0 has three digit tiles: slimmer tiles and a narrower decimal column so the board fits inside the stub's 76 px with room
+   to spare (owner, 13 Dec 2026: "10.0 spilled over"; 15 Dec 2026, L1: "that 10.0 sure doesnt fit the space well ... maybe just give less
+   space for the decimal point column"). Three 20 px tiles + a 6 px dot + gaps = 72 px; it was 79 px, wider than the stub. */
+html[data-skin='departures'] .dp-flaps:not(.dp-flaps--lg):has(> :nth-child(4)) .dp-flap:not(.dp-flap--dot) {
+  width: 20px;
+  font-size: 20px;
+}
+html[data-skin='departures'] .dp-flaps:not(.dp-flaps--lg):has(> :nth-child(4)) .dp-flap--dot {
+  width: 6px;
+}
+html[data-skin='departures'] .dp-flaps:not(.dp-flaps--lg):has(> :nth-child(4)) .dp-flap--dot::after {
+  left: 1px;
+}
+
+/* The decimal point: a narrow tile with a dot, not a full glyph tile. */
+html[data-skin='departures'] .dp-flap--dot {
+  width: 8px;
+  background: transparent;
+  box-shadow: none;
+}
+html[data-skin='departures'] .dp-flap--dot::after {
+  top: auto;
+  bottom: 8px;
+  left: 2px;
+  right: auto;
+  width: 4px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--dp-ink);
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-skin='departures'] .dp-flap:not(.dp-flap--dot) {
+    animation: dp-flip 140ms steps(2) 1;
+  }
+}
+
+@keyframes dp-flip {
+  50% {
+    transform: scaleY(0.15);
+  }
+}
+
+html[data-skin='departures'] .dp-save {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 32px;
+  min-height: 32px;
+  padding: 6px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  cursor: pointer;
+}
+
+/* A bigger tap target than the drawn icon, as on the normal card. */
+html[data-skin='departures'] .dp-save::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+}
+
+html[data-skin='departures'] .dp-save svg {
+  width: 16px;
+  height: 16px;
+}
+
+html[data-skin='departures'] .dp-ticket .bookmark-outline path {
+  stroke: var(--dp-ink-muted);
+}
+
+html[data-skin='departures'] .dp-ticket .bookmark-filled path {
+  fill: var(--dp-livery);
+  stroke: var(--dp-livery);
+}
+
+/* Visited / Save chips open over the stub's lower edge. */
+html[data-skin='departures'] .dp-ticket__chips {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  z-index: 50;
+}
+
+html[data-skin='departures'] .dp-ticket .card-chip {
+  border-radius: 6px;
+  border-color: var(--dp-rule-strong);
+  background: var(--dp-paper-200);
+  box-shadow: var(--dp-shadow-ticket);
+}
+
+html[data-skin='departures'] .dp-ticket .card-chip-save.active {
+  border-color: var(--dp-livery);
+  color: var(--dp-livery);
+  background: var(--dp-paper-200);
+}
+
+/* A place that moves in a re-sort prints its rank a touch heavier for a beat, as the classic look does. It used to flash red, which read as
+   a warning (owner, 16 Dec 2026: "The score is showing up as red for a second, for some. Is that a bug?"). */
+html[data-skin='departures'] .dp-ticket.rank-flash .dp-ticket__num {
+  font-weight: 700;
+}
+
+
+/* ---------- The stub's foot: the place's postage stamp and the bookmark ----------
+   Every ticket carries its place's postage stamp; tapping it postmarks it (been here). Each place's stamp sits a little differently — a hair
+   higher or lower, left or right, some straight — and its postmark lands at its own angle, size, spot and ink strength, smudged on one side but never blurred, as if done by hand (owner,
+   16 Dec 2026, rounds 12-13; values set per place by handStampStyle in DestinationCard). The stamp may touch or cross the perforation. The
+   bookmark sits at the middle of the stub's bottom-right quarter and saves with one tap. */
+html[data-skin='departures'] .dp-ticket__stampwrap {
+  position: absolute;
+  left: var(--dp-st-x, -4px);
+  bottom: var(--dp-st-y, 4px);
+  z-index: 2;
+}
+html[data-skin='departures'] .dp-pstamp-btn {
+  all: unset;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 56px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+html[data-skin='departures'] .dp-pstamp-btn:focus-visible {
+  outline: 2px solid var(--dp-clipper);
+  outline-offset: 2px;
+}
+html[data-skin='departures'] .dp-pstamp {
+  position: relative;
+  width: 44px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  font: 22px/1 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+  background: radial-gradient(circle at 3px 3px, transparent 2px, #fff 2.4px) -3px -3px / 6px 6px;
+  filter: drop-shadow(0 1px 1px rgba(27, 36, 51, 0.25));
+  transform: rotate(var(--dp-st-r, 2deg));
+  isolation: isolate;
+}
+html[data-skin='departures'] .dp-pstamp::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 1.5px solid #22314f;
+  background: #eef3f8;
+  z-index: -1;
+}
+html[data-skin='departures'] .dp-pstamp-cancel {
+  position: absolute;
+  left: var(--dp-pm-x, -8px);
+  top: var(--dp-pm-y, 3px);
+  width: 32px;
+  height: 32px;
+  border: 1.6px solid rgba(34, 49, 79, 0.72);
+  border-radius: 999px;
+  opacity: 0;
+  /* Smudged, never blurred: a crisp second strike pushed to one side thickens that side's edges (owner, 16 Dec 2026). */
+  filter: drop-shadow(var(--dp-pm-sx, 0.6px) var(--dp-pm-sy, 0.4px) 0 rgba(34, 49, 79, 0.55));
+  transform: rotate(var(--dp-pm-r, -12deg)) scale(calc(var(--dp-pm-s, 1) * 1.6));
+  pointer-events: none;
+}
+html[data-skin='departures'] .dp-pstamp-cancel::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(34, 49, 79, 0.58);
+  border-radius: 999px;
+}
+html[data-skin='departures'] .dp-pstamp-cancel::after {
+  content: '';
+  position: absolute;
+  left: 20px;
+  top: 7px;
+  width: 40px;
+  height: 18px;
+  background: repeating-linear-gradient(180deg, rgba(34, 49, 79, 0.6) 0 1.5px, transparent 1.5px 5px);
+  -webkit-mask: radial-gradient(10px 4px at 50% 50%, #000 98%, transparent) 0 0 / 10px 5px;
+  mask: radial-gradient(10px 4px at 50% 50%, #000 98%, transparent) 0 0 / 10px 5px;
+}
+html[data-skin='departures'] .dp-pstamp-btn.in .dp-pstamp-cancel {
+  opacity: var(--dp-pm-ink, 0.8);
+  transform: rotate(var(--dp-pm-r, -12deg)) scale(var(--dp-pm-s, 1));
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-skin='departures'] .dp-pstamp-btn.thump .dp-pstamp-cancel {
+    transition: transform 0.22s cubic-bezier(0.3, 1.6, 0.5, 1), opacity 0.1s;
+  }
+}
+html[data-skin='departures'] .dp-ticket__stub .dp-save {
+  position: absolute;
+  right: 5px;
+  bottom: 9px;
+  z-index: 3;
+  min-width: 34px;
+  min-height: 44px;
+  padding: 0;
+}
+html[data-skin='departures'] .dp-ticket .dp-save svg {
+  width: 18px;
+  height: 24px;
+}
+
+/* The place page carries the same stamp and bookmark as its ticket (owner, 16 Dec 2026): the postage stamp in place of the plain emoji,
+   tap to postmark; the bookmark saves at once. */
+html[data-skin='departures'] .dp-detail-stamp {
+  position: relative;
+  flex: none;
+  margin: -6px -2px -6px -6px;
+}
+html[data-skin='departures'] .detail-sheet-header .dp-save svg {
+  width: 18px;
+  height: 24px;
+}
+html[data-skin='departures'] .detail-sheet-header .bookmark-outline path {
+  stroke: var(--dp-ink-muted);
+}
+html[data-skin='departures'] .detail-sheet-header .bookmark-filled path {
+  fill: var(--dp-livery);
+  stroke: var(--dp-livery);
+}
+
+/* ---------- Re-sort on the results list (owner, 13 Dec 2026) ----------
+   When the list re-sorts, each ticket's score board spins like a station board and its rank receipt lifts off (.dp-spin); the
+   tickets ride to their new places; then each board locks onto its new score with one last flip and the receipt drops back on
+   (.dp-lock). Classes are set by ResultsList.tsx; nothing runs when reduced motion is asked for. */
+/* With the rank and score printed (option D), a re-sort fades them out while the tickets move and prints them back as each lands. */
+html[data-skin='departures'] .dp-ticket__rank,
+html[data-skin='departures'] .dp-ticket__stub .dp-score {
+  transition: opacity 220ms ease;
+}
+html[data-skin='departures'] .dp-ticket.dp-spin .dp-ticket__rank,
+html[data-skin='departures'] .dp-ticket.dp-spin .dp-ticket__stub .dp-score {
+  opacity: 0.15;
+  transition: opacity 160ms ease;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-skin='departures'] .dp-ticket.dp-spin .dp-flap:not(.dp-flap--dot) {
+    color: transparent;
+    animation: dp-spin-flap 110ms ease-in-out infinite;
+  }
+  html[data-skin='departures'] .dp-ticket.dp-spin .dp-flap:not(.dp-flap--dot)::before {
+    content: '0';
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: var(--dp-board-ink);
+    animation: dp-spin-digits 0.9s steps(1) var(--dp-spin-offset, 0ms) infinite;
+  }
+  /* Each tile on its own rhythm, so one board never shows the same digit in every tile. */
+  html[data-skin='departures'] .dp-ticket.dp-spin .dp-flap:nth-child(2)::before {
+    animation-duration: 0.8s;
+    animation-delay: calc(var(--dp-spin-offset, 0ms) - 330ms);
+  }
+  html[data-skin='departures'] .dp-ticket.dp-spin .dp-flap:nth-child(3)::before {
+    animation-duration: 0.7s;
+    animation-delay: calc(var(--dp-spin-offset, 0ms) - 560ms);
+  }
+  html[data-skin='departures'] .dp-ticket.dp-spin .dp-flap:nth-child(4)::before {
+    animation-duration: 0.6s;
+    animation-delay: calc(var(--dp-spin-offset, 0ms) - 170ms);
+  }
+  html[data-skin='departures'] .dp-ticket.dp-lock .dp-flap:not(.dp-flap--dot) {
+    animation: dp-flip 160ms steps(2) 1;
+  }
+}
+/* A shallow fold while spinning (a deep one strobes at this speed). */
+@keyframes dp-spin-flap {
+  50% {
+    transform: scaleY(0.7);
+  }
+}
+@keyframes dp-spin-digits {
+  0% { content: '7'; }
+  10% { content: '2'; }
+  20% { content: '9'; }
+  30% { content: '4'; }
+  40% { content: '0'; }
+  50% { content: '6'; }
+  60% { content: '1'; }
+  70% { content: '8'; }
+  80% { content: '3'; }
+  90% { content: '5'; }
+}
+
+/* Score colour on the board: the digits are tinted by quality, the tiles stay black (owner, 15 Dec 2026, review A1 mockup: "yes, A").
+   The tiles are near-black in light and dark alike, so one set of bright inks works in both. Same cut-offs as the normal look. */
+html[data-skin='departures'] .dp-flaps--excellent .dp-flap { color: #7fd19b; }
+html[data-skin='departures'] .dp-flaps--good .dp-flap { color: #c2e3a8; }
+html[data-skin='departures'] .dp-flaps--okay .dp-flap { color: #e8bb52; }
+html[data-skin='departures'] .dp-flaps--poor .dp-flap { color: #ef8d6f; }
+html[data-skin='departures'] .dp-flaps--bad .dp-flap { color: #f07164; }
+
+/* Tickets coming in or going out ride behind the others (owner, 17 Dec 2026: "Tickets should never show up as half transparent ... it
+   should just disappear behind another ticket"). The list is its own layer so "behind" never means behind the page. P75. */
+html[data-skin='departures'] .results-list { isolation: isolate; }
+html[data-skin='departures'] .results-list > .card-row,
+html[data-skin='departures'] .results-list > * { position: relative; }
+html[data-skin='departures'] .results-list > .results-ghost { position: absolute; }
+/* The first rise of the list is a slide at full ink, never a fade; once it has played, a ticket that joins later comes in by the slide
+   alone. The rise leaves no transform behind (fill: backwards), so a ticket can still go behind the others. P75. */
+html[data-skin='departures'] .card-reveal { opacity: 1; transform: none; }
+html[data-skin='departures'] .card-reveal.in { animation-name: dp-card-rise; animation-fill-mode: backwards; }
+html[data-skin='departures'] .results-list.settled .card-reveal.in { animation: none; }
+@keyframes dp-card-rise {
+  from { transform: translateY(36px); }
+  to { transform: none; }
+}
+
+/* The red pushpin before every place line (owner, 17 Dec 2026: "Can we bring the red pushpin back to the locator place, on the results and
+   the place cards and everywhere it appears?"): tickets, the blurred preview, the place page, the stamp pages. The album and Compare cards
+   print it in their text. P76. */
+html[data-skin='departures'] :is(.dp-ticket__region, .dp-pstamp__region, .stamps-row-region)::before,
+html[data-skin='departures'] :not(.stamps-sheet) > .detail-sheet-header .detail-sheet-region::before {
+  content: '📍';
+  margin-right: 3px;
+  font-size: 0.9em;
+}
+
+/* P81 (owner, 17 Dec 2026: "sometimes, within a place card (I'm on the about tab) if I try to scroll the screen it moves the popup a little
+   higher or lower on the page, and scrolls the main results screen instead, barely visible behind"). The page under an open place card could
+   still scroll: a swipe on the card's header, or past the end of its text, passed through to the page, and the phone's toolbar moving with it
+   nudged the card. While a card is open the page and the list behind are held still, and the card's own scroll never hands on. */
+html[data-skin='departures']:has(.detail-sheet),
+html[data-skin='departures']:has(.detail-sheet) body,
+html[data-skin='departures']:has(.detail-sheet) .lq-list { overflow: hidden; overscroll-behavior: none; }
+html[data-skin='departures'] .detail-sheet-body { overscroll-behavior: contain; }
+html[data-skin='departures'] :is(.detail-sheet-handle-wrap, .detail-sheet-header, .detail-tabs) { touch-action: none; }
+
+/* P82 (owner, 17 Dec 2026): the tier $ signs in the Costs help box in bold, apart from the dollar amounts. */
+html[data-skin='departures'] .cost-key-tier { font-weight: 800; color: var(--dp-ink, inherit); }
+html[data-skin='departures'] .cost-key-pair { white-space: nowrap; }

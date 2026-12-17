@@ -21,6 +21,7 @@ export function AboutTab({
   weights,
   onOpenPlace,
   similarTieGap,
+  visitedIds,
 }: {
   dest: ScoredDestination;
   generalMonthIdx: number;
@@ -34,6 +35,8 @@ export function AboutTab({
   onOpenPlace?: (id: string, card?: HTMLElement) => void;
   /** The admin's Similar places tie gap (Matching tab). */
   similarTieGap?: number;
+  /** Places the traveler has been to (postmarks on the Similar places postcards). */
+  visitedIds?: Record<string, boolean>;
 }) {
   // Badges must track whichever month is actually selected in this tab's
   // own chart below (generalMonthIdx, which is the sheet's preview month), not the app's search
@@ -103,7 +106,7 @@ export function AboutTab({
         </div>
       </div>
 
-      {places && <SimilarPlaces dest={dest} monthIdx={generalMonthIdx} places={places} emojiOverrides={emojiOverrides ?? {}} onOpenPlace={onOpenPlace} weights={weights} tieGap={similarTieGap} />}
+      {places && <SimilarPlaces dest={dest} monthIdx={generalMonthIdx} places={places} emojiOverrides={emojiOverrides ?? {}} onOpenPlace={onOpenPlace} weights={weights} tieGap={similarTieGap} visitedIds={visitedIds} />}
     </div>
   );
 }

@@ -14,6 +14,7 @@ export function SearchBox({
   rankedAll,
   onSelectResult,
   expanded,
+  hiddenWhy,
 }: {
   destinations: ScoredDestination[];
   /** The list the traveller sees (specialist places they have not unlocked are left out). */
@@ -23,6 +24,8 @@ export function SearchBox({
   onSelectResult: (destId: string) => void;
   /** Whether the bar is revealed — toggled by the header's search icon. */
   expanded: boolean;
+  /** Places this trip hides (a part of the world or a kind of place turned off, a flight over the limit), with why. */
+  hiddenWhy?: Readonly<Record<string, string>>;
 }) {
   const [query, setQuery] = useState('');
   const [open, setOpen] = useState(false);
@@ -65,7 +68,7 @@ export function SearchBox({
         <input
           ref={inputRef}
           value={query}
-          placeholder="Search destinations…"
+          placeholder="Search places…"
           onChange={(e) => {
             setQuery(e.target.value);
             setOpen(true);
@@ -88,13 +91,14 @@ export function SearchBox({
       {open && query.trim() && (
         <div className="results-search-dropdown">
           {results.length === 0 ? (
-            <div className="search-dropdown-empty">No destinations match.</div>
+            <div className="search-dropdown-empty">No places match.</div>
           ) : (
             results.map((d) => {
               const idx = rankOf(d.id);
               const r = idx >= 0 ? ranked[idx] : null;
               const label = r ? scoreLabel(r.s) : null;
               // Not in the list: a specialist place this traveller has not unlocked. Still shown, with its score.
+              const why = !r ? hiddenWhy?.[d.id] ?? null : null;
               const hidden = !r ? rankedAll.find((x) => x.d.id === d.id) ?? null : null;
               return (
                 <div
@@ -108,7 +112,9 @@ export function SearchBox({
                   <span>{d.emoji}</span>
                   <div>
                     <div className="search-dropdown-name">{d.name}</div>
-                    <div className="search-dropdown-region">{d.region}</div>
+                    {/* A place the trip hides says so, instead of passing for a specialist place (owner, 16 Dec 2026: "I just unticked city
+                        ... where and how is that shown"). */}
+                    <div className="search-dropdown-region">{why ? `Hidden: ${why.charAt(0).toLowerCase()}${why.slice(1)}` : d.region}</div>
                   </div>
                   {r && label && (
                     <span className={`search-dropdown-rank score-${label.cls}`}>
@@ -116,8 +122,8 @@ export function SearchBox({
                     </span>
                   )}
                   {hidden && (
-                    <span className={`search-dropdown-rank score-${scoreLabel(hidden.s).cls}`} title="A specialist place: it appears in your list when you raise one of its interests">
-                      Specialist · {hidden.s.toFixed(1)}
+                    <span className={`search-dropdown-rank score-${scoreLabel(hidden.s).cls}`} title={why ?? 'A specialist place: it appears in your list when you raise one of its interests'}>
+                      {why ? 'Hidden' : 'Specialist'} · {hidden.s.toFixed(1)}
                     </span>
                   )}
                 </div>

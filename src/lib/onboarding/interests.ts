@@ -14,7 +14,7 @@ export interface PickerGroup {
 
 const GROUP_ICONS: Record<string, string> = {
   'Nature & Wildlife': '🌿',
-  'Sports & Recreation': '🥾',
+  'Sports & Recreation': '🏄', // surfing (owner, 14 Dec 2026)
   'Culture & Discovery': '🏛️',
   'Relaxation & Leisure': '🏖️',
 };

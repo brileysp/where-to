@@ -14,6 +14,8 @@ import { LengthPicker } from '../live/LengthPicker';
 import type { TripLength } from '@/lib/onboarding/trip-length';
 import type { RegionKey } from '@/lib/onboarding/regions';
 import { useFlip } from '../useFlip';
+import { useSkin } from '@/lib/skin';
+import { DpFlapText } from '@/components/results/DpFlapText';
 
 /** The meter's four dots: Curious, Like, Love, Top. No dots lit means Off; tapping the lit level again turns it Off. */
 const DOT_LEVELS: InterestLevelId[] = LEVEL_ORDER.filter((l) => l !== 'off');
@@ -79,6 +81,7 @@ export function DnaPage(p: DnaPageProps) {
   const ctx: RowContext = { dnaMode: p.dnaMode, bands: p.bands, care: p.care, who: p.who, home: p.home, homeCountry: p.homeCountry, homeSub: p.homeSub, vibes: p.vibes, answerCount: p.input.answers.length, month: p.month, week: p.week, length: p.length, continents: p.continents, maxHours: p.maxHours, peak: p.peak };
   const rows = dnaRows(ctx);
   const calibration = p.meter;
+  const departures = useSkin() === 'departures';
   const isOpen = (key: string) => (p.open[key] !== undefined ? p.open[key] : rowHasChoices(key, { ...ctx, subs: p.subs }));
   const nTop = topCount(p.levels);
   const selected = Object.keys(p.levels).length;
@@ -115,6 +118,7 @@ export function DnaPage(p: DnaPageProps) {
               </div>
             </div>
           )}
+          {departures ? null : (
           <div className="lvm" role="group" aria-label={`${i.label} level`}>
             {DOT_LEVELS.map((l, n) => (
               <button key={l} type="button" aria-label={`${i.label}: ${LEVEL_LABELS[l]}`} aria-pressed={level === l} onClick={() => p.onLevel(k, level === l ? 'off' : l)}>
@@ -122,7 +126,19 @@ export function DnaPage(p: DnaPageProps) {
               </button>
             ))}
           </div>
+          )}
         </div>
+        {departures && (
+          // Four words in place of the four dots (owner, 17 Dec 2026: "the 4 dots thing is confusing"; picked A, four words). Tap the
+          // chosen one again to turn the interest off. P87.
+          <div className="dp-lvseg" role="group" aria-label={`${i.label} level`}>
+            {DOT_LEVELS.map((l) => (
+              <button key={l} type="button" className={`${level === l ? 'on' : ''}${l === 'top' ? ' top' : ''}`} aria-pressed={level === l} onClick={() => p.onLevel(k, level === l ? 'off' : l)}>
+                {l === 'top' ? '★ ' : ''}{LEVEL_LABELS[l]}
+              </button>
+            ))}
+          </div>
+        )}
         {open && (
           <div className="rks">
             <div className="ob2-rkl">Anything specific?</div>
@@ -227,7 +243,7 @@ export function DnaPage(p: DnaPageProps) {
           </div>
           <div className="ob2-lbl">How long</div>
           <LengthPicker value={p.length} onChange={p.onLength} variant="ob2" />
-          <div className="ob2-lbl">Continents</div>
+          <div className="ob2-lbl">Regions</div>
           <ContinentPicker on={p.continents} onChange={p.onContinents} />
         </>
       );
@@ -314,7 +330,13 @@ export function DnaPage(p: DnaPageProps) {
         <h2>Your Travel DNA</h2>
         <p className="ob2-sub" style={{ margin: '-2px 0 10px' }}>Your baseline. What we start with for every trip.</p>
         <div className="ob2-dna">
-          <div className="ob2-sharp"><span>How well we know you</span><div className="m"><i style={{ width: `${calibration}%` }} /></div><b>{calibration}%</b></div>
+          {departures ? (
+            // The same black board and flip tiles as the DNA figure on the results page (owner, 17 Dec 2026: "that bar doesn't match
+            // anything else in the app now"; picked A, flip tiles, on the artifact "Manage DNA: meter, levels and interest boxes"). P86.
+            <div className="dp-dnaboard"><span>How well we know you</span><span className="dp-pct"><DpFlapText text={String(calibration)} label={`${calibration}%`} />%</span></div>
+          ) : (
+            <div className="ob2-sharp"><span>How well we know you</span><div className="m"><i style={{ width: `${calibration}%` }} /></div><b>{calibration}%</b></div>
+          )}
           <div className="ob2-fine">
             {p.dnaMode ? 'Every trip you plan sharpens it.' : 'Changes apply to your list right away. Save to keep them as your baseline.'}
           </div>

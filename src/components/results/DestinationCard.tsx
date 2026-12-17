@@ -1,10 +1,11 @@
 import { prefetchPlaceDetail } from './usePlaceDetail';
-import { forwardRef, useLayoutEffect, useRef, useState } from 'react';
+import { forwardRef, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import { matchLabel } from '@/lib/scoring/rank';
 import type { ScoredDestination } from '@/lib/scoring/types';
 import { StampBadge } from './StampBadge';
 import { BookmarkIcon } from './BookmarkIcon';
 import { CheckIcon } from './CheckIcon';
+import { useSkin } from '@/lib/skin';
 
 // How long the "Visited" chip's checkmark shows green before the chips
 // collapse and the real stamp takes over — long enough to read as a
@@ -22,6 +23,7 @@ interface Props {
   onToggleFavorited: () => void;
   onToggleVisited: () => void;
 }
+
 
 // Small stable (not random-per-render) per-destination nudge for where the
 // stamp lands within its zone — real stamps don't land in an identical
@@ -59,6 +61,7 @@ export const DestinationCard = forwardRef<HTMLElement, Props>(function Destinati
   { dest, rank, score, highlighted, visited, favorited, onOpenDetail, onToggleFavorited, onToggleVisited },
   ref,
 ) {
+  const skin = useSkin();
   const match = matchLabel(score);
   const offset = stampOffset(dest.id);
   const [open, setOpen] = useState(false);
@@ -119,6 +122,102 @@ export const DestinationCard = forwardRef<HTMLElement, Props>(function Destinati
     setOpen(false);
   }
 
+  const chips = open ? (
+    <>
+      {/* Covers the whole viewport so any tap other than the two
+          chips below — elsewhere on this card, another card,
+          anywhere — just dismisses instead of opening the detail
+          sheet underneath. Same scrim pattern as the month dropdown. */}
+      <div
+        className="month-menu-scrim"
+        onClick={(e) => {
+          e.stopPropagation();
+          setOpen(false);
+        }}
+      />
+      <div className="card-action-chips" onClick={(e) => e.stopPropagation()}>
+        <button type="button" className={`card-chip card-chip-visited${visited ? ' active' : ''}`} onClick={handleMarkVisited}>
+          <CheckIcon /> Visited
+        </button>
+        <button type="button" className={`card-chip card-chip-save${favorited ? ' active' : ''}`} onClick={handleSave}>
+          <BookmarkIcon filled={favorited} /> Save
+        </button>
+      </div>
+    </>
+  ) : null;
+
+  if (skin === 'departures') {
+    const rankText = String(rank).padStart(2, '0');
+    const scoreText = score.toFixed(1);
+    return (
+      <article
+        ref={ref}
+        className={`card card-row dp-ticket${highlighted ? ' card-search-highlight' : ''}`}
+        data-dest-id={dest.id}
+        onClick={onOpenDetail}
+        onPointerDown={() => prefetchPlaceDetail(dest.id)}
+        role="button"
+        tabIndex={0}
+      >
+        {/* Option D (owner, 15 Dec 2026, r5-numbers: "we print both the score and the rank on the ticket"; laid out over rounds 7-13):
+            the rank is printed top-left, "No." on its own row; the place name's own line sits on the ticket's middle line, the region
+            hangs below it, all on one left edge. */}
+        <div className="dp-ticket__main">
+          <span className="dp-ticket__rank card-rank" aria-label={`Number ${rank}`}>
+            <span className="dp-ticket__label" aria-hidden>No.</span>
+            <b className="dp-ticket__num" aria-hidden>{rankText}</b>
+          </span>
+          <div className="dp-ticket__text">
+            <div className="dp-ticket__name">{dest.name}</div>
+            <div className="dp-ticket__meta">
+              <span className="dp-ticket__region">{dest.region}</span>
+            </div>
+          </div>
+        </div>
+        <div className="dp-ticket__stub">
+          {/* "SCORE" is printed level with "No.", the number the same size as the rank. */}
+          <div className="dp-score card-score" aria-label={`Score ${scoreText}`}>
+            <span className="dp-ticket__label" aria-hidden>Score</span>
+            <span className={`dp-ticket__score score-${match.cls}`} aria-hidden>{scoreText}</span>
+          </div>
+          {/* Every ticket carries the place's postage stamp; tapping it postmarks it (been here) or takes the postmark off. Each place's
+              stamp and postmark sit a little differently, as if stuck on and franked by hand (owner, 16 Dec 2026, rounds 12-13). */}
+          <span className="dp-ticket__stampwrap" style={handStampStyle(dest.id)}>
+            <button
+              type="button"
+              className={`dp-pstamp-btn${visited ? ' in' : ''}${justStamped ? ' thump' : ''}`}
+              aria-pressed={visited}
+              aria-label={visited ? `${dest.name}: you've been here. Tap to unmark` : `Mark ${dest.name} visited`}
+              onClick={(e) => {
+                e.stopPropagation();
+                onToggleVisited();
+                if (!visited) {
+                  setJustStamped(true);
+                  setTimeout(() => setJustStamped(false), 400);
+                }
+              }}
+            >
+              <span className="dp-pstamp" aria-hidden>{dest.emoji}</span>
+              <span className="dp-pstamp-cancel" aria-hidden />
+            </button>
+          </span>
+          <button
+            type="button"
+            className="dp-save"
+            aria-label={favorited ? `Saved ${dest.name}. Tap to unsave` : `Save ${dest.name}`}
+            aria-pressed={favorited}
+            onClick={(e) => {
+              e.stopPropagation();
+              onToggleFavorited();
+            }}
+          >
+            <BookmarkIcon filled={favorited} />
+          </button>
+        </div>
+      </article>
+    );
+  }
+
   return (
     <article
       ref={ref}
@@ -141,27 +240,7 @@ export const DestinationCard = forwardRef<HTMLElement, Props>(function Destinati
         </div>
         <div className="card-bottom-right">
           {open ? (
-            <>
-              {/* Covers the whole viewport so any tap other than the two
-                  chips below — elsewhere on this card, another card,
-                  anywhere — just dismisses instead of opening the detail
-                  sheet underneath. Same scrim pattern as the month dropdown. */}
-              <div
-                className="month-menu-scrim"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setOpen(false);
-                }}
-              />
-              <div className="card-action-chips" onClick={(e) => e.stopPropagation()}>
-                <button type="button" className={`card-chip card-chip-visited${visited ? ' active' : ''}`} onClick={handleMarkVisited}>
-                  <CheckIcon /> Visited
-                </button>
-                <button type="button" className={`card-chip card-chip-save${favorited ? ' active' : ''}`} onClick={handleSave}>
-                  <BookmarkIcon filled={favorited} /> Save
-                </button>
-              </div>
-            </>
+            chips
           ) : (
             <>
               <div className="card-stamp-zone">
@@ -189,3 +268,45 @@ export const DestinationCard = forwardRef<HTMLElement, Props>(function Destinati
     </article>
   );
 });
+
+/** Small well-mixed hash of a place id, so each place's hand placement is fixed (the same every time the list opens). */
+function mix(id: string, salt: number): number {
+  let h = 2166136261 ^ salt;
+  for (let i = 0; i < id.length; i++) h = Math.imul(h ^ id.charCodeAt(i), 16777619);
+  h ^= h >>> 13;
+  h = Math.imul(h, 0x5bd1e995);
+  return (h ^ (h >>> 15)) >>> 0;
+}
+
+/** A value between lo and hi, fixed per place. */
+function pick(id: string, salt: number, lo: number, hi: number): number {
+  return lo + (mix(id, salt) % 1000) / 999 * (hi - lo);
+}
+
+/**
+ * Trial Departures look: where this place's postage stamp is stuck on the stub and how its postmark landed, fixed per place
+ * (owner, 16 Dec 2026, round 12: "make it look like real stamps added imperfectly by a human"; round 13: half the left-right wander).
+ * Left-right stays within 5.5px around 4px left of the stub's edge; a few px higher or lower; about one stamp in four straight.
+ * The postmark lands at its own angle, size, spot and ink strength, never blurred: a hand stamp smudges, it doesn't blur (owner, 16 Dec 2026:
+ * "stamps do not get blurry. They get smudged ... extra thick edges on one side vs the other due to the way someone stamped it. Also, the
+ * orientation and placement for the sent stamps should all be slightly different"). The smudge is a crisp second strike of the same mark,
+ * pushed 0.5-1.2 px towards the side the stamp was rocked onto, so that side's edges print thick.
+ */
+export function handStampStyle(id: string): CSSProperties {
+  const straight = mix(id, 5) % 4 === 0;
+  const r = (n: number) => Math.round(n * 10) / 10;
+  const heavy = (pick(id, 10, 0, 360) * Math.PI) / 180;
+  const push = pick(id, 11, 0.5, 1.2);
+  return {
+    '--dp-st-x': `${r(pick(id, 1, -7, -1.5))}px`,
+    '--dp-st-y': `${r(pick(id, 2, 2, 8))}px`,
+    '--dp-st-r': `${straight ? 0 : r(pick(id, 3, -4, 3))}deg`,
+    '--dp-pm-r': `${r(pick(id, 4, -30, 8))}deg`,
+    '--dp-pm-ink': `${Math.round(pick(id, 6, 0.62, 0.9) * 100) / 100}`,
+    '--dp-pm-x': `${r(pick(id, 8, -13, -3))}px`,
+    '--dp-pm-y': `${r(pick(id, 9, -2, 8))}px`,
+    '--dp-pm-s': `${Math.round(pick(id, 7, 0.9, 1.1) * 100) / 100}`,
+    '--dp-pm-sx': `${r(Math.cos(heavy) * push)}px`,
+    '--dp-pm-sy': `${r(Math.sin(heavy) * push)}px`,
+  } as CSSProperties;
+}

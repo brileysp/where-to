@@ -1,10 +1,11 @@
+import { setMark, type Marks } from '@/app/onboarding-v2/marks-actions';
+import { DpFlapText } from '@/components/results/DpFlapText';
+import { useSkin } from '@/lib/skin';
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { ResultsList } from '@/components/results/ResultsList';
 import { InterestChip, shortInterestLabel } from '@/components/results/InterestChip';
 import { SearchBox } from '@/components/results/SearchBox';
 import { StampsSheet } from '@/components/results/StampsSheet';
-import { VisitedCounterStamp } from '@/components/results/VisitedCounterStamp';
-import { BookmarkIcon } from '@/components/results/BookmarkIcon';
 import { ONBOARDING_SEEN_KEY } from '@/components/results/useResortDemo';
 import { PLACE_TIPS_SEEN_KEY } from '@/components/results/PlaceCardTips';
 import { SLIDERS } from '@/lib/scoring/constants';
@@ -25,6 +26,7 @@ import { applyFlightLimitFrom, rankPlaces, rankingMonth } from '@/lib/onboarding
 import { tripAdjust } from '@/lib/onboarding/trip-adjust';
 import { HiddenPlaces } from '@/components/results/HiddenPlaces';
 import { HIDDEN_WHY } from '@/lib/onboarding/hidden-why';
+import { ALL_PLACE_TYPES, PLACE_TYPES, kindsOrAll } from '@/lib/onboarding/place-types';
 import { tripMonthShares } from '@/lib/onboarding/trip-span';
 import type { TripLength } from '@/lib/onboarding/trip-length';
 import type { RegionKey } from '@/lib/onboarding/regions';
@@ -41,8 +43,8 @@ import { PingTips, type PingStep } from '@/components/results/PingTips';
 import { BlurredPreview } from '../live/BlurredPreview';
 import { peakGain } from '@/lib/onboarding/peak';
 import { careMatch } from '@/lib/onboarding/care-match';
-import { TripSheet, monthShort, originOf, tripSetCount } from '../live/TripSheet';
-import { rankedForLabel, tripSummary } from '@/lib/onboarding/trips';
+import { TripSheet, originOf, tripSetCount } from '../live/TripSheet';
+import { rankedForLabel, tripLineNeeded, tripSummary } from '@/lib/onboarding/trips';
 import { TRIP_LENGTHS, farForLabel } from '@/lib/onboarding/trip-length';
 import { REGION_LABELS } from '@/lib/onboarding/regions';
 import type { TripsApi } from '../live/useTrips';
@@ -89,6 +91,10 @@ export interface ShortlistProps {
   fits: MatchFitsByInterest;
   /** Opened with ?fresh=1: the one-time lessons play again. */
   fresh: boolean;
+  /** "Where have you been?" picks: My stamps opens these regions' pages and folds the rest. Undefined = never asked. */
+  been?: string[];
+  /** The traveler's saved places and stamps, kept across trips; each tap is saved (except in a ?fresh=1 preview). */
+  marks?: Marks;
   subs: Record<string, string[]>;
   qa: InterestAnswers;
   onAnswer: (interest: string, questionKey: string, picks: number[]) => void;
@@ -134,22 +140,37 @@ const PREVIEW_PLACES = 10;
 
 /** The list's helper tips (owner, 2 Dec 2026: Ping style, the list tips stop at the list, the place card has its own; no search tip). */
 const LIST_TIPS: PingStep[] = [
-  { key: 'sort', selector: '.lq-chipstick .quick-chip-row .ichip:nth-child(2)', accept: '.lq-chipstick .quick-chip-row .ichip', text: 'Tap an interest to sort your list by it', place: 'below', clear: ['.lq-statswrap .results-stats-row'] },
-  // ^ Clears the visited / saved row as well (bug check two, 7 Dec 2026: the tip sat on Hide visited and Show saved), so like the next tip it sits over the first card.
+  { key: 'sort', selector: '.lq-chipstick .quick-chip-row .ichip:nth-child(2)', accept: '.lq-chipstick .quick-chip-row .ichip', text: 'Tap an interest to sort your list by it', place: 'below' },
+  // ^ Sits right under the interest pills, over the All / Saved / Hide visited row (design B2 since 16 Dec 2026; owner, 14 Dec 2026: the tips are
+  // "weirdly low ... The row that says 'places visited, hide visited, show saved' is probably the best thing to hide"). This replaces
+  // bug check two (7 Dec 2026), which had it clear that row and drop down over the first card.
   // On the second place, so the tip sits over the first card and never over the chip row (owner, 2 Dec 2026).
   { key: 'mark', selector: '.card-bookmark-btn', pick: () => secondCard()?.querySelector<HTMLElement>('.card-bookmark-btn') ?? null, accept: '.card-bookmark-btn', text: 'Save a place, or mark where you’ve been', place: 'above', clear: ['.results-list > .card-reveal:nth-of-type(2) article.card'] },
 ];
 
+/** The same tips on Departures tickets (owner, 16 Dec 2026: "fix the helper tips now that the page works differently"): the ticket has no
+ *  Visited/Save pop-up any more, so the stamp and the bookmark each get their own tip, both on the second ticket. */
+const DP_LIST_TIPS: PingStep[] = [
+  // P89 (owner, 17 Dec 2026): "try one where it's ABOVE the chips", then on the mockup: "yes, do this". Over the trip name, pointing down.
+  { ...LIST_TIPS[0], place: 'above' },
+  { key: 'stamp', selector: '.dp-pstamp-btn', pick: () => secondCard()?.querySelector<HTMLElement>('.dp-pstamp-btn') ?? null, accept: '.dp-pstamp-btn', text: 'Tap a stamp to mark a place you’ve been', place: 'above', clear: ['.results-list > .card-reveal:nth-of-type(2) article.card'] },
+  { key: 'save', selector: '.dp-ticket .dp-save', pick: () => secondCard()?.querySelector<HTMLElement>('.dp-save') ?? null, accept: '.dp-ticket .dp-save', text: 'Tap the bookmark to save a place', place: 'above', clear: ['.results-list > .card-reveal:nth-of-type(2) article.card'] },
+];
+
 export function ShortlistScreen(p: ShortlistProps) {
   const { data, input } = p;
+  const departures = useSkin() === 'departures';
   const settings = getOnboardingSettings();
   const [sheet, setSheet] = useState<SheetId>(null);
   const [tripOpen, setTripOpen] = useState(false);
   const [openId, setOpenId] = useState<string | null>(null);
   // Set when a place was opened from another place's Similar places card, so it opens on About in the same month.
   const [arrived, setArrived] = useState<{ id: string; monthIdx: number } | null>(null);
-  const [visited, setVisited] = useState<Record<string, boolean>>({});
-  const [favorited, setFavorited] = useState<Record<string, boolean>>({});
+  const [visited, setVisited] = useState<Record<string, boolean>>(() => Object.fromEntries((p.marks?.visited ?? []).map((id) => [id, true])));
+  const [favorited, setFavorited] = useState<Record<string, boolean>>(() => Object.fromEntries((p.marks?.saved ?? []).map((id) => [id, true])));
+  // Saved places and stamps belong to the traveler across trips (owner, 16 Dec 2026): each tap is stored at once. A preview saves nothing.
+  const toggleVisited = (id: string) => { const on = !visited[id]; setVisited((v) => ({ ...v, [id]: on })); if (!p.fresh) void setMark('visited', id, on); };
+  const toggleFavorited = (id: string) => { const on = !favorited[id]; setFavorited((f) => ({ ...f, [id]: on })); if (!p.fresh) void setMark('saved', id, on); };
   const [swipeCard, setSwipeCard] = useState<DnaCard | null>(null);
   const [swipeCount, setSwipeCount] = useState(0);
   const cardRefs = useRef<Map<string, HTMLElement>>(new Map());
@@ -196,6 +217,8 @@ export function ShortlistScreen(p: ShortlistProps) {
   const placeFactors = useMemo(() => {
     const f: Record<string, number> = { ...adjust.factors };
     for (const [id, v] of Object.entries(careFx.factors)) f[id] = (f[id] ?? 1) * v;
+    // A place none of whose kinds is still on sinks (keeps keepIfKindOff), it is not hidden (owner, 16 Dec 2026).
+    for (const [id, v] of Object.entries(adjust.kindFactors)) f[id] = (f[id] ?? 1) * v;
     return f;
   }, [adjust.factors, careFx]);
   const isOut = useCallback((id: string) => adjust.leftOut.has(id) || !!careFx.hidden[id], [adjust.leftOut, careFx]);
@@ -210,12 +233,25 @@ export function ShortlistScreen(p: ShortlistProps) {
   // Every place this trip hides, as one list: part of the world and kind of place, then the longest flight and firm needs (owner, 4 Dec 2026).
   const hiddenItems = useMemo(
     () => [
-      ...rankedAll.filter((r) => adjust.leftOut.has(r.d.id)).map((r) => ({ id: r.d.id, name: r.d.name, why: adjust.leftOutKinds.has(r.d.id) ? HIDDEN_WHY.kind : HIDDEN_WHY.region })),
+      ...rankedAll.filter((r) => adjust.leftOut.has(r.d.id)).map((r) => ({ id: r.d.id, name: r.d.name, why: HIDDEN_WHY.region })),
       ...limited.aside.map((a) => ({ id: a.d.id, name: a.d.name, why: HIDDEN_WHY.flight })),
       ...asideAll.filter((a) => !limited.aside.includes(a)).map((a) => ({ id: a.d.id, name: a.d.name, why: a.why })),
     ],
-    [rankedAll, adjust.leftOut, adjust.leftOutKinds, asideAll, limited.aside],
+    [rankedAll, adjust.leftOut, asideAll, limited.aside],
   );
+
+  const hiddenWhy = useMemo(() => Object.fromEntries(hiddenItems.map((h) => [h.id, h.why])), [hiddenItems]);
+
+  // The place page's "City turned off" pill and its undo link (owner, 16 Dec 2026).
+  const kindOffFor = (id: string) => {
+    const off = adjust.kindsOff[id];
+    if (!off) return undefined;
+    return {
+      labels: PLACE_TYPES.filter((t) => off.includes(t.key)).map((t) => t.label),
+      keep: data.matchSettings.keepIfKindOff,
+      onTurnOn: () => p.onPlaceTypes(ALL_PLACE_TYPES.filter((k) => kindsOrAll(p.placeTypes).includes(k) || off.includes(k))),
+    };
+  };
 
   /** The places that would be kept (best first) if the traveler's answers were these. */
   const keptWith = useCallback(
@@ -328,8 +364,22 @@ export function ShortlistScreen(p: ShortlistProps) {
     }
     return list;
   }, [toolsOn, shownBase, hideVisited, showWishlistOnly, visited, favorited, pinnedChip, p.month, matchFactors]);
+  // Search reads the same order as the list on screen: sorted by the picked interest when one is picked (owner, 17 Dec 2026, on the search
+  // finding "Search gives a different rank and score than the list": "yes, for sure!").
+  const searchRanked = useMemo(
+    () => {
+      if (!toolsOn || !pinnedChip) return limited.kept;
+      const byId = new Map(limited.kept.map((r) => [r.d.id, r]));
+      return sortByInterest(limited.kept, pinnedChip, rankingMonth(p.month) - 1, matchFactors).map((x) => ({ ...byId.get(x.d.id)!, s: x.s }));
+    },
+    [toolsOn, pinnedChip, limited.kept, p.month, matchFactors],
+  );
   const visitedCount = Object.values(visited).filter(Boolean).length;
-  const favoritedCount = Object.values(favorited).filter(Boolean).length;
+  // The Saved tab counts the saved places this trip's list holds (a saved place hidden by the trip's settings would not show).
+  const savedInList = shownBase.filter((r) => favorited[r.d.id]).length;
+  // Hide visited greys out the same way: it counts only stamped places this trip's list holds (owner, 16 Dec 2026: "Saved tab grays out if
+  // nothing is saved, hide visited should similarly gray out if nothing is marked as visited"; stamps kept from other trips hide nothing here).
+  const visitedInList = shownBase.filter((r) => visited[r.d.id]).length;
 
   // The two lessons (re-sort by an interest, mark where you have been) play in a window over the list once it has unlocked, so nothing on the page
   // itself moves. A returning traveler who has not seen them gets the same window once, when the list first settles.
@@ -468,13 +518,21 @@ export function ShortlistScreen(p: ShortlistProps) {
                   <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M10.6 2.6a1.6 1.6 0 0 1 2.3 2.3L5.4 12.4 2.5 13.5l1.1-2.9z" /><path d="M9.5 3.7l2.3 2.3" /></svg>
                 </span>
               </span>
-              <small>{tripSummary(p.trips.active, (l) => TRIP_LENGTHS.find((x) => x.key === l)!.label, (k) => REGION_LABELS[k])}{tripCount > 0 ? ` · ${tripCount} ${tripCount === 1 ? 'setting' : 'settings'}` : ''}</small>
+              {tripLineNeeded(p.trips.active, tripCount) && <small>{tripSummary(p.trips.active, (l) => TRIP_LENGTHS.find((x) => x.key === l)!.label, (k) => REGION_LABELS[k])}{tripCount > 0 ? ` · ${tripCount} ${tripCount === 1 ? 'setting' : 'settings'}` : ''}</small>}
             </span>
           </button>
           <div className="lq-topbtns">
+            {/* My stamps: a globe beside the DNA meter (owner, 16 Dec 2026: "the passport icon to a globe or map", on design B2), in place of the
+                old "places visited" counter in the row under the pills. Every item on this top row sits on the trip name's line. */}
+            {toolsOn && (
+              <button type="button" className="lq-globe" onClick={() => setShowStamps(true)} aria-label={`My stamps: ${visitedCount} ${visitedCount === 1 ? 'place' : 'places'} you've been`}>
+                <span aria-hidden="true">🌍</span>
+              </button>
+            )}
             <button type="button" className={`lq-prof${live.open ? ' open' : ''}${live.pulse ? ' pulse' : ''}${live.moreToDo ? ' ask' : ''}`} onClick={live.toggleBox} aria-expanded={live.open} aria-label={`${live.open ? 'Collapse' : 'Open'} your Travel DNA questions`}>
               <span aria-hidden="true">🧬</span>
-              <span>{live.percent}%</span>
+              {/* Trial Departures look: the % on flip tiles, flapping up as it climbs. */}
+              {departures ? <span className="dp-pct"><DpFlapText text={String(live.percent)} label={`${live.percent}%`} />%</span> : <span>{live.percent}%</span>}
               <i className="dot" />
             </button>
           </div>
@@ -495,14 +553,15 @@ export function ShortlistScreen(p: ShortlistProps) {
             <div className="lq-listhead res-scope">
             <div className="lq-lh">
               <b>Your places</b>
-              <span>{live.listShown ? `${monthShort(p.month)} · ${limited.kept.length} places` : `Sharpening your list · ${live.remaining} more to unlock`}</span>
+              {/* No month-and-count line once the list is open (owner, 13 Dec 2026: "ditch that"; both looks since 15 Dec 2026, review B6:
+                  the trip line above already gives the month), and no "Sharpening your list" line before it opens ("Remove 3"). */}
               {toolsOn && (
-                <button type="button" className={`results-icon-btn${searchOpen ? ' on' : ''}`} aria-label={searchOpen ? 'Close search' : 'Search destinations'} aria-expanded={searchOpen} onClick={() => setSearchOpen((o) => !o)}>
+                <button type="button" className={`results-icon-btn${searchOpen ? ' on' : ''}`} aria-label={searchOpen ? 'Close search' : 'Search places'} aria-expanded={searchOpen} onClick={() => setSearchOpen((o) => !o)}>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><line x1="21" y1="21" x2="16.3" y2="16.3" /></svg>
                 </button>
               )}
             </div>
-            {toolsOn && <SearchBox destinations={data.destinations} ranked={limited.kept} rankedAll={rankedAll} onSelectResult={selectSearchResult} expanded={searchOpen} />}
+            {toolsOn && <SearchBox destinations={data.destinations} ranked={searchRanked} rankedAll={rankedAll} onSelectResult={selectSearchResult} expanded={searchOpen} hiddenWhy={hiddenWhy} />}
             </div>
             {toolsOn && (
               <>
@@ -525,21 +584,22 @@ export function ShortlistScreen(p: ShortlistProps) {
                     <div className="quick-chip-row-fade" aria-hidden />
                   </div>
                 </div>
+                {/* Design B2 (owner, 16 Dec 2026: "Use the middle option"): All and Saved as underlined tabs with counts, and Hide visited as a switch.
+                    With nothing saved or stamped yet, Saved and the switch are greyed out, not hidden (owner, 22 Oct 2026). */}
                 <div className="lq-statswrap res-scope">
-                  <div className="results-stats-row">
-                    <button type="button" className="visited-stat-btn" onClick={() => setShowStamps(true)}>
-                      <VisitedCounterStamp count={visitedCount} size={26} />
-                      <span className="visited-stat-label">places visited</span>
-                      <span className="visited-stat-chevron">›</span>
-                    </button>
-                    <button type="button" className={`filter-link${visitedCount === 0 ? ' empty' : hideVisited ? ' on' : ''}`} onClick={() => setHideVisited((v) => !v)} disabled={visitedCount === 0}>
+                  <div className="lq-tabs">
+                    <span className="lq-tabset" role="group" aria-label="Which places">
+                      <button type="button" className="lq-tab" aria-pressed={!showWishlistOnly} onClick={() => setShowWishlistOnly(false)}>
+                        All <small>{shownBase.length}</small>
+                      </button>
+                      <button type="button" className="lq-tab" aria-pressed={showWishlistOnly} disabled={savedInList === 0 && !showWishlistOnly} onClick={() => setShowWishlistOnly(true)}>
+                        Saved <small>{savedInList}</small>
+                      </button>
+                    </span>
+                    <label className={`lq-hidev${visitedInList === 0 && !hideVisited ? ' off' : ''}`}>
                       Hide visited
-                      <span className="filter-icon">{visitedCount > 0 && hideVisited ? '✓' : ''}</span>
-                    </button>
-                    <button type="button" className={`filter-link${favoritedCount === 0 ? ' empty' : showWishlistOnly ? ' wishlist-on' : ''}`} onClick={() => setShowWishlistOnly((v) => !v)} disabled={favoritedCount === 0}>
-                      Show saved
-                      <span className="filter-icon"><BookmarkIcon filled={showWishlistOnly} /></span>
-                    </button>
+                      <button type="button" role="switch" className="lq-vtoggle" aria-checked={hideVisited} aria-label="Hide visited" disabled={visitedInList === 0 && !hideVisited} onClick={() => setHideVisited((v) => !v)} />
+                    </label>
                   </div>
                 </div>
               </>
@@ -588,8 +648,8 @@ export function ShortlistScreen(p: ShortlistProps) {
             visited={visited}
             favorited={favorited}
             onOpenDetail={setOpenId}
-            onToggleFavorited={(id) => { setFavorited((f) => ({ ...f, [id]: !f[id] })); live.markedPlace(); }}
-            onToggleVisited={(id) => { setVisited((v) => ({ ...v, [id]: !v[id] })); live.markedPlace(); }}
+            onToggleFavorited={(id) => { toggleFavorited(id); live.markedPlace(); }}
+            onToggleVisited={(id) => { toggleVisited(id); live.markedPlace(); }}
             filterKey={`${hideVisited}:${showWishlistOnly}`}
             cardsRevealed
           />
@@ -717,23 +777,24 @@ export function ShortlistScreen(p: ShortlistProps) {
           bands={p.bands}
           selectedStyles={{}}
           factors={match.factors}
-          adjust={{ peakGain: p.month == null ? 0 : seasonGain, bandKeep: data.matchSettings.keepIfBandMissed, placeFactor: placeFactors[openEntry.d.id] ?? 1, shares: p.month == null ? undefined : shares, tripReasons: p.length && adjust.factors[openEntry.d.id] != null ? [farForLabel(p.length)] : [] }}
+          adjust={{ peakGain: p.month == null ? 0 : seasonGain, bandKeep: data.matchSettings.keepIfBandMissed, placeFactor: placeFactors[openEntry.d.id] ?? 1, shares: p.month == null ? undefined : shares, tripReasons: p.length && adjust.factors[openEntry.d.id] != null ? [farForLabel(p.length)] : [] , kindOff: kindOffFor(openEntry.d.id) }}
           notes={match.notes[openEntry.d.id]}
           interestKeys={myInterestKeys}
           month={p.month == null ? new Date().getMonth() + 1 : p.month + 1}
           visited={!!visited[openEntry.d.id]}
-          onToggleVisited={() => setVisited((v) => ({ ...v, [openEntry.d.id]: !v[openEntry.d.id] }))}
+          onToggleVisited={() => toggleVisited(openEntry.d.id)}
           favorited={!!favorited[openEntry.d.id]}
-          onToggleFavorited={() => setFavorited((f) => ({ ...f, [openEntry.d.id]: !f[openEntry.d.id] }))}
+          onToggleFavorited={() => toggleFavorited(openEntry.d.id)}
           onClose={() => { setArrived(null); setOpenId(null); }}
           places={data.destinations}
+          visitedIds={visited}
           onOpenPlace={(id, monthIdx) => { if (!rankedAll.some((r) => r.d.id === id)) return false; setArrived({ id, monthIdx }); setOpenId(id); return true; }}
           arrived={arrived && arrived.id === openEntry.d.id ? arrived : undefined}
           similarTieGap={data.matchSettings.similarTieGap}
         /></div>
       )}
-      {showStamps && <div className="res-scope"><StampsSheet destinations={data.destinations} visited={visited} coords={data.coords} onToggleVisited={(id) => setVisited((v) => ({ ...v, [id]: !v[id] }))} onClose={() => setShowStamps(false)} /></div>}
-      {liveOn && howOpen && !openId && !showStamps && <PingTips steps={LIST_TIPS} onDone={closeHow} />}
+      {showStamps && <div className="res-scope"><StampsSheet destinations={data.destinations} visited={visited} coords={data.coords} regions={data.regions} been={p.been} onToggleVisited={(id) => toggleVisited(id)} onClose={() => setShowStamps(false)} /></div>}
+      {liveOn && howOpen && !openId && !showStamps && <PingTips steps={departures ? DP_LIST_TIPS : LIST_TIPS} onDone={closeHow} />}
       {liveOn && (
         <div className={`lq-pop${live.pop.on ? ' show' : ''}`} role="status" aria-live="polite">
           {OPEN_LOCK}

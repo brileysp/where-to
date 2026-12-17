@@ -144,7 +144,7 @@ export const INTEREST_ANCHORS: Record<string, InterestAnchor> = {
       'Multi-day self-supported wilderness is the point of going, and the ' +
       'terrain, permit culture and route network are a world reference.',
     ten: [
-      PLACE['yosemite-national-park'], PLACE['sequoia-and-kings-canyon'], PLACE['glacier-and-waterton-lakes'], PLACE['denali-and-the-interior'],
+      PLACE['yosemite-national-park'], PLACE['sequoia-and-kings-canyon'], PLACE['glacier-national-park'], PLACE['denali-and-the-interior'],
       PLACE['yellowstone-national-park'], PLACE['north-cascades'], PLACE['banff-and-jasper-national-parks'], PLACE['torres-del-paine'], PLACE['el-chalten-and-el-calafate'],
       PLACE.nepal, PLACE.greenland, PLACE.mongolia,
     ],
@@ -173,7 +173,7 @@ export const INTEREST_ANCHORS: Record<string, InterestAnchor> = {
     // claim (Iceland's subarctic flora isn't a classic bloom destination).
     // amsterdam added Sep 2026: Keukenhof and the Bollenstreek bulb fields are the world's
     // reference tulip event — a named, dated, mass bloom that draws travellers on its own.
-    ten: [PLACE['canary-islands'], PLACE['cape-town'], PLACE['tokyo-and-kyoto'], PLACE['glacier-and-waterton-lakes'], PLACE.amsterdam],
+    ten: [PLACE['canary-islands'], PLACE['cape-town'], PLACE['tokyo-and-kyoto'], PLACE['glacier-national-park'], PLACE.amsterdam],
   },
 
   // ---- Sports & Recreation ----------------------------------------------
@@ -421,7 +421,7 @@ export const INTEREST_ANCHORS: Record<string, InterestAnchor> = {
       'the attraction, not a park you drive to and then stop.',
     ten: [
       PLACE.iceland, PLACE.ireland, PLACE['scottish-highlands-and-isle-of-skye'], PLACE['norwegian-fjords'], PLACE['monterey-and-big-sur'],
-      PLACE['banff-and-jasper-national-parks'], PLACE['glacier-and-waterton-lakes'], PLACE.queenstown, PLACE.namibia, PLACE['argentine-lake-district'],
+      PLACE['banff-and-jasper-national-parks'], PLACE['glacier-national-park'], PLACE.queenstown, PLACE.namibia, PLACE['argentine-lake-district'],
       PLACE.dolomites, PLACE['cape-town'],
     ],
   },

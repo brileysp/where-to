@@ -41,6 +41,8 @@ export interface MatchSettings {
   tripStopHours: number;
   /** Budget, Climate, Social vibe or Physical demand: a place with none of the levels the traveler kept for one of them keeps this share of its score (once for each such group). */
   keepIfBandMissed: number;
+  /** What kind of place: a place none of whose kinds is still on keeps this share of its score. It still shows, near the bottom. */
+  keepIfKindOff: number;
   /**
    * Peak or off peak (Crowds & prices): points a place's score moves for each point its month is busier or quieter than a typical month for that
    * place (a peak month is 1 to 5 points below typical depending on how extreme its peak is, a low-season month 3 above; see seasonCrowds.ts). The
@@ -51,6 +53,10 @@ export interface MatchSettings {
   peakStepLeanPeak: number;
   peakStepLeanOff: number;
   peakStepOff: number;
+  /** A quiz answer the place matches adds up to this many points to the interest (owner, 16 Dec 2026: "let's try the .5 boost"); a miss costs nothing, except the cautious answers in answerLowers.ts. */
+  answerLiftPoints: number;
+  /** All of one interest's answer lifts together add at most this many points. */
+  answerLiftCap: number;
   /** Similar places cards: a score gap this small or smaller is "About even"; anything bigger is a win (owner, 12 Dec 2026). */
   similarTieGap: number;
 }
@@ -59,6 +65,8 @@ export const DEFAULT_MATCH_SETTINGS: MatchSettings = {
   // 3 Dec 2026 (owner): chips have roles. Defining chips set the interest's level (up or down); bonus chips add up to this many points; a miss costs nothing.
   // Replaces keepIfChipMissed (0.85), which only ever lowered a score.
   chipBonusPoints: 1,
+  answerLiftPoints: 0.5,
+  answerLiftCap: 1,
   chipYesNoMissLevel: 3,
   chipFullMatchRating: 7,
   keepIfLimitMissed: 0.65,
@@ -79,6 +87,8 @@ export const DEFAULT_MATCH_SETTINGS: MatchSettings = {
   tripStopHours: 2,
   // 22 Nov 2026: this was a fixed 0.5 in rank.ts (bandPenalty); it is the same number, now editable.
   keepIfBandMissed: 0.5,
+  // 16 Dec 2026 (owner): "I think continent SHOULD turn off, just not place type. for place type, let's do 20% and use B."
+  keepIfKindOff: 0.2,
   peakStepPeak: -0.25,
   peakStepLeanPeak: -0.125,
   peakStepLeanOff: 0.125,
@@ -119,6 +129,7 @@ export const MATCH_SETTING_FIELDS: MatchSettingField[] = [
   { key: 'tripStopOverHours', label: 'Flights longer than this usually need a stop (hours)', help: 'Our flight times are a straight line. Longer flights get the stop hours below added before any trip-length check.', min: 4, max: 20, step: 0.5, percent: false },
   { key: 'tripStopHours', label: 'Hours added for the stop', help: 'Added to each flight longer than the hours above.', min: 0, max: 8, step: 0.5, percent: false },
   { key: 'keepIfBandMissed', label: 'Misses a Budget, Climate, Vibe or Physical level you kept', help: 'Budget, Climate, Social vibe and Physical demand start with every level on. Once a level is left out, a place that offers none of the levels still on keeps this share of its score, once for each of the four groups it misses. This is the strictest number here on purpose: a place you cannot afford, or that is freezing in your month, is not a match for you. It never hides a place.', min: 0.2, max: 1, step: 0.05, percent: true },
+  { key: 'keepIfKindOff', label: 'Is none of the kinds of place you kept', help: 'What kind of place starts with every kind on. A place none of whose kinds is still on (Paris with City off) keeps this share of its score, so it sinks near the bottom but still shows and can be found. Parts of the world are different: a part turned off hides its places.', min: 0.05, max: 1, step: 0.05, percent: true },
   { key: 'peakStepPeak', label: 'Crowds & prices: "Peak times" moves a score by', help: 'Points moved per point a month is busier or quieter than typical for that place. Negative means busy, expensive months gain and quiet ones lose. A peak month of an extreme-peak place is 5 points below typical, so -0.25 is about 1.25 points. Places with no real season barely move.', min: -1, max: 0, step: 0.025, percent: false },
   { key: 'peakStepLeanPeak', label: 'Crowds & prices: "Leaning peak" moves a score by', help: 'The same, one step toward the middle. The middle step moves nothing.', min: -1, max: 0, step: 0.025, percent: false },
   { key: 'peakStepLeanOff', label: 'Crowds & prices: "Leaning off peak" moves a score by', help: 'Positive means quiet, cheaper months gain and busy ones lose.', min: 0, max: 1, step: 0.025, percent: false },

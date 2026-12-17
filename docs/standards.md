@@ -130,6 +130,14 @@ Judgement: For each place the map left thin, say what was searched (operator, to
 
 Story and reasons: memory note `feedback_confirmed_none_is_zero`.
 
+### S22. An interest that follows a park's season (Camping & backcountry, National parks, Landscape photography) has its own shoulder months: it is not scored as high summer through months when camps and refuges are shut or it is cold
+
+Owner: "Look into why TdP looks so good in May and Sept. on about tab." Then: "yes, fix TDP score data" (17 Dec 2026). Torres del Paine sat at a flat 10 from September to May in all three.
+
+Enforced by checks: `src/lib/authoring/flat-shoulders.ts::flatShoulderProblems`, `scripts/check-flat-shoulders.ts::flatShoulderProblems`, `tests/components/pills-lift-dec17.test.ts::S22`.
+
+Judgement: scripts/check-flat-shoulders.ts lists cells at their peak in 8+ months at a place with a low season. Many are right (the Canary Islands are good all year). For each, say whether camps, refuges, roads or daylight change through the year, with a source, before changing anything.
+
 ### W01. No filler about the year being even ("year-round", "all year", "every season")
 
 Owner: (31 Oct 2026) Readers assume it; say only what is closed, seasonal or reduced.
@@ -660,6 +668,12 @@ Judgement: For any data column built from a place's area, say which outline was 
 
 Story and reasons: memory note `feedback_whole_outline_for_country_places`.
 
+### S20. Quiz answers only lift: a matching answer adds up to 0.5 to the interest (all answers together at most 1.0), a miss costs nothing; only the cautious answers in answerLowers.ts (body, skill, safety, rules, impossible) can still lower
+
+Owner: "let's go back to the quiz can help not detract theme"; "ok I agree with all your recs in the quiz answers doc"; "ok let's try the .5 boost. we may end up tweaking that or bringing back point reductions but for now let's try it." (16 Dec 2026).
+
+Enforced by checks: `src/lib/truths/truths.ts::M18`, `tests/onboarding/board-clears-first.test.ts::S20 quiz answers lift`.
+
 ### W17. Mentioning something another interest also covers is fine and wanted; the scope boundaries stay
 
 Owner: (17 Oct 2026) Lofoten scenic text may mention the hikes.
@@ -678,9 +692,31 @@ Judgement: At the end of each round of work on an interest (a fact check, a save
 
 Story and reasons: memory note `feedback_future_places_and_todos`.
 
+### S21. A kind of place turned off marks a place down to 20% (keepIfKindOff), never hides it; a part of the world turned off still hides its places. The place page says so with a red pill, what the score would be, a link to turn it back on, and dashed outlines of the real month bars
+
+Owner: "I dont want the place type to hide results. I just want them dinged in score so they sink to the bottom. propose how we would show/explain that in the for you tab of the place page." then "I think continent SHOULD turn off, just not place type. for place type, let's do 20% and use B." (16 Dec 2026).
+
+Enforced by checks: `tests/onboarding/kinds-sink-dec16.test.ts::kindSinkProblems`.
+
 ## A review page
 
 How a page for the owner is built.
+
+### S18. Trip scores do not pile up on .0 and .5: a defining chip carries the place's own decimal, and the other interests add credit gradually (none at 6, all at 8)
+
+Owner: "There are still too many .5s across different interest months it seems. See example. Do a check by interest to see if we need to do more nudging" (Big Island 7.5, Maui 6.5, Panama 5.5 on a snorkeling trip), then "yes, build both and show me the before and after" (15 Dec 2026).
+
+Enforced by checks: `tests/scoring/score-decimals.test.ts::S18`.
+
+Judgement: Judge it on whole trips, top 20: .0 and .5 together should be near 2 in 10 (10s, the cap, not counted). Chip ratings themselves are never changed.
+
+### S19. A question that a chip opens only judges places that have that chip (7+ of 10, or "yes"), the same line that puts a ✓ on the bar; anywhere else it is no check
+
+Owner: "the 'which animal would make the trip for you' is carried over from safari. Pantanal is not a safari place. Fix that dynamic first." (16 Dec 2026). Ticking Safari had let its animal, vehicle and camp questions mark down 188 places, the Galapagos and Yellowstone among them.
+
+Enforced by checks: `tests/scoring/chip-gated-questions.test.ts::questionJudgesPlace`, `src/lib/truths/truths.ts::M17`.
+
+Judgement: Whether a place has the chip is its chip rating, so a place wrongly rated 7+ for a chip still gets that chip's questions: fix the rating, not the rule.
 
 ### D02. In every report, name a place as the app names it today, and say where the hotels or other samples actually are when the place was widened
 
@@ -740,7 +776,7 @@ Judgement: Use places.settingTags (first = primary).
 
 Story and reasons: memory note `feedback_place_grouping_setting_tags`.
 
-### P11. An interest bar shows only the chips a place matches; a miss shows only when none of the ticked chips match
+### P11. An interest bar shows only the chips a place matches; a miss shows only when none of the ticked chips match, and then only for the chips P37 lists
 
 Owner: "When the subinterest chips partially match, just show the matches in the outside card, do not show the ones that don't match. Nobody expects one place to be beaches AND desert AND forest AND city. Only show a "miss" if none of the selected chips match." (4 Dec 2026, Uganda: Scenic Landscapes showed ✓ Mountains ✗ Deserts ✗ Coasts.)
 
@@ -795,6 +831,510 @@ Owner: "Why not lower the threshold from 7 to 5? ... no need to cap any row at 3
 Enforced by checks: `src/lib/scoring/similar-places.ts::SIMILAR_SHOW_AT`, `src/lib/scoring/matchSettings.ts::similarTieGap`, `tests/scoring/similar-places.test.ts::a gap of 0.7 or less is about even`, `tests/scoring/similar-places.test.ts::goes only on the place that costs more`, `tests/scoring/similar-places.test.ts::uses the card bar of 5 and only the traveler`.
 
 Story and reasons: memory note `feedback_similar_places_region_first`.
+
+### P18. Every result card keeps one fixed height: a long name may wrap onto a second line at full size on the Departures ticket (never a third), and is cut with an ellipsis on the normal card; the region line is always one line
+
+Owner: "please note all cards must always stay the same fixed height." (13 Dec 2026), on the trial Departures tickets, where long names such as Dominican Republic had wrapped onto two lines and made those tickets taller. Later the same day, comparing Rocky Mountain National Park wrapped and shrunk to fit: "i like the wrapped version" (two lines at the same size, inside the same fixed height).
+
+Enforced by checks: `tests/components/card-fixed-height.test.ts::cardHeightProblems`, `tests/components/departures-ticket-d.test.ts::previewTicketHeightProblems`.
+
+Judgement: The blurred list before the unlock uses the same height (16 Dec 2026: "The list should start with #1 below the quiz box"; its tickets had no height and their stamps rose over the heading). Any new look or variant of the result card sets its height and caps the name at two lines (or one) and the region at one; add its stylesheet to tests/components/card-fixed-height.test.ts.
+
+### P19. The interest bars on a place's For You tab are all one fixed height, with or without a second line under the name; the name and that line never wrap
+
+Owner: "make sure the interest bar charts on the "for you" tab are always all the same fixed height." (13 Dec 2026), on the trial Departures look, where bars with a second line under the name stood taller than the rest.
+
+Enforced by checks: `tests/components/interest-bar-fixed-height.test.ts::barHeightProblems`.
+
+Judgement: Any new look or variant of the For You bars keeps one row height for every bar; add its stylesheet to tests/components/interest-bar-fixed-height.test.ts.
+
+### P20. The Departures score boards spin only when the lens changes (a different interest or month, so scores change); a filter such as Hide visited or Show saved moves the tickets but never spins a score
+
+Owner: "when a user clicks "hide visited" or "show saved" the numbers should never spin. those are just filters, those don't change the lens by which we're evaluating a place." (13 Dec 2026).
+
+Enforced by checks: `src/lib/results/lens.ts::lensChanged`, `tests/components/spin-only-on-lens-change.test.ts::Hide visited or Show saved`.
+
+Judgement: Any new animation on a score (flip, count-up) runs only when the score itself changes, never because a filter took places in or out.
+
+### P21. On the For You tab a bar never runs under its percentage, and the "Not here" row is the same box as every other row
+
+Owner: Sending phone screenshots of Costa Rica's For You tab (a dashed bar end cutting through "51%"): "Little glitch in showing the numbers, see mockup. The NA bar is also a different size and shape, it should match." (14 Dec 2026).
+
+Enforced by checks: `tests/components/interest-bar-number-column.test.ts::barNumberProblems`.
+
+Judgement: Any new bar row keeps its number in a column the bar stops short of, and gives the "Not here" row no box of its own, so it looks like every other row. (The hairline outline over the bars went with review A6, 15 Dec 2026: rows are filled as in the normal look, P40.)
+
+### P22. The last departures board in onboarding settles on the top 5 (then spins to empty, P30), says "Top 5 – Draft" in its top right corner, and is only as wide as all but the longest tenth of place names need
+
+Owner: "top right corner at the end should say 'top 5 - draft' also we can make the width a bit narrower, maybe size it to all but the 10% longest place names can fit. does not need to be really accurate here, it's just for effect." (14 Dec 2026).
+
+Enforced by checks: `tests/onboarding/final-board.test.ts::finalBoardCells`.
+
+Judgement: The board shows short forms (the part before "&", without "National Park"), which put the longest tenth at 16 letters; a top name still longer gets initials for its first words (N. TANZANIA), never a wider board.
+
+### P23. In the Departures look the chosen month keeps its score colour at full strength and the other months fade back: no box, no grey tracks, no narrower bar, no black label
+
+Owner: Sending phone screenshots of Panama and Sri Lanka: "the highlighted month design looks bad". From the mockups he picked "4 · Keep the colours" (14 Dec 2026).
+
+Enforced by checks: `tests/components/departures-place-tabs.test.ts::monthMarkProblems`.
+
+Judgement: One mark for the chosen month, the same on the For You and About tabs, in light and dark.
+
+### P24. The For You tab keeps its design but stays a notch quieter: thin chip outlines, a softer chosen yellow, smaller score bubbles (the script verdict and light row fills were replaced by P40)
+
+Owner: On calmer For You mockups: "Neither of those. How about keep the same design but make it 10% quieter in subtle ways" (14 Dec 2026).
+
+Enforced by checks: `tests/components/departures-place-tabs.test.ts::P24`.
+
+Judgement: A new element on the For You tab does not add another strong colour or a heavier outline; the flip-tile score stays the one loud thing.
+
+### P25. In the Departures look the Costs tab keeps the range and cost note on top, then a receipt with the prices and the hotel chart; hotel weeks print as black barcode bars that still read as a month chart
+
+Owner: "I still want the overall blurb at the top. Try doing that above the receipt. So receipt is the cost items + hotel costs, and make the hotel costs look a bit more like a bar code. But still clearly a month chart." (14 Dec 2026).
+
+Enforced by checks: `tests/components/departures-place-tabs.test.ts::P25`.
+
+Judgement: The receipt never shows a total or anything not in the place's cost data; month letters and the average line stay under the barcode.
+
+### P26. In the Departures look, helper tips are small cards in the page's paper and ink with a thin outline and a blue edge, and a thin blue ring; never solid red
+
+Owner: "The helper tips are loud and jarring. Redesign those to be a little less loud and fit in with the page a little better" (14 Dec 2026).
+
+Enforced by checks: `tests/components/departures-place-tabs.test.ts::loudTipProblems`.
+
+Judgement: A tip is still easy to spot, by its position, outline and ring, without being the loudest thing on the screen.
+
+### P27. The scrambled onboarding boards never end on anything: at the end they land, show a moment, then spin every letter away to a blank board; in light mode the boards are a lighter slate grey
+
+Owner: "Now make it so the onboarding animations never end on words. They 'land' and show for a moment, then spin until all the letters are gone and it's blank again. Also, make the whole thing more gray/lighter for light mode." (14 Dec 2026).
+
+Enforced by checks: `tests/onboarding/board-words.test.ts::spinOutFrame`.
+
+Judgement: The last board (the top 5 before the list) still ends on the top 5, which he asked for separately (P22).
+
+### P28. On the scrambled boards a real place name stays up at least 1.5 s and a hint word 2.2 s, the board clears around a word so the column reads, and the last landing holds 1.4 s before spinning away
+
+Owner: "I still couldn't really make out the real place names in the early onboarding animations. And I sure didn't see the vertical hint words. Maybe make the pauses a bit longer so those are more visible?" (14 Dec 2026).
+
+Enforced by checks: `tests/onboarding/board-words.test.ts::P28`.
+
+Judgement: Watch one moment on a phone: at least one name and, after interests are picked, one word must be readable.
+
+### P29. Hint words on the scrambled boards are read down one column of ordinary left-aligned rows, in the same tiles and letters as the place names; no blank board, no fragments, no highlight
+
+Owner: "for the vertical words, i did not actually want it to look like scrabble. i wanted all the 'words' to still start from the left side, and the normal shape of the letters (same shape as will eventually spell out the place names) forms the vertical hint words." (14 Dec 2026).
+
+Enforced by checks: `tests/onboarding/board-words.test.ts::wordRows`.
+
+Judgement: Watch a moment after interests are picked: the board should look like a list of names, and the word only appears to someone reading down.
+
+### P30. The final onboarding board shows the draft top 5 for a moment, then spins to an empty board like the others
+
+Owner: "even the final animation screen should spin to empty at the end, after showing the draft list" (14 Dec 2026).
+
+Enforced by checks: `tests/onboarding/board-words.test.ts::P30`.
+
+Judgement: The draft list must stay up long enough to read the five names (FINAL_HOLD).
+
+### P31. In the Departures look the animation page shows only the board, one Travel DNA row with a hairline, and one sentence; Next up waits in a footer whose space is kept so nothing moves
+
+Owner: "This is kind of a weird jumble of effects and information, some of it is always here, some appears, let's re-envision so the page is simpler and there aren't so many things competing for your eyes. Keep the basic place board animation, and work in into a new design that is better, simpler, cleaner." (14 Dec 2026).
+
+Enforced by checks: `tests/onboarding/board-words.test.ts::P31`.
+
+Judgement: Anything new on this page replaces something rather than adding to it.
+
+### P32. Every onboarding page with the spinning place board, the intro included, uses the same simple layout: board, Travel DNA row, one sentence, footer
+
+Owner: "simplify the intro page the same way if you mean a page with the spinning place boards animation. all those similar pages should look similar." (14 Dec 2026).
+
+Enforced by checks: `tests/onboarding/board-words.test.ts::P32`.
+
+Judgement: A new board page reuses gm-dp; it does not bring back the numbered steps or the separate meter.
+
+### P33. In the Departures look, tips stand out clearly in dark mode, sit close to what they point at (over the visited / saved row rather than below it), and mark their target with a light running round a thin outline, not radiating rings
+
+Owner: "The new helper bubbles are too subtle, at least on dark mode plus they're weirdly low. The row that says 'places visited, hide visited, show saved' is probably the best thing to hide." and "The animation on the pill you are supposed to tap, with the circles radiating out of it, looks cheap and basic." (14 Dec 2026).
+
+Enforced by checks: `tests/components/departures-place-tabs.test.ts::P33`, `tests/components/place-card-tips.test.ts::list tips`.
+
+Judgement: Look at a tip in dark mode on a phone: it must be the first thing the eye finds, without going back to solid red (P26).
+
+### P34. Before the list unlocks, progress shows once: the bar with a lock that says how many answers are left, plus the DNA % in the top corner. No % beside the bar, no "more to unlock" line, no pill on the list (both looks)
+
+Owner: On five progress markers in the final quiz: "We must remove at least 1, and up to 3, of these repetitive components." Then: "Go with Remove 3. make this change in both design versions of the app." (14 Dec 2026).
+
+Enforced by checks: `tests/onboarding/quiz-progress.test.ts::P34`.
+
+Judgement: A new progress cue on this screen replaces one, never adds a sixth.
+
+### P35. The Cost tab names the hotel chart "Hotel costs" with how much prices vary (steady all year, mild, moderate, high or extreme variation), short enough to fit one line on a phone
+
+Owner: "Cost tab: 'cost seasonality - high' change to 'hotel costs - high variation throughout the year' if that doesn't fit, with each high/moderate/low etc option, then find something similar that does fit." (14 Dec 2026).
+
+Enforced by checks: `tests/cost-seasonality/card.test.ts::HOTEL_COST_LEVEL`.
+
+Judgement: Measured on a 375 px phone: the full phrase needed up to 397 px against about 299, so "throughout the year" was dropped; the month letters under the chart say it.
+
+### P36. In the Departures look each similar-place postcard has a thin printed frame inside its edge and the month written in script at the top; tapping an emoji slides the details out from under the card like a manila airmail envelope, and the card never grows
+
+Owner: "put a little postcardish border around them, just inside the edge. We need to make it somehow more obvious this is for the chosen month ... Maybe show the month in the cursive font at the top?" and "postcards don't expand. Maybe that shows up from underneath, like an envelope of a different color being slid below the postcard?" (14 Dec 2026).
+
+Enforced by checks: `tests/components/departures-place-tabs.test.ts::P36`.
+
+Judgement: The envelope text says the month too ("in May"); room for a two-line envelope is kept below the cards so nothing moves when it opens.
+
+### P37. An interest bar never says what a place lacks: no reason lines from answers, and no ✗ except for a short list of chips where the miss is the whole story: whale species, big-wave or longboard surf, the kind of fish, the kind of skiing, Southern sky and Southern lights
+
+Owner: Monterey & Big Sur: "Wildlife viewing Xs are weird and bad. X snorkeling for Big Sur is bad and probably bad everywhere. im back to leaning towards saying 'no showing the lack of something, only matches'" then, on my short list of exceptions, "Sure, let's try it." On the answer-based lines ("Not your kind of boat"): "yes, remove those too" (15 Dec 2026).
+
+Enforced by checks: `tests/scoring/score-explanations.test.ts::MISS_SHOWN`.
+
+Judgement: A chip joins the list only when a place famous for the interest would read as a mistake without the ✗. Amends P11.
+
+### P38. Every interest bar that chips or answers moved has a small ⓘ by its percent; tapping it says "Scores a base X in <month>, adjusted higher/lower based on your specific selections." (both looks)
+
+Owner: "I still think we want a little i sign for every place that would have been high (or low) but adjusted based on chips and answers. It can just say 'scores a base 7.4, adjusted higher based on your specific selections' so it's a bit generic." (15 Dec 2026).
+
+Enforced by checks: `tests/scoring/score-explanations.test.ts::adjustNote`.
+
+Judgement: The month is added so the base cannot be read as a yearly score (his Yosemite/Monterey confusion).
+
+### P39. In the Departures look, one thing chosen from a set (a month, a week, a trip length, an answer card) is Hawaii Yellow with a fill; a switch that can be on or off follows P70 (round, solid navy on, paper with a thin rule off); an empty field has a plain grey edge
+
+Owner: On my screen-by-screen review (15 Dec 2026): on The basics, where switched-off options looked brighter than switched-on ones, "ok"; on one blue outline meaning chosen, on and an empty field, "let's keep yellow for chosen"; on the thin outline of a chosen answer card, "ok".
+
+Enforced by checks: `tests/components/review-dec15.test.ts::choiceStateProblems`.
+
+Judgement: Any new picker in the Departures look uses one of these two states, never a third colour for chosen; an off switch is never brighter than an on one.
+
+### P40. The Departures place page keeps the normal look's quality colours: the verdict ("Excellent match") is plain text coloured by quality, and each interest row is a full coloured bar, not a thin line, with clear colours at night
+
+Owner: On "Excellent match" written in red script: "Let's just revert back to the classic: colored and normal writing. we'll find other places to the script". On the thin bars: "let's just revert to the classic version of this feature. i never wanted to remove the color bards, I just said the colors looked muddy." (15 Dec 2026).
+
+Enforced by checks: `tests/components/review-dec15.test.ts::placeColourProblems`.
+
+Judgement: When a colour looks muddy, fix the colour; never take the colour away. Script is kept for places where it carries no meaning (the postcard month).
+
+### P41. In both looks: My Stamps opens on every place when none are marked yet; the Similar places detail line ends "in <month>"; a similar place you have been to shows its stamp (a postmark in Departures); no "Aug · 200 places" line above the list; a disabled button stays readable
+
+Owner: Review items B1, B2, B6: "ok"; B3: "should be a stamp, to match the other stamp styling, but yes"; B8: "yes" (15 Dec 2026). Not taken: B4 "skip for now", B5 "no", B7 "does not bother me in classic, leave as is".
+
+Enforced by checks: `tests/components/review-dec15.test.ts::cascadeProblems`.
+
+Judgement: A Departures change that alters what a person learns or can do goes to the normal look too, after his yes; styling alone stays in Departures.
+
+### P42. In the Departures look: the blurred list during the quiz is tickets; the empty stamp box on a ticket marks the place visited; the intro keeps both steps and says interests are stored; regions are in sentence case; inside a page there is one bold heading style; the receipt has thin margins so items fit on one line
+
+Owner: Review items A9 "yes agree", A13 "let's make it tappable for now", A7 "revert to closer to the old text", A11 "let's try it", A12 "sounds good", A10 "The wrapping is mostly due to the receipt styling and its margins, can we make the margins thinner first?" (15 Dec 2026).
+
+Enforced by checks: `tests/components/review-dec15.test.ts::departuresReviewProblems`.
+
+Judgement: Read a long receipt item on a 375 px phone: it fits on one line, or the receipt is too narrow.
+
+### P43. In the Departures look the score digits on the split-flap tiles are tinted by quality (green, light green, amber, orange, red, on the normal look's cut-offs); the tiles stay black
+
+Owner: On the mockup of two ways to bring back score colour (coloured digits or a coloured bar under the board): "yes, A" (15 Dec 2026).
+
+Enforced by checks: `tests/components/review-dec15.test.ts::flapColourProblems`.
+
+Judgement: Every new place a score board appears uses DpFlaps, so it gets the colour; never a plain white board.
+
+### P44. In dark mode the Departures receipt and postcards are a dimmed cream, not bright paper; they keep the dark inks
+
+Owner: On the mockup of today's cream, a dimmed cream and a dark night paper, where I picked the dimmed cream: "ok, let's do that" (15 Dec 2026).
+
+Enforced by checks: `tests/components/review-dec15.test.ts::nightPaperProblems`.
+
+Judgement: Any new paper object in this look (a ticket stub, a tag) follows the same rule at night.
+
+### P45. Every interest row on a place's For You tab shows a score out of 10 with one decimal (9.2), like the place score and the chips, never a percent; in daylight score text uses a darker shade of its colour so it reads at 4.5 to 1 or better (both looks)
+
+Owner: On score text reading at 2 to 2.7 to 1 on white: "ok, but should these even be percents in the first place? I was thinking they should just be numbers too." (15 Dec 2026, light-mode review L6).
+
+Enforced by checks: `tests/components/review-dec15.test.ts::scoreTextProblems`.
+
+Judgement: Bars and charts keep the bright score colours; only text (a verdict, a number, a rank) takes the -ink shades.
+
+### P46. In the Departures look a 10.0 fits inside the ticket stub with room to spare (narrower tiles and decimal column); in daylight the look uses the normal look's score colours everywhere; unchosen tiles, cards and chips have the light outline
+
+Owner: Light-mode review, 15 Dec 2026: L1 "that 10.0 sure doesnt fit the space well ... maybe just give less space for the decimal point column"; L2 "agree".
+
+Enforced by checks: `tests/components/review-dec15.test.ts::lightModeProblems`.
+
+Judgement: Look at a 10.0 ticket on a 375 px phone: the board must not touch the stub's edges.
+
+### P47. In the Departures look the blurred list during the questions shows ticket shapes only: no score boards and no rank receipts; receipt emojis have a clear space before their item
+
+Owner: L3: "let's leave them out, the scores are the final verdict, not rendered yet. similarly, leave the rank receipt out of this phase as well". L5: "yes let's add a space back in between the emojis and the item descriptions on the receipt" (15 Dec 2026).
+
+Enforced by checks: `tests/components/review-dec15.test.ts::blurredAndReceiptProblems`.
+
+Judgement: Nothing that looks like a final result appears before the list unlocks.
+
+### P48. In the Departures look each typeface has one job: Oswald capitals for titles and place names, Libre Franklin for everything you read (headings, labels, badges, tabs, fields, regions), IBM Plex Mono only for what a machine prints (board, scores, numbers, rank slips, receipt, step counters), Yellowtail only for the postcard month; sizes come from 11, 13, 15, 17, 20, 26 px (16 px for inputs); spaced capitals only on titles, the board and the receipt headings
+
+Owner: L4: "we should probably do a bigger review to see how many fonts we have going on now ... where we should be changing fonts to not have too much of a chaotic jumble." Then: "go ahead and make the font changes you proposed." (15 Dec 2026)
+
+Enforced by checks: `tests/components/review-dec15.test.ts::fontRoleProblems`.
+
+Judgement: Drawn graphics (flap tiles, passport stamp lettering, the postcard script) keep their own sizes.
+
+### P49. "Where have you been?" ends the You part of onboarding in both looks: nine region buttons in an even 3 by 3 (Europe in the middle, Africa middle right, Oceania bottom middle, Antarctica bottom right), none double width, no checkmarks, nothing pre-picked (not even the home region); My stamps opens only the pages picked there or holding a stamp and folds the rest to one line
+
+Owner: r4-been: "we don't use checkmarks anywhere so let's not use checkmarks ... Come up with a fun design for this that doesn't force one to be double width." r5-been: "yes, let's do #1. put europe in the middle, then africa middle right, oceania bottom middle, antarctica bottom right ... pick a new emoji for africa (elephant?)". r6-been: "good except i don't want the home stamp. build this in to the onboarding flow! Build it into both styles, departures and classic." (15 Dec 2026)
+
+Enforced by checks: `tests/onboarding/been.test.ts::beenScreenProblems`.
+
+Judgement: A trip begun before the question existed (never asked) opens every page, as before.
+
+### P50. Departures tickets print the rank and the score (no stapled receipt, no flap tiles on a ticket): "No." on its own row with the number under it, top-left, and "SCORE" at the same height on the stub, the two numbers the same size; the place name's own line on the ticket's middle line with the region below, all on one left edge; gray night tickets with notches; every ticket carries its place's postage stamp, stuck on and postmarked as if by hand (each place its own spot, a little left or right, higher or lower, some straight, and its own postmark angle, ink and blur, fixed per place), and the bookmark at the middle of the stub's bottom-right quarter; the list's tips point at the stamp and the bookmark
+
+Owner: r5-numbers: "option D, we print both the score and the rank on the ticket? and just get rid of the whole "receipt stapled to the front" idea". r4-shade: night tickets "all the way to gray". 16 Dec 2026: "the place name (not the whole place name/locator place combo) is vertically centered. and the No. 03 is directly above it, with the No on its own row. All things left justified on the same column edge"; "nudge the score/rank down a hair and bigger by a hair"; "make it look like real stamps added imperfectly by a human. same for the "sent" stamp, they should have slightly different angles, intensity, blur etc."; "move 50% back toward keeping them centered horizontally".
+
+Enforced by checks: `tests/components/departures-ticket-d.test.ts::ticketDProblems`, `tests/components/departures-ticket-d.test.ts::ticketTipProblems`.
+
+Judgement: Look at a list on a phone in light and at night: a two-line name may sit close under the rank (he accepted that, round 10) but must not touch it; no two neighbouring stamps should look placed by a machine.
+
+### P51. Saved places and stamps belong to the traveler, not to a trip: one list kept across trips and visits (each trip shows those places scored for itself); every tap on a bookmark or stamp is stored at once, except in a ?fresh=1 preview
+
+Owner: "When you save, should you be saving for you in general or for your specific trip?" ... "Yes, across trips." (16 Dec 2026). Until then both were kept only in memory and vanished on refresh.
+
+Enforced by checks: `tests/onboarding/marks.test.ts::marksProblems`.
+
+Judgement: If testers ask to keep different picks for different trips, that is a new feature (named lists), not a change to this rule.
+
+### P52. The list's filter row is design B2 in both looks: All and Saved as underlined tabs with counts, Hide visited as a switch, greyed out (not hidden) while there is nothing to filter; My stamps is a globe beside the DNA meter; everything on the top row centres on the trip name's line; the globe is 25px and the % beside the DNA tiles is no bigger than the tiles; Hide visited greys out when no place in this trip's list is stamped; the row is tight (32px tabs); the trip name is 14px
+
+Owner: "I'm interested in b, let's try 3 versions of that" ... "Change the month to September and the passport icon to a globe or map. Use the middle option." ... "Ok align all the stuff on the top row, then build it. In both versions." ... "the globe looks a tad small, and the % next to the dna ticker looks too big/ takes up too much horizontal space" ... "hide visited should similarly gray out if nothing is marked as visited" ... "My July 2027 trip in top left corner, make it a hair smaller?" ... "The all/saved/hide visited bar takes up way more vertical space than it needs to, tighten that up" (16 Dec 2026).
+
+Enforced by checks: `tests/components/list-row-b2.test.ts::rowB2Problems`, `tests/components/list-row-b2.test.ts::pctProblems`.
+
+### P53. The line under the trip name shows only when it adds something: it is left out when the name already says the month and year and the trip has no length, region limit or other settings
+
+Owner: "What's the point of that 'Aug 2027' under the my trip row?" ... asked whether to hide it when the trip name already says the month: "Yes" (16 Dec 2026).
+
+Enforced by checks: `tests/onboarding/trip-line.test.ts::tripLineProblems`.
+
+### P54. Postmarks are smudged, never blurred: crisp lines with one side printed thicker, as if rocked onto that side; each place's postmark lands at its own angle, spot and size
+
+Owner: "the stamps on the stamps are all too blurry ... stamps do not get blurry. They get smudged. Come up with a new styling that remove the blur and adds just a bit of smudge, eg extra thick edges on one side vs the other due to the way someone stamped it. Also, the orientation and placement for the sent stamps should all be slightly different" (16 Dec 2026).
+
+Enforced by checks: `tests/components/departures-ticket-d.test.ts::postmarkProblems`.
+
+### P55. When a place moves in a re-sort, its printed rank goes heavier for a beat; nothing on a ticket flashes red
+
+Owner: "The score is showing up as red for a second, for some. Is that a bug?" (16 Dec 2026). The red was the rank number's moved-place cue.
+
+Enforced by checks: `tests/components/departures-ticket-d.test.ts::rankFlashProblems`.
+
+### P57. Departures My stamps: each open page carries passport entry stamps, one per US state or country you have a stamped place in (both states for a place across a state line), overlapping each other and the page title
+
+Owner: "let's make sure the passport stamps can overlap each other, and overlap the section headers too, the way real passport stamps are a bit all over the place" (15 Dec 2026, round 2), "ok i like it" (round 3), then "My stamps: looks like you never implemented the country/state stamps at the top of each section?" (16 Dec 2026).
+
+Enforced by checks: `tests/components/stamps-page-dec16.test.ts::entryStampProblems`.
+
+### P58. Every slide-up comes up to the same height, 16px from the top of the screen
+
+Owner: "Also this slideup should come higher, almost to the top. Every slide up actually." (16 Dec 2026). They stopped 52px short (place and stamps sheets) or at 88% and 94% (onboarding sheets).
+
+Enforced by checks: `tests/components/stamps-page-dec16.test.ts::sheetHeightProblems`.
+
+### P59. The My stamps band (Departures) is one thin line: title and count side by side, 20px title, 5px padding
+
+Owner: "Make the my stamps sticky header bar substantially thinner (less tall)" (16 Dec 2026).
+
+Enforced by checks: `tests/components/stamps-page-dec16.test.ts::stampsHeaderProblems`.
+
+### P60. In the Departures look, every place that can be saved or stamped works like the ticket: tap the postage stamp to postmark it (been here), tap the bookmark to save; no Visited / Save pop-up
+
+Owner: "the new way we do saves and been to stamps was not propagated everywhere it needs to be in the app. where else needs an update? find all the places and then make the update" (16 Dec 2026).
+
+Enforced by checks: `tests/components/marks-and-pills-dec16.test.ts::marksProblems`.
+
+### P61. Departures filter pills are true circles (30px then; 32px with no outline since P88), emoji 17px or more; the picked pill is the earlier soft Hawaii Yellow with emoji and name side by side: no disc behind the emoji, no lift
+
+Owner: "I want the emoji filter pills to be truly round ... make the circles as small as possible without shrinking the emojis too much ... the selected pill could look better" (16 Dec 2026). Then: "The new round emoji pills with the borders look bad. Go back to how they were before, except make them round." (17 Dec 2026).
+
+Enforced by checks: `tests/components/marks-and-pills-dec16.test.ts::pillProblems`.
+
+### P62. The search box says places, never destinations
+
+Owner: "The search bar says search destinations but I think that is the only time we use the word destinations. Call it places for now?" (16 Dec 2026).
+
+Enforced by checks: `tests/components/marks-and-pills-dec16.test.ts::searchWordProblems`.
+
+### P63. Welcome back has no "no need to answer all that again" line; a Show all link expands the Travel DNA to every interest and preference, with an edit pencil for the whole Travel DNA and one for the interests
+
+Owner: "Welcome back screen - get rid of the no need to answer all that again and replace with a way to expand to show all. In the expanded view, there should be an edit pencil. In the expanded view of interests there should also be an edit pencil." (16 Dec 2026).
+
+Enforced by checks: `tests/onboarding/welcome-show-all.test.ts::welcomeProblems`.
+
+### P64. Picking a pill, chip or answer card never changes its size: the picked border is the same width as the unpicked one, any extra weight drawn inside
+
+Owner: "Top interests: picking chips still forces a wrap. There was supposed to be a rule that all pills have a fixed width regardless of whether they are picked/bolded or whatever." (16 Dec 2026).
+
+Enforced by checks: `tests/components/picked-same-size.test.ts::pickedGrowthProblems`, `tests/components/no-bold-on-select.test.ts::no selected-state rule`.
+
+### P65. In the Departures look a chosen chip is a solid blue fill with page-coloured letters; an unchosen one is paper with a light outline
+
+Owner: "the chosen chips and unchosen are hard to tell apart / white with no border vs gray with a border look about equally chosen - fix this" (16 Dec 2026).
+
+Enforced by checks: `tests/components/picked-same-size.test.ts::chosenChipProblems`.
+
+### P66. The departures board says Sorting only while it has letters; Continue (or moving on) waits until every letter has cleared
+
+Owner: "Destination board: sorting should go away when the letters clear out. Also, the continue button should activate right when the letters clear out, right now it activates before." (16 Dec 2026).
+
+Enforced by checks: `tests/onboarding/board-clears-first.test.ts::boardTimingProblems`.
+
+### P67. Trip-setup wording says only what the app does: short trips favour short travel, no helper under Flying from, no "we estimate flights" once an airport is picked, "selections" not "trip constraints"
+
+Owner: "How Long: Places far from home rank lower… change to 'Shorter trips will prioritize places with shorter travel times'. Remove helper text on 'flying from' ... Remove 'we estimate flights from your airport' since we don't do that yet, exactly. ... this is the only time we say 'trip constraints' maybe just selections?" (16 Dec 2026).
+
+Enforced by checks: `tests/onboarding/trip-setup-dec16.test.ts::tripWordProblems`.
+
+### P68. A picked airport shows the airport-sign plane, never a map pin; a finished chapter is the app's score green; only board rows that land on a place light green; the go-lamp on Continue sits on board pages only
+
+Owner: "use an airplane symbol instead of a red pin symbol, try to stick close to the universal airport symbol" / "the 'you' turns green with a check mark, but the green is too dark, doesn't look green. Use the real green" / "at right there are 6 dots that turn green but only 5 places" / go-lamp: "let's try your proposal. add it to the real app." (16 Dec 2026).
+
+Enforced by checks: `tests/onboarding/trip-setup-dec16.test.ts::signProblems`.
+
+### P69. Search says when a trip hides a place (a part of the world or kind turned off, a long flight), with the reason, instead of calling it a specialist place
+
+Owner: "I just unticked 'city' - I assume it will dock score for Paris etc. where and how is that shown when I'm on the Paris chip? Same for continents I turn off? Or are those fully hidden?" (16 Dec 2026). They are fully hidden; search used to label them "Specialist".
+
+Enforced by checks: `tests/onboarding/trip-setup-dec16.test.ts::searchHiddenProblems`.
+
+### P70. Every Departures picker that switches things on and off uses one chip: round, solid navy with page-coloured letters when on, paper with a thin rule when off, the same 1px border both ways
+
+Owner: "The basics: wait now the chip styling for chosen/not chosen is different? Propose one unified style." / "What kind of place: why are some chips squared and some rounded? Propose one unified style for everywhere" / on the mockups: "yeah let's go with round. it matches the emoji filters and round pills in the main app." (16 Dec 2026).
+
+Enforced by checks: `tests/onboarding/kinds-sink-dec16.test.ts::chipStyleProblems`.
+
+Judgement: A new on/off picker in the Departures look uses these classes or the same values; picking ONE thing from a set (month, week, trip length) keeps its Hawaii Yellow tile (P39).
+
+### P71. The Travel DNA figure on the board pages lives in the board: once the letters leave, the bottom row prints last time's figure right-aligned in yellow, then spins slow-fast-slow up to this time's; Continue and its lamp switch on when it locks
+
+Owner: On the DNA mockups: "i was picturing using the exisitng grid spaces, just using the bottom row/right justified. And when all the letters leave, the text appears (in yellow) and does a quick spin from the last % complete up to the new % complete ... increasing velocity, fast spin up toward the new normal, then decrease velocity and lock in the new number. like a parabola." then "I like this. let's do it." (16 Dec 2026).
+
+Enforced by checks: `tests/onboarding/kinds-sink-dec16.test.ts::dnaBoardProblems`.
+
+### P72. Where in the world uses the same nine parts as Where have you been? (Canada, US, Mexico Central America & Caribbean, South America, Europe, Africa, Asia, Australia & the Pacific, Antarctica) on the one map with a pill each; Greenland is grey, darker than an off part; the map starts at Alaska; old six-part choices carry over
+
+Owner: "Where in the world. These do not match the regions we picked earlier. Propose a new design that matches that a little better. I like Australia & the pacific better than oceania." then on the mockups: "let's do b. make sure greenland gray. darker gray than the 'unpicked' color. also tripm that bit of russia from the far left so that alaska reches all the way to the left side of the map." (16 Dec 2026).
+
+Enforced by checks: `tests/onboarding/kinds-sink-dec16.test.ts::P72`.
+
+### P73. Fixes from the 16 Dec pass: search uses the list order on screen; the trip line never lists regions; the region setting is called Regions everywhere; the kinds hint reads "Everything is on. Tap to tighten your list."; Mexico/Central America and South America clearly different colours; Greenland keeps an edge in dark mode; small buttons get a ~44px tap area; the board line says the DNA is updated once the count locks; All comes first in both lists
+
+Owner: On the findings page (17 Dec 2026): search "yes, for sure!"; trip line "better yet, dont even include the places here. it will never fit well."; "how about regions?"; "How about keep it simple, Everything it on, tap to tighten your list"; "bigger problem to me is that central and south america look too similar in color."; Greenland, tap sizes and the small leftovers "ok".
+
+Enforced by checks: `tests/onboarding/pass-dec17.test.ts::P73`.
+
+### P74. My stamps: pages are the nine Regions in the map order with the been-page names (Antarctica included); entry stamps are ink outlines only (no filled shapes), speckled, heaviest on the side they were rocked onto, never dated, and only nick the title at the edges (they overlap each other: P83); album stamps and postmarks are placed per place like the tickets; "Only visited" is the Hide visited switch
+
+Owner: "Stamps page does not match the “been to” page and place picker map. Oceania for example. Also Antarctica is missing. And all stamps should look like actual passport stamps, make them much more realistic. add a little texture, add some of the effect where it has been stamped at an angle so one side is darker than the other. No colored solid triangles or other spaces with white text. Same for the sent stamp on the postage stamp ... Overlaps of passport stamps with other text should not be so extreme. Just some overlap at the edges. ... Make the show visited only match the styling of the “hide visited” on the main results page. Call it “only visited”" (17 Dec 2026).
+
+Enforced by checks: `tests/onboarding/pass-dec17.test.ts::P74`.
+
+### P75. In the Departures look a ticket is never see-through: tickets that move slide at full ink; one leaving slides down behind the others and is hidden once covered; one arriving comes up from behind; the list's first rise is a slide with no fade, and tickets that join later do not replay it
+
+Owner: "The tickets moving animation is a little weird. Some of them seem to “fade out” as they slide, which is weird. They should slide if we want a ticket to fade out, it should just disappear behind another ticket halfway down the screen. Tickets should never show up as half transparent. Do a couple mockups of alt animations." (17 Dec 2026).
+
+Enforced by checks: `tests/components/motion-pin-stamps-dec17.test.ts::ticketFadeProblems`.
+
+### P76. In the Departures look the red pushpin leads every place line: tickets, the blurred preview, the place page header, the My stamps rows and albums, the Compare cards
+
+Owner: "Can we bring the red pushpin back to the locator place, on the results and the place cards and everywhere it appears?" (17 Dec 2026).
+
+Enforced by checks: `tests/components/motion-pin-stamps-dec17.test.ts::pinProblems`.
+
+### P77. Each country's entry stamp follows the look of its real ones (studied from passport stamp photos): Schengen countries share one stamp (rounded box, ring of stars with the country letters, plane, entry arrow, the country in red); others have their own outline, face, sizes and placement (Japan round, Indonesia a drawn triangle, Australia an oval, Canada its flag band); US states mix four kinds; outlines only, never a date
+
+Owner: "new passport stamps look better, except they are all int he same font. let's use different fonts and different text styles and sizes and placements within them. look at real passport stamps for each country if you can. All EU or shengen stamps look similar, for example." (17 Dec 2026).
+
+Enforced by checks: `tests/components/motion-pin-stamps-dec17.test.ts::stampVarietyProblems`.
+
+Judgement: A new country gets its own design in entry-stamps.ts after looking at photos of its real stamps; one with none to go on uses a generic kind, never a copy of another country's.
+
+### P78. Departures ticket re-sort is "tuck under": a ticket leaving tucks under the one just below it and is gone; a newcomer slides out from under the ticket above its slot; tickets that move slide at full ink
+
+Owner: "sure, let's try ticket animation B" (17 Dec 2026, picking from the artifact "Ticket motion: three ways to re-sort").
+
+Enforced by checks: `tests/components/motion-pin-stamps-dec17.test.ts::tuckProblems`.
+
+### P79. In the Departures look a tap on a month in an interest's chart first scrolls the month card fully into view (when it is below the fold), then changes the month, so the change is seen
+
+Owner: "Place card intro animation: when it says “tap any month to see how it compares” you often can’t see the change since it happens below the jump. How do we fix this? ... tapping the month first scrolls down the page as needed and then the month change happens?" (17 Dec 2026).
+
+Enforced by checks: `tests/components/place-card-dec17.test.ts::monthTapProblems`.
+
+### P80. In the Departures look the month card under an interest's chart is one line, "In <month>" and the score, with no match words ("Poor match" and the like)
+
+Owner: "Remove the words “poor match” from the month blurb at the bottom, and put the score and the month on the same line." (17 Dec 2026).
+
+Enforced by checks: `tests/components/place-card-dec17.test.ts::monthLineProblems`.
+
+### P81. While a place card is open in the Departures look, the page and the list behind it never scroll and the card never moves: the card's own scroll does not hand on, and swipes on its header and tabs do nothing
+
+Owner: "Place card bug, sometimes, within a place card (I’m on the about tab) if I try to scroll the screen it moves the popup a little higher or lower not he page, and scrolls the main results screen instead, barely visible behind. Weird." (17 Dec 2026).
+
+Enforced by checks: `tests/components/place-card-dec17.test.ts::sheetScrollProblems`.
+
+### P82. In the Departures Costs help box the tier signs ($, $$ ...) are bold, apart from the dollar amounts, and each tier keeps its range on its line
+
+Owner: "Costs tab: bold the $s in the gray tooltip help box that represent the ranges, to differentiate from he dollars that describe numbers." (17 Dec 2026).
+
+Enforced by checks: `tests/components/place-card-dec17.test.ts::costKeyProblems`.
+
+### P83. Entry stamps are laid like a real passport page: no even rows, each pressed partly over the one before by a different amount, lines of two to five that drift, tilts up to 16 degrees; each still shows at least two thirds of itself and stays inside its page
+
+Owner: "Passport stamps still look too tidy. they should not all be one even rows etc. A bit more organic spacing and more overlap within the stamps themselves please. and more rotation." (17 Dec 2026).
+
+Enforced by checks: `tests/components/motion-pin-stamps-dec17.test.ts::tidyStampProblems`.
+
+### P84. In the Departures look the entry stamps land on a visa page: thin double rule, faint wave pattern, "VISAS" and a page number along the bottom edge, no seal; a region with no stamps draws no page, so it stays thin
+
+Owner: "let's do A since we want the boxes to be pretty thin when they're empty" (17 Dec 2026, artifact "Passport area, list tips and the 10.0 lift").
+
+Enforced by checks: `tests/components/pills-lift-dec17.test.ts::visaPageProblems`.
+
+### P85. An answer lift (+0.5 a matched answer, at most 1.0) shrinks as a month nears 10: all of it up to 8.0, half at 9.0, a tenth at 9.8; chip bonus points are not shrunk
+
+Owner: "sure!" (17 Dec 2026, to "+0.5, shrinks near the top" on the artifact "Passport area, list tips and the 10.0 lift"). Earlier: "how about stop at 9.9? and should we reduce the bump to .3 instead of .5?"
+
+Enforced by checks: `src/lib/truths/truths.ts::M19`.
+
+### P86. In the Departures look the Travel DNA page shows "How well we know you" on the black board with the figure on flip tiles, as on the results page; no colour bar
+
+Owner: "Manage dna screen: that bar doesn't match anything else in the app now." Then, on the artifact "Manage DNA: meter, levels and interest boxes": "yes, A" (17 Dec 2026).
+
+Enforced by checks: `tests/components/pills-lift-dec17.test.ts::dnaPageProblems`.
+
+### P87. In the Departures look an interest's level on the Travel DNA page is set with four words (Curious, Like, Love, ★ Top), Top in the Top yellow; tapping the chosen one again turns it off; no dots
+
+Owner: "And the 4 dots thing is confusing." Then: "yes, A" (17 Dec 2026). The interest boxes themselves: "none of these, hold for now".
+
+Enforced by checks: `tests/components/pills-lift-dec17.test.ts::dnaPageProblems`.
+
+### P88. In the Departures look the interest pills above the list and on the place card are one design: a 32px circle, emoji 18px, no outline when unpicked (a soft tint), the picked one soft yellow with its name; on the place card every score, the picked one's too, is a small tag on the pill's corner
+
+Owner: "the emoji pills that filter the results list and the emoji pills that control the place cards for you tab are supposed to be the same feature. but they look way different ... come up with one final design that's consistent, closer to the small size than the bigger one, and without strong borders on the non-selected round emoji pills." Then: "yes, do this. the score for the selected interest should still sit on the pill border, like today" (17 Dec 2026).
+
+Enforced by checks: `tests/components/pills-lift-dec17.test.ts::unifiedPillProblems`.
+
+### P89. In the Departures look the first list tip (tap an interest to sort) sits above the interest pills, over the trip name, pointing down; a one-line tip needs only the room of one line
+
+Owner: "i actually dont think it's terrible now, but try one where it's ABOVE the chips." Then, on the mockup: "yes, do this" (17 Dec 2026).
+
+Enforced by checks: `tests/components/pills-lift-dec17.test.ts::tipAboveProblems`.
+
+### P90. The Departures look is the app's default; the classic look is kept whole and comes back with ?skin=classic (DEFAULT_SKIN in skin-script.ts reverts it for everyone)
+
+Owner: "i want to commit all this work, make the newer 'departures' version of the app the real version (save the classic view so we can revert if needed) and merge this all to be live" (17 Dec 2026).
+
+Enforced by checks: `tests/components/pills-lift-dec17.test.ts::defaultLookProblems`.
 
 ### P09. Note and edit boxes on review pages start three times taller (6 lines), so nothing has to be stretched by hand
 
@@ -925,6 +1465,12 @@ Owner: (9 Oct 2026)
 Judgement: Say which lists I checked before proposing places.
 
 Story and reasons: memory note `feedback_future_places_cross_lists`.
+
+### P56. One class name, one kind of thing: a new style name is never one an existing part of the app already uses, so restyling one never breaks the other
+
+Owner: "check out this page, what is that in the top left? And why can I drag the text off the screen?" (16 Dec 2026). The new Hide visited switch reused lq-switch, the trip picker's name, which squashed the picker into a tiny toggle and let the trip sheet scroll sideways.
+
+Enforced by checks: `tests/components/onboarding-class-clash.test.ts::classClashes`.
 
 ### H01. Every Gemini call caps hidden thinking
 

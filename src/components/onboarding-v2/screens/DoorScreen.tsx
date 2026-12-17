@@ -44,20 +44,18 @@ function Question({ step, heading, options, doors, onChoose, reveal }: { step: s
   );
 }
 
-export function DoorScreen({ doors, onChoose, onContinue, onDnaFirst }: { doors: Doors; onChoose: (k: DoorKey) => void; onContinue: () => void; onDnaFirst: () => void }) {
+// Owner, 14 Dec 2026: "LET US PLAN A TRIP -> LET'S PLAN A TRIP" and "get rid of the 'not planning a trip yet? build your travel DNA instead'".
+export function DoorScreen({ doors, onChoose, onContinue }: { doors: Doors; onChoose: (k: DoorKey) => void; onContinue: () => void }) {
   return (
     <>
       <div className="ob2-scr">
-        <h2>Let us plan a trip</h2>
+        <h2>Let&rsquo;s plan a trip</h2>
         <Question step="1 of 2" heading="What should the trip be built around?" options={BUILT_AROUND} doors={doors} onChoose={onChoose} />
         {doorSecondShown(doors) && <Question step="2 of 2" heading="How fixed is your timing?" options={TIMING} doors={doors} onChoose={onChoose} reveal />}
       </div>
       <div className="ob2-foot">
         <button type="button" className="ob2-btn" disabled={!canContinueFromDoor(doors)} onClick={onContinue}>
           {doorButtonLabel(doors)}
-        </button>
-        <button type="button" className="ob2-link strong" onClick={onDnaFirst}>
-          Not planning a trip yet? Build my Travel DNA instead
         </button>
       </div>
     </>

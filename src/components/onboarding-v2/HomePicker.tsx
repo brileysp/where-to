@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { PlaneIcon } from './PlaneIcon';
 import { airportByCode, searchAirports } from '@/lib/onboarding/airports';
 
 /**
@@ -12,7 +13,7 @@ export function HomePicker({ home, onPick, onClear }: { home: string | null; onP
     return (
       <div className="ob2-hpset">
         <span className="hpc">
-          📍 <b>{chosen.city}</b> <em>{chosen.code}</em>
+          <PlaneIcon /> <b>{chosen.city}</b> <em>{chosen.code}</em>
         </span>
         <button type="button" className="ob2-link" onClick={onClear}>
           Change

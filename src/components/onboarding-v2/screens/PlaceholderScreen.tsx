@@ -14,6 +14,7 @@ const NAMES: Record<ScreenId, string> = {
   dnasum: 'Your Travel DNA',
   saved: 'Saved',
   welcome: 'Welcome back',
+  been: 'Where have you been?',
 };
 
 /** Stands in for screens that are built in a later slice, so the path and Back/Continue can be tried end to end. */
