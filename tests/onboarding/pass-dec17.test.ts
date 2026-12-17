@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { tripSummary } from '@/lib/onboarding/trips';
 import { REGION_KEYS, REGION_LABELS } from '@/lib/onboarding/regions';
 import { BEEN_REGIONS } from '@/lib/onboarding/been';
-import { entryLayout, entryLook, entryStampsFor, ENTRY_ROW, type EntryStamp } from '@/lib/places/entry-stamps';
+import { entryLayout, entryLook, entryStampsFor, ENTRY_ROW, type EntryStamp, SPILL } from '@/lib/places/entry-stamps';
 import { STAMP_PAGE_ORDER, stampPageFor, stampPageLabel } from '@/components/results/StampsSheet';
 import { REGION_DISPLAY_ORDER } from '@/lib/scoring/continents';
 
@@ -91,9 +91,9 @@ describe('P74 stamps', () => {
       expect(l.word).not.toMatch(/\d/);
     }
   });
-  it('stamps stay inside their page, under the title (the stamps themselves overlap each other since P83)', () => {
+  it('stamps stay on their page, under the title, spilling at most SPILL px past its sides (P91)', () => {
     const laid = entryLayout(fake(12));
-    for (const st of laid.stamps) { expect(st.x).toBeGreaterThanOrEqual(0); expect(st.x + (st.design?.w ?? 64)).toBeLessThanOrEqual(320); expect(st.y).toBeGreaterThanOrEqual(0); }
+    for (const st of laid.stamps) { expect(st.x).toBeGreaterThanOrEqual(-SPILL); expect(st.x + (st.design?.w ?? 64)).toBeLessThanOrEqual(320 + SPILL); expect(st.y).toBeGreaterThanOrEqual(0); }
     const css = read('src/app/departures-screens.css');
     expect(css).toMatch(/\.dp-entry \{ top: 50px; \}/);
   });

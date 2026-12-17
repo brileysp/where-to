@@ -1,6 +1,6 @@
 'use server';
 
-import { and, eq, inArray } from 'drizzle-orm';
+import { and, asc, eq, inArray } from 'drizzle-orm';
 import { db } from '@/lib/db/client';
 import { places, userHearts, userStamps } from '@/lib/db/schema';
 import { getCurrentUserId } from '@/lib/supabase/current-user';
@@ -24,9 +24,10 @@ export async function loadMarks(): Promise<Marks> {
   if (!userId) return { saved: [], visited: [] };
   const [hearts, stamps] = await Promise.all([
     db.select({ id: userHearts.itemId }).from(userHearts).where(and(eq(userHearts.userId, userId), eq(userHearts.itemType, 'place'))),
-    db.select({ id: userStamps.placeId }).from(userStamps).where(eq(userStamps.userId, userId)),
+    db.select({ id: userStamps.placeId }).from(userStamps).where(eq(userStamps.userId, userId)).orderBy(asc(userStamps.visitedAt), asc(userStamps.id)),
   ]);
-  return { saved: [...new Set(hearts.map((h) => h.id))].sort(), visited: [...new Set(stamps.map((s) => s.id))].sort() };
+  return { saved: [...new Set(hearts.map((h) => h.id))].sort(), visited: [...new Set(stamps.map((s) => s.id))] };
+  // ^ visited stays in the order the places were stamped: the passport's entry stamps are laid in that order (P91).
 }
 
 /** Marks or unmarks one place. Returns false when nothing could be saved (not signed in, or no such place). */

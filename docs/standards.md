@@ -726,6 +726,20 @@ Judgement: Use the current name from the place list (never the internal id or th
 
 Story and reasons: memory note `feedback_report_current_place_names`.
 
+### D08. A place's region line (under its name) says where it is: never just its own name again; use the wider area its neighbours use (Rwanda and Uganda: East Africa)
+
+Owner: "uganda's place identifier should not be uganda, maybe east africa?" (17 Dec 2026). Eight more places repeated their name and were fixed alike.
+
+Enforced by checks: `src/lib/places/region-line.ts::regionLineProblems`, `scripts/check-region-lines.ts::regionLineProblems`, `tests/components/stamps-dec17b.test.ts::D08`.
+
+### D09. A place's emoji shows that place, not a famous other one: 🏞️ is drawn as a granite valley that reads as Yosemite, so it suits no place but Yosemite
+
+Owner: "argentina lake district emoji seems to be yosemite, need to fix." (17 Dec 2026). Now 🍫: Bariloche is Argentina's chocolate capital.
+
+Enforced by checks: `tests/components/stamps-dec17b.test.ts::D09`.
+
+Judgement: When choosing or changing a place emoji, say what it shows on an iPhone and why it stands for this place and not a better-known one.
+
 ### D04. On the cost seasonality card the sentence and the chart say the same thing: the ratio is the named peak months against the named comparison months, every peak month the chart shows is named, nothing is named that the chart does not show
 
 Owner: "ok i just looked at borneo and it mentions an april spike that does not appear on the chart. so please do a compare check of every blurb vs every chart, and where there is a discrepancy, do a fact check to find the truth." (18 Nov 2026); "ok, this is good enough for now. Please go ahead and build this into the cost tab in the live app, below the cost items." (19 Nov 2026). Found: old reviewed numbers were the peak month against the single cheapest month (Banff "3x" is 2x against the rest of the year), peaks that were only a plateau (Borneo April), a December peak hiding a separate holiday spike, and "winter months" used while a peak month sat in winter.
@@ -1335,6 +1349,12 @@ Enforced by checks: `tests/components/pills-lift-dec17.test.ts::tipAboveProblems
 Owner: "i want to commit all this work, make the newer 'departures' version of the app the real version (save the classic view so we can revert if needed) and merge this all to be live" (17 Dec 2026).
 
 Enforced by checks: `tests/components/pills-lift-dec17.test.ts::defaultLookProblems`.
+
+### P91. The passport's entry stamps never cover each other's words (borders may overlap, tilts allowed for); they come in the order they were stamped and each is placed from the ones before it, so adding one moves none; they may hang up to 14px past the page's left and right edges
+
+Owner: "stamps page: boxes should not hide text, existing country/state stamps should not move when new stamps are added. Let's have the stamps spill over the right and left border of the box a bit more." (17 Dec 2026).
+
+Enforced by checks: `tests/components/stamps-dec17b.test.ts::stampPageProblems`, `src/lib/places/entry-stamps.ts::textClear`.
 
 ### P09. Note and edit boxes on review pages start three times taller (6 lines), so nothing has to be stretched by hand
 

@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { COUNTRY_NAMES, coverShare, entryDesign, entryLayout, entryLook, STAMP_COVER } from '@/lib/places/entry-stamps';
+import { COUNTRY_NAMES, entryDesign, entryLayout, entryLook, SPILL, stampsTouch, textClear } from '@/lib/places/entry-stamps';
 
 const read = (p: string) => readFileSync(p, 'utf8');
 
@@ -102,15 +102,15 @@ export function tidyStampProblems(laid: { stamps: Array<{ x: number; y: number; 
   const st = laid.stamps;
   const ys = new Set(st.map((s) => s.y));
   if (ys.size < st.length * 0.6) out.push(`stamps sit on even rows (${ys.size} heights for ${st.length})`);
+  // Since P91 (17 Dec 2026: "boxes should not hide text") stamps overlap only at their borders, never over each other's words.
   let pairs = 0;
   for (let i = 0; i < st.length; i++) for (let j = i + 1; j < st.length; j++) {
-    const share = coverShare(st[i], st[j].x, st[j].y, st[j].design?.w ?? 64, st[j].design?.h ?? 50);
-    if (share > 0.03) pairs++;
-    if (share > STAMP_COVER + 0.001) out.push(`stamp ${j} hides too much of stamp ${i}`);
+    if (stampsTouch(st[i], st[j])) pairs++;
+    if (!textClear(st[i], { x: st[j].x, y: st[j].y, w: st[j].design?.w ?? 64, h: st[j].design?.h ?? 50, tilt: st[j].tilt })) out.push(`stamp ${j} covers words on stamp ${i}`);
   }
-  if (pairs < st.length * 0.7) out.push(`only ${pairs} stamps press over another`);
+  if (pairs < st.length * 0.5) out.push(`only ${pairs} stamps press over another`);
   if (st.reduce((a, s) => a + Math.abs(s.tilt), 0) / st.length < 6.5) out.push('too little rotation');
-  for (const s of st) if (s.x < 0 || s.x + (s.design?.w ?? 64) > width || s.y < 0) out.push('a stamp runs off its page');
+  for (const s of st) if (s.x < -SPILL || s.x + (s.design?.w ?? 64) > width + SPILL || s.y < 0) out.push('a stamp runs off its page');
   return out;
 }
 

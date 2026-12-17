@@ -232,7 +232,9 @@ export function entryStampsFor(placeIds: readonly string[]): EntryStamp[] {
       for (const c of loc.countries.length ? loc.countries : [loc.code]) if (c !== '???') seen.set(c, COUNTRY_NAMES[c] ?? c);
     }
   }
-  return [...seen].sort((a, b) => a[1].localeCompare(b[1])).map(([code, name]) => ({ code, name, ...entryLook(code, name) }));
+  // In the order they were first stamped, not by name (owner, 17 Dec 2026: "existing country/state stamps should not move when new stamps
+  // are added"): a new country lands after the ones already there, and the layout places each stamp from the ones before it only. P91.
+  return [...seen].map(([code, name]) => ({ code, name, ...entryLook(code, name) }));
 }
 
 /**
@@ -243,30 +245,85 @@ export function entryStampsFor(placeIds: readonly string[]): EntryStamp[] {
 export const ENTRY_ROW = 66;
 
 export function entryLayout(stamps: readonly EntryStamp[], width = 320): { stamps: Array<EntryStamp & { x: number; y: number }>; height: number } {
-  // Laid like a real passport page, not a grid (owner, 17 Dec 2026: "Passport stamps still look too tidy. they should not all be one even rows
-  // etc. A bit more organic spacing and more overlap within the stamps themselves please. and more rotation"). P83. Each stamp follows the one
-  // before it, pressed partly over it by a different amount each time; a line holds as many as fit (two to five), starts at its own indent and
-  // drifts up or down; the next line tucks up under the one before. Every stamp still shows at least about two thirds of itself (STAMP_COVER)
-  // and stays inside the page, so it never runs onto the title or the text around it (P74).
+  // Laid like a real passport page, not a grid (P83: "more organic spacing and more overlap ... and more rotation"). Each stamp follows the
+  // one before it; a line holds as many as fit, starts at its own indent and drifts up or down; the next line tucks up under the one before.
+  // Owner, 17 Dec 2026: "boxes should not hide text, existing country/state stamps should not move when new stamps are added. Let's have
+  // the stamps spill over the right and left border of the box a bit more." So (P91):
+  //  - a stamp may press over another's border but never over its words, either way round, allowing for both tilts (textClear);
+  //  - each stamp is placed from the stamps before it only, and they come in the order they were stamped, so adding one moves none;
+  //  - a stamp may run up to SPILL px past the page's left and right edges.
   const out: Array<EntryStamp & { x: number; y: number }> = [];
+  const lo = -SPILL;
   let x = 0, lineTop = 0, lineBottom = 0, first = true;
   stamps.forEach((s) => {
     const h = hash(`${s.code}:spot`);
     const w = s.design?.w ?? 64;
     const hh = s.design?.h ?? 50;
-    if (first) { x = 4 + (h % 22); first = false; }
-    else if (x + w > width) { lineTop = Math.max(lineTop + 30, lineBottom - 14 - ((h >>> 3) % 10)); x = 2 + (h % 30); }
+    const hi = width - w + SPILL;
+    const newLine = () => { lineTop = Math.max(lineTop + 26, lineBottom - 16 - ((h >>> 3) % 10)); x = lo + 2 + (h % 30); };
+    if (first) { x = lo + 6 + (h % 22); first = false; }
+    // A stamp that nearly fits ends the line hanging past the right edge, as the first of a line hangs past the left.
+    else if (x > hi + w * 0.4) newLine();
     let y = lineTop + ((h >>> 5) % 17);
-    let px = Math.min(Math.max(0, x), width - w);
-    // Nudge down, then sideways, until nothing above it is covered by more than STAMP_COVER.
-    for (let k = 0; k < 12 && out.some((o) => coverShare(o, px, y, w, hh) > STAMP_COVER); k++) { y += 5; if (k % 3 === 2) px = Math.min(width - w, px + 6); }
+    let px = Math.min(Math.max(lo, x), hi);
+    const me = { w, h: hh, tilt: s.tilt };
+    // Slide right along the line, then on to a new line, until no words are covered.
+    for (let k = 0; k < 400 && !out.every((o) => textClear(o, { ...me, x: px, y })); k++) {
+      px += 4;
+      if (px > hi) { lineBottom = Math.max(lineBottom, y + 18); newLine(); px = Math.min(Math.max(lo, x), hi); y = lineTop + ((h >>> 5) % 17); }
+      else if (k % 6 === 5) y += 3;
+    }
+    // The last stamp that fits on a line hangs past the right edge, as the first hangs past the left (decided from this stamp and the ones
+    // before it only, so it stays put when more are added).
+    if (px + w + 70 > width + SPILL) {
+      const r = hi - (h % 5);
+      if (r > px && out.every((o) => textClear(o, { ...me, x: r, y }))) px = r;
+    }
     out.push({ ...s, x: Math.round(px), y: Math.round(y) });
     lineBottom = Math.max(lineBottom, y + hh);
-    // The next one presses 6 to 24px over this one.
+    // The next one presses 6 to 24px over this one's edge (textClear moves it on if that would cover words).
     x = px + w - (6 + ((h >>> 9) % 19));
   });
   const bottom = out.reduce((m, o) => Math.max(m, o.y + (o.design?.h ?? 50)), 0);
   return { stamps: out, height: out.length ? bottom + 24 : 0 };
+}
+
+/** How far a stamp may run past the page's left and right edges (P91). */
+export const SPILL = 14;
+/** The share of a stamp's width and height, on each side, that is border with no words on it. */
+export const TEXT_INSET = { x: 0.1, y: 0.14 };
+
+type Box = { x: number; y: number; w: number; h: number; tilt: number };
+type Pt = [number, number];
+/** The four corners of a stamp turned by its tilt about its centre (as CSS rotates it), inset by (ix, iy) on each side first. */
+function corners(b: Box, ix: number, iy: number): Pt[] {
+  const cx = b.x + b.w / 2, cy = b.y + b.h / 2, a = (b.tilt * Math.PI) / 180, c = Math.cos(a), sn = Math.sin(a);
+  const hw = b.w / 2 - ix, hh = b.h / 2 - iy;
+  return ([[-hw, -hh], [hw, -hh], [hw, hh], [-hw, hh]] as Pt[]).map(([dx, dy]) => [cx + dx * c - dy * sn, cy + dx * sn + dy * c]);
+}
+/** Whether two turned rectangles overlap (separating axis test). */
+function overlaps(p: Pt[], q: Pt[]): boolean {
+  for (const poly of [p, q]) {
+    for (let i = 0; i < 4; i++) {
+      const [x1, y1] = poly[i], [x2, y2] = poly[(i + 1) % 4];
+      const nx = y2 - y1, ny = x1 - x2;
+      const proj = (pts: Pt[]) => pts.map(([x, y]) => x * nx + y * ny);
+      const a = proj(p), b = proj(q);
+      if (Math.max(...a) <= Math.min(...b) || Math.max(...b) <= Math.min(...a)) return false;
+    }
+  }
+  return true;
+}
+const asBox = (o: { x: number; y: number; tilt: number; design?: { w: number; h: number }; w?: number; h?: number }): Box => ({ x: o.x, y: o.y, w: o.design?.w ?? o.w ?? 64, h: o.design?.h ?? o.h ?? 50, tilt: o.tilt });
+const words = (b: Box) => corners(b, b.w * TEXT_INSET.x, b.h * TEXT_INSET.y);
+/** Whether two stamps leave each other's words uncovered: each one's outline misses the other's lettering, both turned by their tilt (P91). */
+export function textClear(o: { x: number; y: number; tilt: number; design?: { w: number; h: number }; w?: number; h?: number }, n: Box): boolean {
+  const ob = asBox(o);
+  return !overlaps(corners(n, 0, 0), words(ob)) && !overlaps(corners(ob, 0, 0), words(n));
+}
+/** Whether two placed stamps overlap at all (their borders may: P83). */
+export function stampsTouch(o: { x: number; y: number; tilt: number; design?: { w: number; h: number } }, n: { x: number; y: number; tilt: number; design?: { w: number; h: number } }): boolean {
+  return overlaps(corners(asBox(o), 0, 0), corners(asBox(n), 0, 0));
 }
 
 /** The most of any stamp another may cover (share of its area). */

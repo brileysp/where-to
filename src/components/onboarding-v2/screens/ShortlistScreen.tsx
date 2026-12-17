@@ -169,7 +169,8 @@ export function ShortlistScreen(p: ShortlistProps) {
   const [visited, setVisited] = useState<Record<string, boolean>>(() => Object.fromEntries((p.marks?.visited ?? []).map((id) => [id, true])));
   const [favorited, setFavorited] = useState<Record<string, boolean>>(() => Object.fromEntries((p.marks?.saved ?? []).map((id) => [id, true])));
   // Saved places and stamps belong to the traveler across trips (owner, 16 Dec 2026): each tap is stored at once. A preview saves nothing.
-  const toggleVisited = (id: string) => { const on = !visited[id]; setVisited((v) => ({ ...v, [id]: on })); if (!p.fresh) void setMark('visited', id, on); };
+  // An unmarked place leaves the list and a re-marked one goes to its end, as in the database, so the stamps keep their stamped order (P91).
+  const toggleVisited = (id: string) => { const on = !visited[id]; setVisited((v) => { const n = { ...v }; delete n[id]; if (on) n[id] = true; return n; }); if (!p.fresh) void setMark('visited', id, on); };
   const toggleFavorited = (id: string) => { const on = !favorited[id]; setFavorited((f) => ({ ...f, [id]: on })); if (!p.fresh) void setMark('saved', id, on); };
   const [swipeCard, setSwipeCard] = useState<DnaCard | null>(null);
   const [swipeCount, setSwipeCount] = useState(0);

@@ -48,8 +48,9 @@ describe('P57: passport entry stamps on each My stamps page', () => {
   setPlaceLocations(locationsFromRows(rows as never));
   it('one stamp per US state, per country elsewhere; a place across a state line gives both', () => {
     expect(entryStampsFor(['p-ak', 'p-ca1', 'p-ca2']).map((s) => s.code)).toEqual(['AK', 'CA']);
-    expect(entryStampsFor(['p-smoky']).map((s) => s.name)).toEqual(['North Carolina', 'Tennessee']);
-    expect(entryStampsFor(['p-rome', 'p-banff']).map((s) => s.code)).toEqual(['CAN', 'ITA']);
+    expect(entryStampsFor(['p-smoky']).map((s) => s.name).sort()).toEqual(['North Carolina', 'Tennessee']);
+    // In the order they were stamped since P91 (17 Dec 2026), not by name.
+    expect(entryStampsFor(['p-rome', 'p-banff']).map((s) => s.code)).toEqual(['ITA', 'CAN']);
     expect(entryStampsFor([])).toEqual([]);
   });
   it('each stamp keeps its own look, the looks vary, and they land at different spots', () => {
