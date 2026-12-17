@@ -179,3 +179,26 @@ export function dnaTagGroups(c: Parameters<typeof dnaTags>[0]): { interests: str
   }
   return { interests, other };
 }
+
+/**
+ * The Welcome back Travel DNA box, Departures look (owner, 17 Dec 2026: "build it how it is in the mockup, except don't say 'no need to
+ * answer all that again....' blurb", P97): interests split from travel style. Interests carry their icon, picks and whether they are Top
+ * (Top ones first); travel style is everything else in the Travel DNA, as whole pills (budget and weather keep their full ranges).
+ */
+export function dnaWelcome(c: Parameters<typeof dnaTags>[0]): {
+  interests: { key: string; icon: string; label: string; picks: string[]; top: boolean }[];
+  style: string[];
+} {
+  const all = c.interestOrder.map((k) => {
+    const i = c.interestName(k);
+    return { key: k, icon: i.icon, label: i.label, picks: (c.subs[k] ?? []).map((s) => c.chips[k]?.find((x) => x.key === s)?.label ?? s), top: c.levels[k] === 'top' };
+  });
+  return { interests: [...all.filter((x) => x.top), ...all.filter((x) => !x.top)], style: dnaTagGroups(c).other };
+}
+
+/** The one line under the icons: the Top interests by name (or the first three when none is Top), then how many more. */
+export function welcomeSummary(interests: { label: string; top: boolean }[]): { named: string; more: number } {
+  const tops = interests.filter((x) => x.top);
+  const named = (tops.length ? tops : interests.slice(0, 3)).map((x) => x.label);
+  return { named: named.join(', '), more: interests.length - named.length };
+}

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import '@/components/results/results.css';
 import { useUnitText } from '@/components/UnitsProvider';
 import { SummaryRow } from '../SummaryRow';
 import { bandText, continentsText } from '../live/TripSheet';
@@ -47,13 +48,24 @@ export function EssentialsScreen({ who, bands, continents, placeTypes, peak, las
   const unitText = useUnitText();
   // Where in the world and What kind of place also start open (owner, 30 Nov 2026).
   const [open, setOpen] = useState<string[]>(['budget', 'weather', 'where', 'kind']);
+  const [rulesOpen, setRulesOpen] = useState(false);
   const toggle = (k: string) => setOpen((o) => (o.includes(k) ? o.filter((x) => x !== k) : [...o, k]));
   const bandRow = (dim: 'budget' | 'weather') => {
     const d = bandDims().find((x) => x.key === dim)!;
     const set = bands[dim] ?? [];
     return (
       <SummaryRow key={dim} title={bandTitle(d)} value={bandText(bands, dim, 'Any')} short={isNarrowed(bands, dim) ? `${set.length} of ${d.bands.length}` : undefined} set={isNarrowed(bands, dim)} open={open.includes(dim)} onToggle={() => toggle(dim)}>
-        {dim === 'weather' && <div className="ob2-fine" style={{ margin: '0 0 6px' }}>{unitText(WEATHER_HINT)}</div>}
+        {/* P95 (owner, 17 Dec 2026: "\u201ceverything is on, tap one to leave it out\u201d appears both before and after the buttons. Let's make it always
+            before. The climate rules can be kept in a tooltip like the cost range rules on the costs tab."). */}
+        <div className="ob2-hintrow">
+          <p className="ob2-sub small" style={{ margin: 0 }}>{basicsHint(isNarrowed(bands, dim), 'one')}</p>
+          {dim === 'weather' && (
+            <button type="button" className={`cost-key-toggle${rulesOpen ? ' active' : ''}`} aria-expanded={rulesOpen} aria-label="What do Cold, Cool, Warm and Hot mean?" onClick={() => setRulesOpen((v) => !v)}>
+              i
+            </button>
+          )}
+        </div>
+        {dim === 'weather' && rulesOpen && <div className="cost-key-text" style={{ margin: '0 0 6px' }}>{unitText(WEATHER_HINT)}</div>}
         <div className="ob2-otp">
           {d.bands.map((b) => (
             <button key={b.key} type="button" className={`ob2-opill soft ${set.includes(b.key) ? 'on' : ''}`} aria-pressed={set.includes(b.key)} onClick={() => onBand(dim, b.key)}>
@@ -61,7 +73,6 @@ export function EssentialsScreen({ who, bands, continents, placeTypes, peak, las
             </button>
           ))}
         </div>
-        <div className="ob2-fine" style={{ margin: '6px 0 0' }}>{basicsHint(isNarrowed(bands, dim), 'one')}</div>
       </SummaryRow>
     );
   };

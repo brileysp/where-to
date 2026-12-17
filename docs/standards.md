@@ -1356,6 +1356,42 @@ Owner: "stamps page: boxes should not hide text, existing country/state stamps s
 
 Enforced by checks: `tests/components/stamps-dec17b.test.ts::stampPageProblems`, `src/lib/places/entry-stamps.ts::textClear`.
 
+### P92. The passport's visa box has no paper of its own: the stamps page's own paper shows through it, darkened, inside the thin double rule; the heading's dashed rule does not cross it
+
+Owner: "Stamps page, instead of a whole new background for the passport stamps section, how about we use the background that's already one the page (that is more passport-y) but just dark it inside the stamps box." (17 Dec 2026).
+
+Enforced by checks: `tests/components/place-card-dec17b.test.ts::visaBackgroundProblems`.
+
+### P93. A helper tip shows only once the button it points at has held still (STILL_MS); while the list re-sorts it hides instead of flashing at the wrong spot
+
+Owner: "Changing sort pills in the results list, in dark mode, while the tip 2 of 3 is showing, gives a glitch" (17 Dec 2026). The ring and box jumped about 125px off their stamp twice during the re-sort.
+
+Enforced by checks: `tests/components/place-card-dec17b.test.ts::tipStillProblems`.
+
+### P94. Tapping months on a place card never moves the page: the line under the name stays one 22px line (the place gives way with "…"), each month text box is as tall as its longest month, and an open card never gets shorter
+
+Owner: "on the place card, tapping different months on the for you tab is causing the page to jump up and down slightly" (17 Dec 2026). Causes found: the header line wrapped for long months; the For You and About month texts and the Similar places postcards changed height with the month.
+
+Enforced by checks: `tests/components/place-card-dec17b.test.ts::monthJumpProblems`.
+
+### P95. Basics: each row's hint ("Everything is on. Tap one to leave it out.") appears once, above its buttons; the climate rules sit behind an "i" like the cost tiers on the Costs tab; Where in the world shows no "x of 9 on" count
+
+Owner: "Basics page: “everything is on, tap one to leave it out” appears both before and after the buttons. Let’s make it always before. The climate rules can be kept in a tooltip like the cost range rules on the costs tab. Where in the world: remove the “7 of 9 on”" (17 Dec 2026).
+
+Enforced by checks: `tests/components/basics-dec17c.test.ts::basicsHintProblems`.
+
+### P96. No ticket ever draws above the top of the results list: a ticket new to the list (the new No. 1 above all) slides out from under the list's top edge, never over the heading or the All / Saved / Hide visited row
+
+Owner: "what i was seeing had the tickets themselves sometimes partially show above the show/hide/visited row" (17 Dec 2026).
+
+Enforced by checks: `tests/components/basics-dec17c.test.ts::ticketAboveListProblems`.
+
+### P97. Welcome back (Departures look): the Travel DNA box is built as in the welcome-dna mockup: Interests (one row of icons, Top ones ringed and first; one line naming the Top ones + how many more; "See all interests" opens one row each with a TOP tag and its picks), a thin rule, then Travel style as whole pills; no "no need to answer all that again" line; the P63 edit pencils stay in the open view
+
+Owner: "yes, build it how it is in the mockup, except don't say “no need to answer all that again....” blurb. Remove that." (17 Dec 2026).
+
+Enforced by checks: `tests/components/welcome-dna-dec17d.test.ts::welcomeBoxProblems`.
+
 ### P09. Note and edit boxes on review pages start three times taller (6 lines), so nothing has to be stretched by hand
 
 Owner: "Redo the spa artifact with triple height for the edits/comment boxes. For every authoring artifact going forward, do this. Otherwise I have to manually expand every one and it's a pain." (30 Nov 2026).

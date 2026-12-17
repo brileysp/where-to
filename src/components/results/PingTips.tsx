@@ -24,6 +24,8 @@ export interface PingStep {
 const TIP_DELAY_MS = 2000;
 /** Rings stop pulsing after this long without a tap, so the tip calms down (owner pick B "Ping", 2 Dec 2026). */
 const CALM_MS = 6000;
+/** How long a tip's target must hold still before the tip shows (P93): longer than a frame's jitter, short enough not to feel slow. */
+export const STILL_MS = 220;
 /** How long the soft confirmation shows before the next tip starts. */
 const CHECK_MS = 600;
 /** A step whose button never appears (a list still loading, a tab with no chart) is skipped after this long. */
@@ -66,15 +68,25 @@ export function PingTips({ steps, scope, onDone, delayMs = TIP_DELAY_MS }: { ste
     if (!step) return;
     let raf = 0;
     let missingSince = performance.now();
+    // P93 (owner, 17 Dec 2026: "Changing sort pills in the results list, in dark mode, while the tip 2 of 3 is showing, gives a glitch"): while
+    // the list re-sorts, the target rides along with its ticket and the ring and box flashed at wrong spots. So the tip shows only once its
+    // target has held still for STILL_MS, and hides while it moves.
+    let lastAt: string | null = null;
+    let lastEl: HTMLElement | null = null;
+    let stillSince = performance.now();
     const tick = () => {
       const el = find(step);
       // The tips never scroll the page (owner, 2 Dec 2026: "no scrolling at all should be involved"); a tip whose button is out of view waits, hidden.
       const r = el?.getBoundingClientRect();
       const exists = !!r && r.width > 0 && r.height > 0;
       if (exists) missingSince = performance.now();
+      const at = exists ? `${el === lastEl ? '' : 'new:'}${Math.round(r!.x)},${Math.round(r!.y)},${Math.round(r!.width)},${Math.round(r!.height)}` : null;
+      if (at !== lastAt) { lastAt = at; stillSince = performance.now(); }
+      lastEl = el ?? null;
+      const still = performance.now() - stillSince >= STILL_MS;
       // Shown only while the button can really be seen: on screen and not under a sticky header or a sheet (owner, 2 Dec 2026: the ring was
       // drawing over the header and the box hanging off the top when the list was scrolled).
-      let visible = exists && r!.bottom > 0 && r!.top < window.innerHeight;
+      let visible = exists && still && r!.bottom > 0 && r!.top < window.innerHeight;
       if (visible) {
         const cx = Math.min(window.innerWidth - 1, Math.max(0, r!.left + r!.width / 2)), cy = Math.min(window.innerHeight - 1, Math.max(0, r!.top + r!.height / 2));
         const hit = document.elementFromPoint(cx, cy);

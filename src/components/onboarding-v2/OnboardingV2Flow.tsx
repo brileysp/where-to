@@ -19,7 +19,7 @@ import { afterSkippedInterests, backTarget, buildPath, chapterMarks, chooseDoor,
 import { getOnboardingSettings } from '@/lib/onboarding/settings';
 import { pickerGroups, setInterestEmojiOverrides } from '@/lib/onboarding/interests';
 import { orderedByLevel, setLevel, togglePick, toggleSpecific, toggleTop, type Levels } from '@/lib/onboarding/levels';
-import { dnaRows, dnaTagGroups, dnaTags } from '@/lib/onboarding/dna-rows';
+import { dnaRows, dnaTagGroups, dnaTags, dnaWelcome } from '@/lib/onboarding/dna-rows';
 import { interestByKey } from '@/lib/onboarding/interests';
 import { shownDnaPercent } from '@/lib/onboarding/live-questions';
 import { allBands, clearCare, setCareFirm, toggleBandChoice, toggleBandPill, toggleCareOption, toggleInList, resetBand, type Bands, type CareItem, type CareState } from '@/lib/onboarding/care';
@@ -767,6 +767,7 @@ export function OnboardingV2Flow({ data, entry }: { data: FlowData; entry: FlowE
             name={entry.name}
             tags={dnaTags({ bands, care, vibes, levels, subs, chips, interestOrder: orderedByLevel(levels), interestName: (k) => interestByKey(k) ?? { icon: '•', label: k } })}
             groups={dnaTagGroups({ bands, care, vibes, levels, subs, chips, interestOrder: orderedByLevel(levels), interestName: (k) => interestByKey(k) ?? { icon: '•', label: k } })}
+            dna={dnaWelcome({ bands, care, vibes, levels, subs, chips, interestOrder: orderedByLevel(levels), interestName: (k) => interestByKey(k) ?? { icon: '•', label: k } })}
             onEdit={(f) => openDnaSheet(f)}
             onCloseDna={() => setDnaSheet(false)}
             dnaSheet={dnaSheet ? renderDna({ onSave: async () => { if (await persist()) { setDnaSheet(false); setToast('Travel DNA saved'); } }, onSecondary: () => setDnaSheet(false), onBack: () => setDnaSheet(false) }) : null}

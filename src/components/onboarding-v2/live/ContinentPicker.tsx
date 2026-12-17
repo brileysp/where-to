@@ -93,7 +93,7 @@ export function ContinentPicker({ on, onChange, onKeepOne }: { on: readonly Regi
           </button>
         ))}
       </div>
-      {!all && <div className="lq-hint" style={{ marginTop: 6 }}>{`${current.length} of ${REGION_KEYS.length} on.`}</div>}
+      {/* No "7 of 9 on" count under the pills (owner, 17 Dec 2026: "Where in the world: remove the \u201c7 of 9 on\u201d", P95). */}
     </div>
   );
 }

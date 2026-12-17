@@ -828,3 +828,33 @@ html:has(.ob2), body:has(.ob2) { overscroll-behavior-y: none; }
 /* Greenland stays darker than a switched-off region, and in dark mode a thin lighter edge keeps its shape from vanishing into the card
    (owner, 17 Dec 2026: "ok"). */
 @media (prefers-color-scheme: dark) { .lq-cont .rg-gl { stroke: #5b676d; stroke-width: 1.1; } }
+
+/* P95: the Basics hint sits above the pills, with the climate rules behind an "i" beside it. */
+.ob2-hintrow { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; }
+
+/* P97: the Welcome back Travel DNA box as in the mockup (Departures look). */
+.ob2-dna.wb2 { gap: 0; }
+.wb2 .ob2-wb-head + .ob2-wb-head { margin-top: 10px; }
+.wb2-sub { margin: 0 0 8px; font: 600 11px/1 var(--dp-font-mono, ui-monospace), monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--text-dim); }
+.wb2 .ob2-wb-head .wb2-sub { margin: 0; }
+.wb2 .ob2-wb-head:has(.wb2-sub) { min-height: 19px; margin-bottom: 8px; }
+.wb2-ems { display: flex; flex-wrap: wrap; gap: 5px; margin: 0 0 8px; }
+.wb2-em { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--ob-blue-soft); font-size: 18px; line-height: 1; }
+.wb2-em.top { box-shadow: 0 0 0 2px var(--dp-mustard, #e8ad2e); }
+.wb2-sum { margin: 0; font-size: 14px; line-height: 1.45; color: var(--text-dim); }
+.wb2-sum b { color: var(--text); font-weight: 600; }
+.wb2-more { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; margin-top: 2px; font-size: 14px; font-weight: 600; color: var(--ob-blue); align-self: flex-start; }
+.wb2-more svg { width: 14px; height: 14px; transition: transform .2s; }
+.wb2-more[aria-expanded='true'] svg { transform: rotate(180deg); }
+.wb2-more:focus-visible { outline: 2px solid var(--dp-mustard, #e8ad2e); outline-offset: 2px; border-radius: 6px; }
+.wb2-det { margin: 4px 0 2px; border-top: 1px solid var(--border); }
+.wb2-dr { display: grid; grid-template-columns: 28px 1fr; column-gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--border); }
+.wb2-dr:last-child { border-bottom: 0; }
+.wb2-dr .e { font-size: 19px; line-height: 22px; text-align: center; }
+.wb2-dr b { display: flex; align-items: center; gap: 8px; font-size: 15px; line-height: 22px; font-weight: 600; }
+.wb2-dr b i { font: 600 10px/1 var(--dp-font-mono, ui-monospace), monospace; font-style: normal; letter-spacing: .1em; text-transform: uppercase; background: var(--dp-mustard, #e8ad2e); color: #1b2433; border-radius: 3px; padding: 3px 5px; }
+.wb2-dr small { grid-column: 2; font-size: 13px; line-height: 1.4; color: var(--text-dim); }
+.wb2-hr { border: 0; border-top: 1px solid var(--border); margin: 12px 0; width: 100%; }
+.wb2-sty { display: flex; flex-wrap: wrap; gap: 6px; }
+.wb2-sc { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 4px 12px; border-radius: 999px; background: var(--ob-blue-soft); color: var(--ob-blue); font-size: 14px; font-weight: 500; line-height: 1.3; }
+@media (prefers-reduced-motion: reduce) { .wb2-more svg { transition: none; } }

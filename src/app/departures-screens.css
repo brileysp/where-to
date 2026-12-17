@@ -71,6 +71,13 @@ html[data-skin='departures'] .detail-sheet-region {
   color: var(--dp-ink-muted);
   font: 400 13px/18px var(--dp-font-body), sans-serif;
 }
+/* P94 (owner, 17 Dec 2026: "on the place card, tapping different months on the for you tab is causing the page to jump up and down
+   slightly"): the line under the name wrapped to two lines for long months once the "back to" button showed, moving everything below by
+   18px. Now it is always one line: the month and the button keep their size, the place line gives way with "…". */
+html[data-skin='departures'] .detail-sheet-region { flex-wrap: nowrap; white-space: nowrap; min-width: 0; height: 22px; }
+html[data-skin='departures'] .detail-sheet-region .detail-sheet-place { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+html[data-skin='departures'] .detail-sheet-region .detail-sheet-month-group { flex: none; display: inline-flex; align-items: center; }
+html[data-skin='departures'] .detail-sheet-title-wrap { min-width: 0; }
 html[data-skin='departures'] .detail-sheet-region button,
 html[data-skin='departures'] .month-chip {
   color: var(--dp-clipper);
@@ -2324,13 +2331,17 @@ html[data-skin='departures'] .dp-entry__stamp.dp-deco--canada .dp-entry__top { l
 /* P84 (owner, 17 Dec 2026, pick A): the stamps land on a visa page. A thin double rule, a faint wave pattern, "VISAS" and a page number
    along the bottom edge; no seal or emblem. Drawn only when the region has stamps, so an empty region stays thin. */
 html[data-skin='departures'] .dp-visa {
+  /* P92 (owner, 17 Dec 2026): "instead of a whole new background for the passport stamps section, how about we use the background that's
+     already on the page (that is more passport-y) but just dark it inside the stamps box." So no fill or pattern of its own: the page shows
+     through, darkened; the thin double rule stays. */
   border: 1px solid rgba(34, 49, 79, 0.28);
   border-radius: 4px;
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='24'%3E%3Cpath d='M0 12 C15 0 15 24 30 12 S45 0 60 12' fill='none' stroke='%231f4e8c' stroke-opacity='.09' stroke-width='.8'/%3E%3Cpath d='M0 16 C15 4 15 28 30 16 S45 4 60 16' fill='none' stroke='%231f4e8c' stroke-opacity='.06' stroke-width='.8'/%3E%3C/svg%3E") 0 0 / 60px 24px,
-    #fdfbf6;
-  box-shadow: inset 0 0 0 3px #fdfbf6, inset 0 0 0 4px rgba(34, 49, 79, 0.12);
+  background: rgba(70, 52, 24, 0.12);
+  outline: 1px solid rgba(34, 49, 79, 0.12);
+  outline-offset: -5px;
 }
+/* The heading's dashed rule runs under the box; with the page showing through it would cross the box, so it goes where a box sits. */
+html[data-skin='departures'] .stamps-region:has(> .dp-visa) > .stamps-continent-header { border-bottom-color: transparent; }
 html[data-skin='departures'] .dp-visa__lbl,
 html[data-skin='departures'] .dp-visa__pg { position: absolute; bottom: 5px; font: 600 11px var(--dp-font-mono), monospace; color: rgba(31, 78, 140, 0.38); }
 html[data-skin='departures'] .dp-visa__lbl { left: 10px; letter-spacing: 0.3em; }
@@ -2356,3 +2367,14 @@ html[data-skin='departures'] .dp-lvseg button:first-child { border-left: 0; }
 html[data-skin='departures'] .dp-lvseg button.on { background: var(--dp-clipper); color: var(--dp-on-clipper); }
 html[data-skin='departures'] .dp-lvseg button.on.top { background: var(--dp-mustard); color: var(--dp-on-mustard); }
 html[data-skin='departures'] .dp-lvseg button:focus-visible { outline: 2px solid var(--dp-clipper); outline-offset: -2px; }
+
+/* P94: the month card holds every month's text in one cell, only the chosen month's seen, so it never changes height. */
+html[data-skin='departures'] .dp-month-blurbs { display: grid; }
+html[data-skin='departures'] .dp-month-blurbs > * { grid-area: 1 / 1; }
+html[data-skin='departures'] .dp-month-blurbs > .dp-month-blurb-off { visibility: hidden; }
+html[data-skin='departures'] .detail-sheet-body { grid-auto-rows: minmax(var(--dp-floor, 0px), auto); }
+
+/* P96 (owner, 17 Dec 2026: "the tickets themselves sometimes partially show above the show/hide/visited row"): a ticket new to the list
+   slides out from under the one above its slot; the new No. 1 has none above it, so it started over the list's heading. Nothing in the
+   list draws above the list's top edge; the sides and bottom stay open for the stamps and leaving tickets. */
+html[data-skin='departures'] .results-list { clip-path: inset(0 -60px -100vh -60px); }

@@ -164,6 +164,27 @@ export function DestinationDetailSheet({
     setTipsOpen(false);
   }
   const bodyRef = useRef<HTMLDivElement>(null);
+  // P94 (owner, 17 Dec 2026: "tapping different months on the for you tab is causing the page to jump up and down slightly"): the three tabs
+  // share one cell sized by the tallest, and a month changes the other tabs too (About's month text, the Similar places postcards). When
+  // the sheet got shorter while scrolled near the bottom, the page snapped up. So while a place is open its length only ever grows.
+  useEffect(() => {
+    const body = bodyRef.current;
+    if (!body || !departures || typeof ResizeObserver === 'undefined') return;
+    let floor = 0;
+    body.style.removeProperty('--dp-floor');
+    // Each tab's full height, overhanging parts included (the Similar places postcards hang past their section).
+    const measure = () => {
+      const h = Math.max(0, ...[...body.children].map((c) => Math.max((c.firstElementChild as HTMLElement | null)?.offsetHeight ?? 0, c.scrollHeight)));
+      if (h > floor) { floor = h; body.style.setProperty('--dp-floor', `${h}px`); }
+    };
+    const ro = new ResizeObserver(measure);
+    [...body.children].forEach((c) => { if (c.firstElementChild) ro.observe(c.firstElementChild); });
+    // A tap can change what a tab shows without changing its box (the postcards); measure again once it has drawn.
+    let t = 0;
+    const onTap = () => { window.clearTimeout(t); t = window.setTimeout(measure, 60); };
+    body.addEventListener('click', onTap, true);
+    return () => { ro.disconnect(); body.removeEventListener('click', onTap, true); window.clearTimeout(t); };
+  }, [departures, dest.id]);
   const sheetRef = useRef<HTMLDivElement>(null);
   const [lockedHeight, setLockedHeight] = useState<number | null>(null);
 
@@ -264,7 +285,8 @@ export function DestinationDetailSheet({
           <div className="detail-sheet-title-wrap">
             <div className="detail-sheet-name">{dest.name}</div>
             <div className="detail-sheet-region">
-              {dest.region}
+              {/* One line whatever the month (P94): the place line gives way with "…" rather than wrapping and moving the page. */}
+              <span className="detail-sheet-place">{dest.region}</span>
               {' · '}
               <span className="detail-sheet-month-group">
                 <MonthChip month={previewIdx + 1} onChangeMonth={(m) => setPreviewIdx(m - 1)} />
@@ -274,7 +296,7 @@ export function DestinationDetailSheet({
                       <path d="M3 7.5a5 5 0 1 1 1.6 3.7" />
                       <path d="M3 3.2v4.3h4.3" />
                     </svg>
-                    {MONTH_NAMES[monthIdx]}
+                    {departures ? MONTH_NAMES[monthIdx].slice(0, 3) : MONTH_NAMES[monthIdx]}
                   </button>
                 )}
               </span>
