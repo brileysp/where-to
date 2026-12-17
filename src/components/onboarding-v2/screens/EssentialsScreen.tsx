@@ -33,6 +33,9 @@ export function basicsHint(narrowed: boolean, what: string, all = 'Everything'):
   return narrowed ? `Tap ${what} to turn it on or off.` : `${all} is on. Tap ${what} to leave it out.`;
 }
 
+/** Kinds of place only sink places now (S21), so the hint no longer says "leave it out" (owner, 17 Dec 2026: "keep it simple, Everything it on, tap to tighten your list"). */
+export const KINDS_HINT = 'Everything is on. Tap to tighten your list.';
+
 const WEATHER_HINT = 'Daily highs: Cold under 50°F · Cool 50 to 69 · Warm 70 to 84 · Hot 85 and up';
 
 /**
@@ -69,12 +72,12 @@ export function EssentialsScreen({ who, bands, continents, placeTypes, peak, las
         <h2>The basics</h2>
         {bandRow('budget')}
         {bandRow('weather')}
-        <SummaryRow title="Where in the world" value={continentsText(continents)} short={allRegions(continents) ? undefined : `${continents.length} of ${REGION_KEYS.length}`} set={!allRegions(continents)} open={open.includes('where')} onToggle={() => toggle('where')}>
-          <p className="ob2-sub small" style={{ margin: '0 0 6px' }}>{basicsHint(!allRegions(continents), 'a continent', 'Everywhere')}</p>
+        <SummaryRow title="Regions" value={continentsText(continents)} short={allRegions(continents) ? undefined : `${continents.length} of ${REGION_KEYS.length}`} set={!allRegions(continents)} open={open.includes('where')} onToggle={() => toggle('where')}>
+          <p className="ob2-sub small" style={{ margin: '0 0 6px' }}>{basicsHint(!allRegions(continents), 'a region', 'Everywhere')}</p>
           <ContinentPicker on={continents} onChange={onContinents} />
         </SummaryRow>
         <SummaryRow title="What kind of place" value={placeTypesText(placeTypes)} short={typesOn ? `${placeTypes.length} of ${ALL_PLACE_TYPES.length}` : undefined} set={typesOn} open={open.includes('kind')} onToggle={() => toggle('kind')}>
-          <p className="ob2-sub small" style={{ margin: '0 0 6px' }}>{basicsHint(typesOn, 'a kind')}</p>
+          <p className="ob2-sub small" style={{ margin: '0 0 6px' }}>{typesOn ? basicsHint(true, 'a kind') : KINDS_HINT}</p>
           <PlaceTypePicker on={placeTypes} onChange={onPlaceTypes} />
         </SummaryRow>
         <SummaryRow title={PEAK_TITLE} value={PEAK_NAMES[peak] ?? PEAK_NAMES[DEFAULT_PEAK]} set={peak !== DEFAULT_PEAK} open={open.includes('peak')} onToggle={() => toggle('peak')}>

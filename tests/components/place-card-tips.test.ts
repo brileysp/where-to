@@ -14,11 +14,13 @@ describe('place card tips', () => {
   });
 });
 
-// Bug check two (7 Dec 2026): the list's first tip sat on the "places visited · Hide visited · Show saved" row.
+// Bug check two (7 Dec 2026) had the list's first tip clear the "places visited · Hide visited · Show saved" row. Owner, 14 Dec 2026,
+// reversed it: the tips were "weirdly low ... The row that says 'places visited, hide visited, show saved' is probably the best thing to hide".
 describe('list tips', () => {
   const src = readFileSync('src/components/onboarding-v2/screens/ShortlistScreen.tsx', 'utf8');
   const tips = src.slice(src.indexOf('const LIST_TIPS'), src.indexOf('];', src.indexOf('const LIST_TIPS')));
-  it('the sort tip clears the visited / saved row as well as the interest pills', () => {
-    expect(tips).toMatch(/key: 'sort'[^\n]*clear: \[[^\]]*results-stats-row/);
+  it('the sort tip sits right under the pills, over the visited / saved row, not down over the first card', () => {
+    expect(tips).toMatch(/key: 'sort'[^\n]*place: 'below' \}/);
+    expect(tips).not.toMatch(/key: 'sort'[^\n]*results-stats-row/);
   });
 });

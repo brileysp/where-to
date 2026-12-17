@@ -158,3 +158,24 @@ export function dnaTags(c: {
   }
   return out.length ? out : ['Open to anything so far'];
 }
+
+/**
+ * The Welcome back screen's "Show all" view (owner, 16 Dec 2026: "get rid of the 'no need to answer all that again' and replace with a way to
+ * expand to show all"): every interest, then everything else in the Travel DNA, with nothing cut off.
+ */
+export function dnaTagGroups(c: Parameters<typeof dnaTags>[0]): { interests: string[]; other: string[] } {
+  const interests = c.interestOrder.map((k) => {
+    const i = c.interestName(k);
+    const picked = (c.subs[k] ?? []).map((s) => c.chips[k]?.find((x) => x.key === s)?.label ?? s);
+    return `${i.icon} ${i.label}${picked.length ? ` · ${picked.join(', ')}` : ''}${c.levels[k] === 'top' ? ' · top interest' : ''}`;
+  });
+  const other: string[] = [];
+  for (const d of bandDims()) if (isNarrowed(c.bands, d.key)) other.push(`${d.icon} ${c.bands[d.key].map((b) => bandLabel(d.key, b)).join(' / ')}`);
+  c.vibes.forEach((v) => other.push(VIBES.find((x) => x.key === v)?.label ?? v));
+  for (const item of CARE_ITEMS.filter((x) => x.lasting)) {
+    const v = c.care[item.key];
+    if (!v || !v.o.length) continue;
+    other.push(`${item.icon} ${item.name}: ${v.o.map((o) => item.options?.find((x) => x[0] === o)?.[1] ?? o).join(', ')}${v.firm ? ' · must' : ''}`);
+  }
+  return { interests, other };
+}

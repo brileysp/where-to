@@ -7,7 +7,7 @@ const setups: MatchSetups = {
   diving: {
     content: {
       chips: [{ key: 'wrecks', label: 'Wrecks', live: true, role: 'defines' }, { key: 'reefs', label: 'Reefs', live: true, role: 'defines' }, { key: 'turtles', label: 'Turtles', live: true }],
-      questions: [{ key: 'q1', kind: 'limit', whenChips: [], missMessage: 'Water too cold' }],
+      questions: [{ key: 'q1', kind: 'limit', whenChips: [], missMessage: 'Water too cold', lowerOn: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] }],
     },
     questions: [{ key: 'q1', text: 'Cold?', options: ['Warm only', 'Any'], maxPicks: 1, kind: 'limit', whenChips: [], order: 0, mapped: true }],
   },

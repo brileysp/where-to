@@ -241,7 +241,7 @@ export function TripSheet({ v, h, placeCount, adjust, names, inScope, api, defau
     },
     {
       id: 'continents',
-      label: 'Continents',
+      label: 'Regions',
       value: continentsText(v.continents),
       set: !allRegions(v.continents),
       body: <ContinentPicker on={v.continents} onChange={h.onContinents} />,

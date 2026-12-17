@@ -1,4 +1,5 @@
-import { Fragment, useLayoutEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { lensChanged } from '@/lib/results/lens';
 import type { RankedDestination } from '@/lib/scoring/rank';
 import { DestinationCard } from './DestinationCard';
 import { prefersReducedMotion } from './useResortDemo';
@@ -38,6 +39,10 @@ const TRAVEL_CAP = 600;
 // Caps the entrance stagger so a long list doesn't turn into a slow
 // cascade — everything past the 9th card rises together with the 9th.
 const REVEAL_STAGGER_CAP = 8;
+// Trial Departures look: how long the score boards spin before the tickets move, and the gap between one ticket's board locking and
+// the next one's, top to bottom.
+const DP_SPIN_LEAD = 90;
+const DP_LOCK_STAGGER = 35;
 
 interface Layout {
   ids: string[];
@@ -77,6 +82,14 @@ export function ResultsList({
   const idsKey = visible.map(({ d }) => d.id).join('|');
   const [seen, setSeen] = useState({ key: idsKey, entries: visible, filterKey });
   const [ghosts, setGhosts] = useState<{ entry: RankedDestination; rank: number }[]>([]);
+  // Once the first rise has played, a ticket that joins the list later comes in by the slide alone: the rise would play again and,
+  // in the classic look, fade it in (Departures, owner 17 Dec 2026: "Tickets should never show up as half transparent", P75).
+  const [settled, setSettled] = useState(false);
+  useEffect(() => {
+    if (!cardsRevealed || settled) return;
+    const t = setTimeout(() => setSettled(true), 1600);
+    return () => clearTimeout(t);
+  }, [cardsRevealed, settled]);
   const filterJustChanged = seen.filterKey !== filterKey;
   if (seen.key !== idsKey || filterJustChanged) {
     const nowIds = new Set(visible.map(({ d }) => d.id));
@@ -100,6 +113,8 @@ export function ResultsList({
   const prevLayout = useRef<Layout | null>(null);
   const flipCounter = useRef(0);
   const lastFilterKey = useRef(filterKey);
+  /** Every ranked place's score at the last commit, to tell a new lens (interest, month) from a filter (P20). */
+  const lastScores = useRef<Map<string, number> | null>(null);
 
   // Re-sort animation (design "2a"): when the order of cards that stay on
   // screen changes, each one is snapped back to where it was and then slides
@@ -118,6 +133,9 @@ export function ResultsList({
     });
     const prev = prevLayout.current;
     prevLayout.current = { ids, tops };
+    const nowScores = new Map(ranked.map(({ d, s }) => [d.id, s]));
+    const scoresBefore = lastScores.current ?? nowScores;
+    lastScores.current = nowScores;
     // The render-phase `filterJustChanged` above is already false by the time
     // this commit's effect runs (React re-renders right after the state
     // update), so a filter that only removes cards ("Show saved") would never
@@ -136,6 +154,16 @@ export function ResultsList({
     const listHeight = list.getBoundingClientRect().height;
 
     const token = String(++flipCounter.current);
+    const isDepartures = document.documentElement.getAttribute('data-skin') === 'departures';
+    // Trial Departures look (owner, 17 Dec 2026): "Tickets should never show up as half transparent." A ticket coming in or going out
+    // slides behind the others at full ink, and one leaving disappears the moment it is hidden behind another ticket (P75). Then, from the
+    // mockups (owner, 17 Dec 2026: "sure, let's try ticket animation B"): "tuck under". A ticket leaving tucks under the one just below it and
+    // is gone; a newcomer slides out from under the ticket above its slot, like a card pulled from a deck (P78).
+    const solid = isDepartures;
+    const pitch = (() => {
+      const t = ids.map((id) => tops.get(id)).filter((v): v is number => v != null).sort((a, b) => a - b);
+      return t.length > 1 ? t[1] - t[0] : 0;
+    })();
     const moving: { el: HTMLElement; rankDelta: number }[] = [];
     nowShared.forEach((id) => {
       const el = cardRefs.current.get(id);
@@ -162,11 +190,11 @@ export function ResultsList({
       const el = cardRefs.current.get(id);
       const to = tops.get(id);
       if (!el || to == null) return;
-      const offset = Math.max(160, Math.min(TRAVEL_CAP, listHeight - to + 60));
+      const offset = solid ? -Math.round((pitch || 120) * 0.9) : Math.max(160, Math.min(TRAVEL_CAP, listHeight - to + 60));
       el.style.transition = 'none';
       el.style.transform = `translateY(${offset}px)`;
-      el.style.opacity = '0';
-      el.style.zIndex = '5';
+      el.style.opacity = solid ? '1' : '0';
+      el.style.zIndex = solid ? '-1' : '5';
       el.dataset.flip = token;
       arriving.push(el);
     });
@@ -181,12 +209,46 @@ export function ResultsList({
       el.style.transform = 'translateY(0)';
       el.style.opacity = '1';
       el.style.visibility = 'visible';
+      if (solid) el.style.zIndex = '-1';
     });
 
-    requestAnimationFrame(() => {
+    // Trial Departures look (owner, 13 Dec 2026, second take: "they just spun for way too long"): the score boards only just start
+    // flapping and the receipts lift as the tickets set off; each ticket's board locks onto its new score the moment it lands, top
+    // to bottom, and its receipt drops back on. The numbers shown are the same ones the normal look shows.
+    // Only a new lens spins the boards; Hide visited, Show saved and other filters just move tickets (P20).
+    const departures = isDepartures && lensChanged(scoresBefore, nowScores);
+    const lead = departures ? DP_SPIN_LEAD : 0;
+    let dpLocks: (() => void) | null = null;
+    if (departures) {
+      const all = ids.map((id) => cardRefs.current.get(id)).filter((el): el is HTMLElement => !!el);
+      const leavingTickets = [...ghostEls.current.values()].map((g) => g.querySelector<HTMLElement>('.dp-ticket')).filter((el): el is HTMLElement => !!el);
+      [...all, ...leavingTickets].forEach((el) => {
+        el.classList.remove('dp-lock');
+        el.classList.add('dp-spin');
+        el.dataset.spin = token;
+        el.style.setProperty('--dp-spin-offset', `${-Math.round(Math.random() * 900)}ms`);
+      });
+      // The locks are timed from the moment the tickets actually set off (see startMove), not from here: re-ranking the list can keep
+      // the page busy for a while, and a board must never lock before its ticket has moved.
+      dpLocks = () =>
+        all.forEach((el, i) => {
+          const rankDelta = moving.find((m) => m.el === el)?.rankDelta ?? 0;
+          // When this ticket's ride ends (same delay as the ride itself below), plus a short top-to-bottom stagger.
+          const landsAt = 400 + Math.min(Math.abs(rankDelta) * 18, 70) - 120 + Math.min(i, 8) * DP_LOCK_STAGGER;
+          setTimeout(() => {
+            if (el.dataset.spin !== token) return;
+            el.classList.remove('dp-spin');
+            el.classList.add('dp-lock');
+            setTimeout(() => el.classList.remove('dp-lock'), 300);
+          }, landsAt);
+        });
+    }
+
+    const startMove = () => requestAnimationFrame(() => {
       requestAnimationFrame(() => {
+        dpLocks?.();
         arriving.forEach((el) => {
-          el.style.transition = 'transform 450ms cubic-bezier(0.28,1.2,0.4,1) 60ms, opacity 300ms ease 60ms';
+          el.style.transition = solid ? 'transform 340ms cubic-bezier(0.28,1.2,0.4,1) 120ms' : 'transform 450ms cubic-bezier(0.28,1.2,0.4,1) 60ms, opacity 300ms ease 60ms';
           el.style.transform = '';
           el.style.opacity = '1';
         });
@@ -194,6 +256,14 @@ export function ResultsList({
           const el = ghostEls.current.get(id);
           const from = prev.tops.get(id);
           if (!el || from == null) return;
+          if (solid) {
+            // Tucks under the ticket just below it, then gone.
+            const drop = Math.round((pitch || 120) * 0.9);
+            el.style.transition = 'transform 300ms cubic-bezier(0.5,0,0.9,0.6)';
+            el.style.transform = `translateY(${drop}px)`;
+            setTimeout(() => { el.style.visibility = 'hidden'; }, 310);
+            return;
+          }
           const drop = Math.max(160, Math.min(TRAVEL_CAP, listHeight - from + 60));
           el.style.transition = 'transform 450ms cubic-bezier(0.5,0,0.9,0.6), opacity 450ms ease-in';
           el.style.transform = `translateY(${drop}px)`;
@@ -207,6 +277,8 @@ export function ResultsList({
         });
       });
     });
+    if (lead) setTimeout(startMove, lead);
+    else startMove();
     // Not cancelled by the next render (this effect runs after every one) —
     // instead each card only cleans up if no newer re-sort has claimed it.
     const ghostRun = ++ghostToken.current;
@@ -227,12 +299,12 @@ export function ResultsList({
         el.classList.remove('rank-flash');
         delete el.dataset.flip;
       });
-    }, 400 + 70 + FLASH_MS);
+    }, lead + 400 + 70 + FLASH_MS);
   });
 
   return (
     <>
-      <div className="results-list" ref={listRef}>
+      <div className={`results-list${settled ? ' settled' : ''}`} ref={listRef}>
         {ghosts.map(({ entry, rank }) => (
           <div
             key={`ghost-${entry.d.id}`}

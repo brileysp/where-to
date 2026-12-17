@@ -7,7 +7,7 @@ import { getOnboardingSettings, type InterestLevelId } from './settings';
 import { VIBES } from './vibes';
 import type { Answer } from './bridge';
 import { isTripLength, type TripLength } from './trip-length';
-import { REGION_KEYS, allRegions, type RegionKey } from './regions';
+import { REGION_KEYS, allRegions, cleanContinents, type RegionKey } from './regions';
 import { hasSubStep, subChoices } from './origin';
 import { isCountryCode } from '@/lib/units/countries';
 import { DEFAULT_PEAK, isPeak } from './peak';
@@ -72,6 +72,8 @@ export interface FlowChoices {
   placeTypes?: string[];
   maxHours: number;
   peak?: number;
+  /** "Where have you been?" picks (My stamps regions). Kept in this tab with the rest of the progress; not part of the saved Travel DNA. Undefined = never asked. */
+  been?: string[];
 }
 
 /** Answers only for interests the traveler still has. */
@@ -205,7 +207,7 @@ export function parseTravelProfile(raw: unknown): TravelProfile | null {
   const homeCountry = countryRaw && isCountryCode(countryRaw) ? countryRaw : null;
   const subRaw = typeof raw.homeSub === 'string' ? raw.homeSub.toUpperCase() : null;
   const homeSub = homeCountry && hasSubStep(homeCountry) && subRaw && subChoices(homeCountry).some(([code]) => code === subRaw) ? subRaw : null;
-  const continents = Array.isArray(raw.continents) ? REGION_KEYS.filter((k) => (raw.continents as unknown[]).includes(k)) : [];
+  const continents = cleanContinents(raw.continents);
   const placeTypes = Array.isArray(raw.placeTypes) ? ALL_PLACE_TYPES.filter((k) => (raw.placeTypes as unknown[]).includes(k)) : [];
   return {
     v: 1,

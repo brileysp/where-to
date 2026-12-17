@@ -18,7 +18,9 @@ export type ScreenId =
   | 'cards'
   | 'dnasum'
   | 'saved'
-  | 'welcome';
+  | 'welcome'
+  /** "Where have you been?" (owner, 15 Dec 2026): the last screen of the "You" part. */
+  | 'been';
 
 export type FlowMode = 'trip' | 'dna';
 
@@ -60,14 +62,15 @@ export function doorButtonLabel(d: Doors): string {
  *    flexible timing the basics then the month.
  */
 export function buildPath(mode: FlowMode, doors: Doors): ScreenId[] {
-  if (mode === 'dna') return ['love', 'rank', 'dnabasics', 'cards', 'dnasum'];
+  // 'been' (owner, 15 Dec 2026, r6-been): where you have been ends the "You" part, before the trip questions.
+  if (mode === 'dna') return ['love', 'rank', 'been', 'dnabasics', 'cards', 'dnasum'];
   // "Getting there" is gone: where you fly from is asked on the When screen, under How long (owner, 23 Nov 2026).
   const timing: ScreenId[] = doors.window || doors.flex ? ['when'] : [];
   // 'intro' (owner, 30 Nov 2026): a page before the interests that says what is coming (Travel DNA first, then this trip).
-  if (doors.love) return ['door', 'intro', 'love', 'rank', ...timing, 'essentials'];
+  if (doors.love) return ['door', 'intro', 'love', 'rank', 'been', ...timing, 'essentials'];
   // "Just show me ideas" (owner, 2 Dec 2026): the photo picks are the "You" part, so they come first, as the intro promises (you, then this trip).
-  if (doors.window) return ['door', 'vibes', ...timing, 'essentials'];
-  return ['door', 'vibes', 'essentials', ...timing];
+  if (doors.window) return ['door', 'vibes', 'been', ...timing, 'essentials'];
+  return ['door', 'vibes', 'been', 'essentials', ...timing];
 }
 
 /**
@@ -119,7 +122,7 @@ export interface ChapterMark {
   filled: number;
 }
 
-const YOU_SCREENS: ScreenId[] = ['love', 'rank', 'vibes', 'dnabasics', 'cards'];
+const YOU_SCREENS: ScreenId[] = ['love', 'rank', 'vibes', 'been', 'dnabasics', 'cards'];
 const TRIP_SCREENS: ScreenId[] = ['when', 'essentials'];
 
 /**

@@ -1265,7 +1265,7 @@ export const DIVING_LADDER: Array<{ band: string; title: string; examples: strin
   { band: '8.5 – 9.9', title: 'Elite', examples: 'Just under a 10: Palau, Papua New Guinea, Riviera Maya. Then Cuba, the Bahamas, the Seychelles, Bali, Palawan' },
   { band: '6.5 – 8.4', title: 'A strong regional place', examples: 'Phuket & the Andaman Coast, Big Island, Turks & Caicos, French Polynesia, the Azores, Maui' },
   { band: '4.0 – 6.4', title: 'Real but modest', examples: 'The Algarve, Mauritius, Nicaragua, Andalucía, Hokkaido, the Amalfi Coast' },
-  { band: '2.0 – 3.9', title: 'Low', examples: 'Glacier & Waterton Lakes, Cape Cod & the Islands, Svalbard, St Andrews & Fife' },
+  { band: '2.0 – 3.9', title: 'Low', examples: 'Glacier National Park, Cape Cod & the Islands, Svalbard, St Andrews & Fife' },
   { band: '0.5 – 1.9', title: 'A token or specialist option', examples: 'The Falkland Islands' },
 ];
 

@@ -916,23 +916,23 @@
 }
 
 .score-excellent {
-  color: var(--good);
+  color: var(--good-ink, var(--good));
 }
 
 .score-good {
-  color: var(--good-soft);
+  color: var(--good-soft-ink, var(--good-soft));
 }
 
 .score-okay {
-  color: var(--okay);
+  color: var(--okay-ink, var(--okay));
 }
 
 .score-poor {
-  color: var(--poor);
+  color: var(--poor-ink, var(--poor));
 }
 
 .score-bad {
-  color: var(--bad);
+  color: var(--bad-ink, var(--bad));
 }
 
 .badge {
@@ -1101,9 +1101,10 @@
   left: 0;
   right: 0;
   bottom: 0;
-  /* Always the same height, almost to the top: it used to be as tall as the content, so it came up to a different height for every place. */
-  height: calc(100vh - 52px);
-  height: calc(100dvh - max(52px, env(safe-area-inset-top, 0px) + 12px));
+  /* Always the same height, almost to the top: it used to be as tall as the content, so it came up to a different height for every place.
+     16px from the top (owner, 16 Dec 2026: "this slideup should come higher, almost to the top. Every slide up actually"); it was 52px. */
+  height: calc(100vh - 16px);
+  height: calc(100dvh - max(16px, env(safe-area-inset-top, 0px) + 8px));
   max-height: none;
   background: var(--bg-card);
   border-radius: 20px 20px 0 0;
@@ -1544,22 +1545,33 @@
 
 /* ---- Cost seasonality card (below the cost items) ---- */
 
+/* Groups the prices and the hotel chart for the Departures receipt; no box of its own in the normal look. */
+.cost-receipt {
+  display: contents;
+}
+
 .cost-season-head {
   display: flex;
+  flex-wrap: wrap;
+  row-gap: 2px;
   align-items: center;
   gap: 8px;
   margin-bottom: 8px;
 }
 
+/* "Hotel costs · high variation through the year" reads as one heading (owner, 14 Dec 2026), the level right after the title. */
 .cost-season-head .detail-section-title {
   margin: 0;
-  flex: 1;
+  flex: 0 0 auto;
 }
 
 .cost-season-badge {
-  font-size: 12.5px;
-  font-weight: 700;
-  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-dim);
+}
+.cost-season-badge::before {
+  content: '· ';
 }
 
 .cost-season-key-toggle {
@@ -2674,6 +2686,11 @@
 .mi-e { font-size: 16px; }
 .mi-nm { flex: 1; min-width: 0; font-weight: 600; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .mi-pc { font-weight: 800; font-size: 14px; font-variant-numeric: tabular-nums; }
+/* A bar your chips or answers moved: the percent is a button with a small ⓘ; tapping it opens one generic line under the row (owner, 15 Dec 2026). */
+.mi-pc-info { all: unset; position: relative; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; font-weight: 800; font-size: 14px; font-variant-numeric: tabular-nums; }
+.mi-pc-info i { display: inline-grid; place-items: center; width: 14px; height: 14px; border-radius: 50%; border: 1.2px solid currentColor; font: italic 700 9.5px/1 Georgia, serif; opacity: 0.75; }
+.mi-pc-info:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.mi-info { margin: -2px 4px 8px; font-size: 12.5px; line-height: 1.4; color: var(--text-dim); }
 .mi-sep { font-size: 12.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-faint); margin: 12px 0 6px; }
 
 .mi-sep.first { margin-top: 4px; }
@@ -2775,10 +2792,26 @@
   padding: 2px 16px 4px;
   scrollbar-width: none;
 }
+.sim-post {
+  display: none;
+}
+.sim-month {
+  display: none;
+}
+/* "… at Vancouver Island in August" on the detail line, in both looks (owner, 15 Dec 2026, review B2). */
+/* A place you have been to carries its visited stamp on its card, in the normal look (owner, 15 Dec 2026, review B3: "should be a stamp,
+   to match the other stamp styling"); the Departures postcard has its postmark instead. */
+.sim-been {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  pointer-events: none;
+}
 .sim-track::-webkit-scrollbar {
   display: none;
 }
 .sim-card {
+  position: relative;
   flex: 0 0 91%;
   scroll-snap-align: center;
   background: var(--bg-card);
@@ -2971,4 +3004,61 @@
   .detail-sheet.detail-sheet-drop {
     animation: none;
   }
+}
+
+/* Folded passport pages (owner, 15 Dec 2026): a region not picked on "Where have you been?" and holding no stamp shows as its header alone; tap
+   to open. The header is a button then, drawn exactly like the plain header plus a chevron. */
+.stamps-continent-toggle {
+  width: 100%;
+  background: none;
+  border-top: 0;
+  border-left: 0;
+  border-right: 0;
+  border-radius: 0;
+  text-align: left;
+  cursor: pointer;
+  min-height: 44px;
+  align-items: center;
+}
+.stamps-continent-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.stamps-fold-chevron { display: inline-block; margin-left: 8px; transition: transform 0.15s; }
+.stamps-continent-toggle[aria-expanded='true'] .stamps-fold-chevron { transform: rotate(90deg); }
+.stamps-region.folded .stamps-continent-header { margin-bottom: 0; }
+@media (prefers-reduced-motion: reduce) { .stamps-fold-chevron { transition: none; } }
+
+/* A kind turned off (owner, 16 Dec 2026, design B): the month bars sit at the marked-down height with a dashed outline of the real one, and one
+   line under the pills says what the score would be, with a link to turn the kind back on. */
+.months-chart-bar-wrap { position: relative; }
+.months-chart-ghost {
+  position: absolute;
+  bottom: 0;
+  left: 12%;
+  right: 12%;
+  border: 1.5px dashed color-mix(in srgb, var(--text) 38%, transparent);
+  border-bottom: 0;
+  border-radius: 4px 4px 0 0;
+  pointer-events: none;
+}
+.months-chart-bar-wrap-selected .months-chart-ghost { left: 8%; right: 8%; }
+.dna-kindoff {
+  margin: 10px 0 4px;
+  padding: 9px 11px;
+  border: 1px solid color-mix(in srgb, #c0392b 22%, transparent);
+  border-left: 3px solid color-mix(in srgb, #c0392b 75%, var(--text));
+  border-radius: 6px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--text);
+}
+.dna-kindoff .n { font-variant-numeric: tabular-nums; font-weight: 700; }
+.dna-kindoff-on {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
 }

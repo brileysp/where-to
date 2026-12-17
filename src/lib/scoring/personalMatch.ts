@@ -36,6 +36,8 @@ export interface AnswerCheck {
   fit: number | null;
   /** The reason chip text for a miss. Empty = no chip for this question. */
   message: string;
+  /** A lift-only answer (owner, 16 Dec 2026): a match adds up to answerLiftPoints, a miss costs nothing. False or missing = today's mark-down. */
+  lift?: boolean;
 }
 
 export interface InterestMatchInput {
@@ -47,6 +49,8 @@ export interface InterestMatchInput {
   definesOffered?: number;
   /** The place's peak score for this interest (0 to 10). Needed to scale to a defining chip's level and to add bonus points; without it chips change nothing. */
   peak?: number | null;
+  /** The place and interest (e.g. "p0075:diving"): steadies the decimal a defining chip lands on when the peak is a whole number (S18). */
+  seed?: string;
   /** Only the questions that are currently asked (see question-rules.ts), answered. */
   answers: AnswerCheck[];
 }
@@ -65,8 +69,10 @@ export interface InterestMatch {
   reasons: MatchReason[];
   /** The ticked chips this place matches fully, for the green "Matches" chip. These change no numbers. */
   matches: string[];
-  /** Bonus points the place earns from bonus chips (0 to chipBonusPoints). Added per month by `personalScore`: in full where the month scores 6+, half at 4 to 5.9, none below 4. */
+  /** Bonus points the place earns from bonus chips (0 to chipBonusPoints) plus lift-only answers it matches (0 to answerLiftCap). Added per month by `personalScore`: in full where the month scores 6+, half at 4 to 5.9, none below 4. */
   bonus: number;
+  /** The part of `bonus` that came from lift-only answers (0 to answerLiftCap). It shrinks as a month nears 10 (see liftHeadroom). */
+  lift?: number;
   /**
    * The ticked chips to show as marks inside the interest's bar (owner, 4 Dec 2026): every defining chip that set the level, ✓ when the
    * place has it (7+ of 10, or "yes") and ✗ when not; bonus chips only when the place fully has them (7+), as ✓.
@@ -87,6 +93,23 @@ export interface ChipMark {
 export const BONUS_FULL_FROM = 6;
 export const BONUS_HALF_FROM = 4;
 export const bonusShareFor = (monthScore: number): number => (monthScore >= BONUS_FULL_FROM ? 1 : monthScore >= BONUS_HALF_FROM ? 0.5 : 0);
+
+/**
+ * Whether a question opened by chips judges this place (owner, 16 Dec 2026: "the 'which animal would make the trip for you' is carried over
+ * from safari. Pantanal is not a safari place. Fix that dynamic first."). A question asked because the traveler ticked a chip (Safari's
+ * animals, vehicles and way into camp) is about that kind of trip, so it only counts at places that have the chip: rated
+ * `chipFullMatchRating` (7) or more, or "yes" for a yes-or-no chip, the same line that puts a ✓ on the bar. Anywhere else it is no check.
+ * `ratingOf` gives the place's rating for a chip (its best month for a month-by-month chip); null = not recorded.
+ */
+export function questionJudgesPlace(whenChips: readonly string[], ticked: readonly string[], ratingOf: (chipKey: string) => { rating: number | null; yesNo?: boolean }, s: MatchSettings = DEFAULT_MATCH_SETTINGS): boolean {
+  if (whenChips.length === 0) return true;
+  return whenChips.some((k) => {
+    if (!ticked.includes(k)) return false;
+    const { rating, yesNo } = ratingOf(k);
+    if (rating === null) return false;
+    return yesNo ? rating > 0 : rating >= s.chipFullMatchRating;
+  });
+}
 
 export const survives = (keep: number, fit: number): number => 1 - (1 - keep) * (1 - Math.max(0, Math.min(1, fit)));
 
@@ -120,7 +143,7 @@ export function matchInterest(input: InterestMatchInput, s: MatchSettings = DEFA
     if (known.length) {
       const best = known.reduce((a, b) => (b.v > a.v ? b : a));
       const monthly = best.c.monthRaw !== undefined;
-      factor = monthly ? Math.min(10, best.c.rating ?? 0) / best.c.monthRaw! : Math.min(10, best.v) / peak;
+      factor = monthly ? Math.min(10, best.c.rating ?? 0) / best.c.monthRaw! : Math.min(10, best.c.yesNo ? best.v : chipLevelWithPlaceTenths(best.v, peak, input.seed)) / peak;
       if (monthly) capAt = best.c.monthRaw!;
       const names = defining.map((c) => c.label);
       const shown = defining.filter((c) => c.rating !== null).map((c) => ({ label: c.label, ok: has(c), role: 'defines' as const }));
@@ -139,8 +162,13 @@ export function matchInterest(input: InterestMatchInput, s: MatchSettings = DEFA
 
   // The floor guards against answers piling up; it applies on top of the chip level, so a defining chip can still bring an interest down to 1.
   const chipFactor = factor;
+  let lifted = 0;
   for (const a of input.answers) {
     if (a.fit === null) continue;
+    if (a.lift) {
+      lifted += s.answerLiftPoints * Math.max(0, Math.min(1, a.fit));
+      continue;
+    }
     const f = survives(a.kind === 'limit' ? s.keepIfLimitMissed : s.keepIfLeanMissed, a.fit);
     factor *= f;
     if (1 - f > 0 && a.message) parts.push({ source: a.kind, message: a.message, cost: 1 - f });
@@ -149,11 +177,45 @@ export function matchInterest(input: InterestMatchInput, s: MatchSettings = DEFA
   factor = Math.max(s.interestFloor * chipFactor, factor);
   if (capAt) factor = Math.min(factor, 10 / capAt);
   const reasons = parts.filter((p) => p.cost >= s.reasonThreshold).sort((a, b) => b.cost - a.cost).slice(0, s.maxReasons);
-  return { factor, reasons, matches, bonus, marks };
+  // Answer lifts ride with the chip bonus: added per month, in full where the month scores 6+, half at 4 to 5.9 (personalScore).
+  const lift = Math.min(s.answerLiftCap, lifted);
+  return { factor, reasons, matches, bonus: bonus + lift, lift, marks };
+}
+
+/**
+ * A defining chip's level, carrying the place's own tenths (S18, owner, 15 Dec 2026: "too many .5s"). Chip ratings are whole numbers
+ * almost everywhere, so a Snorkeling trip put every place's best month on 7.0, 6.0, 5.0. The place's own best month (its peak, whose
+ * last digits are already even, S01) lends its decimal: a 7 at a place that peaks at 8.3 lands on 7.3, at 8.6 on 6.6 (the decimal is
+ * taken as -0.5 to +0.4, so it moves a rating by at most half a point and not at all on average). A 0 or a 10 is kept as it is, and so
+ * are yes-or-no chips (their level is the place's own peak or the set miss level).
+ */
+export function chipLevelWithPlaceTenths(level: number, peak: number, seed?: string): number {
+  // A 0 or 10 stays, and so does a chip that only confirms the place's own level (it changes nothing to begin with).
+  if (level <= 0 || level >= 10 || Math.abs(level - peak) < 0.05) return level;
+  let tenths = Math.round(peak * 10) / 10 - Math.round(peak);
+  // A peak on a whole number (the best dive months often sit at 10.0) has no decimal to lend: a fixed nudge for this place and interest
+  // stands in, the same kind of stable per-place nudge the month charts use (rank.ts monthTexture). Never random between visits.
+  if (Math.abs(tenths) < 0.05 && seed) tenths = [-0.4, -0.3, -0.2, -0.1, 0.1, 0.2, 0.3, 0.4][seedHash(seed) % 8];
+  return Math.max(0.1, Math.min(10, Math.round((level + tenths) * 10) / 10));
+}
+
+/** A stable whole number from a string (FNV-1a), for nudges that must not change between visits. */
+function seedHash(s: string): number {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 0x01000193);
+  return h >>> 0;
 }
 
 /** The key under which a place's bonus points for an interest ride along in InterestFactors (next to the interest's own factor). */
 export const bonusKey = (interestKey: string) => `${interestKey}:bonus`;
+/** The key for the lift-only answers' share of the bonus (part of what bonusKey holds), so it can shrink near the top on its own. */
+export const liftKey = (interestKey: string) => `${interestKey}:lift`;
+/**
+ * How much of an answer lift a month keeps, by how near 10 it already is: all of it up to 8.0, half at 9.0, a tenth at 9.8, none at 10
+ * (owner, 17 Dec 2026, on the artifact "Passport area, list tips and the 10.0 lift": "sure!" to "+0.5, shrinks near the top"). Measured
+ * then: the top of a one-interest list is no more crowded than with no lift at all. Chip bonus points are not shrunk. P85.
+ */
+export const liftHeadroom = (monthScore: number): number => Math.max(0, Math.min(1, (10 - monthScore) / 2));
 
 /** The key under which a month's own factor rides along, for interests with a month-by-month chip (0 = January). */
 export const monthKey = (interestKey: string, monthIdx: number) => `${interestKey}@${monthIdx}`;
@@ -164,6 +226,7 @@ export function personalScore(raw: number, placeFactors: Readonly<Record<string,
   const scaled = raw * (own ?? placeFactors?.[interestKey] ?? 1);
   const bonus = withBonus ? (placeFactors?.[bonusKey(interestKey)] ?? 0) : 0;
   if (bonus <= 0) return scaled;
-  const total = scaled + bonus * bonusShareFor(scaled);
+  const lift = Math.min(bonus, withBonus ? (placeFactors?.[liftKey(interestKey)] ?? 0) : 0);
+  const total = scaled + ((bonus - lift) + lift * liftHeadroom(scaled)) * bonusShareFor(scaled);
   return cap ? Math.min(10, total) : total;
 }

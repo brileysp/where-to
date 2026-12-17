@@ -5,6 +5,7 @@ import { MONTH_NAMES, VISIBLE_SLIDERS } from '@/lib/scoring/constants';
 import { compareSimilar, pricierSide, similarPlaceIds, type SimilarItem, myInterestKeys, DEFAULT_SIMILAR_TIE_GAP } from '@/lib/scoring/similar-places';
 import type { ScoredDestination } from '@/lib/scoring/types';
 import { isVisibleForWeights } from '@/lib/scoring/gating';
+import { StampBadge } from './StampBadge';
 
 /**
  * "Similar places in <month>" at the bottom of the About tab (owner, 11 Dec 2026): a swipeable carousel of three cards, the next card
@@ -21,6 +22,7 @@ export function SimilarPlaces({
   onOpenPlace,
   weights,
   tieGap = DEFAULT_SIMILAR_TIE_GAP,
+  visitedIds,
 }: {
   dest: ScoredDestination;
   monthIdx: number;
@@ -31,6 +33,8 @@ export function SimilarPlaces({
   weights?: Record<string, number>;
   /** The admin's tie gap (Matching tab): a gap this small or smaller is about even. */
   tieGap?: number;
+  /** Places the traveler has been to: their postcard's stamp is postmarked (trial Departures look). */
+  visitedIds?: Record<string, boolean>;
 }) {
   const byId = useMemo(() => new Map(places.map((p) => [p.id, p])), [places]);
   // Only places this traveler's list can open: a specialist (gated) place their interests don't unlock is left out here too, the same
@@ -56,7 +60,7 @@ export function SimilarPlaces({
       <div className="detail-section-title">Similar places in {MONTH_NAMES[monthIdx]}</div>
       <div className="sim-track" ref={trackRef} onScroll={onScroll}>
         {picks.map((p) => (
-          <SimilarCard key={p.id} here={dest} there={p} monthIdx={monthIdx} keys={keys} mine={mine} tieGap={tieGap} emojiOverrides={emojiOverrides} onOpen={onOpenPlace ? (card) => onOpenPlace(p.id, card) : undefined} />
+          <SimilarCard key={p.id} here={dest} there={p} monthIdx={monthIdx} keys={keys} mine={mine} tieGap={tieGap} been={!!visitedIds?.[p.id]} emojiOverrides={emojiOverrides} onOpen={onOpenPlace ? (card) => onOpenPlace(p.id, card) : undefined} />
         ))}
       </div>
       {picks.length > 1 && (
@@ -68,13 +72,30 @@ export function SimilarPlaces({
   );
 }
 
-function SimilarCard({ here, there, monthIdx, keys, mine, tieGap, emojiOverrides, onOpen }: {
+/** A steady tilt and nudge for each place's postage stamp, from its id, so no two postcards are stuck on the same way. */
+function stampLook(id: string): React.CSSProperties {
+  // A well-mixed hash: keys differ only in their last digits (p0101, p0102...), which a plain *31 hash barely spreads.
+  let h = 2166136261;
+  for (let i = 0; i < id.length; i++) h = Math.imul(h ^ id.charCodeAt(i), 16777619);
+  h ^= h >>> 13;
+  h = Math.imul(h, 0x5bd1e995) >>> 0;
+  h = (h ^ (h >>> 15)) >>> 0;
+  const tilts = [-7, -4, -2, 2, 4, 7];
+  return {
+    '--sim-tilt': `${tilts[h % 6] + ((h >>> 3) % 3) - 1}deg`,
+    '--sim-dx': `${(h >>> 6) % 10}px`,
+    '--sim-dy': `${(h >>> 10) % 8}px`,
+  } as React.CSSProperties;
+}
+
+function SimilarCard({ here, there, monthIdx, keys, mine, tieGap, been, emojiOverrides, onOpen }: {
   here: ScoredDestination;
   there: ScoredDestination;
   monthIdx: number;
   keys: string[];
   mine: string[];
   tieGap: number;
+  been: boolean;
   emojiOverrides: Record<string, string>;
   onOpen?: (card?: HTMLElement) => void;
 }) {
@@ -117,6 +138,22 @@ function SimilarCard({ here, there, monthIdx, keys, mine, tieGap, emojiOverrides
 
   return (
     <div className="sim-card" ref={cardRef}>
+      {/* Trial Departures look (owner, 13 Dec 2026): each card is a postcard with the place's own emoji on a postage stamp. No postmark
+          and no stamping motion here: stamping is kept for "I've been here". Hidden in the normal look. */}
+      {/* Stamps sit at a slightly different angle and spot on each card; a place the traveler has been to has its stamp postmarked
+          (owner, 14 Dec 2026). */}
+      {/* The month, written in script at the top of the postcard (Departures look; owner, 14 Dec 2026: "We need to make it somehow more
+          obvious this is for the chosen month ... Maybe show the month in the cursive font at the top?"). Hidden in the normal look. */}
+      <span className="sim-month" aria-hidden="true">{MONTH_NAMES[monthIdx]}</span>
+      <span className={`sim-post${been ? ' been' : ''}`} style={stampLook(there.id)} aria-hidden="true">
+        <span className="sim-post-stamp">{there.emoji}</span>
+        {been && <span className="sim-post-cancel" />}
+      </span>
+      {been && (
+        <span className="sim-been" aria-label="You have been here">
+          <StampBadge destinationId={there.id} size={30} />
+        </span>
+      )}
       <button type="button" className="sim-head" onClick={onOpen ? () => onOpen(cardRef.current ?? undefined) : undefined} disabled={!onOpen} aria-label={onOpen ? `Open ${there.name}` : undefined}>
         <span className="sim-head-text">
           <b>{there.name}</b>
@@ -139,13 +176,15 @@ function SimilarCard({ here, there, monthIdx, keys, mine, tieGap, emojiOverrides
           {icons(c.tie)}
         </div>
       )}
+      {/* In the Departures look this slides out from under the postcard like an envelope, so the card itself never grows (owner, 14 Dec
+          2026: "postcards don't expand. Maybe that shows up from underneath, like an envelope of a different color being slid below"). */}
       {sel && (
-        <div className="sim-detail">
+        <div className="sim-detail" key={sel.key}>
           <div className="sim-detail-top">
             <span className="sim-detail-icon">{icon(sel.key)}</span>
             <b>{label(sel.key)}</b>
           </div>
-          <small>{sel.there.toFixed(1)} at {there.name} · {sel.here.toFixed(1)} at {here.name}</small>
+          <small>{sel.there.toFixed(1)} at {there.name} · {sel.here.toFixed(1)} at {here.name}<span className="sim-detail-month"> in {MONTH_NAMES[monthIdx]}</span></small>
         </div>
       )}
     </div>

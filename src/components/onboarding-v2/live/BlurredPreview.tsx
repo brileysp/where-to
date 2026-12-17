@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { prefersReducedMotion } from '@/components/results/useResortDemo';
 import { matchLabel } from '@/lib/scoring/rank';
+import { useSkin } from '@/lib/skin';
+import { handStampStyle } from '@/components/results/DestinationCard';
 
 export interface PreviewRow {
   id: string;
@@ -24,8 +26,12 @@ const SHUFFLE_MS = 1100;
  * changed, otherwise one or two neighbouring cards lower down briefly trade places (never the top two). The order it settles on is the real one.
  * At the unlock the cards fade away still blurred, and the real list rises into the blank space.
  */
-export function BlurredPreview({ rows, answers, clearing, gatePct, remaining }: { rows: PreviewRow[]; answers: number; clearing: boolean; gatePct: number; remaining: number }) {
+export function BlurredPreview({ rows, answers, clearing, remaining }: { rows: PreviewRow[]; answers: number; clearing: boolean; gatePct: number; remaining: number }) {
   const real = rows.map((r) => r.id);
+  // In the Departures look the blurred places are tickets, the same shape the list has once it unlocks (owner, 15 Dec 2026, review A9),
+  // but with no score board and no rank receipt: the scores are the final verdict and aren't ready yet, and the black tiles blurred into
+  // dark smudges in daylight (owner, 15 Dec 2026, L3: "let's leave them out ... leave the rank receipt out of this phase as well").
+  const tickets = useSkin() === 'departures';
   const [order, setOrder] = useState<string[]>(real);
   const firstRef = useRef<HTMLElement | null>(null);
   const [rowH, setRowH] = useState(DEFAULT_ROW_H);
@@ -73,11 +79,29 @@ export function BlurredPreview({ rows, answers, clearing, gatePct, remaining }: 
   const shown = order.filter((id) => byId.has(id));
   for (const id of real) if (!shown.includes(id)) shown.push(id);
   return (
-    <div className={`bp${clearing ? ' clear' : ''}`} style={{ height: shown.length * rowH - CARD_GAP }} aria-label={clearing ? 'Your list is unlocking' : `Your list unlocks at ${Math.round(gatePct)} percent`}>
+    <div className={`bp${clearing ? ' clear' : ''}`} style={{ height: shown.length * rowH - CARD_GAP }} aria-label={clearing ? 'Your list is unlocking' : `Your list unlocks after ${remaining} more answer${remaining === 1 ? '' : 's'}`}>
       {/* The same card the real list draws (same classes, so the same size), blurred whole, edges and all, as in the mockup. */}
       {shown.map((id, i) => {
         const r = byId.get(id)!;
         return (
+          tickets ? (
+            <article key={id} ref={i === 0 ? (el) => { firstRef.current = el; } : undefined} className="card card-row dp-ticket bp-card" style={{ transform: `translateY(${i * rowH}px)` }} aria-hidden="true">
+              <div className="dp-ticket__main">
+                <div className="dp-ticket__text">
+                  <div className="dp-ticket__name">{r.name}</div>
+                  <div className="dp-ticket__meta">
+                    <span className="dp-ticket__region">{r.region}</span>
+                  </div>
+                </div>
+              </div>
+              <div className="dp-ticket__stub">
+                <span className="dp-ticket__stampwrap" style={handStampStyle(id)}>
+                  <span className="dp-pstamp-btn"><span className="dp-pstamp">{r.emoji}</span></span>
+                </span>
+                <span className="dp-save bp-bm" />
+              </div>
+            </article>
+          ) : (
           <article key={id} ref={i === 0 ? (el) => { firstRef.current = el; } : undefined} className="card card-row bp-card" style={{ transform: `translateY(${i * rowH}px)` }} aria-hidden="true">
             <div className="card-top-row">
               <span className="card-rank">#{i + 1}</span>
@@ -92,15 +116,10 @@ export function BlurredPreview({ rows, answers, clearing, gatePct, remaining }: 
               <div className="card-bottom-right"><span className="card-bookmark-btn bp-bm" /></div>
             </div>
           </article>
+          )
         );
       })}
-      {!clearing && (
-        <div className="bp-pill">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>
-          <span>Your list unlocks at {Math.round(gatePct)}%</span>
-          <small>{remaining} more answer{remaining === 1 ? '' : 's'}</small>
-        </div>
-      )}
+      {/* No pill over the blurred list (owner, 14 Dec 2026, "Remove 3"): the lock on the bar says how many answers are left. */}
     </div>
   );
 }

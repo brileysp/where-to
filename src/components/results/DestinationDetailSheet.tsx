@@ -6,6 +6,8 @@ import { StampBadge } from './StampBadge';
 import { BookmarkIcon } from './BookmarkIcon';
 import { CheckIcon } from './CheckIcon';
 import { MonthChip } from './MonthChip';
+import { handStampStyle } from './DestinationCard';
+import { useSkin } from '@/lib/skin';
 import { MONTH_NAMES } from '@/lib/scoring/constants';
 import { ForYouTab } from './ForYouTab';
 import { AboutTab } from './AboutTab';
@@ -80,6 +82,7 @@ export function DestinationDetailSheet({
   notes,
   interestKeys,
   places,
+  visitedIds,
   onOpenPlace,
   arrived,
   similarTieGap,
@@ -108,6 +111,8 @@ export function DestinationDetailSheet({
   interestKeys?: string[];
   /** Every place, for the About tab's Similar places cards. */
   places?: ScoredDestination[];
+  /** The places this traveler has been to: a postcard for one of them gets a postmark in the trial Departures look. */
+  visitedIds?: Record<string, boolean>;
   /** Opens another place in this sheet (from a Similar places card), keeping the month being looked at. */
   /** Returns false when the place can't be opened, so the card goes back. */
   onOpenPlace?: (id: string, monthIdx: number) => boolean | void;
@@ -135,6 +140,7 @@ export function DestinationDetailSheet({
     if (pendingOpen.current) { clearTimeout(pendingOpen.current.timer); pendingOpen.current.fly?.cancel(); pendingOpen.current = null; }
   }, []);
   const [justStamped, setJustStamped] = useState(false);
+  const departures = useSkin() === 'departures';
   // Mirrors the results tile's own bookmark trigger — tapping it reveals
   // the Visited/Save chips in its place instead of toggling anything itself.
   const [actionOpen, setActionOpen] = useState(false);
@@ -230,7 +236,31 @@ export function DestinationDetailSheet({
           <div className="detail-sheet-handle" />
         </div>
         <div className="detail-sheet-header">
-          <span className="detail-sheet-emoji">{dest.emoji}</span>
+          {departures ? (
+            // The same stamp and bookmark as the place's ticket (owner, 16 Dec 2026: "the new way we do saves and been to stamps was not
+            // propagated everywhere it needs to be"): the place's postage stamp, tap to postmark it (been here) or take the postmark off,
+            // and a bookmark that saves at once. No Visited / Save pop-up in this look.
+            <span className="dp-detail-stamp" style={handStampStyle(dest.id)}>
+              <button
+                type="button"
+                className={`dp-pstamp-btn${visited ? ' in' : ''}${justStamped ? ' thump' : ''}`}
+                aria-pressed={visited}
+                aria-label={visited ? `${dest.name}: you've been here. Tap to unmark` : `Mark ${dest.name} visited`}
+                onClick={() => {
+                  onToggleVisited();
+                  if (!visited) {
+                    setJustStamped(true);
+                    setTimeout(() => setJustStamped(false), 400);
+                  }
+                }}
+              >
+                <span className="dp-pstamp" aria-hidden>{dest.emoji}</span>
+                <span className="dp-pstamp-cancel" aria-hidden />
+              </button>
+            </span>
+          ) : (
+            <span className="detail-sheet-emoji">{dest.emoji}</span>
+          )}
           <div className="detail-sheet-title-wrap">
             <div className="detail-sheet-name">{dest.name}</div>
             <div className="detail-sheet-region">
@@ -250,22 +280,34 @@ export function DestinationDetailSheet({
               </span>
             </div>
           </div>
-          <div className="detail-sheet-action-group">
-            {visited && <StampBadge destinationId={dest.id} size={30} popping={justStamped} />}
+          {departures ? (
             <button
               type="button"
-              className="card-bookmark-btn"
-              aria-label={favorited ? 'Saved — tap to change' : 'Save or mark visited'}
-              onClick={() => setActionOpen(true)}
+              className="dp-save"
+              aria-label={favorited ? `Saved ${dest.name}. Tap to unsave` : `Save ${dest.name}`}
+              aria-pressed={favorited}
+              onClick={onToggleFavorited}
             >
               <BookmarkIcon filled={favorited} />
             </button>
-          </div>
+          ) : (
+            <div className="detail-sheet-action-group">
+              {visited && <StampBadge destinationId={dest.id} size={30} popping={justStamped} />}
+              <button
+                type="button"
+                className="card-bookmark-btn"
+                aria-label={favorited ? 'Saved — tap to change' : 'Save or mark visited'}
+                onClick={() => setActionOpen(true)}
+              >
+                <BookmarkIcon filled={favorited} />
+              </button>
+            </div>
+          )}
           <button type="button" className="detail-close-btn" onClick={onClose} aria-label="Close">
             ×
           </button>
         </div>
-        {actionOpen && (
+        {actionOpen && !departures && (
           <div className="detail-sheet-subheader">
             <div className="month-menu-scrim" onClick={() => setActionOpen(false)} />
             <div className="card-action-chips">
@@ -317,7 +359,7 @@ export function DestinationDetailSheet({
             />
           </div>
           <div className={`detail-tab-panel${tab === 'about' ? ' active' : ''}`} aria-hidden={tab !== 'about'}>
-            <AboutTab dest={withText} generalMonthIdx={previewIdx} onSelectGeneralMonth={setPreviewIdx} places={places} emojiOverrides={emojiOverrides} weights={weights} onOpenPlace={onOpenPlace ? openSimilar : undefined} similarTieGap={similarTieGap} />
+            <AboutTab dest={withText} generalMonthIdx={previewIdx} onSelectGeneralMonth={setPreviewIdx} places={places} visitedIds={visitedIds} emojiOverrides={emojiOverrides} weights={weights} onOpenPlace={onOpenPlace ? openSimilar : undefined} similarTieGap={similarTieGap} />
           </div>
           <div className={`detail-tab-panel${tab === 'costs' ? ' active' : ''}`} aria-hidden={tab !== 'costs'}>
             <CostsTab dest={withText} />

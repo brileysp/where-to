@@ -79,7 +79,7 @@ export const PLACE_TYPE_BY_ID: Record<string, PlaceType> = {
   [PLACE['galapagos-islands']]: 'Tropical islands',
   [PLACE['great-barrier-reef']]: 'Tropical islands',
   [PLACE.ghana]: 'Africa',
-  [PLACE['glacier-and-waterton-lakes']]: 'Mountains',
+  [PLACE['glacier-national-park']]: 'Mountains',
   [PLACE['grand-canyon']]: 'North America',
   [PLACE['great-smoky-mountains-national-park']]: 'North America',
   [PLACE.greenland]: 'Seabird coasts',

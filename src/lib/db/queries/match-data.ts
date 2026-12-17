@@ -6,6 +6,7 @@ import { chipIsYesNo, HARD_MISS_CHIPS, MONTHLY_CHIP_SOURCES } from '@/lib/admin/
 import { getListScoredPlaces } from './places';
 import { isSliderNA } from '@/lib/scoring/destinations';
 import { buildPlaceFits, type PlaceMatchFits } from '@/lib/scoring/matchTable';
+import { lowerOnFor } from '@/lib/scoring/answerLowers';
 import type { MatchChipDef, MatchQuestionDef } from '@/lib/scoring/interestMatch';
 import type { MatchSetups } from '@/lib/onboarding/live-types';
 
@@ -53,7 +54,7 @@ export async function getMatchSetups(): Promise<MatchSetups> {
         missMessage: q.missMessage,
       }));
     out[key] = {
-      content: { chips: chips.map((c) => ({ key: c.chipKey, label: c.label, live: true, ...chipMeta(key, c) })), questions: questions.map((q) => ({ key: q.key, kind: q.kind, whenChips: q.whenChips, missMessage: q.missMessage })) },
+      content: { chips: chips.map((c) => ({ key: c.chipKey, label: c.label, live: true, ...chipMeta(key, c) })), questions: questions.map((q) => ({ key: q.key, kind: q.kind, whenChips: q.whenChips, missMessage: q.missMessage, lowerOn: lowerOnFor(key, q.key) })) },
       questions: questions.map(({ missMessage: _m, ...rest }) => rest),
     };
   }
@@ -123,7 +124,7 @@ export async function getMatchFits(interestKeys: string[]): Promise<MatchFits> {
       const chips: MatchChipDef[] = chipRows.filter((c) => c.interestKey === key).map((c) => ({ key: c.chipKey, label: c.label, live: true, drivers: c.drivers, ...chipMeta(key, c) }));
       const questions: MatchQuestionDef[] = questionRows
         .filter((q) => q.interestKey === key)
-        .map((q) => ({ key: q.questionKey, kind: q.kind, whenChips: linkRows.filter((l) => l.interestKey === key && l.questionKey === q.questionKey).map((l) => l.chipKey), fitRule: q.fitRule ?? null, missMessage: q.missMessage, approved: !!q.approvedAt }));
+        .map((q) => ({ key: q.questionKey, kind: q.kind, whenChips: linkRows.filter((l) => l.interestKey === key && l.questionKey === q.questionKey).map((l) => l.chipKey), fitRule: q.fitRule ?? null, missMessage: q.missMessage, approved: !!q.approvedAt, lowerOn: lowerOnFor(key, q.questionKey) }));
       const perPlace: Record<string, PlaceMatchFits> = {};
       for (const f of factRows) {
         if (f.interestKey !== key) continue;

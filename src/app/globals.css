@@ -17,6 +17,13 @@
   --okay: #d8b45c;
   --poor: #d97b4f;
   --bad: #c25a5a;
+  /* Score colours as text (a verdict, a number). At night they are the same as the bar colours; in daylight they are darker, because the
+     bar colours read at only 2 to 2.7 to 1 as text on white (owner, 15 Dec 2026, light-mode review L6: "ok"). */
+  --good-ink: var(--good);
+  --good-soft-ink: var(--good-soft);
+  --okay-ink: var(--okay);
+  --poor-ink: var(--poor);
+  --bad-ink: var(--bad);
   --heart: #e8688a;
   --radius: 12px;
   --card-bg: rgba(255, 255, 255, 0.06);
@@ -35,6 +42,11 @@
     --accent-soft: #c76a3522;
     --heart: #c94569;
     --card-bg: rgba(0, 0, 0, 0.03);
+    --good-ink: #2e7d52;
+    --good-soft-ink: #4b7a2e;
+    --okay-ink: #8a6a10;
+    --poor-ink: #b0532c;
+    --bad-ink: #b23b3b;
   }
 }
 

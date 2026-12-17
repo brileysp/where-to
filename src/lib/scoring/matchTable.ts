@@ -3,8 +3,9 @@ import type { FactDef } from '@/lib/admin/interest-pages/config';
 import { chipFit } from '@/lib/admin/interest-pages/chips';
 import { questionsToAsk } from '@/lib/onboarding/question-rules';
 import { answerRuleFit, rulesUseMonth } from '@/lib/onboarding/question-fit';
-import { matchInterest, type AnswerCheck, type TickedChip } from './personalMatch';
+import { matchInterest, questionJudgesPlace, type AnswerCheck, type TickedChip } from './personalMatch';
 import { DEFAULT_MATCH_SETTINGS, type MatchSettings } from './matchSettings';
+import { picksOnlyLift } from './answerLowers';
 import type { InterestMatchDetail, MatchChipDef, MatchQuestionDef } from './interestMatch';
 
 /**
@@ -30,7 +31,7 @@ export interface PlaceMatchFits {
 /** What the browser needs to know about an interest to combine picks with the tables (no place data in here). */
 export interface MatchContent {
   chips: Array<{ key: string; label: string; live: boolean; role?: 'bonus' | 'defines'; yesNo?: boolean; missLevel?: number }>;
-  questions: Array<{ key: string; kind: 'lean' | 'limit'; whenChips: string[]; missMessage: string }>;
+  questions: Array<{ key: string; kind: 'lean' | 'limit'; whenChips: string[]; missMessage: string; lowerOn?: number[] }>;
 }
 
 /** Server side: how well one place does for every chip and every answer option of one interest. Questions that are not approved or not mapped are left out. */
@@ -77,6 +78,8 @@ export interface MatchFromFitsArgs {
   /** The month the traveler is going, 0 = January; null when none is chosen. */
   month?: number | null;
   settings?: MatchSettings;
+  /** The place and interest, for the defining chip's decimal (S18). */
+  seed?: string;
 }
 
 /** A chip's rating for the month being scored. A month-by-month chip gives that month's rating and the interest's own score that month; with no month chosen it counts as its best month, like a plain chip. */
@@ -99,13 +102,17 @@ export function matchFromFits(a: MatchFromFitsArgs): InterestMatchDetail {
   const ticked: TickedChip[] = tickedLive.map((c) => ({ label: c.label, ...chipRating(a.fits, c.key, a.month), role: c.role, yesNo: c.yesNo, missLevel: c.missLevel }));
   const asked = questionsToAsk(a.content.questions, tickedLive.map((c) => c.key), liveKeys);
   const answers: AnswerCheck[] = [];
+  const tickedKeys = tickedLive.map((c) => c.key);
+  const ratingOf = (k: string) => ({ rating: chipRating(a.fits, k).rating, yesNo: live.find((c) => c.key === k)?.yesNo });
   for (const q of asked) {
     const picked = a.answers[q.key];
     if (!picked || picked.length === 0) continue;
+    // A question a chip opened only judges places that have that chip (Safari's animals are not asked of the Pantanal).
+    if (!questionJudgesPlace(q.whenChips, tickedKeys, ratingOf, s)) continue;
     const perOption = a.fits?.answers[q.key];
     if (!perOption) continue;
-    answers.push({ kind: q.kind, fit: fitFromOptions(perOption, picked, a.month), message: q.missMessage });
+    answers.push({ kind: q.kind, fit: fitFromOptions(perOption, picked, a.month), message: q.missMessage, lift: picksOnlyLift(q.lowerOn, picked) });
   }
-  const m = matchInterest({ ticked, chipsOffered: live.length, definesOffered: live.filter((c) => c.role === 'defines').length, peak: a.fits?.peak, answers }, s);
+  const m = matchInterest({ ticked, chipsOffered: live.length, definesOffered: live.filter((c) => c.role === 'defines').length, peak: a.fits?.peak, seed: a.seed, answers }, s);
   return { ...m, checked: answers.length };
 }

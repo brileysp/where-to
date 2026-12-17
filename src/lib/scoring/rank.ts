@@ -343,6 +343,11 @@ export const TOP_INTEREST_WEIGHT = 9;
 export const OTHER_INTERESTS_MAX_BONUS = 1;
 /** An other interest counts as done well at or above this score for the month. */
 export const OTHER_INTEREST_GOOD_SCORE = 7;
+/**
+ * How much of an other interest's say it earns this month: none at 6, all of it at 8, in a straight line between (S18, owner, 15 Dec
+ * 2026). It used to be all or nothing at 7, so the +1 split into halves and quarters and put trip scores on .5 and .0.
+ */
+export const otherInterestCredit = (score: number) => Math.max(0, Math.min(1, (score - (OTHER_INTEREST_GOOD_SCORE - 1)) / 2));
 
 /**
  * The traveler's top interests and the rest, when they have both: the score is built from the top ones alone and the rest can only add, up to
@@ -391,7 +396,7 @@ export function scoreForMonth(
     const others = split.others.filter((k) => !isSliderNA(dest, k));
     const say = (k: string) => otherInterestSay(stated[k] || 0);
     const total = others.reduce((n, k) => n + say(k), 0);
-    const share = total > 0 ? others.reduce((n, k) => n + (scoreFor(k) >= OTHER_INTEREST_GOOD_SCORE ? say(k) : 0), 0) / total : 0;
+    const share = total > 0 ? others.reduce((n, k) => n + otherInterestCredit(scoreFor(k)) * say(k), 0) / total : 0;
     const withBonus = core + OTHER_INTERESTS_MAX_BONUS * share * bandPenalty(dest, monthIdx, selectedBands, bandKeep);
     return uncapped ? withBonus : Math.min(10, withBonus);
   }
@@ -897,6 +902,20 @@ export interface PlaceAdjust {
   shares?: ReadonlyArray<{ month: number; days: number }>;
   /** Plain reasons the trip itself lowered this place, shown on the place page ("Far for a long weekend"). Owner, 2 Dec 2026. */
   tripReasons?: string[];
+  /**
+   * None of this place's kinds is still on (What kind of place): the kinds' labels, the share it keeps (already inside placeFactor) and a way to
+   * turn them back on. The place page says what the score would be without it (owner, 16 Dec 2026: "for place type, let's do 20% and use B").
+   */
+  kindOff?: { labels: string[]; keep: number; onTurnOn?: () => void };
+}
+
+/** The words for a kind mark-down: "City turned off", "Town & countryside and City turned off". */
+export const kindOffLabel = (labels: readonly string[]): string => `${labels.join(' and ')} turned off`;
+
+/** The same place's adjust without the kind mark-down, for "Without that, Paris would be ...". */
+export function withoutKindOff(adjust: PlaceAdjust): PlaceAdjust {
+  if (!adjust.kindOff || adjust.kindOff.keep <= 0) return adjust;
+  return { ...adjust, placeFactor: adjust.placeFactor / adjust.kindOff.keep, kindOff: undefined };
 }
 
 /**

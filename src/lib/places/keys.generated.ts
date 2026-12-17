@@ -116,8 +116,9 @@ const NAMES = {
   'galapagos-islands': 'p0071', // Galápagos Islands
   gbr: 'p0075', // Great Barrier Reef (old id)
   ghana: 'p0072', // Ghana
-  'glacier-and-waterton-lakes': 'p0073', // Glacier & Waterton Lakes
-  'glacier-waterton': 'p0073', // Glacier & Waterton Lakes (old id)
+  'glacier-and-waterton-lakes': 'p0073', // Glacier National Park (old slug)
+  'glacier-national-park': 'p0073', // Glacier National Park
+  'glacier-waterton': 'p0073', // Glacier National Park (old id)
   'grand-canyon': 'p0074', // Grand Canyon
   grandcanyon: 'p0074', // Grand Canyon (old id)
   'great-barrier-reef': 'p0075', // Great Barrier Reef

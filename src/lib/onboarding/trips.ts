@@ -1,6 +1,6 @@
 import { COMPANIONS, allBands, bandDims, type Bands, type CareState } from './care';
 import { isTripLength, type TripLength } from './trip-length';
-import { REGION_KEYS, allRegions, type RegionKey } from './regions';
+import { REGION_KEYS, allRegions, cleanContinents, type RegionKey } from './regions';
 import { isPeak } from './peak';
 import { ALL_PLACE_TYPES, allPlaceTypes } from './place-types';
 
@@ -149,7 +149,7 @@ export function parseTrip(raw: unknown): Trip | null {
   const month = typeof raw.month === 'number' && Number.isInteger(raw.month) && raw.month >= 0 && raw.month <= 11 ? raw.month : null;
   const week = month != null && typeof raw.week === 'number' && Number.isInteger(raw.week) && raw.week >= 0 && raw.week <= 4 ? raw.week : 0;
   const year = typeof raw.year === 'number' && Number.isInteger(raw.year) && raw.year >= 2000 && raw.year <= 2100 ? raw.year : null;
-  const continents = Array.isArray(raw.continents) ? REGION_KEYS.filter((k) => (raw.continents as unknown[]).includes(k)) : [];
+  const continents = cleanContinents(raw.continents);
   const o = isRecord(raw.overrides) ? raw.overrides : {};
   const overrides: TripOverrides = {};
   if (Array.isArray(o.who)) overrides.who = [...new Set(o.who.filter((x): x is string => typeof x === 'string' && COMPANIONS.some((c) => c.key === x)))];
@@ -204,8 +204,18 @@ export function tripSummary(t: Pick<Trip, 'month' | 'year' | 'length' | 'contine
   const parts: string[] = [];
   parts.push(t.month != null ? `${MONTH_FULL[t.month].slice(0, 3)}${t.year != null ? ` ${t.year}` : ''}` : noMonthLabel(now));
   if (t.length) parts.push(lengthLabel(t.length).toLowerCase());
-  if (!allRegions(t.continents)) parts.push(REGION_KEYS.filter((k) => t.continents.includes(k)).map(regionLabel).join(', '));
+  // Regions are never listed here (owner, 17 Dec 2026: "dont even include the places here. it will never fit well"); they count as a setting.
+  void regionLabel;
   return parts.join(' · ') || 'Any time, anywhere';
+}
+
+/** The line under the trip name is left out when it would only repeat the name: the name already gives the month (and year), and the trip
+ *  has no length, no region limit and no other settings to add (owner, 16 Dec 2026: "What's the point of that 'Aug 2027' under the my trip
+ *  row?" ... hide it when the trip name already says the month: "Yes"). */
+export function tripLineNeeded(t: Pick<Trip, 'name' | 'month' | 'year' | 'length' | 'continents'>, settingsCount: number): boolean {
+  if (t.month == null) return true;
+  const nameSaysMonth = new RegExp(`\\b(${MONTH_FULL[t.month]}|${MONTH_FULL[t.month].slice(0, 3)})\\b`, 'i').test(t.name) && (t.year == null || t.name.includes(String(t.year)));
+  return !nameSaysMonth || !!t.length || !allRegions(t.continents) || settingsCount > 0;
 }
 
 /** A new trip's id. `crypto.randomUUID` only exists on secure pages (https or localhost), and a phone testing over the home network is neither, so this builds one from random bytes. */

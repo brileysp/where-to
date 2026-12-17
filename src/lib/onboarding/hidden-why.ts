@@ -1,7 +1,6 @@
 /** Why a place is hidden from a trip's list, in the traveler's words. Shared by the shortlist and the full results page (4 Dec 2026). */
 export const HIDDEN_WHY = {
   region: 'Not in a part of the world you picked',
-  kind: 'Not a kind of place you picked',
   flight: 'Longer flight than your limit',
 } as const;
 

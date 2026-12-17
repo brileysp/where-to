@@ -2,7 +2,7 @@ import { factDefsFor } from '@/lib/admin/interest-pages/config';
 import { canDrive, driverFit, driverProblem, MAX_LIVE_CHIPS, maxLiveChips, mixesYesNoAndRating } from '@/lib/admin/interest-pages/chips';
 import { interestMatchFor, type MatchChipDef, type MatchQuestionDef } from '@/lib/scoring/interestMatch';
 import { DEFAULT_MATCH_SETTINGS, mergeMatchSettings, matchSettingsProblem } from '@/lib/scoring/matchSettings';
-import { bonusKey, matchInterest, personalScore, type AnswerCheck, type TickedChip } from '@/lib/scoring/personalMatch';
+import { bonusKey, liftKey, matchInterest, personalScore, type AnswerCheck, type TickedChip } from '@/lib/scoring/personalMatch';
 import { QUESTION_FIT_RULES } from '@/lib/onboarding/question-fit-rules';
 import { lowestTempF } from '@/lib/onboarding/question-fit';
 import { questionsToAsk, questionsWaitingOnDrafts } from '@/lib/onboarding/question-rules';
@@ -78,7 +78,7 @@ const world = (): { chips: MatchChipDef[]; questions: MatchQuestionDef[] } => ({
     { key: 'two', label: 'Two', live: true, drivers: [{ column: 'kind', option: 'a' }], role: 'defines', yesNo: true },
     { key: 'draft', label: 'Draft', live: false, drivers: [] },
   ],
-  questions: [{ key: 'q1', kind: 'limit', whenChips: ['one'], fitRule: { answers: [{ checks: [{ type: 'atLeast', columns: ['level'], value: 8 }] }] }, missMessage: 'Too low', approved: true }],
+  questions: [{ key: 'q1', kind: 'limit', whenChips: ['one'], fitRule: { answers: [{ checks: [{ type: 'atLeast', columns: ['level'], value: 8 }] }] }, missMessage: 'Too low', approved: true, lowerOn: [0] }],
 });
 
 /**
@@ -111,10 +111,10 @@ export const TRUTHS: Truth[] = [
     const all = interestMatchFor({ ...w, ticked: ['one', 'two'], answers: {}, facts: { level: 0, kind: 'b' }, defs: defs as never, peak: 8 }).factor;
     return none === 1 && all === 1 ? pass : fail(`none ${none}, all ${all}`);
   } },
-  { id: 'M05', area: 'Matching', says: 'A question that chips open is ignored until one of those chips is ticked, then it counts.', check: () => {
+  { id: 'M05', area: 'Matching', says: 'A question that chips open is ignored until one of those chips is ticked, then it counts at places that have that chip.', check: () => {
     const w = world();
-    const off = interestMatchFor({ ...w, ticked: [], answers: { q1: [0] }, facts: { level: 0 }, defs: defs as never });
-    const on = interestMatchFor({ ...w, ticked: ['one', 'two'].slice(0, 1), answers: { q1: [0] }, facts: { level: 0 }, defs: defs as never });
+    const off = interestMatchFor({ ...w, ticked: [], answers: { q1: [0] }, facts: { level: 7 }, defs: defs as never });
+    const on = interestMatchFor({ ...w, ticked: ['one', 'two'].slice(0, 1), answers: { q1: [0] }, facts: { level: 7 }, defs: defs as never });
     return off.checked === 0 && on.checked === 1 ? pass : fail(`off checked ${off.checked}, on checked ${on.checked}`);
   } },
   { id: 'M06', area: 'Matching', says: 'A chip that is still a draft can never be ticked or counted.', check: () => {
@@ -136,9 +136,9 @@ export const TRUTHS: Truth[] = [
   { id: 'M09', area: 'Matching', says: 'Answers are kept while a chip is unticked and count again the moment it is ticked again.', check: () => {
     const w = world();
     const a = { q1: [0] };
-    const on1 = interestMatchFor({ ...w, ticked: ['one'], answers: a, facts: { level: 0 }, defs: defs as never }).factor;
-    const off = interestMatchFor({ ...w, ticked: [], answers: a, facts: { level: 0 }, defs: defs as never }).factor;
-    const on2 = interestMatchFor({ ...w, ticked: ['one'], answers: a, facts: { level: 0 }, defs: defs as never }).factor;
+    const on1 = interestMatchFor({ ...w, ticked: ['one'], answers: a, facts: { level: 7 }, defs: defs as never }).factor;
+    const off = interestMatchFor({ ...w, ticked: [], answers: a, facts: { level: 7 }, defs: defs as never }).factor;
+    const on2 = interestMatchFor({ ...w, ticked: ['one'], answers: a, facts: { level: 7 }, defs: defs as never }).factor;
     return on1 < 1 && off === 1 && on1 === on2 ? pass : fail(`on ${on1}, off ${off}, on again ${on2}`);
   } },
   { id: 'M10', area: 'Matching', says: 'The built-in matching numbers are all inside their allowed ranges, and the floor sits below what a miss keeps.', check: () => {
@@ -175,6 +175,28 @@ export const TRUTHS: Truth[] = [
     const miss = matchInterest({ ticked: [chip('Hut-to-hut', 0, 'defines', true)], chipsOffered: 5, definesOffered: 5, answers: [], peak: 8 }).factor * 8;
     const hard = matchInterest({ ticked: [{ ...chip('Southern sky', 0, 'defines', true), missLevel: 1 }], chipsOffered: 4, definesOffered: 2, answers: [], peak: 9 }).factor * 9;
     return Math.abs(miss - s.chipYesNoMissLevel) < 1e-9 && Math.abs(hard - 1) < 1e-9 ? pass : fail(`miss ${miss}, southern sky ${hard}`);
+  } },
+  { id: 'M17', area: 'Matching', says: 'A question that a chip opens never judges a place that lacks that chip (owner, 16 Dec 2026: the Safari animal question was marking down the Pantanal).', check: () => {
+    const w = world();
+    const lacks = interestMatchFor({ ...w, ticked: ['one'], answers: { q1: [0] }, facts: { level: 3 }, defs: defs as never });
+    const has = interestMatchFor({ ...w, ticked: ['one'], answers: { q1: [0] }, facts: { level: 7 }, defs: defs as never });
+    return lacks.checked === 0 && has.checked === 1 ? pass : fail(`lacks checked ${lacks.checked}, has checked ${has.checked}`);
+  } },
+  { id: 'M18', area: 'Matching', says: 'A lift-only answer never lowers a place: a full match adds the lift points (0.5), a miss adds nothing, and all answers together add at most the lift cap (1.0) (owner, 16 Dec 2026: "let\'s try the .5 boost").', check: () => {
+    const s = DEFAULT_MATCH_SETTINGS;
+    const lift = (fit: number | null): AnswerCheck => ({ kind: 'limit', fit, message: 'x', lift: true });
+    const miss = matchInterest({ ticked: [], chipsOffered: 0, peak: 8, answers: [lift(0), lift(0)] }, s);
+    const hit = matchInterest({ ticked: [], chipsOffered: 0, peak: 8, answers: [lift(1)] }, s);
+    const many = matchInterest({ ticked: [], chipsOffered: 0, peak: 8, answers: [lift(1), lift(1), lift(1), lift(1)] }, s);
+    const ok = miss.factor === 1 && miss.bonus === 0 && miss.reasons.length === 0 && hit.bonus === s.answerLiftPoints && many.bonus === s.answerLiftCap;
+    return ok ? pass : fail(`miss factor ${miss.factor} bonus ${miss.bonus}; hit bonus ${hit.bonus}; four hits ${many.bonus}`);
+  } },
+  { id: 'M19', area: 'Matching', says: 'An answer lift shrinks as a month nears 10: the whole lift up to 8.0, half at 9.0, almost none at 9.8; chip bonus points are not shrunk (owner, 17 Dec 2026: "sure!" to "+0.5, shrinks near the top"). Standard P85.', check: () => {
+    const f = (b: number, l: number) => ({ w: 1, [bonusKey('w')]: b, [liftKey('w')]: l });
+    const at8 = personalScore(8, f(0.5, 0.5), 'w'), at9 = personalScore(9, f(0.5, 0.5), 'w'), at98 = personalScore(9.8, f(0.5, 0.5), 'w');
+    const chip = personalScore(9, f(1, 0), 'w');
+    const ok = Math.abs(at8 - 8.5) < 1e-9 && Math.abs(at9 - 9.25) < 1e-9 && Math.abs(at98 - 9.85) < 1e-9 && Math.abs(chip - 10) < 1e-9;
+    return ok ? pass : fail(`8 -> ${at8}, 9 -> ${at9}, 9.8 -> ${at98}, chip at 9 -> ${chip}`);
   } },
   { id: 'M16', area: 'Matching', says: 'Chips never push an interest above 10, and without a known peak a defining chip changes nothing.', check: () => {
     const t = matchInterest({ ticked: [chip('Safari', 10, 'defines'), chip('Big cats', 10)], chipsOffered: 6, definesOffered: 3, answers: [], peak: 9.5 });

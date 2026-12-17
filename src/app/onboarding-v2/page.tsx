@@ -6,6 +6,7 @@ import { getInterestEmojiOverrides, getInterestShortNames } from '@/lib/scoring/
 import { loadFirstName } from '@/app/actions';
 import { loadTravelProfile } from './actions';
 import { loadTrips } from './trip-actions';
+import { loadMarks } from './marks-actions';
 import { getMatchSetups } from '@/lib/db/queries/match-data';
 import { regionsForPlaces } from '@/lib/onboarding/regions';
 import { loadPlaceLocations } from '@/lib/places/locations-server';
@@ -26,7 +27,7 @@ export default async function OnboardingV2Page({ searchParams }: { searchParams:
   const fresh = params.fresh === '1';
   // Where each place is, from the database; loaded first because the regions below are worked out from it.
   const locations = await loadPlaceLocations();
-  const [chips, destinations, cards, domains, dimensions, emojiOverrides, shortNames, coords, saved, name, setups, matchSettings, travelFacts, trips, settingTags] = await Promise.all([
+  const [chips, destinations, cards, domains, dimensions, emojiOverrides, shortNames, coords, saved, name, setups, matchSettings, travelFacts, trips, settingTags, marks] = await Promise.all([
     // (the trips load last in the list below)
     getLiveInterestChips(),
     getListScoredPlaces(),
@@ -43,11 +44,13 @@ export default async function OnboardingV2Page({ searchParams }: { searchParams:
     getTravelFacts(),
     fresh ? Promise.resolve([]) : loadTrips(),
     getPlaceSettingTags(),
+    // Saved places and stamps belong to the traveler, across trips (a ?fresh=1 preview starts with none).
+    fresh ? Promise.resolve({ saved: [], visited: [] }) : loadMarks(),
   ]);
   // The refresh guard that hides the screen until progress is restored is in the root layout (RESUME_GUARD in lib/onboarding/resume.ts).
   return (
     <>
-      <OnboardingV2Flow data={{ travelFacts, chips, destinations, cards, domains, dimensions, emojiOverrides, shortNames, coords, setups, matchSettings, regions: regionsForPlaces(coords), settingTags, locations }} entry={{ saved, name, review: params.review === '1' && !!saved, list: params.list === '1' && !!saved, fresh, trips }} />
+      <OnboardingV2Flow data={{ travelFacts, chips, destinations, cards, domains, dimensions, emojiOverrides, shortNames, coords, setups, matchSettings, regions: regionsForPlaces(coords), settingTags, locations }} entry={{ saved, name, review: params.review === '1' && !!saved, list: params.list === '1' && !!saved, fresh, trips, marks }} />
     </>
   );
 }

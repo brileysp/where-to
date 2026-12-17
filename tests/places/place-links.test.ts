@@ -105,11 +105,12 @@ describe('place links', () => {
 });
 
 describe('place countries', () => {
-  it('lists a place across a border under both countries, and shows a US place by its state', async () => {
+  it('shows a US place by its state, and Glacier National Park in the US only', async () => {
     const { placeLocation, placeInCountry } = await import('@/lib/places/locations');
     const { PLACE } = await import('@/lib/places/keys.generated');
-    expect(placeLocation(PLACE['glacier-and-waterton-lakes'])).toEqual({ type: 'us-state', code: 'MT', countries: ['USA', 'CAN'] });
-    expect(placeInCountry(PLACE['glacier-and-waterton-lakes'], 'CAN')).toBe(true);
+    // 15 Dec 2026 (owner note r3-passport): narrowed to the US park, so it is in Montana only and no longer under Canada.
+    expect(placeLocation(PLACE['glacier-national-park'])).toEqual({ type: 'us-state', code: 'MT', countries: ['USA'] });
+    expect(placeInCountry(PLACE['glacier-national-park'], 'CAN')).toBe(false);
     expect(placeLocation(PLACE['great-smoky-mountains-national-park'])).toMatchObject({ type: 'us-state', code: 'TN' });
     expect(placeLocation(PLACE.rome)).toEqual({ type: 'country', code: 'ITA', countries: ['ITA'] });
   });

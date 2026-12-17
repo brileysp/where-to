@@ -3,8 +3,9 @@ import { chipFit } from '@/lib/admin/interest-pages/chips';
 import type { FactDef } from '@/lib/admin/interest-pages/config';
 import { questionsToAsk } from '@/lib/onboarding/question-rules';
 import { questionFit, type QuestionFitRule } from '@/lib/onboarding/question-fit';
-import { matchInterest, type AnswerCheck, type InterestMatch, type TickedChip } from './personalMatch';
+import { matchInterest, questionJudgesPlace, type AnswerCheck, type InterestMatch, type TickedChip } from './personalMatch';
 import { DEFAULT_MATCH_SETTINGS, type MatchSettings } from './matchSettings';
+import { picksOnlyLift } from './answerLowers';
 
 /**
  * Personalizing one interest for one place from what the traveler ticked and answered (docs/matching-model.md). This joins the pieces:
@@ -35,6 +36,8 @@ export interface MatchQuestionDef {
   missMessage: string;
   /** Only questions the owner approved count. */
   approved: boolean;
+  /** The cautious answers that may still lower (answerLowers.ts); every other answer only lifts. */
+  lowerOn?: number[];
 }
 
 export interface InterestMatchArgs {
@@ -67,10 +70,17 @@ export function interestMatchFor(a: InterestMatchArgs): InterestMatchDetail {
 
   const asked = questionsToAsk(a.questions.map((q) => ({ ...q })), tickedLive.map((c) => c.key), liveKeys);
   const answers: AnswerCheck[] = [];
+  const tickedKeys = tickedLive.map((c) => c.key);
+  const ratingOf = (k: string) => {
+    const c = live.find((x) => x.key === k);
+    return { rating: c && c.drivers.length ? chipFit(c.drivers, a.defs, a.facts) : null, yesNo: c?.yesNo };
+  };
   for (const q of asked) {
     const picked = a.answers[q.key];
     if (!q.approved || !q.fitRule || !picked || picked.length === 0) continue;
-    answers.push({ kind: q.kind, fit: questionFit(q.fitRule, picked, a.defs, a.facts, a.month), message: q.missMessage });
+    // A question a chip opened only judges places that have that chip (same rule as matchFromFits).
+    if (!questionJudgesPlace(q.whenChips, tickedKeys, ratingOf, a.settings ?? DEFAULT_MATCH_SETTINGS)) continue;
+    answers.push({ kind: q.kind, fit: questionFit(q.fitRule, picked, a.defs, a.facts, a.month), message: q.missMessage, lift: picksOnlyLift(q.lowerOn, picked) });
   }
   const m = matchInterest({ ticked, chipsOffered: live.length, definesOffered: live.filter((c) => c.role === 'defines').length, peak: a.peak, answers }, a.settings ?? DEFAULT_MATCH_SETTINGS);
   return { ...m, checked: answers.length };

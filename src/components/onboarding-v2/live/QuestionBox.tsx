@@ -75,11 +75,14 @@ export function QuestionBox({ ctx, wrapRef }: { ctx: BoxContext; wrapRef?: React
     <div className={`lq-wrap ${f.open ? '' : 'shut'}`} ref={wrapRef}>
       <div className="lq-in">
         <div className="lq-win" aria-hidden={!f.open}>
+          {/* One progress marker (owner, 14 Dec 2026, "Remove 3", both looks): no DNA % here (it is in the top corner), no pill on the list,
+              no "more to unlock" line under Your places; the lock itself says how many answers are left. */}
           <div className="lq-meter">
-            <b>DNA {f.percent}%</b>
             <div className="lq-mbar">
               <div className="lq-fill" style={{ width: `${f.fillPct}%` }} />
-              <div className={`lq-gate ${f.unlocked ? 'open' : ''}`} style={{ ['--gx' as string]: `${f.gatePct}%` }}>{f.unlocked ? OPEN_LOCK : LOCK}</div>
+              <div className={`lq-gate ${f.unlocked ? 'open' : 'tag'}`} style={{ ['--gx' as string]: `${f.gatePct}%` }}>
+                {f.unlocked ? OPEN_LOCK : <>{LOCK}<span>{f.remaining} more</span></>}
+              </div>
             </div>
             <span className="lq-sr">{label}</span>
                       <button type="button" className="lq-link manage" onClick={ctx.onManage}>Manage DNA ›</button>

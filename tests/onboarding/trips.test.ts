@@ -104,14 +104,15 @@ describe('parseTrip', () => {
     expect(parseTrip(JSON.parse(JSON.stringify(t)))).toEqual(t);
   });
   it('saves "all continents" as an empty list', () => {
-    expect(parseTrip({ id, continents: ['na', 'csa', 'eu', 'af', 'as', 'oc'] })!.continents).toEqual([]);
+    expect(parseTrip({ id, continents: ['na', 'csa', 'eu', 'af', 'as', 'oc'] as never })!.continents).toEqual([]);
   });
 });
 
 describe('tripSummary', () => {
   it('reads like a short line', () => {
     const t = newTrip({ id, first: 'B', month: 8, now: OCT_2026, length: '1w', continents: ['eu'] });
-    expect(tripSummary(t, () => '1 week', () => 'Europe')).toBe('Sep 2027 · 1 week · Europe');
+    // Regions are no longer listed (owner, 17 Dec 2026: "dont even include the places here", P73).
+    expect(tripSummary(t, () => '1 week', () => 'Europe')).toBe('Sep 2027 · 1 week');
     // Owner, 5 Dec 2026: with no month picked, say which month the list is ranked for (it used to say "Any time, anywhere").
     expect(tripSummary({ month: null, year: null, length: null, continents: [] }, () => '', () => '', new Date(2026, 11, 5))).toBe('No month picked · ranked for December');
   });

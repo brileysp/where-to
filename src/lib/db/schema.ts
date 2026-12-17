@@ -1399,7 +1399,7 @@ export const placeLinks = pgTable(
 );
 
 /**
- * 13 Dec 2026 (taxonomy rule T07, answer ps-code-to-db): every country a place lies in, so a place across a border (Glacier & Waterton Lakes) is found under both.
+ * 13 Dec 2026 (taxonomy rule T07, answer ps-code-to-db): every country a place lies in, so a place across a border is found under both (none since Glacier & Waterton Lakes became Glacier National Park, 15 Dec 2026).
  * `subdivision` is the state, province or territory, kept only in the US, Canada and Australia (T07), empty elsewhere; a place across two states has a row for each (Great Smoky Mountains). `isPrimary` marks the one used for the stamp and the region filter.
  * Replaces the hand-kept src/lib/scoring/destinationLocations.ts.
  */
