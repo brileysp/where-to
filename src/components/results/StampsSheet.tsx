@@ -224,6 +224,7 @@ export function StampsSheet({
   onClose,
 }: {
   destinations: ScoredDestination[];
+  /** Places marked visited, in the order they were stamped (the entry stamps are laid in that order, so new ones never move old ones: P91). */
   visited: Record<string, boolean>;
   /** Latitude and longitude for each place; with them the map shows a pin for every place visited. */
   coords?: Record<string, { lat: number; lon: number }>;
@@ -338,7 +339,7 @@ export function StampsSheet({
                     </div>
                   )}
                   {post && isOpen(continent) && (
-                    <EntryStamps placeIds={destinations.filter((d) => visited[d.id] && stampPageFor(d.id, regions) === continent).map((d) => d.id)} page={STAMP_PAGE_ORDER.indexOf(continent) + 3} />
+                    <EntryStamps placeIds={Object.keys(visited).filter((id) => visited[id] && stampPageFor(id, regions) === continent)} page={STAMP_PAGE_ORDER.indexOf(continent) + 3} />
                   )}
                   {isOpen(continent) && (
                     <div className={`stamps-region-items${post ? ' dp-album-page' : ''}`}>
