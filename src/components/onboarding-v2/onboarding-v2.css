@@ -828,3 +828,6 @@ html:has(.ob2), body:has(.ob2) { overscroll-behavior-y: none; }
 /* Greenland stays darker than a switched-off region, and in dark mode a thin lighter edge keeps its shape from vanishing into the card
    (owner, 17 Dec 2026: "ok"). */
 @media (prefers-color-scheme: dark) { .lq-cont .rg-gl { stroke: #5b676d; stroke-width: 1.1; } }
+
+/* P95: the Basics hint sits above the pills, with the climate rules behind an "i" beside it. */
+.ob2-hintrow { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; }

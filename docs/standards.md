@@ -1374,6 +1374,18 @@ Owner: "on the place card, tapping different months on the for you tab is causin
 
 Enforced by checks: `tests/components/place-card-dec17b.test.ts::monthJumpProblems`.
 
+### P95. Basics: each row's hint ("Everything is on. Tap one to leave it out.") appears once, above its buttons; the climate rules sit behind an "i" like the cost tiers on the Costs tab; Where in the world shows no "x of 9 on" count
+
+Owner: "Basics page: “everything is on, tap one to leave it out” appears both before and after the buttons. Let’s make it always before. The climate rules can be kept in a tooltip like the cost range rules on the costs tab. Where in the world: remove the “7 of 9 on”" (17 Dec 2026).
+
+Enforced by checks: `tests/components/basics-dec17c.test.ts::basicsHintProblems`.
+
+### P96. No ticket ever draws above the top of the results list: a ticket new to the list (the new No. 1 above all) slides out from under the list's top edge, never over the heading or the All / Saved / Hide visited row
+
+Owner: "what i was seeing had the tickets themselves sometimes partially show above the show/hide/visited row" (17 Dec 2026).
+
+Enforced by checks: `tests/components/basics-dec17c.test.ts::ticketAboveListProblems`.
+
 ### P09. Note and edit boxes on review pages start three times taller (6 lines), so nothing has to be stretched by hand
 
 Owner: "Redo the spa artifact with triple height for the edits/comment boxes. For every authoring artifact going forward, do this. Otherwise I have to manually expand every one and it's a pain." (30 Nov 2026).

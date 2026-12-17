@@ -2373,3 +2373,8 @@ html[data-skin='departures'] .dp-month-blurbs { display: grid; }
 html[data-skin='departures'] .dp-month-blurbs > * { grid-area: 1 / 1; }
 html[data-skin='departures'] .dp-month-blurbs > .dp-month-blurb-off { visibility: hidden; }
 html[data-skin='departures'] .detail-sheet-body { grid-auto-rows: minmax(var(--dp-floor, 0px), auto); }
+
+/* P96 (owner, 17 Dec 2026: "the tickets themselves sometimes partially show above the show/hide/visited row"): a ticket new to the list
+   slides out from under the one above its slot; the new No. 1 has none above it, so it started over the list's heading. Nothing in the
+   list draws above the list's top edge; the sides and bottom stay open for the stamps and leaving tickets. */
+html[data-skin='departures'] .results-list { clip-path: inset(0 -60px -100vh -60px); }
