@@ -1398,6 +1398,12 @@ Owner: "Here's a glitch in the live app. I've seen similar glitches elsewhere." 
 
 Enforced by checks: `tests/components/month-bars-dec18.test.ts::monthBarProblems`.
 
+### P101. The quiz never moves on by itself: tapping an answer only picks it; Continue (greyed until something is picked) or Skip moves on. Applies to the app and to every mockup of the quiz
+
+Owner: "remember, the quiz does not/should not auto-advance as of now." (18 Dec 2026, after a quiz-box mockup moved on by itself; the app has worked this way since 29 Nov 2026: "stop moving people forward automatically in the quiz").
+
+Enforced by checks: `tests/components/quiz-no-auto-advance.test.ts::autoAdvanceProblems`.
+
 ### P09. Note and edit boxes on review pages start three times taller (6 lines), so nothing has to be stretched by hand
 
 Owner: "Redo the spa artifact with triple height for the edits/comment boxes. For every authoring artifact going forward, do this. Otherwise I have to manually expand every one and it's a pain." (30 Nov 2026).
