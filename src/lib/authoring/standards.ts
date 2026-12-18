@@ -659,6 +659,9 @@ export const STANDARDS: Standard[] = [
   { id: 'P97', title: 'Welcome back (Departures look): the Travel DNA box is built as in the welcome-dna mockup: Interests (one row of icons, Top ones ringed and first; one line naming the Top ones + how many more; "See all interests" opens one row each with a TOP tag and its picks), a thin rule, then Travel style as whole pills; no "no need to answer all that again" line; the P63 edit pencils stay in the open view', level: 'page',
     words: '"yes, build it how it is in the mockup, except don\'t say \u201cno need to answer all that again....\u201d blurb. Remove that." (17 Dec 2026).',
     checks: [{ file: 'tests/components/welcome-dna-dec17d.test.ts', symbol: 'welcomeBoxProblems' }] },
+  { id: 'P100', title: 'Month bars are drawn in one piece on every phone: the faded months mix their colour toward see-through (color-mix on --bar), never opacity, and nothing animates opacity on a bar; every month chart gets its colour through barStyle', level: 'page',
+    words: '"Here\'s a glitch in the live app. I\'ve seen similar glitches elsewhere." (18 Dec 2026, screenshot of Galapagos Islands, Wildlife by month: the July bar split into a cap and a lower bar).',
+    checks: [{ file: 'tests/components/month-bars-dec18.test.ts', symbol: 'monthBarProblems' }] },
   // ---- How we work ----
   { id: 'P09', title: 'Note and edit boxes on review pages start three times taller (6 lines), so nothing has to be stretched by hand', level: 'page',
     words: '"Redo the spa artifact with triple height for the edits/comment boxes. For every authoring artifact going forward, do this. Otherwise I have to manually expand every one and it\'s a pain." (30 Nov 2026).',

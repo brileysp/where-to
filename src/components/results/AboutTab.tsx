@@ -1,6 +1,6 @@
 import { useUnitText } from '@/components/UnitsProvider';
 import { MONTH_SHORT, MONTH_NAMES } from '@/lib/scoring/constants';
-import { scoreLabel, timingScoreForMonth, barColor } from '@/lib/scoring/rank';
+import { scoreLabel, timingScoreForMonth, barStyle } from '@/lib/scoring/rank';
 import { generateMonthlyBlurb } from '@/lib/scoring/blurb';
 import type { ScoredDestination } from '@/lib/scoring/types';
 import { SimilarPlaces } from './SimilarPlaces';
@@ -93,7 +93,7 @@ export function AboutTab({
               className={`months-chart-bar-wrap${i === generalMonthIdx ? ' months-chart-bar-wrap-selected' : ''}`}
               onClick={() => onSelectGeneralMonth(i)}
             >
-              <div className="months-chart-bar" style={{ height: `${Math.max(4, v * 10)}%`, background: barColor(v) }} />
+              <div className="months-chart-bar" style={barStyle(v)} />
             </div>
           ))}
         </div>

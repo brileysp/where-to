@@ -1392,6 +1392,12 @@ Owner: "yes, build it how it is in the mockup, except don't say “no need to an
 
 Enforced by checks: `tests/components/welcome-dna-dec17d.test.ts::welcomeBoxProblems`.
 
+### P100. Month bars are drawn in one piece on every phone: the faded months mix their colour toward see-through (color-mix on --bar), never opacity, and nothing animates opacity on a bar; every month chart gets its colour through barStyle
+
+Owner: "Here's a glitch in the live app. I've seen similar glitches elsewhere." (18 Dec 2026, screenshot of Galapagos Islands, Wildlife by month: the July bar split into a cap and a lower bar).
+
+Enforced by checks: `tests/components/month-bars-dec18.test.ts::monthBarProblems`.
+
 ### P09. Note and edit boxes on review pages start three times taller (6 lines), so nothing has to be stretched by hand
 
 Owner: "Redo the spa artifact with triple height for the edits/comment boxes. For every authoring artifact going forward, do this. Otherwise I have to manually expand every one and it's a pain." (30 Nov 2026).
