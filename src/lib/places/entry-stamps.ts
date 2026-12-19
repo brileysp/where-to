@@ -218,7 +218,8 @@ export function entryLook(code: string, name = COUNTRY_NAMES[code] ?? STATE_NAME
   const h = hash(code);
   const g = hash(`${code}:rock`);
   const design = entryDesign(code, name);
-  return { design, shape: design.shape, ink: design.ink, tilt: ((h >>> 7) % 33) - 16, heavy: g % 360, fade: Math.round((0.35 + ((g >>> 9) % 26) / 100) * 100) / 100, word: WORD_OF(design) };
+  // Tilt ±19°, was ±16° (P129: 15% more randomness).
+  return { design, shape: design.shape, ink: design.ink, tilt: ((h >>> 7) % 39) - 19, heavy: g % 360, fade: Math.round((0.35 + ((g >>> 9) % 26) / 100) * 100) / 100, word: WORD_OF(design) };
 }
 
 /** The entry stamps for the places you have stamped on one page: one per US state, or per country elsewhere, in a steady order. */
@@ -264,13 +265,13 @@ export function entryLayout(stamps: readonly EntryStamp[], width = 320): { stamp
     if (first) { x = lo + 6 + (h % 22); first = false; }
     // A stamp that nearly fits ends the line hanging past the right edge, as the first of a line hangs past the left.
     else if (x > hi + w * 0.4) newLine();
-    let y = lineTop + ((h >>> 5) % 17);
+    let y = lineTop + ((h >>> 5) % 20);
     let px = Math.min(Math.max(lo, x), hi);
     const me = { w, h: hh, tilt: s.tilt };
     // Slide right along the line, then on to a new line, until no words are covered.
     for (let k = 0; k < 400 && !out.every((o) => textClear(o, { ...me, x: px, y })); k++) {
       px += 4;
-      if (px > hi) { lineBottom = Math.max(lineBottom, y + 18); newLine(); px = Math.min(Math.max(lo, x), hi); y = lineTop + ((h >>> 5) % 17); }
+      if (px > hi) { lineBottom = Math.max(lineBottom, y + 18); newLine(); px = Math.min(Math.max(lo, x), hi); y = lineTop + ((h >>> 5) % 20); }
       else if (k % 6 === 5) y += 3;
     }
     // The last stamp that fits on a line hangs past the right edge, as the first hangs past the left (decided from this stamp and the ones
@@ -281,8 +282,10 @@ export function entryLayout(stamps: readonly EntryStamp[], width = 320): { stamp
     }
     out.push({ ...s, x: Math.round(px), y: Math.round(y) });
     lineBottom = Math.max(lineBottom, y + hh);
-    // The next one presses 6 to 24px over this one's edge (textClear moves it on if that would cover words).
-    x = px + w - (6 + ((h >>> 9) % 19));
+    // The next one lands anywhere from a 6px gap to 30px over this one's edge (textClear moves it on if that would cover words). Owner,
+    // 18 Dec 2026: "they are all just BARELY overlapping with each other so it looks a bit clean still. let's up the randomness by 15%, some
+    // can overlap a bit more, some not at all, some a bit more rotated" (P129). Was 6 to 24px over, every time.
+    x = px + w - (((h >>> 9) % 37) - 6);
   });
   const bottom = out.reduce((m, o) => Math.max(m, o.y + (o.design?.h ?? 50)), 0);
   return { stamps: out, height: out.length ? bottom + 24 : 0 };
@@ -291,7 +294,7 @@ export function entryLayout(stamps: readonly EntryStamp[], width = 320): { stamp
 /** How far a stamp may run past the page's left and right edges (P91). */
 export const SPILL = 14;
 /** The share of a stamp's width and height, on each side, that is border with no words on it. */
-export const TEXT_INSET = { x: 0.1, y: 0.14 };
+export const TEXT_INSET = { x: 0.12, y: 0.16 }; // was 0.1 / 0.14: a little more border may be pressed over (P129)
 
 type Box = { x: number; y: number; w: number; h: number; tilt: number };
 type Pt = [number, number];

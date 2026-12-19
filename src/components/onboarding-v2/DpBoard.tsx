@@ -1,6 +1,8 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { DpFlapText } from '@/components/results/DpFlapText';
+import { DNA_STEP_MS } from './DnaBadge';
 
 /**
  * Trial Departures look: "Mapping your Travel DNA" as a station departures board in place of the dot globe (owner, 13 Dec 2026).
@@ -84,6 +86,7 @@ export function spinOutFrame(texts: string[], cells: number, clearFrom: number |
 
 /** How long the board shows last time's DNA figure before it spins, and how long the spin up to this time's figure takes. */
 export const DNA_HOLD_MS = 250; // Halved 18 Dec 2026 (owner: "Speed up the last part of the animation so it takes half as long as now to get to where the continue button is clickable"), P112.
+/** Since P128 the count ticks one point per DNA_STEP_MS (ten points take about a second); this is the old spin's length, kept for P112. */
 export const DNA_SPIN_MS = 800; // Halved 18 Dec 2026 (owner: "Speed up the last part of the animation so it takes half as long as now to get to where the continue button is clickable"), P112.
 
 /** Slow, fast, slow (owner, 16 Dec 2026: "increasing velocity, fast spin up toward the new normal, then decrease velocity and lock in"). */
@@ -135,17 +138,22 @@ function useDnaCount(dna: { from: number; to: number } | undefined, blank: boole
       return;
     }
     setPct(dna.from);
-    const t0 = performance.now() + DNA_HOLD_MS;
-    const id = setInterval(() => {
-      const k = Math.min(1, Math.max(0, (performance.now() - t0) / DNA_SPIN_MS));
-      setPct(dna.from + (dna.to - dna.from) * easeInOut(k));
-      if (k >= 1) {
-        clearInterval(id);
-        setLocked(true);
-        doneRef.current();
-      }
-    }, 40);
-    return () => clearInterval(id);
+    // One point per flap, at the same tick as every other Travel DNA figure (P128): a split-flap digit rolls through each number in turn.
+    let n = Math.round(dna.from);
+    const to = Math.round(dna.to);
+    let id: ReturnType<typeof setInterval> | undefined;
+    const hold = setTimeout(() => {
+      id = setInterval(() => {
+        n += 1;
+        setPct(n);
+        if (n >= to) {
+          clearInterval(id);
+          setLocked(true);
+          doneRef.current();
+        }
+      }, DNA_STEP_MS);
+    }, DNA_HOLD_MS);
+    return () => { clearTimeout(hold); if (id) clearInterval(id); };
   }, [blank]); // eslint-disable-line react-hooks/exhaustive-deps
   return { pct, locked };
 }
@@ -283,7 +291,7 @@ export function DpScrambleBoard({ names, clarity, frozen, rows = ROWS, onCleared
       {shownRows.map((row, r) => (
         <div className={`dpb-row${count.pct != null && r === rows - 1 ? ' dna' : ''}`} key={r}>
           <span className="dpb-cells">
-            {row.split('').map((c, j) => (
+            {count.pct != null && r === rows - 1 ? <DpFlapText text={row} cellClass="dpb-cell" /> : row.split('').map((c, j) => (
               <span className="dpb-cell" key={j}>{c}</span>
             ))}
           </span>
@@ -393,7 +401,7 @@ export function DpBoard({ ranked, ms, frozen, onCleared, dna, onCount }: { ranke
         <div className={`dpb-row${locked[r] ? ' locked' : ''}${count.pct != null && r === ROWS - 1 ? ' dna' : ''}`} key={r}>
           <span className="dpb-no">{locked[r] && !clearing && numbered(r) ? String(r + 1).padStart(2, '0') : ''}</span>
           <span className="dpb-cells">
-            {row.split('').map((c, j) => (
+            {count.pct != null && r === ROWS - 1 ? <DpFlapText text={row} cellClass="dpb-cell" /> : row.split('').map((c, j) => (
               <span className="dpb-cell" key={j}>{c}</span>
             ))}
           </span>

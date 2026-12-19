@@ -123,10 +123,10 @@ describe('P83 loose, overlapping stamps', () => {
     expect(tidyStampProblems(page(['JPN', 'THA', 'IDN', 'IND', 'CHN', 'KHM', 'VNM', 'MYS', 'ARE', 'KGZ', 'KOR']))).toEqual([]);
     expect(tidyStampProblems(page(['AZ', 'CA', 'CO', 'FL', 'GA', 'HI', 'NY', 'TX', 'UT', 'WA']))).toEqual([]);
   });
-  it('tilts reach 16 degrees either way across all countries', () => {
+  it('tilts reach 19 degrees either way across all countries (16 before P129, 18 Dec 2026)', () => {
     const t = Object.keys(COUNTRY_NAMES).map((c) => entryLook(c).tilt);
-    expect(Math.min(...t)).toBe(-16);
-    expect(Math.max(...t)).toBe(16);
+    expect(Math.min(...t)).toBe(-19);
+    expect(Math.max(...t)).toBe(19);
   });
   it('catches his example: the tidy grid, four to a row, rows 66px apart, tilt at most 10', () => {
     const grid = { stamps: Array.from({ length: 8 }, (_, i) => ({ x: (i % 4) * 80 + 8, y: Math.floor(i / 4) * 66 + 3, tilt: (i % 3) * 4 - 4, design: { w: 64, h: 50 } })) };

@@ -146,7 +146,7 @@ export function basicsFootProblems(screen: string, ob: string): string[] {
 export function oneFlipProblems(flap: string, css: string, badge: string): string[] {
   const out: string[] = [];
   if (/Math\.random|setInterval/.test(flap) || !/' fl1'/.test(flap)) out.push('a changing tile flutters through other characters');
-  if (!/\.dp-ft-tile\.fl1 \{[^}]*animation: dp-ft-fall 2\d\dms/.test(css) || /\.dp-ft-tile\.mv/.test(css)) out.push('the tile does not fall once');
+  if (!/\.dp-ft-tile\.fl1[^{]*\{[^}]*animation: dp-ft-fall \d+ms/.test(css) || /\.dp-ft-tile\.mv/.test(css)) out.push('the tile does not fall once');
   if (!/n \+ Math\.sign\(target - n\)/.test(badge)) out.push('a jump of several points is one blur, not a flip per point');
   return out;
 }

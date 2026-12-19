@@ -12,11 +12,17 @@ import { useSkin } from '@/lib/skin';
  * that doesn't take up too much space, but keeps the styling of the original one as much as makes sense", P116). The original is the results
  * page's: the emoji and the % on flip tiles; the emoji now sits right against the tiles.
  */
-/** How long each one-point step takes when the figure climbs by more than one (each step is one flip of a tile, P122). */
-export const DNA_STEP_MS = 150;
+/**
+ * One Travel DNA tick, the same everywhere the figure counts: the hand-off, the top corner, the last board's own count, the results page and
+ * the Travel DNA page (owner, 18 Dec 2026: "look at what real world thing we're trying to evoke, and then make sure the DNA-number-ticking
+ * effect is the same everywhere it comes up in the app", P128). The thing is a split-flap departures board: each digit rolls through the
+ * numbers in order, one flap per number, so 40 to 43 is three flaps of the last tile, and the tens tile flaps once when it passes 9.
+ * A flap (dp-ft-fall in CSS) is a little shorter than a step, so each one lands before the next starts.
+ */
+export const DNA_STEP_MS = 100;
 
-/** The figure as shown: it climbs to `target` one point at a time, so a jump of three reads as three quick flips, not one blur. */
-function useStepped(target: number): number {
+/** The figure as shown: it climbs to `target` one point at a time, one flap per point. Instant with reduced motion. */
+export function useDnaStepped(target: number): number {
   const [shown, setShown] = useState(target);
   useEffect(() => {
     if (shown === target) return;
@@ -31,26 +37,20 @@ function useStepped(target: number): number {
 }
 
 /**
- * `steps`: the tiles change straight to each new number with no flap in between, for the last board, where the corner follows the board's
- * own count number for number and a flap would show other digits while the board shows the real one (P118).
+ * `steps`: the figure takes each new number as it comes, for the last board, where the corner follows the board's own count number for
+ * number (P118); it still flaps once per number like everywhere else (P128).
  */
 export function DnaFigure({ pct: target, steps }: { pct: number; steps?: boolean }) {
   const departures = useSkin() === 'departures';
-  const stepped = useStepped(target);
-  // The last board's corner already follows the board's own count, step by step.
+  const stepped = useDnaStepped(target);
+  // The last board's corner follows the board's own count, which already steps one point per flap (P128).
   const pct = steps ? target : stepped;
   return (
     <>
       <span className="dnab-ic" aria-hidden="true">🧬</span>
       {departures ? (
         <span className="dp-pct">
-          {steps ? (
-            <span className="dp-ft" aria-label={`${pct}%`}>
-              {String(pct).split('').map((c, i) => <span className="dp-ft-tile" key={i}>{c}</span>)}
-            </span>
-          ) : (
-            <DpFlapText text={String(pct)} label={`${pct}%`} />
-          )}
+          <DpFlapText text={String(pct)} label={`${pct}%`} />
           %
         </span>
       ) : (

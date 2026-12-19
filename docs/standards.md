@@ -1572,6 +1572,66 @@ Owner: "in the place card, boomark flag and x are now too high, really jammed up
 
 Enforced by checks: `tests/components/dec19.test.ts::cardIconsProblems`.
 
+### P127. The quiz box keeps a Manage DNA link (under the slate box in the Departures look) that opens the full Travel DNA page
+
+Owner: "DNA button: you removed the "manage dna" button on the quiz, but that's wrong, how else can we get there now, to the full page? please restore it." (18 Dec 2026).
+
+Enforced by checks: `tests/components/dec19c.test.ts::manageLinkProblems`.
+
+### P128. Every Travel DNA figure ticks the same way, like a split-flap departures board: one flap per point, in order, at one shared speed (DNA_STEP_MS), on the hand-off, the top corner, the last board, the results page and the Travel DNA page
+
+Owner: "the saved to your travel dna page: pretty sure the way the numbers tick there in that animation does not match the way they tick elsewhere. or did you change it everywhere? look at what real world thing we're trying to evoke, and then make sure the DNA-number-ticking effect is the same everywhere it comes up in the app." (18 Dec 2026).
+
+Enforced by checks: `tests/components/dec19c.test.ts::dnaTickProblems`.
+
+### P129. Passport entry stamps are laid with more randomness: tilt up to 19 degrees either way, from a small gap to a deeper overlap with the one before, never over another stamp's words
+
+Owner: "the stamps are looking great, good job. but they are all just BARELY overlapping with each other so it looks a bit clean still. let's up the randomness by 15%, some can overlap a bit more, some not at all, some a bit more rotated." (18 Dec 2026).
+
+Enforced by checks: `tests/components/dec19c.test.ts::stampSpreadProblems`.
+
+### P130. The My Stamps map stops just under the Antarctic Peninsula pin, with no empty Antarctica below it
+
+Owner: "let's also shave some dead space off the bottom of the map to tighten that up a bit. maybe bring it up to antarctic peninsula pin, so that still shows, but nothing more." (18 Dec 2026).
+
+Enforced by checks: `tests/components/dec19c.test.ts::mapCropProblems`.
+
+### P131. The My Stamps page's passport texture (wavy security lines) runs the whole length of the page; the visa box is light and shows the lines more strongly inside it
+
+Owner: "stamps page: the box for passport stamps is a little too dark. and i was wanting the box to really show/emphasize the exisiting passport texture /wavy lines, but it's not really doing that. in fact, they seem to entirely go away after canada. continue that effect all the way down the page, with more visible texture lines inside the stamps zone." (18 Dec 2026).
+
+Enforced by checks: `tests/components/dec19c.test.ts::passportTextureProblems`.
+
+### P132. The My Stamps header (MY STAMPS and the collected count) is left-aligned on one line; the place card's corner-button room does not apply to it
+
+Owner: "the MY STAMPS header words are weirdly not centered (with the 97 of 200 collected text), let's just make it left justified." (18 Dec 2026).
+
+Enforced by checks: `tests/components/dec19c.test.ts::stampsHeaderProblems`.
+
+### P133. The My Stamps "Collection" heading is in Oswald poster capitals (the face of MY STAMPS), not the plain section-heading face
+
+Owner: "word "collection" feels like a boring font, pick a better font for that (from within the fonts we use already, that makes sense)" (18 Dec 2026).
+
+Enforced by checks: `tests/components/dec19c.test.ts::collectionFontProblems`.
+
+### P134. The trip page has a close X top right, the rename pencil right beside the trip name, and moves only up and down (no sideways drag)
+
+Owner: "My [x date] trip - you need to add an x in the top right so people can x out of it. move the edit pencil to next to the trip name. that screen still allows the user to accidentally drag the screen so that the text hangs off the side." (18 Dec 2026).
+
+Enforced by checks: `tests/components/dec19c.test.ts::tripHeaderProblems`.
+
+### P135. The LIST UNLOCKED strip is about 20% more prominent than first built: bigger box, lamp and words (13px), on screen 3.6 s
+
+Owner: "list unlocked effect: i didn't really notice it. maybe the box was too small or the font too small or something? make it 20% more prominent." (18 Dec 2026).
+
+Enforced by checks: `tests/components/dec19c.test.ts::unlockProminenceProblems`.
+
+### P136. The first onboarding page's "Something I love to do" example line reads "Hiking, skiing, fishing, golf, surfing…"
+
+Owner: "onboarding first page, replace "hiking, birding, diving, food" with "hiking, skiing, fishing, golf, surfing..."" (18 Dec 2026).
+
+Enforced by checks: `tests/components/dec19c.test.ts::doorExamplesProblems`.
+
 ### P09. Note and edit boxes on review pages start three times taller (6 lines), so nothing has to be stretched by hand
 
 Owner: "Redo the spa artifact with triple height for the edits/comment boxes. For every authoring artifact going forward, do this. Otherwise I have to manually expand every one and it's a pain." (30 Nov 2026).

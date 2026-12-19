@@ -16,6 +16,7 @@ import type { RegionKey } from '@/lib/onboarding/regions';
 import { useFlip } from '../useFlip';
 import { useSkin } from '@/lib/skin';
 import { DpFlapText } from '@/components/results/DpFlapText';
+import { useDnaStepped } from '../DnaBadge';
 
 /** The meter's four dots: Curious, Like, Love, Top. No dots lit means Off; tapping the lit level again turns it Off. */
 const DOT_LEVELS: InterestLevelId[] = LEVEL_ORDER.filter((l) => l !== 'off');
@@ -83,6 +84,8 @@ export function DnaPage(p: DnaPageProps) {
   const ctx: RowContext = { dnaMode: p.dnaMode, bands: p.bands, care: p.care, who: p.who, home: p.home, homeCountry: p.homeCountry, homeSub: p.homeSub, vibes: p.vibes, answerCount: p.input.answers.length, month: p.month, week: p.week, length: p.length, continents: p.continents, maxHours: p.maxHours, peak: p.peak };
   const rows = dnaRows(ctx);
   const calibration = p.meter;
+  // The board's figure ticks one point per flap like every Travel DNA figure (P128).
+  const shownCal = useDnaStepped(calibration);
   const departures = useSkin() === 'departures';
   const isOpen = (key: string) => (p.open[key] !== undefined ? p.open[key] : rowHasChoices(key, { ...ctx, subs: p.subs }));
   const nTop = topCount(p.levels);
@@ -335,7 +338,7 @@ export function DnaPage(p: DnaPageProps) {
           {departures ? (
             // The same black board and flip tiles as the DNA figure on the results page (owner, 17 Dec 2026: "that bar doesn't match
             // anything else in the app now"; picked A, flip tiles, on the artifact "Manage DNA: meter, levels and interest boxes"). P86.
-            <div className="dp-dnaboard"><span>How well we know you</span><span className="dp-pct"><DpFlapText text={String(calibration)} label={`${calibration}%`} />%</span></div>
+            <div className="dp-dnaboard"><span>How well we know you</span><span className="dp-pct"><DpFlapText text={String(shownCal)} label={`${calibration}%`} />%</span></div>
           ) : (
             <div className="ob2-sharp"><span>How well we know you</span><div className="m"><i style={{ width: `${calibration}%` }} /></div><b>{calibration}%</b></div>
           )}

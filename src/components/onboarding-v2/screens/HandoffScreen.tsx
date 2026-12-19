@@ -16,7 +16,8 @@ export const HANDOFF_NEXT = 'Now, let’s talk about your trip';
  * to 40% before the icon travels to the corner", P117).
  */
 export const HANDOFF_COUNT_AT = 700;
-export const HANDOFF_COUNT_STEP_MS = 160;
+/** The same tick as every Travel DNA figure (DNA_STEP_MS, P128). */
+export const HANDOFF_COUNT_STEP_MS = 100;
 export const HANDOFF_FLY_AT = 2300;
 export const HANDOFF_FLY_MS = 650;
 export const HANDOFF_TRIP_AT = HANDOFF_FLY_AT + HANDOFF_FLY_MS;
