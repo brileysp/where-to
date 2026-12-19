@@ -130,6 +130,12 @@ Judgement: For each place the map left thin, say what was searched (operator, to
 
 Story and reasons: memory note `feedback_confirmed_none_is_zero`.
 
+### S23. Months that share one month text score alike: at most 0.3 apart. A bigger gap means the text or the scores are wrong; split the text or level the scores
+
+Owner: "OK the blurbs are good but the scores are really bad. See if you can spot all the things wrong with the scores you propose." (17 Dec 2026, Skiing pilot). Vermont: January to March under one "peak" text at 7.9, 7.8 and 7.2; Seoul: January and February under one text at 3.8 and 3.1.
+
+Enforced by checks: `src/lib/authoring/shared-blurb-scores.ts::sharedBlurbSpreadProblems`, `tests/authoring/shared-blurb-scores.test.ts::S23`.
+
 ### S22. An interest that follows a park's season (Camping & backcountry, National parks, Landscape photography) has its own shoulder months: it is not scored as high summer through months when camps and refuges are shut or it is cold
 
 Owner: "Look into why TdP looks so good in May and Sept. on about tab." Then: "yes, fix TDP score data" (17 Dec 2026). Torres del Paine sat at a flat 10 from September to May in all three.
