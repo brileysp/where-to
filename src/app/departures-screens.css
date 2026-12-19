@@ -2388,7 +2388,6 @@ html[data-skin='departures'] .detail-sheet-body { grid-auto-rows: minmax(var(--d
    list draws above the list's top edge; the sides and bottom stay open for the stamps and leaving tickets. */
 html[data-skin='departures'] .results-list { clip-path: inset(0 -60px -100vh -60px); }
 
-<<<<<<< HEAD
 /* "Your Travel DNA is updated": it shows, pulses a moment, then goes (owner, 18 Dec 2026: "should appear, kind of pulse for a moment, and
    then go away"), P104. Its line keeps its room, so nothing moves when it goes. */
 html[data-skin='departures'] .gm-dp-line.done {
@@ -2425,8 +2424,7 @@ html[data-skin='departures'] .ob2-handoff-foot h2.ob2-handoff-next {
   letter-spacing: 1px;
   text-transform: uppercase;
 }
-=======
+
 /* P99 (owner, 17 Dec 2026: "the new round interest emoji pills are a bit too small. make them a hair bigger/more spaced out. it a little
    hard to tap them right."): 32px -> 36px circles, emoji 18 -> 20px, 8 -> 12px apart, in the list and on the place card alike. */
 html[data-skin='departures'] .lq-chipstick .quick-chip-row { gap: 12px; }
->>>>>>> origin/dna-autosave-dec17
