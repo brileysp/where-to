@@ -779,6 +779,12 @@ export const STANDARDS: Standard[] = [
   { id: 'P136', title: 'The first onboarding page\'s "Something I love to do" example line reads "Hiking, skiing, fishing, golf, surfing…"', level: 'page',
     words: '"onboarding first page, replace \"hiking, birding, diving, food\" with \"hiking, skiing, fishing, golf, surfing...\"" (18 Dec 2026).',
     checks: [{ file: 'tests/components/dec19c.test.ts', symbol: 'doorExamplesProblems' }] },
+  { id: 'P137', title: 'Every quiz answer (and every other point the quiz counts: a chip, an added interest, a stamp or save) adds exactly 1% to the Travel DNA figure; a finished quiz still reaches 100%, never more', level: 'page',
+    words: '"Quiz: each answer should give 1%. Feels like right now it\'s 1% every 2 questions or so." (18 Dec 2026).',
+    checks: [{ file: 'tests/components/dec19c.test.ts', symbol: 'onePercentProblems' }] },
+  { id: 'P138', title: 'A long amber label on the quiz box\'s slate sign ends in "…" inside the box; it never widens the box past the screen', level: 'page',
+    words: '"long \"because you liked\" header text is dragging the quiz box off the screen. See screenshot." (18 Dec 2026, phone screenshot: "BECAUSE YOU PICKED LANDSCAPE PHOTOGRAPHY" pushed Continue off the right edge).',
+    checks: [{ file: 'tests/components/dec19c.test.ts', symbol: 'quizBoxWidthProblems' }] },
   // ---- How we work ----
   { id: 'P09', title: 'Note and edit boxes on review pages start three times taller (6 lines), so nothing has to be stretched by hand', level: 'page',
     words: '"Redo the spa artifact with triple height for the edits/comment boxes. For every authoring artifact going forward, do this. Otherwise I have to manually expand every one and it\'s a pain." (30 Nov 2026).',

@@ -99,7 +99,11 @@ export function useLiveFlow(a: LiveFlowArgs) {
   const bar = { keys: initial.keys, added, setups, qa, ticked: subs, chipsDone, marks: a.marks, newChipped };
   const points = barPoints(bar);
   const barSize = barTotal(bar);
-  const percent = Math.round(onMeter(points / barSize));
+  // The Travel DNA figure: every answer (and every other point on the bar: a chip, an interest added, a stamp or save) adds one whole point,
+  // so each answer visibly ticks it up 1% (owner, 18 Dec 2026: "Quiz: each answer should give 1%. Feels like right now it's 1% every 2
+  // questions or so", P137). It was the bar's share spread over 50 points, about half a point an answer with ~100 on the bar. It never reads
+  // less than that share, so a finished bar still reaches 100, and never more than 100.
+  const percent = Math.min(100, Math.max(Math.round(onMeter(points / barSize)), DNA_START_PERCENT + points));
   const fillPct = onMeter(points / barSize);
   const gatePct = onMeter(gatePercent(gate.length, bar) / 100);
   const remaining = toUnlock(gate.length, j);

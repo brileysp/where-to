@@ -1632,6 +1632,18 @@ Owner: "onboarding first page, replace "hiking, birding, diving, food" with "hik
 
 Enforced by checks: `tests/components/dec19c.test.ts::doorExamplesProblems`.
 
+### P137. Every quiz answer (and every other point the quiz counts: a chip, an added interest, a stamp or save) adds exactly 1% to the Travel DNA figure; a finished quiz still reaches 100%, never more
+
+Owner: "Quiz: each answer should give 1%. Feels like right now it's 1% every 2 questions or so." (18 Dec 2026).
+
+Enforced by checks: `tests/components/dec19c.test.ts::onePercentProblems`.
+
+### P138. A long amber label on the quiz box's slate sign ends in "…" inside the box; it never widens the box past the screen
+
+Owner: "long "because you liked" header text is dragging the quiz box off the screen. See screenshot." (18 Dec 2026, phone screenshot: "BECAUSE YOU PICKED LANDSCAPE PHOTOGRAPHY" pushed Continue off the right edge).
+
+Enforced by checks: `tests/components/dec19c.test.ts::quizBoxWidthProblems`.
+
 ### P09. Note and edit boxes on review pages start three times taller (6 lines), so nothing has to be stretched by hand
 
 Owner: "Redo the spa artifact with triple height for the edits/comment boxes. For every authoring artifact going forward, do this. Otherwise I have to manually expand every one and it's a pain." (30 Nov 2026).

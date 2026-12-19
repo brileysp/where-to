@@ -83,6 +83,33 @@ export function doorExamplesProblems(door: string): string[] {
   return /detail: 'Hiking, skiing, fishing, golf, surfing…'/.test(door) && !/birding, diving/.test(door) ? [] : ['the old example line'];
 }
 
+/** P137: the figure is the start plus one per point, held between the bar's share and 100. */
+export function onePercentProblems(live: string): string[] {
+  return /const percent = Math\.min\(100, Math\.max\(Math\.round\(onMeter\(points \/ barSize\)\), DNA_START_PERCENT \+ points\)\);/.test(live) ? [] : ['an answer is worth less than 1%'];
+}
+
+/** P138: the quiz box's grid column is held to the screen width. */
+export function quizBoxWidthProblems(css: string): string[] {
+  return /\.lq-wrap \{ grid-template-columns: minmax\(0, 1fr\); \}/.test(css) ? [] : ['a long label widens the quiz box off the screen'];
+}
+
+/** What the figure reads after `answers` answers with `size` points on the bar, the old way and the new way (for P137's example). */
+const oldFigure = (answers: number, size: number) => Math.round(50 + (50 * answers) / size);
+const newFigure = (answers: number, size: number) => Math.min(100, Math.max(oldFigure(answers, size), 50 + answers));
+
+describe('18 Dec 2026, sixth batch', () => {
+  it('P137 passes now', () => expect(onePercentProblems(read('src/components/onboarding-v2/live/useLiveFlow.ts'))).toEqual([]));
+  it('P137 catches his example: about 1% every 2 answers on a 100-point bar', () => {
+    expect([1, 2, 3, 4].map((n) => oldFigure(n, 100) - oldFigure(n - 1, 100))).not.toEqual([1, 1, 1, 1]);
+    expect([1, 2, 3, 4].map((n) => newFigure(n, 100) - newFigure(n - 1, 100))).toEqual([1, 1, 1, 1]);
+    expect(newFigure(100, 100)).toBe(100);
+    expect(newFigure(30, 30)).toBe(100);
+    expect(onePercentProblems('const percent = Math.round(onMeter(points / barSize));')).toHaveLength(1);
+  });
+  it('P138 passes now', () => expect(quizBoxWidthProblems(read('src/app/departures-screens.css'))).toEqual([]));
+  it('P138 catches the growing column', () => expect(quizBoxWidthProblems('.lq-wrap { display: grid; grid-template-rows: 1fr; }')).toHaveLength(1));
+});
+
 describe('18 Dec 2026, fifth batch', () => {
   const css = read('src/app/departures-screens.css');
   it('P127 passes now', () => expect(manageLinkProblems(read('src/components/onboarding-v2/live/QuestionBox.tsx'), css)).toEqual([]));

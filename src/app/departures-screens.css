@@ -2720,3 +2720,13 @@ html[data-skin='departures']:has(.lq-trip) body { overflow-x: clip; }
 html[data-skin='departures'] .dp-unlock { gap: 12px; padding: 12px 20px; border-radius: 10px; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28); animation-duration: 3.6s; }
 html[data-skin='departures'] .dp-unlock-lamp { width: 11px; height: 11px; animation-duration: 3.6s; }
 html[data-skin='departures'] .dp-unlock-t { font-size: 13px; line-height: 16px; animation-duration: 3.6s; }
+
+/* P138 (owner, 18 Dec 2026, with a phone screenshot: "long "because you liked" header text is dragging the quiz box off the screen"). The box
+   sits in a one-column grid whose column grew to fit the sign's one-line amber label; the column is held to the screen width, so a long
+   label ends in "…" inside the box. */
+html[data-skin='departures'] .lq-wrap { grid-template-columns: minmax(0, 1fr); }
+html[data-skin='departures'] .lq-in,
+html[data-skin='departures'] .lq-win,
+html[data-skin='departures'] .lq-body,
+html[data-skin='departures'] .dq,
+html[data-skin='departures'] .dq-sign { min-width: 0; }
