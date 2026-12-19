@@ -2428,3 +2428,29 @@ html[data-skin='departures'] .ob2-handoff-foot h2.ob2-handoff-next {
 /* P99 (owner, 17 Dec 2026: "the new round interest emoji pills are a bit too small. make them a hair bigger/more spaced out. it a little
    hard to tap them right."): 32px -> 36px circles, emoji 18 -> 20px, 8 -> 12px apart, in the list and on the place card alike. */
 html[data-skin='departures'] .lq-chipstick .quick-chip-row { gap: 12px; }
+
+/* P107 (owner, 18 Dec 2026: "move the place card header font to 20 and put the x and the flag in the corner where they belong"). The
+   bookmark and the X sit in the sheet's top-right corner, level with the drag handle, out of the name's row; the name is 20px and gets the
+   full width, its first line stepping round the two buttons (the float), so no place wraps to three lines. */
+html[data-skin='departures'] .detail-sheet > .detail-sheet-header { position: relative; padding-right: 16px; }
+html[data-skin='departures'] .detail-sheet > .detail-sheet-header .dp-save {
+  position: absolute;
+  top: -15px;
+  right: 50px;
+  margin: 0;
+}
+html[data-skin='departures'] .detail-sheet > .detail-sheet-header .detail-close-btn {
+  position: absolute;
+  top: -15px;
+  right: 10px;
+}
+html[data-skin='departures'] .detail-sheet > .detail-sheet-header .detail-sheet-title-wrap::before {
+  content: '';
+  float: right;
+  width: 66px;
+  height: 16px;
+}
+html[data-skin='departures'] .detail-sheet > .detail-sheet-header .detail-sheet-name {
+  font-size: 20px;
+  line-height: 24px;
+}
