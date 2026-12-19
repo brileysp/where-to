@@ -8,6 +8,8 @@ import type { MatchSetups } from '@/lib/onboarding/live-types';
 import type { Levels } from '@/lib/onboarding/levels';
 import type { InterestAnswers } from '@/lib/onboarding/profile';
 import type { LiveFlow } from './useLiveFlow';
+import { useSkin } from '@/lib/skin';
+import { DpFlapText } from '@/components/results/DpFlapText';
 
 const LOCK = (
   <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -179,6 +181,7 @@ export function QuestionPanel({ ctx, item, measure }: { ctx: BoxContext; item: L
   // "N more to unlock" lives on the list heading now, not in the box (owner, 2 Dec 2026).
   const tail = measure ? ' · 10 of 10 · optional' : ` · ${f.j + 1} of ${f.total}${f.step !== 'q1' && item.optional ? ' · optional' : ''}`;
   const short = q.options.length >= 5 && q.options.every((o) => o.length <= 34);
+  const departures = useSkin() === 'departures';
 
   // A tap only picks; nothing moves on until Continue (owner, 29 Nov 2026: stop moving people forward automatically in the quiz).
   function tap(i: number) {
@@ -189,6 +192,52 @@ export function QuestionPanel({ ctx, item, measure }: { ctx: BoxContext; item: L
     if (at >= 0) next.splice(at, 1);
     else { if (next.length >= q.maxPicks) next.shift(); next.push(i); }
     setPicks(next);
+  }
+  const rows = (
+    <div className={`lq-rows${short ? ' two' : ''}`} role={multi ? 'group' : 'radiogroup'} aria-label={q.text}>
+      {q.options.map((o, i) => (
+        <button key={o} type="button" className={`lq-row${picks.includes(i) ? ' sel' : ''}`} role={multi ? 'checkbox' : 'radio'} aria-checked={picks.includes(i)} onClick={() => tap(i)}>
+          <i className={`lq-rd${multi ? ' sq' : ''}`} />
+          <span>{o}</span>
+        </button>
+      ))}
+    </div>
+  );
+  const skip = () => { if (!busy.current && !measure) { busy.current = true; f.skip(item); } };
+  const go = () => { if (!busy.current && picks.length) { busy.current = true; f.answer(item, picks.slice()); } };
+  if (departures) {
+    // The Departures quiz box (owner, 18 Dec 2026, on the mockups: "header from C, options from A. But a hair tighter and a bit smaller
+    // font", then "make the change to the quiz section, with slate in both modes"). A slate sign: the interest's pictogram, its name in
+    // amber, the question, and the questions still to go on flip tiles (to unlock the list, then to the end). Under it the answers, each
+    // with a lamp that lights mustard when picked. Skip and Back are quiet links; Continue moves on, a tap never does (P101). P108.
+    const left = f.unlocked ? Math.max(0, f.total - f.j) : f.remaining;
+    const small = item.because ? `Because you picked ${chipLabel}` : nm.label;
+    return (
+      <div className="lq-panel dq">
+        <div className="dq-sign">
+          <span className="dq-pict" aria-hidden="true">{nm.icon}</span>
+          <div className="dq-t">
+            <small>{small}{f.step !== 'q1' && item.optional ? ' · optional' : ''}</small>
+            <h3>{q.text}</h3>
+          </div>
+          <span className="dq-go" aria-label={`${left} ${f.unlocked ? 'left' : 'to go'}`}>
+            <span className="dq-tiles" aria-hidden="true">{measure ? <span className="dp-ft"><span className="dp-ft-tile">0</span><span className="dp-ft-tile">0</span></span> : <DpFlapText text={String(left).padStart(2, '0')} />}</span>
+            <small aria-hidden="true">{f.unlocked ? 'LEFT' : 'TO GO'}</small>
+          </span>
+        </div>
+        <div className="dq-in">
+          {multi && <div className="dq-multi">Pick up to {q.maxPicks}</div>}
+          {rows}
+          <div className="dq-foot">
+            <div className="dq-links">
+              {(measure || f.j > 0) && <button type="button" className="dq-link" onClick={f.back}>‹ Back</button>}
+              <button type="button" className="dq-link" onClick={skip}>Skip</button>
+            </div>
+            <button type="button" className="lq-btn" disabled={!measure && picks.length === 0} onClick={go}>Continue ›</button>
+          </div>
+        </div>
+      </div>
+    );
   }
   return (
     <div className="lq-panel">

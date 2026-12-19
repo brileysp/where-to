@@ -2454,3 +2454,115 @@ html[data-skin='departures'] .detail-sheet > .detail-sheet-header .detail-sheet-
   font-size: 20px;
   line-height: 24px;
 }
+
+/* P108 The quiz box (owner, 18 Dec 2026: "header from C, options from A. But a hair tighter and a bit smaller font", then "make the change
+   to the quiz section, with slate in both modes"). One slate (#2d3139) sign in light and dark; no stripe or progress bar above it (the
+   flip tiles count what is left). */
+html[data-skin='departures'] .lq-win:has(.dq) {
+  padding: 0;
+  gap: 0;
+  overflow: hidden;
+  background: var(--bg-card);
+  box-shadow: var(--dp-shadow-ticket), inset 0 0 0 1px var(--dp-rule);
+}
+html[data-skin='departures'][data-dp-paper] .lq-win:has(.dq) { background-image: none; }
+html[data-skin='departures'][data-dp-paper] .lq-win:has(.dq)::after { display: none; }
+html[data-skin='departures'] .lq-win:has(.dq) .lq-meter { display: none; }
+html[data-skin='departures'] .dq { gap: 0; height: 100%; }
+html[data-skin='departures'] .dq-sign {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 10px;
+  background: #2d3139;
+  color: #fbf8f0;
+}
+html[data-skin='departures'] .dq-pict {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 5px;
+  background: #fbf8f0;
+  display: grid;
+  place-items: center;
+  font-size: 19px;
+}
+html[data-skin='departures'] .dq-t { flex: 1; min-width: 0; }
+html[data-skin='departures'] .dq-t small {
+  display: block;
+  margin-bottom: 1px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #f3cf7a;
+  font: 600 11px/14px var(--dp-font-mono), monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+html[data-skin='departures'] .dq-t h3 {
+  margin: 0;
+  color: #fbf8f0;
+  font: 700 15px/1.28 var(--dp-font-body), sans-serif;
+  text-wrap: balance;
+}
+html[data-skin='departures'] .dq-go {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+html[data-skin='departures'] .dq-go small {
+  color: #a9a293;
+  font: 600 11px/12px var(--dp-font-mono), monospace;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+html[data-skin='departures'] .dq-go .dp-ft-tile { width: 14px; height: 19px; font-size: 13px; }
+html[data-skin='departures'] .dq-in { display: flex; flex-direction: column; flex: 1; padding: 2px 12px 8px; }
+html[data-skin='departures'] .dq-multi { margin: 6px 0 0; color: var(--dp-ink-muted); font: 400 13px/16px var(--dp-font-body), sans-serif; }
+html[data-skin='departures'] .dq .lq-row {
+  gap: 10px;
+  padding: 8px 2px;
+  border-bottom: 0;
+  border-top: 1px solid var(--dp-rule);
+  font: 500 15px/1.28 var(--dp-font-body), sans-serif;
+  -webkit-text-stroke: 0;
+}
+html[data-skin='departures'] .dq .lq-row:first-child { border-top: 0; }
+html[data-skin='departures'] .dq .lq-rows.two .lq-row:nth-child(2) { border-top: 0; }
+html[data-skin='departures'] .dq .lq-row.sel { font-weight: 600; }
+html[data-skin='departures'] .dq .lq-rd,
+html[data-skin='departures'] .dq .lq-rd.sq {
+  width: 9px;
+  height: 9px;
+  border: 0;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--dp-ink) 28%, transparent);
+  transition: background-color 0.15s, box-shadow 0.15s;
+}
+html[data-skin='departures'] .dq .lq-row.sel .lq-rd {
+  background: var(--dp-mustard);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--dp-mustard) 35%, transparent), 0 0 8px 1px color-mix(in srgb, var(--dp-mustard) 60%, transparent);
+}
+html[data-skin='departures'] .dq .lq-row.sel .lq-rd::after { display: none; }
+html[data-skin='departures'] .dq-foot { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 4px; min-height: 34px; }
+html[data-skin='departures'] .dq-links { display: flex; gap: 14px; }
+html[data-skin='departures'] .dq-link {
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  color: var(--dp-ink-muted);
+  font: 600 13px/16px var(--dp-font-body), sans-serif;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+html[data-skin='departures'] .dq-foot .lq-btn { padding: 7px 14px; font-size: 13px; }
+@media (prefers-color-scheme: dark) {
+  html[data-skin='departures'] .lq-win:has(.dq) { background: #202329; box-shadow: 0 0 0 1px #3a3e46; }
+  html[data-skin='departures'] .dq-sign { box-shadow: inset 0 -1px 0 #3a3e46; }
+  html[data-skin='departures'] .dq-pict { background: rgba(255, 255, 255, 0.1); }
+  html[data-skin='departures'] .dq .lq-row { border-top-color: #33363d; }
+  html[data-skin='departures'] .dq .lq-rd { background: rgba(239, 230, 210, 0.34); }
+}
