@@ -124,7 +124,6 @@ export interface ShortlistProps {
   peak: number;
   onPeak: (step: number) => void;
   onNeedHome: () => void;
-  onSave: () => void;
   onDna: () => void;
   /** The Travel DNA page as a sheet over the results, or null when closed; and the way to close it. */
   dnaSheet?: ReactNode | null;
@@ -675,17 +674,15 @@ export function ShortlistScreen(p: ShortlistProps) {
         ) : null}
         <HiddenPlaces items={hiddenItems} />
       </div>
-      <div className="ob2-foot lq-foot">
-        {/* "Teach us your taste" swipes are off for now (owner, 30 Nov 2026); set SHOW_TASTE_SWIPES to bring the button back. */}
-        {SHOW_TASTE_SWIPES && (
+      {/* "Teach us your taste" swipes are off for now (owner, 30 Nov 2026); set SHOW_TASTE_SWIPES to bring the button back. The "Save to my
+          Travel DNA" button is gone: the Travel DNA saves itself (owner, 17 Dec 2026, P98). */}
+      {SHOW_TASTE_SWIPES && (
+        <div className="ob2-foot lq-foot">
           <button type="button" className="ob2-btn ghost" onClick={openSwipes}>
             Teach us your taste ({settings.shortlistPlaces} swipes)
           </button>
-        )}
-        <button type="button" className="ob2-btn" onClick={p.onSave}>
-          Save to my Travel DNA
-        </button>
-      </div>
+        </div>
+      )}
 
       {p.dnaSheet && (
         <div className="ob2-sbg" onClick={(e) => e.target === e.currentTarget && p.onCloseDna?.()}>

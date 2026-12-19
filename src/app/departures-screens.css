@@ -293,13 +293,13 @@ html[data-skin='departures'] .ichip-bubble {
    today". So one pill in both places: a 32px circle, emoji 18px, no outline (an unpicked pill is a soft tint of the ink), the picked one the
    soft yellow with its name; on the place card each score is a small tag on the pill's corner, the picked one's too. */
 html[data-skin='departures'] :is(.lq-chipstick, .lq-how-stage, .interest-chip-row) .ichip {
-  min-width: 32px;
-  height: 32px;
+  min-width: 36px;
+  height: 36px;
   border: 0;
   background: color-mix(in srgb, currentColor 8%, transparent);
 }
 html[data-skin='departures'] :is(.lq-chipstick, .lq-how-stage, .interest-chip-row) .ichip:not(.active) {
-  width: 32px;
+  width: 36px;
   padding: 0;
 }
 html[data-skin='departures'] :is(.lq-chipstick, .lq-how-stage, .interest-chip-row) .ichip.active {
@@ -308,7 +308,7 @@ html[data-skin='departures'] :is(.lq-chipstick, .lq-how-stage, .interest-chip-ro
   background: color-mix(in srgb, var(--dp-mustard) 78%, var(--dp-paper-200));
 }
 html[data-skin='departures'] :is(.lq-chipstick, .lq-how-stage, .interest-chip-row) .ichip-emoji {
-  font-size: 18px;
+  font-size: 20px;
 }
 html[data-skin='departures'] :is(.lq-chipstick, .lq-how-stage, .interest-chip-row) .ichip-label {
   font-size: 13px;
@@ -324,7 +324,7 @@ html[data-skin='departures'] :is(.lq-chipstick, .lq-how-stage, .interest-chip-ro
 }
 /* The place card's row: room above for the corner tags, no more. */
 html[data-skin='departures'] .interest-chip-row {
-  gap: 8px;
+  gap: 12px;
   padding: 10px 22px 4px 16px;
 }
 html[data-skin='departures'] .interest-chip-row .ichip-bubble {
@@ -2388,6 +2388,7 @@ html[data-skin='departures'] .detail-sheet-body { grid-auto-rows: minmax(var(--d
    list draws above the list's top edge; the sides and bottom stay open for the stamps and leaving tickets. */
 html[data-skin='departures'] .results-list { clip-path: inset(0 -60px -100vh -60px); }
 
+<<<<<<< HEAD
 /* "Your Travel DNA is updated": it shows, pulses a moment, then goes (owner, 18 Dec 2026: "should appear, kind of pulse for a moment, and
    then go away"), P104. Its line keeps its room, so nothing moves when it goes. */
 html[data-skin='departures'] .gm-dp-line.done {
@@ -2424,3 +2425,8 @@ html[data-skin='departures'] .ob2-handoff-foot h2.ob2-handoff-next {
   letter-spacing: 1px;
   text-transform: uppercase;
 }
+=======
+/* P99 (owner, 17 Dec 2026: "the new round interest emoji pills are a bit too small. make them a hair bigger/more spaced out. it a little
+   hard to tap them right."): 32px -> 36px circles, emoji 18 -> 20px, 8 -> 12px apart, in the list and on the place card alike. */
+html[data-skin='departures'] .lq-chipstick .quick-chip-row { gap: 12px; }
+>>>>>>> origin/dna-autosave-dec17

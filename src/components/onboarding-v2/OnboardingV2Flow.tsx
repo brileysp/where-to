@@ -2,7 +2,7 @@
 
 import type { Marks } from '@/app/onboarding-v2/marks-actions';
 import { setPlaceLocations } from '@/lib/places/locations';
-import { useEffect, useLayoutEffect, useMemo, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { saveTravelProfile } from '@/app/onboarding-v2/actions';
 import { fromTravelProfile, toTravelProfile, type FlowChoices, type InterestAnswers, type TravelProfile } from '@/lib/onboarding/profile';
@@ -86,6 +86,9 @@ export interface FlowEntry {
 /** The screens where the traveler picks preferences: finishing the last of them is what plays the globe moment before the list. */
 /** The "Next up" line on the animation before the trip questions (owner, 2 Dec 2026). */
 const TRIP_NEXT = 'Tell us about the trip you’re thinking about';
+
+/** How long the Travel DNA waits after a change before saving itself (P98). */
+export const AUTO_SAVE_MS = 1200;
 
 const PREFERENCE_SCREENS: ScreenId[] = ['door', 'intro', 'when', 'love', 'rank', 'essentials', 'vibes', 'been'];
 
@@ -371,6 +374,22 @@ export function OnboardingV2Flow({ data, entry }: { data: FlowData; entry: FlowE
     else setDefaults({ who: profile.who, bands: profile.bands, care: profile.care, peak: profile.peak, placeTypes: profile.placeTypes ?? [] });
     return r.ok;
   }
+  // P98 (owner, 17 Dec 2026: "yes, auto-save it and remove the button"): the Travel DNA saves itself while the traveler is on the list, a
+  // moment after anything in it changes, the way trips already do; there is no "Save to my Travel DNA" button. Never on ?fresh=1 (a test
+  // run must not write a profile). A failed save stays quiet and is tried again on the next change.
+  const autoProfile = screen === 'results' && !entry.fresh ? JSON.stringify(toTravelProfile(choices(), keep, mode === 'dna')) : null;
+  const autoSaved = useRef<string | null>(entry.saved ? JSON.stringify(entry.saved) : null);
+  useEffect(() => {
+    if (!autoProfile || autoProfile === autoSaved.current) return;
+    const t = window.setTimeout(async () => {
+      const profile = JSON.parse(autoProfile) as ReturnType<typeof toTravelProfile>;
+      const r = await saveTravelProfile(profile);
+      if (!r.ok) return;
+      autoSaved.current = autoProfile;
+      setDefaults({ who: profile.who, bands: profile.bands, care: profile.care, peak: profile.peak, placeTypes: profile.placeTypes ?? [] });
+    }, AUTO_SAVE_MS);
+    return () => window.clearTimeout(t);
+  }, [autoProfile]);
   /**
    * "Make this my default" in the trip sheet (owner, 23 Nov 2026): saves one trip choice (budget, climate, crowds or who is going) into the Travel DNA, leaving the
    * other defaults as they were, so changing it for one trip never quietly changes the rest.
@@ -765,7 +784,6 @@ export function OnboardingV2Flow({ data, entry }: { data: FlowData; entry: FlowE
             onContinents={setContinents}
             onMaxHours={setMaxHours}
             onNeedHome={() => setToast('Choose where you live first')}
-            onSave={openDnaSheet}
             onDna={openDnaSheet}
             onCloseDna={() => setDnaSheet(false)}
             dnaSheet={dnaSheet ? renderDna({ onSave: async () => { if (await persist()) { setDnaSheet(false); setToast('Travel DNA saved'); } }, onSecondary: () => setDnaSheet(false), onBack: () => setDnaSheet(false) }) : null}

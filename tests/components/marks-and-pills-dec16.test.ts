@@ -32,7 +32,7 @@ export function pillProblems(css: string): string[] {
   const w = Number(block.match(/(?:^|[^-])width: (\d+)px/)?.[1]);
   const h = Number(block.match(/(?:^|[^-])height: (\d+)px/)?.[1]);
   if (!(w === h)) out.push('the unpicked pill is not a circle (width and height differ)');
-  if (w > 32) out.push(`the pill is ${w}px, larger than 32px`);
+  if (w > 36) out.push(`the pill is ${w}px, larger than 36px (P99 raised it from 32px)`);
   if (!/padding: 0;/.test(block)) out.push('padding stretches the circle');
   const em = css.slice(css.indexOf(`${pre} .ichip-emoji {`));
   const size = Number(em.match(/font-size: (\d+)px/)?.[1]);

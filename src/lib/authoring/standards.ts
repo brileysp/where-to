@@ -680,6 +680,12 @@ export const STANDARDS: Standard[] = [
   { id: 'P102', title: 'A slide-up never leaves its top off the screen: its height follows the visible screen (100dvh in the stylesheet) and is never fixed in pixels from code, so the name and the close button stay in reach when the browser toolbars come back', level: 'page',
     words: '"it scrolled to a place I can\'t see the header or close the window!" (18 Dec 2026, screenshot of Wales on an iPhone: tabs at the top of the screen, name and close button gone).',
     checks: [{ file: 'tests/components/sheet-height-dec18.test.ts', symbol: 'sheetHeightProblems' }] },
+  { id: 'P98', title: 'The Travel DNA saves itself while the traveler is on the list, a moment after anything in it changes (never on a ?fresh=1 test run); the list has no "Save to my Travel DNA" button, and the 🧬 button is where it is seen and edited', level: 'page',
+    words: '"Why is there a button here that says \u201csave to my travel dna?\u201d Does that make sense?" then "yes, auto-save it and remove the button." (17 Dec 2026).',
+    checks: [{ file: 'tests/components/dna-autosave-dec17e.test.ts', symbol: 'autosaveProblems' }] },
+  { id: 'P99', title: 'Round interest pills (results list and place card) are 36px circles with a 20px emoji, 12px apart, so each is easy to tap', level: 'page',
+    words: '"the new round interest emoji pills are a bit too small. make them a hair bigger/more spaced out. it a little hard to tap them right." (17 Dec 2026).',
+    checks: [{ file: 'tests/components/dna-autosave-dec17e.test.ts', symbol: 'pillSizeProblems' }] },
   // ---- How we work ----
   { id: 'P09', title: 'Note and edit boxes on review pages start three times taller (6 lines), so nothing has to be stretched by hand', level: 'page',
     words: '"Redo the spa artifact with triple height for the edits/comment boxes. For every authoring artifact going forward, do this. Otherwise I have to manually expand every one and it\'s a pain." (30 Nov 2026).',

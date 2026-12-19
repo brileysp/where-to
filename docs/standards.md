@@ -1434,6 +1434,18 @@ Owner: "it scrolled to a place I can't see the header or close the window!" (18 
 
 Enforced by checks: `tests/components/sheet-height-dec18.test.ts::sheetHeightProblems`.
 
+### P98. The Travel DNA saves itself while the traveler is on the list, a moment after anything in it changes (never on a ?fresh=1 test run); the list has no "Save to my Travel DNA" button, and the 🧬 button is where it is seen and edited
+
+Owner: "Why is there a button here that says “save to my travel dna?” Does that make sense?" then "yes, auto-save it and remove the button." (17 Dec 2026).
+
+Enforced by checks: `tests/components/dna-autosave-dec17e.test.ts::autosaveProblems`.
+
+### P99. Round interest pills (results list and place card) are 36px circles with a 20px emoji, 12px apart, so each is easy to tap
+
+Owner: "the new round interest emoji pills are a bit too small. make them a hair bigger/more spaced out. it a little hard to tap them right." (17 Dec 2026).
+
+Enforced by checks: `tests/components/dna-autosave-dec17e.test.ts::pillSizeProblems`.
+
 ### P09. Note and edit boxes on review pages start three times taller (6 lines), so nothing has to be stretched by hand
 
 Owner: "Redo the spa artifact with triple height for the edits/comment boxes. For every authoring artifact going forward, do this. Otherwise I have to manually expand every one and it's a pain." (30 Nov 2026).
