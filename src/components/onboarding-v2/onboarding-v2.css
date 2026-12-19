@@ -878,6 +878,8 @@ html:has(.ob2), body:has(.ob2) { overscroll-behavior-y: none; }
 .ob2-handoff-saved h2 { margin: 6px 0 0; }
 .ob2-handoff-saved .ob2-sub { max-width: 30ch; }
 .ob2-handoff-dna { display: inline-flex; align-items: center; gap: 8px; font-size: 34px; line-height: 44px; font-weight: 700; height: 44px; }
+/* After its fly the big figure sits, see-through, right over the corner badge; it must never catch the badge's taps (found 18 Dec 2026). */
+.ob2-handoff-dna { pointer-events: none; }
 .ob2-handoff-foot { display: flex; flex-direction: column; align-items: stretch; gap: 10px; }
 .ob2-handoff-next { display: block; margin: 0; text-align: center; font-size: 17px; opacity: 0; transform: translateY(6px); transition: opacity 0.4s ease, transform 0.4s ease; }
 .ob2-handoff-foot.on .ob2-handoff-next { opacity: 1; transform: none; }

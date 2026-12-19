@@ -11,12 +11,29 @@ import { useSkin } from '@/lib/skin';
  * that doesn't take up too much space, but keeps the styling of the original one as much as makes sense", P116). The original is the results
  * page's: the emoji and the % on flip tiles; the emoji now sits right against the tiles.
  */
-export function DnaFigure({ pct }: { pct: number }) {
+/**
+ * `steps`: the tiles change straight to each new number with no flap in between, for the last board, where the corner follows the board's
+ * own count number for number and a flap would show other digits while the board shows the real one (P118).
+ */
+export function DnaFigure({ pct, steps }: { pct: number; steps?: boolean }) {
   const departures = useSkin() === 'departures';
   return (
     <>
       <span className="dnab-ic" aria-hidden="true">🧬</span>
-      {departures ? <span className="dp-pct"><DpFlapText text={String(pct)} label={`${pct}%`} />%</span> : <span>{pct}%</span>}
+      {departures ? (
+        <span className="dp-pct">
+          {steps ? (
+            <span className="dp-ft" aria-label={`${pct}%`}>
+              {String(pct).split('').map((c, i) => <span className="dp-ft-tile" key={i}>{c}</span>)}
+            </span>
+          ) : (
+            <DpFlapText text={String(pct)} label={`${pct}%`} />
+          )}
+          %
+        </span>
+      ) : (
+        <span>{pct}%</span>
+      )}
     </>
   );
 }
@@ -26,12 +43,12 @@ export function DnaFigure({ pct }: { pct: number }) {
  * the screens where it has appeared) and tapping it should open the full 'manage my DNA' screen"). Without it, it is a plain figure (the last
  * board, where nothing is tappable until Continue).
  */
-export function DnaBadge({ pct, onClick, hidden, className = '', elRef }: { pct: number; onClick?: () => void; hidden?: boolean; className?: string; elRef?: React.Ref<HTMLElement> }) {
+export function DnaBadge({ pct, onClick, hidden, className = '', elRef, steps }: { pct: number; onClick?: () => void; hidden?: boolean; className?: string; elRef?: React.Ref<HTMLElement>; steps?: boolean }) {
   const cls = `dnab${hidden ? ' hide' : ''}${className ? ` ${className}` : ''}`;
   if (!onClick) {
     return (
       <span className={cls} ref={elRef as React.Ref<HTMLSpanElement>} role="img" aria-label={`Travel DNA ${pct}%`}>
-        <DnaFigure pct={pct} />
+        <DnaFigure pct={pct} steps={steps} />
       </span>
     );
   }

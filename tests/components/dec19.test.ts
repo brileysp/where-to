@@ -80,9 +80,10 @@ export function doneLampProblems(css: string): string[] {
 }
 
 /** P116 (owner, 18 Dec 2026): one Travel DNA badge everywhere top right, emoji close to the figure, tappable in the intro. */
-export function badgeProblems(bar: string, list: string, gm: string, flow: string, css: string): string[] {
+export function badgeProblems(bar: string, list: string, gm: string, flow: string, css: string, ob = ''): string[] {
   const out: string[] = [];
   if (!/<DnaBadge /.test(bar) || !/<DnaFigure pct=\{live\.percent\} \/>/.test(list) || !/<DnaBadge pct=\{cornerPct\}/.test(gm)) out.push('not one badge in every corner');
+  if (!/\.ob2-handoff-dna \{ pointer-events: none; \}/.test(ob)) out.push('the flown hand-off figure covers the corner badge and eats its taps');
   if (!/html\[data-skin='departures'\] \.dnab \{[^}]*gap: 2px;/.test(css) || !/\.lq-sticky \.lq-prof\.dnab \{ gap: 2px;/.test(css)) out.push('the emoji sits apart from the figure');
   if (!/onDna=\{\(\) => openDnaSheet\(\)\}/.test(flow) || !/dnaSheet && \(inFlow \|\| !!handoff\)/.test(flow)) out.push('tapping it in the intro does not open the Travel DNA page');
   return out;
@@ -104,6 +105,7 @@ export function handoffCountProblems(screen: string, live: string, flow: string)
 export function cornerSyncProblems(board: string, gm: string, flow: string): string[] {
   const out: string[] = [];
   if (!/countRef\.current\?\.\(whole\)/.test(board) || !/onCount=\{corner \? setCornerPct : undefined\}/.test(gm)) out.push('the corner does not follow the board');
+  if (!/<DnaBadge pct=\{cornerPct\} className="ob2-top-dna" steps \/>/.test(gm)) out.push('the corner flaps other digits while the board shows the real one');
   if (!/to=\{DNA_START_PERCENT\}\s*corner/.test(flow)) out.push('the last board has no corner badge');
   return out;
 }
@@ -125,12 +127,12 @@ describe('18 Dec 2026, third batch', () => {
   it('P114 catches the growing pulse', () => expect(dotBlinkProblems('.ob2-chap-dots i.c { animation: ob2-dot-pulse 1.6s; } @keyframes ob2-dot-pulse { 50% { transform: scale(1.35); } }')).toHaveLength(2));
   it('P115 passes now', () => expect(doneLampProblems(css)).toEqual([]));
   it('P115 catches the green pulse', () => expect(doneLampProblems(".dpb-head { font: 600 10px/1 'IBM Plex Mono'; } .gm-dp-line.done { color: var(--good-ink, var(--good)); font-weight: 600; } @keyframes dp-done-lamp {\n 14% { transform: scale(1.05); }\n}")).toHaveLength(3));
-  it('P116 passes now', () => expect(badgeProblems(read('src/components/onboarding-v2/TopBar.tsx'), read('src/components/onboarding-v2/screens/ShortlistScreen.tsx'), gm, flow, css)).toEqual([]));
-  it('P116 catches two designs and a dead intro badge', () => expect(badgeProblems('<span className="ob2-top-dna"><span>🧬</span>{dna}%</span>', '<span>🧬</span><DpFlapText />', '', '<TopBar dna={cornerDna} />', '.lq-sticky .lq-prof { gap: 5px; }')).toHaveLength(3));
+  it('P116 passes now', () => expect(badgeProblems(read('src/components/onboarding-v2/TopBar.tsx'), read('src/components/onboarding-v2/screens/ShortlistScreen.tsx'), gm, flow, css, ob)).toEqual([]));
+  it('P116 catches two designs and a dead intro badge', () => expect(badgeProblems('<span className="ob2-top-dna"><span>🧬</span>{dna}%</span>', '<span>🧬</span><DpFlapText />', '', '<TopBar dna={cornerDna} />', '.lq-sticky .lq-prof { gap: 5px; }')).toHaveLength(4));
   it('P117 passes now', () => expect(handoffCountProblems(read('src/components/onboarding-v2/screens/HandoffScreen.tsx'), read('src/components/onboarding-v2/live/useLiveFlow.ts'), flow)).toEqual([]));
   it('P117 catches the plain 35% that flies at once', () => expect(handoffCountProblems('<span>🧬</span>{dna}% HANDOFF_FLY_AT = 1900', 'DNA_PREFERENCES_PERCENT = 35;', 'from={DNA_PREFERENCES_PERCENT}')).toHaveLength(3));
   it('P118 passes now', () => expect(cornerSyncProblems(read('src/components/onboarding-v2/DpBoard.tsx'), gm, flow)).toEqual([]));
-  it('P118 catches a board with no corner', () => expect(cornerSyncProblems('', '<DpBoard dna={{ from, to }} />', 'to={DNA_START_PERCENT}')).toHaveLength(2));
+  it('P118 catches a board with no corner', () => expect(cornerSyncProblems('', '<DpBoard dna={{ from, to }} />', 'to={DNA_START_PERCENT}')).toHaveLength(3));
   it('P119 passes now', () => expect(boxStepsProblems(read('src/components/onboarding-v2/live/QuestionBox.tsx'))).toEqual([]));
   it('P119 catches the old chips header', () => expect(boxStepsProblems('<div className="lq-r"><span className="lq-tag">Your chips</span></div>')).toHaveLength(5));
 });

@@ -91,7 +91,7 @@ export function GlobeMoment({ from, to, label, lines, duration, ready, onDone, n
     const showNext = paused && cleared;
     return (
       <div className={`gm gm-dp${paused ? ' paused' : ''}${corner ? ' has-corner' : ''}`} role="status" aria-live="polite" onClick={() => { if (tapReady) finish(); }}>
-        {corner && <div className="gm-dp-corner" aria-hidden="true"><DnaBadge pct={cornerPct} className="ob2-top-dna" /></div>}
+        {corner && <div className="gm-dp-corner" aria-hidden="true"><DnaBadge pct={cornerPct} className="ob2-top-dna" steps /></div>}
         <div className="gm-dp-stage">
           {scramble != null ? <DpScrambleBoard names={names!} clarity={scramble} frozen={paused || (elapsed && ready)} words={words} endMs={ms} onCleared={() => setCleared(true)} dna={{ from, to }} /> : <DpBoard ranked={names!} ms={ms} frozen={paused || (elapsed && ready)} onCleared={() => setCleared(true)} dna={{ from, to }} onCount={corner ? setCornerPct : undefined} />}
           {/* Travel DNA is counted in the board's bottom row once the letters leave (owner, 16 Dec 2026); this line is for screen readers. */}
