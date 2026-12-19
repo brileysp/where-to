@@ -1,67 +1,36 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 
 /**
  * Trial Departures look (owner, 13 Dec 2026 mockup): a short word or number on small split-flap tiles, for the parts of the screen that
- * are the app's own board (the DNA % and the list's header line), never on the paper tickets. When the text changes, the tiles that
- * change flap through a few characters, left to right, and lock on the new one within about half a second. Reduced motion: no flapping.
+ * are the app's own board (the DNA %, the quiz box's count, the Travel DNA page), never on the paper tickets.
+ *
+ * When the text changes, each tile that changes falls once onto its new character: one quick flip, no flutter through other characters
+ * (owner, 18 Dec 2026: "when you answer quiz questions it changes just by 1%, but it sure does a lot of flickering for that 1%. shouldn't
+ * it just be one card falling to go from 51% to 52%? like one quick flip, not a big flutter", P122). Tiles that stay the same stay still.
+ * Reduced motion: no flip (in CSS).
  */
-const DIGITS = '0123456789';
-const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-
 export function DpFlapText({ text, label }: { text: string; label?: string }) {
-  const [shown, setShown] = useState(text);
-  const [moving, setMoving] = useState<boolean[]>([]);
-  // The text the tiles last finished settling on. Only moved once a flap completes, so an effect that runs twice (React's development
-  // check) restarts the same flap instead of skipping it.
-  const settled = useRef(text);
-
-  useEffect(() => {
-    const from = settled.current;
-    if (from === text) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      settled.current = text;
-      const t = setTimeout(() => setShown(text), 0);
-      return () => clearTimeout(t);
-    }
-    const width = Math.max(from.length, text.length);
-    const target = text.padStart(width, ' ');
-    const before = from.padStart(width, ' ');
-    // The clock starts on the first frame the tiles actually get, not when the number changed: answering a question re-ranks the list,
-    // which can keep the page busy for longer than the whole flap.
-    let t0 = -1;
-    const id = setInterval(() => {
-      if (t0 < 0) t0 = performance.now();
-      const now = performance.now() - t0;
-      const flags = target.split('').map((c, j) => c !== before[j] && now < 140 + j * 70);
-      setMoving(flags);
-      setShown(
-        target
-          .split('')
-          .map((c, j) => {
-            if (!flags[j]) return c;
-            const set = DIGITS.includes(c) ? DIGITS : LETTERS;
-            return set[Math.floor(Math.random() * set.length)];
-          })
-          .join('')
-          .trimStart(),
-      );
-      if (!flags.some(Boolean)) {
-        settled.current = text;
-        clearInterval(id);
-      }
-    }, 45);
-    return () => clearInterval(id);
-  }, [text]);
-
+  // Which tiles changed with the last new text, and a count that gives a changed tile a fresh key so its flip plays again. Worked out while
+  // rendering when the text changes (React's sanctioned prop-change pattern), so it is right on the very frame the new text shows.
+  const [last, setLast] = useState({ text, flipped: [] as boolean[], n: 0 });
+  if (last.text !== text) {
+    const width = Math.max(last.text.length, text.length);
+    const before = last.text.padStart(width, ' ');
+    const after = text.padStart(width, ' ');
+    setLast({ text, flipped: after.split('').map((c, j) => c !== before[j]).slice(width - text.length), n: last.n + 1 });
+  }
   return (
     <span className="dp-ft" aria-label={label ?? text}>
-      {shown.split('').map((c, j) => (
-        <span key={j} className={`dp-ft-tile${c === ' ' ? ' sp' : ''}${moving[j + moving.length - shown.length] ? ' mv' : ''}`} aria-hidden>
-          {c}
-        </span>
-      ))}
+      {text.split('').map((c, j) => {
+        const flip = last.text === text && !!last.flipped[j];
+        return (
+          <span key={flip ? `${j}-${last.n}` : j} className={`dp-ft-tile${c === ' ' ? ' sp' : ''}${flip ? ' fl1' : ''}`} aria-hidden>
+            {c}
+          </span>
+        );
+      })}
     </span>
   );
 }

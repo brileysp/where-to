@@ -932,19 +932,19 @@ Enforced by checks: `tests/onboarding/board-words.test.ts::spinOutFrame`.
 
 Judgement: The last board (the top 5 before the list) still ends on the top 5, which he asked for separately (P22).
 
-### P28. On the scrambled boards a real place name stays up at least 1.5 s and a hint word 2.2 s, the board clears around a word so the column reads, and the last landing holds 1.4 s before spinning away
+### P28. On the scrambled boards a real place name stays up at least 1.5 s, and the last landing holds before spinning away (hint words removed 18 Dec 2026, P120)
 
 Owner: "I still couldn't really make out the real place names in the early onboarding animations. And I sure didn't see the vertical hint words. Maybe make the pauses a bit longer so those are more visible?" (14 Dec 2026).
 
 Enforced by checks: `tests/onboarding/board-words.test.ts::P28`.
 
-Judgement: Watch one moment on a phone: at least one name and, after interests are picked, one word must be readable.
+Judgement: Watch one moment on a phone: at least one name must be readable.
 
-### P29. Hint words on the scrambled boards are read down one column of ordinary left-aligned rows, in the same tiles and letters as the place names; no blank board, no fragments, no highlight
+### P29. (Replaced by P120, 18 Dec 2026: no hint words at all) Hint words on the scrambled boards are read down one column of ordinary left-aligned rows, in the same tiles and letters as the place names; no blank board, no fragments, no highlight
 
 Owner: "for the vertical words, i did not actually want it to look like scrabble. i wanted all the 'words' to still start from the left side, and the normal shape of the letters (same shape as will eventually spell out the place names) forms the vertical hint words." (14 Dec 2026).
 
-Enforced by checks: `tests/onboarding/board-words.test.ts::wordRows`.
+Enforced by checks: `tests/onboarding/board-words.test.ts::hintWordProblems`.
 
 Judgement: Watch a moment after interests are picked: the board should look like a list of names, and the word only appears to someone reading down.
 
@@ -1452,7 +1452,7 @@ Owner: "the new round interest emoji pills are a bit too small. make them a hair
 
 Enforced by checks: `tests/components/dna-autosave-dec17e.test.ts::pillSizeProblems`.
 
-### P107. The place card's name is 20px and the bookmark and X sit in the card's top-right corner, level with the drag handle; the name's first line steps round them and no place name wraps to three lines
+### P107. The place card's name is 20px and the bookmark and X sit at the card's right (since P126, centred on the name's first line); the name's first line steps round them and no place name wraps to three lines
 
 Owner: "ok yes, move the place card header font to 20 and put the x and the flag in the corner where they belong." (18 Dec 2026).
 
@@ -1529,6 +1529,48 @@ Enforced by checks: `tests/components/dec19.test.ts::cornerSyncProblems`.
 Owner: "Also when i tapped the dna icon after i got my results, the thing that opened looked like the old quiz. update that as needed to have it match the quiz we just did (the header at least?) Any other screens need the same?" (18 Dec 2026).
 
 Enforced by checks: `tests/components/dec19.test.ts::boxStepsProblems`.
+
+### P120. No vertical hint words on any onboarding board: the boards show only place names appearing, holding a moment and flickering away among random letters
+
+Owner: "onboarding: the vertical hint words are not working for me. let's ditch those entirely in all the animations and just focus on the place names appearing/disappearing/flickering." (18 Dec 2026).
+
+Enforced by checks: `tests/onboarding/board-words.test.ts::hintWordProblems`.
+
+### P121. The Basics page's button (Show my places / Continue) sits at the end of the page and scrolls with it; it is not stuck to the bottom of the screen
+
+Owner: "the basics page: dont make show my interests sticky. make them scroll to the bottom and find it." (18 Dec 2026).
+
+Enforced by checks: `tests/components/dec19.test.ts::basicsFootProblems`.
+
+### P122. A flip tile that changes falls once onto its new character (one quick flip, no flutter through other characters); a figure that climbs several points steps one point per flip
+
+Owner: "speaking of that top right ticker, when you answer quiz questions it changes just by 1%, but it sure does a lot of flickering for that 1%. shouldn't it just be one card falling to go from 51% to 52%? like one quick flip, not a big flutter. right? fix if you agree." (18 Dec 2026).
+
+Enforced by checks: `tests/components/dec19.test.ts::oneFlipProblems`.
+
+### P123. Closing the Travel DNA page after changing things spins the corner figure up right away, about 2 points for one change, 3 for two, 4 for three, 5 at most; nothing moves while the page is open; every Travel DNA figure shown includes the added points
+
+Owner: "if a user goes in and plays around in their dna and adds more interests, when they close it out, the dna ticker in the top right should quickly spin up a few more % points. this should not happen in real time but immediatley after you close the dna page so you can see the top right corner ticker move. maybe 2% for one change, 3% for 2 changes, 4% for 3 changes, 5%. does not have to be exact. it's for effect." (18 Dec 2026).
+
+Enforced by checks: `tests/components/dec19.test.ts::dnaSpinUpProblems`.
+
+### P124. In the Departures look the list unlock is a slate strip that says LIST UNLOCKED: its lamp turns from dark to green, the words light up and go dark like "Your Travel DNA is updated", then the strip fades away
+
+Owner: "results unlock: let's do a slate strip, but it just says "list unlocked" with a similar effect as the "dna logged" or whatever from the intro animation. and the lamp turns green, and it disappears." (18 Dec 2026, from the artifact "Full list unlocked: round 2").
+
+Enforced by checks: `tests/components/dec19.test.ts::unlockStripProblems`.
+
+### P125. Saving or stamping a place while the list tips are showing never ends the tips; they end only after the last tip or with Skip tips, so tip 3 (the bookmark) always plays
+
+Owner: "when i get to the results list, seems like half the time the tip 3 (bookmark flag) tip does not play." (18 Dec 2026). Cause: stamping a place (tip 2's tap) closed the tips whenever they came with the unlock.
+
+Enforced by checks: `tests/components/dec19.test.ts::tipThreeProblems`.
+
+### P126. The place card's bookmark and X are centred on the first line of the place name (the top line when it wraps), not up in the corner above it
+
+Owner: "in the place card, boomark flag and x are now too high, really jammed up in the top right there. just line it up with the top row of trip name. so if the name is wrapped, line it up with the top row." (18 Dec 2026).
+
+Enforced by checks: `tests/components/dec19.test.ts::cardIconsProblems`.
 
 ### P09. Note and edit boxes on review pages start three times taller (6 lines), so nothing has to be stretched by hand
 

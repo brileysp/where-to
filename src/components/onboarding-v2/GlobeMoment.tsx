@@ -24,7 +24,7 @@ export interface NextUp {
 /** The board page's line once the Travel DNA count has locked. */
 export const DP_DONE_LINE = 'Your Travel DNA is updated';
 
-export function GlobeMoment({ from, to, label, lines, duration, ready, onDone, next, sort, names, scramble, words, corner }: { from: number; to: number; label: string; lines: [string, string]; duration: number; ready: boolean; onDone: () => void; next?: NextUp; sort?: { popShare: number }; names?: string[]; scramble?: number; words?: string[]; /** Show the Travel DNA badge in the top-right corner, in step with the board's count (P118). */ corner?: boolean }) {
+export function GlobeMoment({ from, to, label, lines, duration, ready, onDone, next, sort, names, scramble, corner }: { from: number; to: number; label: string; lines: [string, string]; duration: number; ready: boolean; onDone: () => void; next?: NextUp; sort?: { popShare: number }; names?: string[]; scramble?: number; /** Show the Travel DNA badge in the top-right corner, in step with the board's count (P118). */ corner?: boolean }) {
   // Trial Departures look: a departures board of the catalog's place names stands in for the dot globe.
   const board = useSkin() === 'departures' && !!names?.length;
   const reduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -93,7 +93,7 @@ export function GlobeMoment({ from, to, label, lines, duration, ready, onDone, n
       <div className={`gm gm-dp${paused ? ' paused' : ''}${corner ? ' has-corner' : ''}`} role="status" aria-live="polite" onClick={() => { if (tapReady) finish(); }}>
         {corner && <div className="gm-dp-corner" aria-hidden="true"><DnaBadge pct={cornerPct} className="ob2-top-dna" steps /></div>}
         <div className="gm-dp-stage">
-          {scramble != null ? <DpScrambleBoard names={names!} clarity={scramble} frozen={paused || (elapsed && ready)} words={words} endMs={ms} onCleared={() => setCleared(true)} dna={{ from, to }} /> : <DpBoard ranked={names!} ms={ms} frozen={paused || (elapsed && ready)} onCleared={() => setCleared(true)} dna={{ from, to }} onCount={corner ? setCornerPct : undefined} />}
+          {scramble != null ? <DpScrambleBoard names={names!} clarity={scramble} frozen={paused || (elapsed && ready)} onCleared={() => setCleared(true)} dna={{ from, to }} /> : <DpBoard ranked={names!} ms={ms} frozen={paused || (elapsed && ready)} onCleared={() => setCleared(true)} dna={{ from, to }} onCount={corner ? setCornerPct : undefined} />}
           {/* Travel DNA is counted in the board's bottom row once the letters leave (owner, 16 Dec 2026); this line is for screen readers. */}
           <span className="sr-only">Travel DNA {to}%</span>
           {/* Once the count locks the line stops saying it is still working (owner, 17 Dec 2026, on the three small leftovers: "ok"). */}
@@ -119,7 +119,7 @@ export function GlobeMoment({ from, to, label, lines, duration, ready, onDone, n
   }
   return (
     <div className={`gm${paused ? ' paused' : ''}`} role="status" aria-live="polite" onClick={() => { if (elapsed && ready && !next) finish(); }}>
-      {board ? (scramble != null ? <DpScrambleBoard names={names!} clarity={scramble} frozen={paused || (elapsed && ready)} words={words} endMs={ms} /> : <DpBoard ranked={names!} ms={ms} frozen={paused || (elapsed && ready)} />) : <canvas className="gm-cv" ref={cv} aria-hidden="true" />}
+      {board ? (scramble != null ? <DpScrambleBoard names={names!} clarity={scramble} frozen={paused || (elapsed && ready)} /> : <DpBoard ranked={names!} ms={ms} frozen={paused || (elapsed && ready)} />) : <canvas className="gm-cv" ref={cv} aria-hidden="true" />}
       <div className="gm-label">{label}</div>
       <div className="gm-status">
         {lines[0] === lines[1] ? (

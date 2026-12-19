@@ -61,28 +61,6 @@ function randomGlyph(): string {
 
 type Row = { name: string; t0: number; final: boolean };
 
-/**
- * The board while a hint word shows (owner, 14 Dec 2026: "i did not actually want it to look like scrabble. i wanted all the 'words' to
- * still start from the left side, and the normal shape of the letters (same shape as will eventually spell out the place names) forms
- * the vertical hint words"). Every row is an ordinary left-aligned row of letters, like a place name of some length; the rows that
- * carry the word all reach one column near the left, and that column, read down, spells it. Same tiles, same letters, no highlight.
- */
-export function wordRows(word: string, rows: number, cells: number, rand: () => number = Math.random, glyph: () => string = randomGlyph): { texts: string[]; col: number; top: number } {
-  const top = Math.floor(rand() * (rows - word.length + 1));
-  const col = 1 + Math.floor(rand() * Math.min(5, cells - 5));
-  const texts = Array.from({ length: rows }, (_, i) => {
-    const inWord = i >= top && i < top + word.length;
-    // Word rows run past the column; other rows are any length, so the board looks like a list of names, not a grid.
-    const len = inWord ? col + 2 + Math.floor(rand() * Math.max(1, cells - col - 3)) : 3 + Math.floor(rand() * (cells - 4));
-    let out = '';
-    for (let j = 0; j < Math.min(len, cells); j++) {
-      if (inWord && j === col) out += word[i - top];
-      else out += j > 2 && Math.abs(j - col) > 1 && rand() < 0.1 ? ' ' : glyph();
-    }
-    return out;
-  });
-  return { texts, col, top };
-}
 
 /** How long a real place name stays up on the scrambled board, at least (plus up to 0.6 s). */
 export const NAME_HOLD = 1500;
@@ -91,8 +69,6 @@ export const NAME_HOLD = 1500;
 export const SPIN_MS = 180; // Halved 18 Dec 2026 (owner: "Speed up the last part of the animation so it takes half as long as now to get to where the continue button is clickable"), P112.
 const SPIN_ROW_MS = 35; // Halved 18 Dec 2026 (owner: "Speed up the last part of the animation so it takes half as long as now to get to where the continue button is clickable"), P112.
 const SPIN_CELL_MS = 11; // Halved 18 Dec 2026 (owner: "Speed up the last part of the animation so it takes half as long as now to get to where the continue button is clickable"), P112.
-/** At the end of a scrambled board, how long the hint word's letters stand alone once the letters around them have spun away (P103). */
-export const WORD_ALONE_MS = 450; // Halved 18 Dec 2026 (owner: "Speed up the last part of the animation so it takes half as long as now to get to where the continue button is clickable"), P112.
 
 /**
  * One frame of the board's ending (owner, 14 Dec 2026: "spin until all the letters are gone and it's blank again"): each lettered tile
@@ -189,19 +165,18 @@ const SCRAMBLE_CELLS = 16;
  * Each row flaps through random letters; now and then (`clarity`, the share of flips that land on a name) it lands on a real place
  * for a moment, then scrambles on. No row numbers, nothing locks. When `frozen` (the Next up card) the board clears to blank (below).
  *
- * Once the traveler has picked interests, `words` (from boardWordsFor) are spelled down a column now and then, like a crossword in the
- * tiles: every row flips together, the word's letters light up, it holds a moment, and the board scrambles on (owner, 14 Dec 2026). It
- * never ends on a word: none starts too close to `endMs`.
+ * No hint words spelled down a column any more (owner, 18 Dec 2026: "the vertical hint words are not working for me. let's ditch those
+ * entirely in all the animations and just focus on the place names appearing/disappearing/flickering", P120): only place names and
+ * random letters.
  *
  * It never ends on anything (owner, 14 Dec 2026: "never end on words. They 'land' and show for a moment, then spin until all the
- * letters are gone and it's blank again"): when `frozen`, no new flips start; random letters spin away at once, a real name or the hint
- * word still up stays until it has been read, then spins away too, and the board stays empty. It never sits still on random letters
+ * letters are gone and it's blank again"): when `frozen`, no new flips start; random letters spin away at once, a real name
+ * still up stays until it has been read, then spins away too, and the board stays empty. It never sits still on random letters
  * (owner, 18 Dec 2026, P103).
  */
-export function DpScrambleBoard({ names, clarity, frozen, rows = ROWS, words = [], endMs, onCleared, dna, onCount }: { onCount?: (pct: number) => void; names: string[]; clarity: number; frozen: boolean; rows?: number; words?: string[]; endMs?: number; onCleared?: () => void; dna?: { from: number; to: number } }) {
+export function DpScrambleBoard({ names, clarity, frozen, rows = ROWS, onCleared, dna, onCount }: { onCount?: (pct: number) => void; names: string[]; clarity: number; frozen: boolean; rows?: number; onCleared?: () => void; dna?: { from: number; to: number } }) {
   const cells = SCRAMBLE_CELLS;
   const pool = names.map(boardName).filter((n) => n.length <= cells);
-  const fit = words.filter((w) => w.length >= 3 && w.length <= rows);
   const gibberish = (min = 4) => {
     const len = min + Math.floor(Math.random() * (cells - min - 1));
     let out = '';
@@ -233,41 +208,21 @@ export function DpScrambleBoard({ names, clarity, frozen, rows = ROWS, words = [
     };
     let st: S[] = Array.from({ length: rows }, (_, i) => next(start + i * 120));
     const settleMs = cells * 26 + 140;
-    // Long enough to read (owner, 14 Dec 2026: "I still couldn't really make out the real place names ... And I sure didn't see the
-    // vertical hint words. Maybe make the pauses a bit longer").
-    const WORD_HOLD = 2200;
-    // A word may still be up when the board stops. Then the random letters around it spin away at once and its own letters stand alone a
-    // beat before they go too (endWord), so the board never stops on rows of random letters (owner, 18 Dec 2026, P103). It needs this long.
-    const WORD_MIN_READ = 900;
-    // A word on the board: which column, which rows, and when it lets go.
-    let word: { col: number; top: number; len: number; settled: number; until: number } | null = null;
-    // Names first, then the word, so a short moment shows both; the word may run into the end landing, which shows it a while longer.
-    let nextWordAt = start + 1500 + Math.random() * 300;
     // The ending (owner, 18 Dec 2026: "dont ever finish by sitting static on scrambled words ... real place words pause long enough for
     // you to clock them ... and eventually the letters just scramble and disappear"). Each row gets its own start: a row of random letters
-    // spins away at once, never landing and sitting still; a real name, or the hint word, stays until it has been up LAND_HOLD, then spins
-    // away too. `clearFrom` holds each row's start.
+    // spins away at once, never landing and sitting still; a real name stays until it has been up LAND_HOLD, then spins away too.
+    // `clearFrom` holds each row's start.
     const LAND_HOLD = 700; // Halved 18 Dec 2026 (owner: "Speed up the last part of the animation so it takes half as long as now to get to where the continue button is clickable"), P112.
     let clearFrom: number[] | null = null;
-    // The hint word at the end: its column stays until `until`, alone once the random letters around it have spun away.
-    let endWord: { col: number; top: number; len: number; until: number } | null = null;
     let cleared = false;
     const rowText = ({ text, t0 }: S, now: number) => text.padEnd(cells, ' ').split('').map((c, j) => (now < t0 ? ' ' : now < t0 + 120 + j * 26 && c !== ' ' ? randomGlyph() : c)).join('');
     const drawClear = (now: number) => {
       const f = spinOutFrame(st.map((r) => r.text), cells, clearFrom!, now);
       // A held row shows as it is until its own start; every other row is already spinning.
-      let rowsNow = f.rows.map((r, i) => (now < clearFrom![i] ? rowText(st[i], now) : r));
-      const w = endWord;
-      if (w) {
-        rowsNow = rowsNow.map((r, i) => {
-          if (i < w.top || i >= w.top + w.len) return r;
-          const c = now < w.until ? st[i].text[w.col] : now < w.until + SPIN_MS ? randomGlyph() : ' ';
-          return r.slice(0, w.col) + c + r.slice(w.col + 1);
-        });
-      }
+      const rowsNow = f.rows.map((r, i) => (now < clearFrom![i] ? rowText(st[i], now) : r));
       setShown(rowsNow);
       setFlapping(rowsNow.map((r) => r.trim() !== ''));
-      return f.done && (!w || now >= w.until + SPIN_MS);
+      return f.done;
     };
     const draw = (now: number) => {
       setShown(st.map((r) => rowText(r, now)));
@@ -283,14 +238,6 @@ export function DpScrambleBoard({ names, clarity, frozen, rows = ROWS, words = [
         if (r.name) return Math.max(now, r.t0 + settleMs + LAND_HOLD);
         return now;
       });
-    const startWord = (now: number) => {
-      const w = fit[Math.floor(Math.random() * fit.length)];
-      const { texts, col, top } = wordRows(w, rows, cells);
-      st = texts.map((text, i) => ({ text, t0: now + i * 40, hold: 0 }));
-      // A word that would still be up at the end runs into the ending instead of flipping new rows in just before it.
-      const until = now + (rows - 1) * 40 + settleMs + WORD_HOLD;
-      word = { col, top, len: w.length, settled: now + (rows - 1) * 40 + settleMs, until: endMs != null && until > start + endMs - 900 ? start + endMs + 2000 : until };
-    };
     if (reduced) {
       // No motion: one still frame of mostly scrambled rows; once frozen it is simply blank.
       draw(start + 100000);
@@ -306,12 +253,8 @@ export function DpScrambleBoard({ names, clarity, frozen, rows = ROWS, words = [
       const now = performance.now();
       if (frozenRef.current) {
         if (cleared) return;
-        // Random letters spin away now; a real name or the hint word first finishes being read (endStarts).
-        if (clearFrom == null) {
-          clearFrom = endStarts(now);
-          // The word's own letters stay until it has been up LAND_HOLD (at least a beat on their own), then spin away last.
-          endWord = word && now >= word.settled - settleMs ? { col: word.col, top: word.top, len: word.len, until: Math.max(now + SPIN_MS + (rows - 1) * SPIN_ROW_MS + cells * SPIN_CELL_MS + WORD_ALONE_MS, word.settled + LAND_HOLD) } : null;
-        }
+        // Random letters spin away now; a real name first finishes being read (endStarts).
+        if (clearFrom == null) clearFrom = endStarts(now);
         cleared = drawClear(now);
         if (cleared) setBlank(true);
         return;
@@ -319,21 +262,11 @@ export function DpScrambleBoard({ names, clarity, frozen, rows = ROWS, words = [
       if (clearFrom != null) {
         // Started again (a pause ended): flap back in from blank.
         clearFrom = null;
-        endWord = null;
         cleared = false;
-        word = null;
         setBlank(false);
         st = st.map((_, i) => next(now + i * 120));
       }
-      if (word && now > word.until) {
-        word = null;
-        nextWordAt = now + 1200 + Math.random() * 900;
-        st = st.map((_, i) => next(now + i * 70));
-      } else if (!word && fit.length && now >= nextWordAt && (endMs == null || now + settleMs + WORD_MIN_READ < start + endMs)) {
-        startWord(now);
-      } else if (!word) {
-        st = st.map((r) => (now > r.t0 + settleMs + r.hold ? next(now) : r));
-      }
+      st = st.map((r) => (now > r.t0 + settleMs + r.hold ? next(now) : r));
       draw(now);
     }, 60);
     return () => clearInterval(id);

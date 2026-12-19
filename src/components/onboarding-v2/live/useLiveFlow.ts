@@ -114,7 +114,7 @@ export function useLiveFlow(a: LiveFlowArgs) {
     setUnlocked(true);
     later(() => { setPulse(true); setOpenState(false); }, 700); // 1 the box folds into the DNA button
     later(() => { setStep('chips'); setDir(0); setMsg(''); setPop('Full list unlocked'); }, 1350); // 2 a message that goes away
-    later(() => setPop(null), 4950);
+    later(() => setPop(null), 4950); // The Departures strip plays its own 3 s and is gone before this (P124).
     // 3 The blurred cards fade to a blank list (see BlurredPreview), then the real list's cards rise in one smooth run (owner, 2 Dec 2026: the
     // un-blurred preview followed by a different list was confusing; the first readable cards must be the final list).
     later(() => setListShown(true), 650);
@@ -180,7 +180,6 @@ export function useLiveFlow(a: LiveFlowArgs) {
     answer, skip, back, toggleBox, finishChips, toNewChips, backToChips, finishNewChips, addInterest, removeInterest,
     closeTeaser: () => setTeaser('done'),
     /** Marking a place Visited or Saved shows the teaser has done its job. */
-    markedPlace: () => setTeaser((t) => (t === 'on' ? 'done' : t)),
     setOpen: setOpenState,
   };
 }

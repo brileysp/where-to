@@ -53,7 +53,6 @@ import { BEEN_TITLE, cleanBeen } from '@/lib/onboarding/been';
 import { GlobeMoment, type NextUp } from './GlobeMoment';
 import { SCRAMBLE_CLARITY } from './DpBoard';
 import { HandoffScreen } from './screens/HandoffScreen';
-import { boardWordsFor } from '@/lib/onboarding/board-words';
 import { kindsOrAll, kindsToSave } from '@/lib/onboarding/place-types';
 import { DNA_HANDOFF_PERCENT, DNA_PREFERENCES_PERCENT, DNA_START_PERCENT } from './live/useLiveFlow';
 import { DnaPage } from './screens/DnaPage';
@@ -344,8 +343,43 @@ export function OnboardingV2Flow({ data, entry }: { data: FlowData; entry: FlowE
     setTasteCount(n);
     setTasteCard(n >= tasteTotal ? null : chooseNextCard(dnaStateFor({ ...input, answers: [...next, ...sharpen] }, data.dimensions), data.cards, data.domains));
   }
+  /**
+   * The Travel DNA page as it was when opened, one entry per thing a traveler can change on it, so closing it can count the changes. Each change
+   * nudges the corner figure up a little the moment the page closes (owner, 18 Dec 2026: "if a user goes in and plays around in their dna and
+   * adds more interests, when they close it out, the dna ticker in the top right should quickly spin up a few more % points ... maybe 2% for
+   * one change, 3% for 2 changes, 4% for 3 changes, 5%. does not have to be exact. it's for effect", P123). `dnaBonus` is added to every
+   * Travel DNA figure shown, so they all agree.
+   */
+  const dnaSnap = useRef<Map<string, string> | null>(null);
+  const [dnaBonus, setDnaBonus] = useState(0);
+  const withBonus = (n: number) => Math.min(100, n + dnaBonus);
+  function dnaPrint(): Map<string, string> {
+    const m = new Map<string, string>();
+    for (const k of new Set([...Object.keys(levels), ...Object.keys(subs)])) {
+      m.set(`level:${k}`, levels[k] ?? 'off');
+      m.set(`chips:${k}`, [...(subs[k] ?? [])].sort().join(','));
+    }
+    for (const k of Object.keys(care)) m.set(`care:${k}`, JSON.stringify(care[k]));
+    m.set('bands', JSON.stringify(bands));
+    m.set('who', [...who].sort().join(','));
+    m.set('peak', String(peak));
+    m.set('home', String(home));
+    m.set('vibes', [...vibes].sort().join(','));
+    return m;
+  }
+  function closeDnaSheet() {
+    const before = dnaSnap.current;
+    dnaSnap.current = null;
+    setDnaSheet(false);
+    if (!before) return;
+    const after = dnaPrint();
+    let n = 0;
+    for (const k of new Set([...before.keys(), ...after.keys()])) if ((before.get(k) ?? 'off') !== (after.get(k) ?? 'off')) n++;
+    if (n > 0) setDnaBonus((b) => b + Math.min(5, n + 1));
+  }
   /** `focus` 'ints' opens on the interests, with Preferences folded (the Welcome back screen's interests pencil). */
   function openDnaSheet(focus?: 'all' | 'ints') {
+    dnaSnap.current = dnaPrint();
     setDorder(orderedByLevel(levels));
     setDall(false);
     setDxo({});
@@ -499,7 +533,7 @@ export function OnboardingV2Flow({ data, entry }: { data: FlowData; entry: FlowE
   const dnaMeter = shownDnaPercent(listMeter, DNA_START_PERCENT);
   const renderDna = (h: { onSave: () => void; onSecondary: () => void; onBack: () => void; meter?: number; doneOnly?: boolean }) => (
       <DnaPage
-        meter={h.meter ?? dnaMeter}
+        meter={h.meter ?? withBonus(dnaMeter)}
         doneOnly={h.doneOnly}
         data={data}
         dnaMode={mode === 'dna'}
@@ -657,7 +691,7 @@ export function OnboardingV2Flow({ data, entry }: { data: FlowData; entry: FlowE
   const hasBack = backTarget(mode, doors, screen).kind !== 'none';
   const inFlow = !moment && !handoff && screen !== 'results' && screen !== 'dnasum' && screen !== 'welcome';
   // The Travel DNA figure stays in the top-right corner through the trip questions, where the hand-off put it.
-  const cornerDna = mode === 'trip' && isTripScreen(screen) ? DNA_HANDOFF_PERCENT : undefined;
+  const cornerDna = mode === 'trip' && isTripScreen(screen) ? withBonus(DNA_HANDOFF_PERCENT) : undefined;
 
   return (
     <div className="ob2">
@@ -677,11 +711,10 @@ export function OnboardingV2Flow({ data, entry }: { data: FlowData; entry: FlowE
             next={moment.next}
             names={placeNames}
             scramble={moment.scramble}
-            words={boardWordsFor(Object.keys(levels))}
             onDone={() => { const t = moment.then; setMoment(null); go(t); }}
           />
         ) : handoff ? (
-          <HandoffScreen dna={DNA_PREFERENCES_PERCENT} dnaTo={DNA_HANDOFF_PERCENT} onDna={() => openDnaSheet()} youChapters={chapterMarks(mode, doors, 'been')} onBack={onBack} onContinue={() => { const t = handoff; setHandoff(null); go(t); }} />
+          <HandoffScreen dna={DNA_PREFERENCES_PERCENT} dnaTo={DNA_HANDOFF_PERCENT} cornerDna={withBonus(DNA_HANDOFF_PERCENT)} onDna={() => openDnaSheet()} youChapters={chapterMarks(mode, doors, 'been')} onBack={onBack} onContinue={() => { const t = handoff; setHandoff(null); go(t); }} />
         ) : screen === 'door' ? (
           <DoorScreen doors={doors} onChoose={(k: DoorKey) => setDoors((d) => chooseDoor(d, k))} onContinue={onContinue} />
         ) : screen === 'intro' ? (
@@ -724,8 +757,8 @@ export function OnboardingV2Flow({ data, entry }: { data: FlowData; entry: FlowE
           <CardsScreen card={tasteCard} done={tasteCount >= tasteTotal} index={tasteCount} total={tasteTotal} onAnswer={onTasteAnswer} onContinue={onContinue} />
         ) : showMapping ? (
           <GlobeMoment
-            from={DNA_HANDOFF_PERCENT}
-            to={DNA_START_PERCENT}
+            from={withBonus(DNA_HANDOFF_PERCENT)}
+            to={withBonus(DNA_START_PERCENT)}
             corner
             label="Mapping your Travel DNA"
             lines={['Applying your selections to your Travel DNA…', 'Applying your selections to your Travel DNA…']}
@@ -787,8 +820,9 @@ export function OnboardingV2Flow({ data, entry }: { data: FlowData; entry: FlowE
             onMaxHours={setMaxHours}
             onNeedHome={() => setToast('Choose where you live first')}
             onDna={openDnaSheet}
-            onCloseDna={() => setDnaSheet(false)}
-            dnaSheet={dnaSheet ? renderDna({ onSave: async () => { if (await persist()) { setDnaSheet(false); setToast('Travel DNA saved'); } }, onSecondary: () => setDnaSheet(false), onBack: () => setDnaSheet(false) }) : null}
+            dnaBonus={dnaBonus}
+            onCloseDna={closeDnaSheet}
+            dnaSheet={dnaSheet ? renderDna({ onSave: async () => { if (await persist()) { closeDnaSheet(); setToast('Travel DNA saved'); } }, onSecondary: closeDnaSheet, onBack: closeDnaSheet }) : null}
             toast={setToast}
           />
         ) : screen === 'dnasum' ? (
@@ -809,8 +843,8 @@ export function OnboardingV2Flow({ data, entry }: { data: FlowData; entry: FlowE
             groups={dnaTagGroups({ bands, care, vibes, levels, subs, chips, interestOrder: orderedByLevel(levels), interestName: (k) => interestByKey(k) ?? { icon: '•', label: k } })}
             dna={dnaWelcome({ bands, care, vibes, levels, subs, chips, interestOrder: orderedByLevel(levels), interestName: (k) => interestByKey(k) ?? { icon: '•', label: k } })}
             onEdit={(f) => openDnaSheet(f)}
-            onCloseDna={() => setDnaSheet(false)}
-            dnaSheet={dnaSheet ? renderDna({ onSave: async () => { if (await persist()) { setDnaSheet(false); setToast('Travel DNA saved'); } }, onSecondary: () => setDnaSheet(false), onBack: () => setDnaSheet(false) }) : null}
+            onCloseDna={closeDnaSheet}
+            dnaSheet={dnaSheet ? renderDna({ onSave: async () => { if (await persist()) { closeDnaSheet(); setToast('Travel DNA saved'); } }, onSecondary: closeDnaSheet, onBack: closeDnaSheet }) : null}
             month={month}
             who={who}
             ages={care.kids?.o ?? []}
@@ -828,9 +862,9 @@ export function OnboardingV2Flow({ data, entry }: { data: FlowData; entry: FlowE
       {/* The corner Travel DNA badge opens the full Travel DNA page during the intro too, once it has appeared (P116). The results page and the
           welcome-back page show their own sheet. */}
       {dnaSheet && (inFlow || !!handoff) && (
-        <div className="ob2-sbg" onClick={(e) => e.target === e.currentTarget && setDnaSheet(false)}>
+        <div className="ob2-sbg" onClick={(e) => e.target === e.currentTarget && closeDnaSheet()}>
           <div className="ob2-sheet lq-dnasheet" role="dialog" aria-modal="true" aria-label="Your Travel DNA">
-            {renderDna({ onSave: () => setDnaSheet(false), onSecondary: () => setDnaSheet(false), onBack: () => setDnaSheet(false), meter: DNA_HANDOFF_PERCENT, doneOnly: true })}
+            {renderDna({ onSave: closeDnaSheet, onSecondary: closeDnaSheet, onBack: closeDnaSheet, meter: withBonus(DNA_HANDOFF_PERCENT), doneOnly: true })}
           </div>
         </div>
       )}

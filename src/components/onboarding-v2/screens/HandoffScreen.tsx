@@ -30,7 +30,7 @@ export const HANDOFF_TRIP_AT = HANDOFF_FLY_AT + HANDOFF_FLY_MS;
  * "You" turns green, "This trip" lights its first dot, the next line shows and Continue switches on. Nothing moves on by itself (owner,
  * 29 Nov 2026). With reduced motion it opens on the last beat. P105.
  */
-export function HandoffScreen({ dna, dnaTo, youChapters, onBack, onContinue, onDna }: { dna: number; /** What the figure counts up to before it flies. */ dnaTo: number; /** The marker as it stood on "Where have you been?". */ youChapters: ChapterMark[]; onBack: () => void; onContinue: () => void; onDna?: () => void }) {
+export function HandoffScreen({ dna, dnaTo, cornerDna, youChapters, onBack, onContinue, onDna }: { dna: number; /** What the figure counts up to before it flies. */ dnaTo: number; /** The corner figure once it has landed, with any changes made on the Travel DNA page since (P123). */ cornerDna?: number; /** The marker as it stood on "Where have you been?". */ youChapters: ChapterMark[]; onBack: () => void; onContinue: () => void; onDna?: () => void }) {
   // With reduced motion it opens on the last beat.
   const [beat, setBeat] = useState<0 | 1 | 2>(() => (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 2 : 0));
   const [shown, setShown] = useState(() => (beat === 2 ? dnaTo : dna));
@@ -68,7 +68,7 @@ export function HandoffScreen({ dna, dnaTo, youChapters, onBack, onContinue, onD
 
   return (
     <>
-      <TopBar onBack={onBack} chapters={chapters} still dna={dnaTo} dnaRef={corner} dnaHidden={!tripOn} onDna={onDna} />
+      <TopBar onBack={onBack} chapters={chapters} still dna={cornerDna ?? dnaTo} dnaRef={corner} dnaHidden={!tripOn} onDna={onDna} />
       <div className="ob2-scr ob2-handoff">
         <div className="ob2-handoff-saved" role="status" aria-live="polite">
           <div className="ob2-handoff-dna dnab" ref={big} aria-hidden="true">

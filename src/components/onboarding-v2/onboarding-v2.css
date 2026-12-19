@@ -898,3 +898,6 @@ html:has(.ob2), body:has(.ob2) { overscroll-behavior-y: none; }
 .ob2-info::before { content: ''; position: absolute; inset: -12px; }
 .ob2-info.on { border-color: var(--accent); color: var(--accent); }
 .ob2-info-pop { position: absolute; z-index: 5; top: 42px; left: 10px; right: 10px; padding: 9px 11px; border-radius: 10px; background: var(--text); color: var(--bg-card); font-size: 13px; line-height: 1.45; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18); }
+
+/* P121: the Basics page's button sits at the end of the page and scrolls with it. */
+.ob2-foot.ob2-foot-inline { position: static; }

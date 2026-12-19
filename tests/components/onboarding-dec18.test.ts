@@ -9,12 +9,12 @@ export function scrambleEndProblems(board: string): string[] {
   const m = board.match(/SCRAMBLE_CLARITY = \{ intro: ([\d.]+), love: ([\d.]+), rank: ([\d.]+), vibes: ([\d.]+) \}/);
   const before = [0.1, 0.18, 0.28, 0.28];
   if (!m || m.slice(1).some((v, i) => Number(v) < before[i] + 0.1 - 1e-9)) out.push('real names are not 10 points more frequent at every step');
-  const ends = board.slice(board.indexOf('const endStarts'), board.indexOf('const startWord'));
+  const ends = board.slice(board.indexOf('const endStarts'), board.indexOf('if (reduced)'));
   // A row of random letters spins away at once; only a real name waits until it has been read.
   if (!/if \(r\.name\) return Math\.max\(now, r\.t0 \+ settleMs \+ LAND_HOLD\);\s*return now;/.test(ends)) out.push('random letters can land and sit still before the board clears');
   if (/Math\.max\(now, \.\.\.st\.map/.test(board)) out.push('the board waits for every row to land, random letters too');
-  // The hint word: the letters around it go first, its own letters stand alone, then go.
-  if (!/WORD_ALONE_MS/.test(board) || !/endWord/.test(board)) out.push('the hint word holds its rows of random letters to the end');
+  // Hint words are gone altogether since P120 (18 Dec 2026), so none can hold rows of random letters at the end.
+  if (/startWord|WORD_HOLD/.test(board)) out.push('a hint word can still hold its rows of random letters to the end');
   return out;
 }
 

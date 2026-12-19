@@ -8,7 +8,7 @@ export function headerCornerProblems(css: string): string[] {
   const out: string[] = [];
   const block = css.slice(css.indexOf('/* P107'));
   if (!/\.detail-sheet-name \{\s*font-size: 20px;/.test(block)) out.push('the name is not 20px');
-  if (!/\.dp-save \{\s*position: absolute;\s*top: -\d+px;\s*right: \d+px;/.test(block) || !/\.detail-close-btn \{\s*position: absolute;\s*top: -\d+px;\s*right: \d+px;/.test(block)) out.push('the bookmark and X are not in the corner');
+  if (!/\.dp-save \{\s*position: absolute;\s*top: -?\d+px;\s*right: \d+px;/.test(block) || !/\.detail-close-btn \{\s*position: absolute;\s*top: -?\d+px;\s*right: \d+px;/.test(block)) out.push('the bookmark and X are not in the corner');
   if (!/\.detail-sheet-title-wrap::before \{\s*content: '';\s*float: right;/.test(block)) out.push('the name\'s first line runs under the buttons');
   return out;
 }
@@ -82,7 +82,7 @@ export function doneLampProblems(css: string): string[] {
 /** P116 (owner, 18 Dec 2026): one Travel DNA badge everywhere top right, emoji close to the figure, tappable in the intro. */
 export function badgeProblems(bar: string, list: string, gm: string, flow: string, css: string, ob = ''): string[] {
   const out: string[] = [];
-  if (!/<DnaBadge /.test(bar) || !/<DnaFigure pct=\{live\.percent\} \/>/.test(list) || !/<DnaBadge pct=\{cornerPct\}/.test(gm)) out.push('not one badge in every corner');
+  if (!/<DnaBadge /.test(bar) || !/<DnaFigure pct=\{(?:live\.percent|Math\.min\(100, live\.percent \+ \(p\.dnaBonus \?\? 0\)\))\} \/>/.test(list) || !/<DnaBadge pct=\{cornerPct\}/.test(gm)) out.push('not one badge in every corner');
   if (!/\.ob2-handoff-dna \{ pointer-events: none; \}/.test(ob)) out.push('the flown hand-off figure covers the corner badge and eats its taps');
   if (!/html\[data-skin='departures'\] \.dnab \{[^}]*gap: 2px;/.test(css) || !/\.lq-sticky \.lq-prof\.dnab \{ gap: 2px;/.test(css)) out.push('the emoji sits apart from the figure');
   if (!/onDna=\{\(\) => openDnaSheet\(\)\}/.test(flow) || !/dnaSheet && \(inFlow \|\| !!handoff\)/.test(flow)) out.push('tapping it in the intro does not open the Travel DNA page');
@@ -97,7 +97,7 @@ export function handoffCountProblems(screen: string, live: string, flow: string)
   const step = Number(screen.match(/HANDOFF_COUNT_STEP_MS = (\d+)/)?.[1]);
   const fly = Number(screen.match(/HANDOFF_FLY_AT = (\d+)/)?.[1]);
   if (!(at + 5 * step + 300 <= fly)) out.push('it flies before the count reaches 40');
-  if (!/DNA_HANDOFF_PERCENT = 40;/.test(live) || !/dnaTo=\{DNA_HANDOFF_PERCENT\}/.test(flow) || !/isTripScreen\(screen\) \? DNA_HANDOFF_PERCENT/.test(flow) || !/from=\{DNA_HANDOFF_PERCENT\}\s*to=\{DNA_START_PERCENT\}/.test(flow)) out.push('the next figure does not start from 40');
+  if (!/DNA_HANDOFF_PERCENT = 40;/.test(live) || !/dnaTo=\{DNA_HANDOFF_PERCENT\}/.test(flow) || !/isTripScreen\(screen\) \? (?:withBonus\()?DNA_HANDOFF_PERCENT/.test(flow) || !/from=\{(?:withBonus\()?DNA_HANDOFF_PERCENT\)?\}\s*to=\{(?:withBonus\()?DNA_START_PERCENT\)?\}/.test(flow)) out.push('the next figure does not start from 40');
   return out;
 }
 
@@ -106,7 +106,7 @@ export function cornerSyncProblems(board: string, gm: string, flow: string): str
   const out: string[] = [];
   if (!/countRef\.current\?\.\(whole\)/.test(board) || !/onCount=\{corner \? setCornerPct : undefined\}/.test(gm)) out.push('the corner does not follow the board');
   if (!/<DnaBadge pct=\{cornerPct\} className="ob2-top-dna" steps \/>/.test(gm)) out.push('the corner flaps other digits while the board shows the real one');
-  if (!/to=\{DNA_START_PERCENT\}\s*corner/.test(flow)) out.push('the last board has no corner badge');
+  if (!/to=\{(?:withBonus\()?DNA_START_PERCENT\)?\}\s*corner/.test(flow)) out.push('the last board has no corner badge');
   return out;
 }
 
@@ -135,4 +135,73 @@ describe('18 Dec 2026, third batch', () => {
   it('P118 catches a board with no corner', () => expect(cornerSyncProblems('', '<DpBoard dna={{ from, to }} />', 'to={DNA_START_PERCENT}')).toHaveLength(3));
   it('P119 passes now', () => expect(boxStepsProblems(read('src/components/onboarding-v2/live/QuestionBox.tsx'))).toEqual([]));
   it('P119 catches the old chips header', () => expect(boxStepsProblems('<div className="lq-r"><span className="lq-tag">Your chips</span></div>')).toHaveLength(5));
+});
+
+/** P121 (owner, 18 Dec 2026): the Basics button sits at the end of the page, not stuck to the bottom. */
+export function basicsFootProblems(screen: string, ob: string): string[] {
+  return /className="ob2-foot ob2-foot-inline"/.test(screen) && /\.ob2-foot\.ob2-foot-inline \{ position: static; \}/.test(ob) ? [] : ['the Basics button is stuck to the bottom of the screen'];
+}
+
+/** P122 (owner, 18 Dec 2026): a flip tile that changes falls once; no flutter through other characters. */
+export function oneFlipProblems(flap: string, css: string, badge: string): string[] {
+  const out: string[] = [];
+  if (/Math\.random|setInterval/.test(flap) || !/' fl1'/.test(flap)) out.push('a changing tile flutters through other characters');
+  if (!/\.dp-ft-tile\.fl1 \{[^}]*animation: dp-ft-fall 2\d\dms/.test(css) || /\.dp-ft-tile\.mv/.test(css)) out.push('the tile does not fall once');
+  if (!/n \+ Math\.sign\(target - n\)/.test(badge)) out.push('a jump of several points is one blur, not a flip per point');
+  return out;
+}
+
+/** P123 (owner, 18 Dec 2026): closing the Travel DNA page after changes spins the corner figure up 2, 3, 4 or 5 points. */
+export function dnaSpinUpProblems(flow: string, list: string): string[] {
+  const out: string[] = [];
+  if (!/dnaSnap\.current = dnaPrint\(\);/.test(flow) || !/setDnaBonus\(\(b\) => b \+ Math\.min\(5, n \+ 1\)\)/.test(flow)) out.push('closing the page does not add points for the changes');
+  if ((flow.match(/setDnaSheet\(false\)/g) ?? []).length !== 1) out.push('some way of closing the page skips the count');
+  if (!/withBonus\(DNA_HANDOFF_PERCENT\)/.test(flow) || !/live\.percent \+ \(p\.dnaBonus \?\? 0\)/.test(list)) out.push('the corner figure does not show the added points');
+  return out;
+}
+
+/** P124 (owner, 18 Dec 2026): the unlock is a slate strip saying LIST UNLOCKED, lamp to green, words light then dark, then gone. */
+export function unlockStripProblems(list: string, css: string): string[] {
+  const out: string[] = [];
+  if (!/className="dp-unlock"/.test(list) || !/>List unlocked</.test(list)) out.push('no slate strip saying List unlocked');
+  if (!/\.dp-unlock \{[^}]*background: #2d3139;/.test(css)) out.push('the strip is not slate');
+  if (!/@keyframes dp-unlock-lamp \{[^@]*#5fd08a/.test(css)) out.push('the lamp does not turn green');
+  if (!/@keyframes dp-unlock-strip \{[^@]*100% \{ opacity: 0;/.test(css)) out.push('the strip stays');
+  return out;
+}
+
+/** P125 (owner, 18 Dec 2026): marking a place during the tips never ends them, so tip 3 (the bookmark) always plays. */
+export function tipThreeProblems(list: string, live: string): string[] {
+  return /markedPlace/.test(list) || /markedPlace/.test(live) ? ['a stamp or save ends the tips before tip 3'] : [];
+}
+
+/** P126 (owner, 18 Dec 2026): the place card's bookmark and X are centred on the name's first line. */
+export function cardIconsProblems(css: string): string[] {
+  const block = css.slice(css.indexOf('/* P107'));
+  const top = Number(block.match(/\.dp-save \{\s*position: absolute;\s*top: (-?\d+)px;/)?.[1]);
+  const float = block.match(/title-wrap::before \{[^}]*height: (\d+)px;/)?.[1];
+  const out: string[] = [];
+  // 8px header padding + half the 24px line = 20px; a 36px button centred there starts at 2px.
+  if (top !== 2) out.push('the buttons are not centred on the name\'s first line');
+  if (float !== '24') out.push('the name\'s first line runs under the buttons');
+  return out;
+}
+
+describe('18 Dec 2026, fourth batch', () => {
+  const css = read('src/app/departures-screens.css');
+  const ob = read('src/components/onboarding-v2/onboarding-v2.css');
+  const flow = read('src/components/onboarding-v2/OnboardingV2Flow.tsx');
+  const list = read('src/components/onboarding-v2/screens/ShortlistScreen.tsx');
+  it('P121 passes now', () => expect(basicsFootProblems(read('src/components/onboarding-v2/screens/EssentialsScreen.tsx'), ob)).toEqual([]));
+  it('P121 catches the sticky button', () => expect(basicsFootProblems('<div className="ob2-foot">', '.ob2-foot { position: sticky; }')).toHaveLength(1));
+  it('P122 passes now', () => expect(oneFlipProblems(read('src/components/results/DpFlapText.tsx'), css, read('src/components/onboarding-v2/DnaBadge.tsx'))).toEqual([]));
+  it('P122 catches the flutter', () => expect(oneFlipProblems('setInterval(() => set[Math.floor(Math.random() * 10)])', '.dp-ft-tile.mv { animation: dp-spin-flap 90ms infinite; }', '')).toHaveLength(3));
+  it('P123 passes now', () => expect(dnaSpinUpProblems(flow, list)).toEqual([]));
+  it('P123 catches a close that counts nothing', () => expect(dnaSpinUpProblems('onBack: () => setDnaSheet(false), onSave: () => setDnaSheet(false)', '<DnaFigure pct={live.percent} />')).toHaveLength(3));
+  it('P124 passes now', () => expect(unlockStripProblems(list, css)).toEqual([]));
+  it('P124 catches the yellow pill', () => expect(unlockStripProblems('<div className="lq-pop">Full list unlocked</div>', '.lq-pop { background: var(--lq-gold); }')).toHaveLength(4));
+  it('P125 passes now', () => expect(tipThreeProblems(list, read('src/components/onboarding-v2/live/useLiveFlow.ts'))).toEqual([]));
+  it('P125 catches his case: the stamp ends the tips', () => expect(tipThreeProblems('onToggleVisited={(id) => { toggleVisited(id); live.markedPlace(); }}', '')).toHaveLength(1));
+  it('P126 passes now', () => expect(cardIconsProblems(css)).toEqual([]));
+  it('P126 catches the jammed corner', () => expect(cardIconsProblems("/* P107 */ .dp-save { position: absolute; top: -15px; } .title-wrap::before { float: right; height: 16px; }")).toHaveLength(2));
 });
