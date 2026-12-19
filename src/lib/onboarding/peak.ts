@@ -11,8 +11,9 @@ export const DEFAULT_PEAK = 2;
 
 export const isPeak = (n: unknown): n is number => typeof n === 'number' && Number.isInteger(n) && n >= 0 && n < PEAK_STEPS;
 
-/** The short name of each step, as the Trip sheet's row shows it. */
-export const PEAK_NAMES = ['Peak times', 'Leaning peak', 'In between', 'Leaning off peak', 'Off peak'] as const;
+/** The short name of each step, as the Trip sheet's row shows it. The middle, where it starts, is "No preference" (owner, 18 Dec 2026: "the
+ * default /middle option should be “no preference” vs “in between.”"), P111. */
+export const PEAK_NAMES = ['Peak times', 'Leaning peak', 'No preference', 'Leaning off peak', 'Off peak'] as const;
 
 /** The two ends, with the line that explains each. */
 export const PEAK_ENDS = {

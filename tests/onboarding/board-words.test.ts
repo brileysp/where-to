@@ -89,7 +89,8 @@ describe('P28: names and hint words stay up long enough to read', () => {
   it('his case: the old holds (names 0.65 s, words 1.1 s, last landing 0.6 s) were too short', () => {
     expect(n('NAME_HOLD')).toBeGreaterThanOrEqual(1500);
     expect(n('WORD_HOLD')).toBeGreaterThanOrEqual(2000);
-    expect(n('LAND_HOLD')).toBeGreaterThanOrEqual(1200);
+    // The end hold was halved on 18 Dec 2026 (owner: the last part takes too long), P112; names mid-board keep their long hold.
+    expect(n('LAND_HOLD')).toBeGreaterThanOrEqual(600);
   });
 });
 
@@ -97,7 +98,7 @@ describe('P30: the final board spins to empty too', () => {
   // Owner, 14 Dec 2026: "even the final animation screen should spin to empty at the end, after showing the draft list".
   it('the top 5 holds, then spins out with the shared ending, numbers and the draft label going with it', () => {
     const board = read('src/components/onboarding-v2/DpBoard.tsx');
-    expect(board).toMatch(/export const FINAL_HOLD = \d{4}/);
+    expect(board).toMatch(/export const FINAL_HOLD = \d{3,4}/);
     expect(board).toMatch(/spinOutFrame\(finals, cells, lockedAt \+ FINAL_HOLD, now\)/);
     expect(board).toMatch(/locked\[r\] && !clearing && numbered\(r\)/);
     expect(board).toMatch(/const allLocked = locked\.every\(Boolean\) && !clearing/);

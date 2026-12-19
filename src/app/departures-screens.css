@@ -2564,5 +2564,5 @@ html[data-skin='departures'] .dq-foot .lq-btn { padding: 7px 14px; font-size: 13
   html[data-skin='departures'] .dq-sign { box-shadow: inset 0 -1px 0 #3a3e46; }
   html[data-skin='departures'] .dq-pict { background: rgba(255, 255, 255, 0.1); }
   html[data-skin='departures'] .dq .lq-row { border-top-color: #33363d; }
-  html[data-skin='departures'] .dq .lq-rd { background: rgba(239, 230, 210, 0.34); }
+  html[data-skin='departures'] .dq .lq-rd, html[data-skin='departures'] .dq .lq-rd.sq { background: rgba(239, 230, 210, 0.5); }
 }

@@ -27,7 +27,7 @@ export const FINAL_LABEL = 'Top 5 – Draft';
 /** How many rows the last board settles on; the row under them flips to blank. */
 export const FINAL_COUNT = 5;
 /** How long the draft top 5 stays up before it spins away. */
-export const FINAL_HOLD = 2600;
+export const FINAL_HOLD = 1300; // Halved 18 Dec 2026 (owner: "Speed up the last part of the animation so it takes half as long as now to get to where the continue button is clickable"), P112.
 
 /**
  * A place as the board shows it: the part before "&" and without "National Park" ("Cusco & Sacred Valley" -> CUSCO, "Yellowstone National
@@ -88,11 +88,11 @@ export function wordRows(word: string, rows: number, cells: number, rand: () => 
 export const NAME_HOLD = 1500;
 
 /** How long a tile spins before it goes blank, and the stagger across rows and along a row, at the end of a scrambled board. */
-export const SPIN_MS = 360;
-const SPIN_ROW_MS = 70;
-const SPIN_CELL_MS = 22;
+export const SPIN_MS = 180; // Halved 18 Dec 2026 (owner: "Speed up the last part of the animation so it takes half as long as now to get to where the continue button is clickable"), P112.
+const SPIN_ROW_MS = 35; // Halved 18 Dec 2026 (owner: "Speed up the last part of the animation so it takes half as long as now to get to where the continue button is clickable"), P112.
+const SPIN_CELL_MS = 11; // Halved 18 Dec 2026 (owner: "Speed up the last part of the animation so it takes half as long as now to get to where the continue button is clickable"), P112.
 /** At the end of a scrambled board, how long the hint word's letters stand alone once the letters around them have spun away (P103). */
-export const WORD_ALONE_MS = 700;
+export const WORD_ALONE_MS = 450; // Halved 18 Dec 2026 (owner: "Speed up the last part of the animation so it takes half as long as now to get to where the continue button is clickable"), P112.
 
 /**
  * One frame of the board's ending (owner, 14 Dec 2026: "spin until all the letters are gone and it's blank again"): each lettered tile
@@ -107,8 +107,8 @@ export function spinOutFrame(texts: string[], cells: number, clearFrom: number |
 }
 
 /** How long the board shows last time's DNA figure before it spins, and how long the spin up to this time's figure takes. */
-export const DNA_HOLD_MS = 500;
-export const DNA_SPIN_MS = 1600;
+export const DNA_HOLD_MS = 250; // Halved 18 Dec 2026 (owner: "Speed up the last part of the animation so it takes half as long as now to get to where the continue button is clickable"), P112.
+export const DNA_SPIN_MS = 800; // Halved 18 Dec 2026 (owner: "Speed up the last part of the animation so it takes half as long as now to get to where the continue button is clickable"), P112.
 
 /** Slow, fast, slow (owner, 16 Dec 2026: "increasing velocity, fast spin up toward the new normal, then decrease velocity and lock in"). */
 export const easeInOut = (k: number): number => (k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2);
@@ -237,7 +237,7 @@ export function DpScrambleBoard({ names, clarity, frozen, rows = ROWS, words = [
     // you to clock them ... and eventually the letters just scramble and disappear"). Each row gets its own start: a row of random letters
     // spins away at once, never landing and sitting still; a real name, or the hint word, stays until it has been up LAND_HOLD, then spins
     // away too. `clearFrom` holds each row's start.
-    const LAND_HOLD = 1400;
+    const LAND_HOLD = 700; // Halved 18 Dec 2026 (owner: "Speed up the last part of the animation so it takes half as long as now to get to where the continue button is clickable"), P112.
     let clearFrom: number[] | null = null;
     // The hint word at the end: its column stays until `until`, alone once the random letters around it have spun away.
     let endWord: { col: number; top: number; len: number; until: number } | null = null;

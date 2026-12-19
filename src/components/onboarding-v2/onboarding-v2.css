@@ -882,3 +882,14 @@ html:has(.ob2), body:has(.ob2) { overscroll-behavior-y: none; }
   .ob2 .ob2-chap-dots i.c { animation: none; }
   .ob2-handoff-saved { animation: none; }
 }
+
+/* P109 A row header with a small "i" beside its title; the explanation opens over the page, under the header, so nothing moves. */
+.ob2-sr.has-info { position: relative; }
+.ob2-sr .srh-split { padding: 0; gap: 6px; }
+.ob2-sr .srh-split .srh-t { flex: none; background: none; border: 0; padding: 12px 0; color: var(--text); text-align: left; }
+.ob2-sr .srh-split .srh-t b { font-size: 14.5px; white-space: nowrap; }
+.ob2-sr .srh-split .srh-v { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: flex-end; gap: 8px; background: none; border: 0; padding: 12px 0; color: inherit; }
+.ob2-info { flex: none; width: 16px; height: 16px; padding: 0; border-radius: 50%; border: 1.25px solid var(--text-faint); background: none; color: var(--text-faint); font: italic 600 10px/1 Georgia, serif; display: grid; place-items: center; position: relative; cursor: pointer; }
+.ob2-info::before { content: ''; position: absolute; inset: -12px; }
+.ob2-info.on { border-color: var(--accent); color: var(--accent); }
+.ob2-info-pop { position: absolute; z-index: 5; top: 42px; left: 10px; right: 10px; padding: 9px 11px; border-radius: 10px; background: var(--text); color: var(--bg-card); font-size: 13px; line-height: 1.45; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18); }

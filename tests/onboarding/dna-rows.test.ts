@@ -48,11 +48,11 @@ describe('Travel DNA page rows', () => {
     expect(rows.filter((r) => r.sec === 'open').map((r) => r.key)).toEqual(['b_budget', 'b_weather', 'peak']);
     expect(rows.filter((r) => r.sec === 'trip').map((r) => r.key)).toEqual(['c_kids']);
   });
-  it('has a Crowds & prices row (owner, 22 Nov 2026: the page had none), kept by default, reading "In between" until changed', () => {
+  it('has a Crowds & prices row (owner, 22 Nov 2026: the page had none), kept by default, reading "No preference" until changed (was "In between" until 18 Dec 2026)', () => {
     const row = dnaRows(base).find((r) => r.key === 'peak')!;
-    expect(row).toMatchObject({ sec: 'open', def: true, title: 'Crowds & prices', summary: 'In between' });
+    expect(row).toMatchObject({ sec: 'open', def: true, title: 'Crowds & prices', summary: 'No preference' });
     expect(dnaRows({ ...base, peak: 4 }).find((r) => r.key === 'peak')!.summary).toBe('Off peak');
-    expect(dnaRows({ ...base, peak: 99 }).find((r) => r.key === 'peak')!.summary).toBe('In between');
+    expect(dnaRows({ ...base, peak: 99 }).find((r) => r.key === 'peak')!.summary).toBe('No preference');
     expect(rowHasChoices('peak', { ...base, subs: {} })).toBe(false);
     expect(rowHasChoices('peak', { ...base, subs: {}, peak: 0 })).toBe(true);
   });
