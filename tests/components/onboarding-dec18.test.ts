@@ -22,8 +22,9 @@ export function scrambleEndProblems(board: string): string[] {
 export function doneLineProblems(gm: string, css: string): string[] {
   const out: string[] = [];
   if (!/gm-dp-line\$\{showNext \|\| tapReady \? ' done' : ''\}/.test(gm)) out.push('the line gets no "done" state');
-  const anim = css.match(/@keyframes dp-done-pulse \{([\s\S]*?)\n\}/)?.[1] ?? '';
-  if (!/\.gm-dp-line\.done \{[^}]*animation: dp-done-pulse [\d.]+s ease forwards/.test(css)) out.push('the line does not pulse');
+  // Since P115 (18 Dec 2026) it lights up like a lamp and goes dark, instead of pulsing.
+  const anim = css.match(/@keyframes dp-done-lamp \{([\s\S]*?)\n\}/)?.[1] ?? '';
+  if (!/\.gm-dp-line\.done \{[^}]*animation: dp-done-lamp [\d.]+s ease forwards/.test(css)) out.push('the line does not pulse');
   if (!/100% \{ opacity: 0;/.test(anim)) out.push('the line stays instead of going');
   return out;
 }
@@ -36,7 +37,7 @@ export function handoffProblems(flow: string, screen: string, bar: string, css: 
   if (!/dnaRef=\{corner\}/.test(screen) || !/translate\(\$\{b\.left - a\.left\}px/.test(screen)) out.push('the DNA figure does not fly into the corner');
   if (!/i === 0 \? \{ \.\.\.c, state: 'done'/.test(screen)) out.push('"You" does not turn green');
   if (!/disabled=\{!tripOn\}/.test(screen) || /setTimeout\([^)]*onContinue/.test(screen)) out.push('the hand-off moves on by itself or Continue is on too soon');
-  if (!/'d c'/.test(bar) || !/\.ob2-chap-dots i\.c \{ animation: ob2-dot-pulse/.test(css) || !/\.ob2-chap\.still \.ob2-chap-dots i\.c \{ animation: none/.test(css)) out.push('the current dot does not pulse on question screens and stay solid on the hand-off');
+  if (!/'d c'/.test(bar) || !/\.ob2-chap-dots i\.c \{ animation: ob2-dot-blink/.test(css) || !/\.ob2-chap\.still \.ob2-chap-dots i\.c \{ animation: none/.test(css)) out.push('the current dot does not pulse on question screens and stay solid on the hand-off');
   if (!/cornerDna = mode === 'trip' && isTripScreen\(screen\)/.test(flow)) out.push('the DNA figure leaves the corner on the trip questions');
   return out;
 }

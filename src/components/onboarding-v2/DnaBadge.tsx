@@ -1,0 +1,43 @@
+'use client';
+
+import type React from 'react';
+import { DpFlapText } from '@/components/results/DpFlapText';
+import { useSkin } from '@/lib/skin';
+
+/**
+ * The Travel DNA figure, one design wherever it sits in the top-right corner: the intro's trip questions, the last board before the list and the
+ * results page (owner, 18 Dec 2026: "I want the same icon design whenever that appears at the top right, and I think we should remove a bit of
+ * space between the DNA emoji and the numbers, otherwise it kind of looks like 2 separate ideas. Make one final unified version for everywhere,
+ * that doesn't take up too much space, but keeps the styling of the original one as much as makes sense", P116). The original is the results
+ * page's: the emoji and the % on flip tiles; the emoji now sits right against the tiles.
+ */
+export function DnaFigure({ pct }: { pct: number }) {
+  const departures = useSkin() === 'departures';
+  return (
+    <>
+      <span className="dnab-ic" aria-hidden="true">🧬</span>
+      {departures ? <span className="dp-pct"><DpFlapText text={String(pct)} label={`${pct}%`} />%</span> : <span>{pct}%</span>}
+    </>
+  );
+}
+
+/**
+ * The badge as a button. With `onClick` it opens the full Travel DNA page (owner, 18 Dec 2026: "it should be tappable in the intro as well (on
+ * the screens where it has appeared) and tapping it should open the full 'manage my DNA' screen"). Without it, it is a plain figure (the last
+ * board, where nothing is tappable until Continue).
+ */
+export function DnaBadge({ pct, onClick, hidden, className = '', elRef }: { pct: number; onClick?: () => void; hidden?: boolean; className?: string; elRef?: React.Ref<HTMLElement> }) {
+  const cls = `dnab${hidden ? ' hide' : ''}${className ? ` ${className}` : ''}`;
+  if (!onClick) {
+    return (
+      <span className={cls} ref={elRef as React.Ref<HTMLSpanElement>} role="img" aria-label={`Travel DNA ${pct}%`}>
+        <DnaFigure pct={pct} />
+      </span>
+    );
+  }
+  return (
+    <button type="button" className={cls} ref={elRef as React.Ref<HTMLButtonElement>} onClick={onClick} aria-label={`Travel DNA ${pct}%. Open your Travel DNA`} tabIndex={hidden ? -1 : 0}>
+      <DnaFigure pct={pct} />
+    </button>
+  );
+}

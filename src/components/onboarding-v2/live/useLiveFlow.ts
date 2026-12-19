@@ -34,8 +34,14 @@ export interface LiveFlowArgs {
  * page (owner, 30 Nov 2026): the intro 0 to 5, after the interests 5 to 20, before the dates 20 to 35, and the last globe moment 35 to 50.
  */
 export const DNA_START_PERCENT = 50;
-/** Where the last globe moment before the list starts; it plays the meter from here to DNA_START_PERCENT. */
+/** The Travel DNA when "You" is done; the hand-off screen shows it, then counts up to DNA_HANDOFF_PERCENT. */
 export const DNA_PREFERENCES_PERCENT = 35;
+/**
+ * What the hand-off screen counts up to, and where the Travel DNA stays through the trip questions; the last board before the list plays the
+ * meter from here to DNA_START_PERCENT (owner, 18 Dec 2026: "spin up to 40% before the icon travels to the corner. that means the next time
+ * we show DNA % it needs to start from 40% and tick up from there", P117).
+ */
+export const DNA_HANDOFF_PERCENT = 40;
 
 /** The meter runs from DNA_START_PERCENT to 100 over the questions, chips and extras the bar counts. */
 const onMeter = (share: number): number => DNA_START_PERCENT + ((100 - DNA_START_PERCENT) * share);

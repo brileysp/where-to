@@ -2388,36 +2388,61 @@ html[data-skin='departures'] .detail-sheet-body { grid-auto-rows: minmax(var(--d
    list draws above the list's top edge; the sides and bottom stay open for the stamps and leaving tickets. */
 html[data-skin='departures'] .results-list { clip-path: inset(0 -60px -100vh -60px); }
 
-/* "Your Travel DNA is updated": it shows, pulses a moment, then goes (owner, 18 Dec 2026: "should appear, kind of pulse for a moment, and
-   then go away"), P104. Its line keeps its room, so nothing moves when it goes. */
+/* "Your Travel DNA is updated" (P104, then owner, 18 Dec 2026: "let's try using the same font as the word "destinations" at the top of the
+   board, everywhere it appears ... And not that green, something that matches what's on the screen already. And I didnt mean pulse I
+   guess, I more meant it should get brighter and then go dark", P115). Typed like the board's heading, in the board's own colours: its
+   yellow in dark mode, its slate in light. It lights up like a lamp, glows a moment, then goes dark. Its line keeps its room. */
 html[data-skin='departures'] .gm-dp-line.done {
-  color: var(--good-ink, var(--good));
-  font-weight: 600;
-  animation: dp-done-pulse 2.6s ease forwards;
+  color: #f2c14e;
+  font: 600 11px/1.45 'IBM Plex Mono', ui-monospace, monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  --dp-glow: rgba(242, 193, 78, 0.75);
+  animation: dp-done-lamp 2.4s ease forwards;
 }
-@keyframes dp-done-pulse {
-  0% { opacity: 0; transform: scale(0.97); }
-  14% { opacity: 1; transform: scale(1.05); }
-  28% { transform: scale(1); }
-  42% { transform: scale(1.04); }
-  56% { opacity: 1; transform: scale(1); }
-  100% { opacity: 0; transform: scale(1); }
+@media (prefers-color-scheme: light) {
+  html[data-skin='departures'] .gm-dp-line.done { color: #555b65; --dp-glow: rgba(233, 185, 73, 0.9); }
+}
+@keyframes dp-done-lamp {
+  0% { opacity: 0.15; text-shadow: none; }
+  22% { opacity: 1; text-shadow: 0 0 10px var(--dp-glow), 0 0 2px var(--dp-glow); }
+  55% { opacity: 1; text-shadow: 0 0 4px var(--dp-glow); }
+  100% { opacity: 0; text-shadow: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  html[data-skin='departures'] .gm-dp-line.done { animation: dp-done-fade 2.6s linear forwards; }
+  html[data-skin='departures'] .gm-dp-line.done { animation: dp-done-fade 2.4s linear forwards; }
   @keyframes dp-done-fade { 0%, 70% { opacity: 1; } 100% { opacity: 0; } }
 }
 
 /* The corner Travel DNA figure and the hand-off screen in the Departures look: typed, like the chapter codes (P105). */
-html[data-skin='departures'] .ob2 .ob2-top-dna {
-  font: 600 11px/14px var(--dp-font-mono), monospace;
-  letter-spacing: 0.8px;
+/* P116: one Travel DNA badge wherever it sits top right (intro corner, last board, results): the emoji right against the % on flip tiles. */
+html[data-skin='departures'] .dnab {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 6px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
   color: var(--dp-ink);
+  font: 600 11px/1 var(--dp-font-mono), monospace;
+  letter-spacing: 0;
+  white-space: nowrap;
 }
-html[data-skin='departures'] .ob2-handoff-dna {
-  font: 600 26px/44px var(--dp-font-mono), monospace;
-  color: var(--dp-ink);
-}
+html[data-skin='departures'] .dnab .dnab-ic { font-size: 15px; line-height: 1; }
+html[data-skin='departures'] button.dnab { cursor: pointer; }
+html[data-skin='departures'] .dnab.hide { visibility: hidden; }
+html[data-skin='departures'] .lq-sticky .lq-prof.dnab { gap: 2px; padding: 4px 6px; }
+html[data-skin='departures'] .ob2 .ob2-top-dna { flex: none; }
+/* P117: the hand-off's big figure is the same badge, larger, on flip tiles that count up before it flies to the corner. */
+html[data-skin='departures'] .ob2-handoff-dna.dnab { gap: 4px; padding: 0; }
+html[data-skin='departures'] .ob2-handoff-dna .dnab-ic { font-size: 30px; }
+html[data-skin='departures'] .ob2-handoff-dna .dp-pct { gap: 3px; font-size: 26px; }
+html[data-skin='departures'] .ob2-handoff-dna .dp-ft { gap: 3px; }
+html[data-skin='departures'] .ob2-handoff-dna .dp-ft .dp-ft-tile { min-width: 28px; height: 40px; border-radius: 4px; font-size: 26px; }
+/* P118: on the last board the badge sits where the top bar keeps it, and ticks with the board's count. */
+html[data-skin='departures'] .gm.gm-dp.has-corner { position: relative; }
+html[data-skin='departures'] .gm-dp-corner { position: absolute; top: 12px; right: 16px; min-height: 26px; display: flex; align-items: center; }
 html[data-skin='departures'] .ob2-handoff-foot h2.ob2-handoff-next {
   margin: 0;
   font: 500 20px/24px var(--dp-font-display), 'Arial Narrow', sans-serif;

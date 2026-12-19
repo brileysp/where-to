@@ -3,14 +3,21 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { ChapterMark } from '@/lib/onboarding/path';
 import { TopBar } from '../TopBar';
+import { DnaFigure } from '../DnaBadge';
 
 /** What the hand-off screen says (owner, 18 Dec 2026). */
 export const HANDOFF_TITLE = 'Saved to your Travel DNA';
 export const HANDOFF_LINE = 'Tap the DNA icon any time to keep refining it or to change your interests.';
 export const HANDOFF_NEXT = 'Now, let’s talk about your trip';
 
-/** When each beat starts, in ms from the screen opening: the figure flies to the corner, then the trip part starts. */
-export const HANDOFF_FLY_AT = 1900;
+/**
+ * When each beat starts, in ms from the screen opening: the figure shows on flip tiles at last time's %, counts up to this time's, then flies
+ * to the corner, then the trip part starts (owner, 18 Dec 2026: "the 35% should show up looking like the flap board numbers, and then spin up
+ * to 40% before the icon travels to the corner", P117).
+ */
+export const HANDOFF_COUNT_AT = 700;
+export const HANDOFF_COUNT_STEP_MS = 160;
+export const HANDOFF_FLY_AT = 2300;
 export const HANDOFF_FLY_MS = 650;
 export const HANDOFF_TRIP_AT = HANDOFF_FLY_AT + HANDOFF_FLY_MS;
 
@@ -23,17 +30,21 @@ export const HANDOFF_TRIP_AT = HANDOFF_FLY_AT + HANDOFF_FLY_MS;
  * "You" turns green, "This trip" lights its first dot, the next line shows and Continue switches on. Nothing moves on by itself (owner,
  * 29 Nov 2026). With reduced motion it opens on the last beat. P105.
  */
-export function HandoffScreen({ dna, youChapters, onBack, onContinue }: { dna: number; /** The marker as it stood on "Where have you been?". */ youChapters: ChapterMark[]; onBack: () => void; onContinue: () => void }) {
+export function HandoffScreen({ dna, dnaTo, youChapters, onBack, onContinue, onDna }: { dna: number; /** What the figure counts up to before it flies. */ dnaTo: number; /** The marker as it stood on "Where have you been?". */ youChapters: ChapterMark[]; onBack: () => void; onContinue: () => void; onDna?: () => void }) {
   // With reduced motion it opens on the last beat.
   const [beat, setBeat] = useState<0 | 1 | 2>(() => (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 2 : 0));
+  const [shown, setShown] = useState(() => (beat === 2 ? dnaTo : dna));
   const big = useRef<HTMLDivElement>(null);
-  const corner = useRef<HTMLSpanElement>(null);
+  const corner = useRef<HTMLElement>(null);
 
   useEffect(() => {
     if (beat === 2) return;
-    const a = setTimeout(() => setBeat(1), HANDOFF_FLY_AT);
-    const b = setTimeout(() => setBeat(2), HANDOFF_TRIP_AT);
-    return () => { clearTimeout(a); clearTimeout(b); };
+    const ts: ReturnType<typeof setTimeout>[] = [];
+    // One step at a time, each a flap of the tiles: 35, 36 ... 40.
+    for (let n = dna + 1; n <= dnaTo; n++) ts.push(setTimeout(() => setShown(n), HANDOFF_COUNT_AT + (n - dna - 1) * HANDOFF_COUNT_STEP_MS));
+    ts.push(setTimeout(() => setBeat(1), HANDOFF_FLY_AT));
+    ts.push(setTimeout(() => setBeat(2), HANDOFF_TRIP_AT));
+    return () => ts.forEach(clearTimeout);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   // The fly: move the big figure onto the corner one, shrinking to its size; the corner one shows once it lands.
@@ -57,12 +68,11 @@ export function HandoffScreen({ dna, youChapters, onBack, onContinue }: { dna: n
 
   return (
     <>
-      <TopBar onBack={onBack} chapters={chapters} still dna={dna} dnaRef={corner} dnaHidden={!tripOn} />
+      <TopBar onBack={onBack} chapters={chapters} still dna={dnaTo} dnaRef={corner} dnaHidden={!tripOn} onDna={onDna} />
       <div className="ob2-scr ob2-handoff">
         <div className="ob2-handoff-saved" role="status" aria-live="polite">
-          <div className="ob2-handoff-dna" ref={big} aria-hidden="true">
-            <span>🧬</span>
-            {dna}%
+          <div className="ob2-handoff-dna dnab" ref={big} aria-hidden="true">
+            <DnaFigure pct={shown} />
           </div>
           <h2>{HANDOFF_TITLE}</h2>
           <p className="ob2-sub">{HANDOFF_LINE}</p>

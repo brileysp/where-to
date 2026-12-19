@@ -859,10 +859,13 @@ html:has(.ob2), body:has(.ob2) { overscroll-behavior-y: none; }
 .wb2-sc { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 4px 12px; border-radius: 999px; background: var(--ob-blue-soft); color: var(--ob-blue); font-size: 14px; font-weight: 500; line-height: 1.3; }
 @media (prefers-reduced-motion: reduce) { .wb2-more svg { transition: none; } }
 
-/* The dot for the screen you are on pulses (owner, 18 Dec 2026, P105); solid on the hand-off screen (.still) and with reduced motion. */
-.ob2 .ob2-chap-dots i.c { animation: ob2-dot-pulse 1.6s ease-in-out infinite; }
+/* The dot for the screen you are on blinks slowly, its colour fading to clear and back, never growing (owner, 18 Dec 2026: "i wanted it
+   to pulse from color to clear/no color. instead it's pulsing from color to bigger color. maybe a slow blink on and off", P114). Solid
+   on the hand-off screen (.still) and with reduced motion. */
+.ob2 .ob2-chap-dots i.c { animation: ob2-dot-blink 2s ease-in-out infinite; }
 .ob2 .ob2-chap.still .ob2-chap-dots i.c { animation: none; }
-@keyframes ob2-dot-pulse { 0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent); } 50% { transform: scale(1.35); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 0%, transparent); } }
+@keyframes ob2-dot-blink { 0%, 35%, 100% { background-color: var(--accent); } 55%, 80% { background-color: var(--border); } }
+@media (prefers-reduced-motion: reduce) { .ob2 .ob2-chap-dots i.c { animation: none; } }
 .ob2 .ob2-chap-ch b, .ob2 .ob2-chap-ch, .ob2 .ob2-chap-dots i { transition: background-color 0.4s ease, border-color 0.4s ease, color 0.4s ease; }
 
 /* The Travel DNA figure in the top-right corner, from the hand-off on through the trip questions (P105). */

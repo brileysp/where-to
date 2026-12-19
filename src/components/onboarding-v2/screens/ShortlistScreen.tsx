@@ -1,5 +1,5 @@
 import { setMark, type Marks } from '@/app/onboarding-v2/marks-actions';
-import { DpFlapText } from '@/components/results/DpFlapText';
+import { DnaFigure } from '../DnaBadge';
 import { useSkin } from '@/lib/skin';
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { ResultsList } from '@/components/results/ResultsList';
@@ -529,10 +529,9 @@ export function ShortlistScreen(p: ShortlistProps) {
                 <span aria-hidden="true">🌍</span>
               </button>
             )}
-            <button type="button" className={`lq-prof${live.open ? ' open' : ''}${live.pulse ? ' pulse' : ''}${live.moreToDo ? ' ask' : ''}`} onClick={live.toggleBox} aria-expanded={live.open} aria-label={`${live.open ? 'Collapse' : 'Open'} your Travel DNA questions`}>
-              <span aria-hidden="true">🧬</span>
-              {/* Trial Departures look: the % on flip tiles, flapping up as it climbs. */}
-              {departures ? <span className="dp-pct"><DpFlapText text={String(live.percent)} label={`${live.percent}%`} />%</span> : <span>{live.percent}%</span>}
+            <button type="button" className={`lq-prof dnab${live.open ? ' open' : ''}${live.pulse ? ' pulse' : ''}${live.moreToDo ? ' ask' : ''}`} onClick={live.toggleBox} aria-expanded={live.open} aria-label={`${live.open ? 'Collapse' : 'Open'} your Travel DNA questions`}>
+              {/* The one Travel DNA badge, the same wherever it sits top right (P116): the % on flip tiles, flapping up as it climbs. */}
+              <DnaFigure pct={live.percent} />
               <i className="dot" />
             </button>
           </div>

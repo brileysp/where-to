@@ -68,6 +68,8 @@ export interface DnaPageProps {
   onVibe: (key: string) => void;
   onMonth: (m: number) => void;
   onSave: () => void;
+  /** Opened from the corner badge during the intro (P116): changes already apply, so one Done button instead of Save / Back without saving. */
+  doneOnly?: boolean;
   onSecondary: () => void;
   onBack: () => void;
 }
@@ -338,7 +340,7 @@ export function DnaPage(p: DnaPageProps) {
             <div className="ob2-sharp"><span>How well we know you</span><div className="m"><i style={{ width: `${calibration}%` }} /></div><b>{calibration}%</b></div>
           )}
           <div className="ob2-fine">
-            {p.dnaMode ? 'Every trip you plan sharpens it.' : 'Changes apply to your list right away. Save to keep them as your baseline.'}
+            {p.doneOnly ? 'Changes apply right away.' : p.dnaMode ? 'Every trip you plan sharpens it.' : 'Changes apply to your list right away. Save to keep them as your baseline.'}
           </div>
         </div>
         {renderBlock('ints', 'Interests', `${selected} picked`, 'Each interest has a level, and up to five can be Top. Tap a card header for its specifics.', (<>
@@ -379,6 +381,11 @@ export function DnaPage(p: DnaPageProps) {
             ))}
         </>))}
       </div>
+      {p.doneOnly ? (
+      <div className="ob2-foot">
+        <button type="button" className="ob2-btn" onClick={p.onSave}>Done</button>
+      </div>
+      ) : (
       <div className="ob2-foot">
         <button type="button" className="ob2-btn" onClick={p.onSave}>
           {p.dnaMode ? 'Save my Travel DNA' : 'Save and go back'}
@@ -387,6 +394,7 @@ export function DnaPage(p: DnaPageProps) {
           {p.dnaMode ? 'Preview my places' : 'Back without saving'}
         </button>
       </div>
+      )}
     </>
   );
 }

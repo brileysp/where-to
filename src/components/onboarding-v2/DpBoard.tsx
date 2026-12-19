@@ -122,9 +122,19 @@ export const dnaRowText = (pct: number, cells: number): string => `DNA ${Math.ro
  * complete" ... "let's do it"). Once the board is blank it writes last time's figure, holds, eases up to this time's, then calls `onDone`
  * (which is when Continue switches on). Without `dna` it calls `onDone` as soon as the board is blank.
  */
-function useDnaCount(dna: { from: number; to: number } | undefined, blank: boolean, onDone: () => void): { pct: number | null; locked: boolean } {
+function useDnaCount(dna: { from: number; to: number } | undefined, blank: boolean, onDone: () => void, onCount?: (pct: number) => void): { pct: number | null; locked: boolean } {
   const [pct, setPct] = useState<number | null>(null);
   const [locked, setLocked] = useState(false);
+  // The corner badge follows the board's figure, whole number by whole number, so the two always read the same (owner, 18 Dec 2026:
+  // "let's keep that top right DNA icon and be sure to update it as the flap board updates (they should be in sync)", P118).
+  const countRef = useRef(onCount);
+  useEffect(() => {
+    countRef.current = onCount;
+  }, [onCount]);
+  const whole = pct == null ? null : Math.round(pct);
+  useEffect(() => {
+    if (whole != null) countRef.current?.(whole);
+  }, [whole]);
   const doneRef = useRef(onDone);
   useEffect(() => {
     doneRef.current = onDone;
@@ -188,7 +198,7 @@ const SCRAMBLE_CELLS = 16;
  * word still up stays until it has been read, then spins away too, and the board stays empty. It never sits still on random letters
  * (owner, 18 Dec 2026, P103).
  */
-export function DpScrambleBoard({ names, clarity, frozen, rows = ROWS, words = [], endMs, onCleared, dna }: { names: string[]; clarity: number; frozen: boolean; rows?: number; words?: string[]; endMs?: number; onCleared?: () => void; dna?: { from: number; to: number } }) {
+export function DpScrambleBoard({ names, clarity, frozen, rows = ROWS, words = [], endMs, onCleared, dna, onCount }: { onCount?: (pct: number) => void; names: string[]; clarity: number; frozen: boolean; rows?: number; words?: string[]; endMs?: number; onCleared?: () => void; dna?: { from: number; to: number } }) {
   const cells = SCRAMBLE_CELLS;
   const pool = names.map(boardName).filter((n) => n.length <= cells);
   const fit = words.filter((w) => w.length >= 3 && w.length <= rows);
@@ -329,7 +339,7 @@ export function DpScrambleBoard({ names, clarity, frozen, rows = ROWS, words = [
     return () => clearInterval(id);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const count = useDnaCount(dna, blank, () => clearedRef.current?.());
+  const count = useDnaCount(dna, blank, () => clearedRef.current?.(), onCount);
   const shownRows = count.pct == null ? shown : shown.map((row, r) => (r === rows - 1 ? dnaRowText(count.pct!, cells) : row));
   return (
     <div className="dpb dpb-scramble" aria-hidden="true" style={{ '--dpb-cells': cells } as React.CSSProperties}>
@@ -351,7 +361,7 @@ export function DpScrambleBoard({ names, clarity, frozen, rows = ROWS, words = [
   );
 }
 
-export function DpBoard({ ranked, ms, frozen, onCleared, dna }: { ranked: string[]; ms: number; frozen: boolean; onCleared?: () => void; dna?: { from: number; to: number } }) {
+export function DpBoard({ ranked, ms, frozen, onCleared, dna, onCount }: { ranked: string[]; ms: number; frozen: boolean; onCleared?: () => void; dna?: { from: number; to: number }; onCount?: (pct: number) => void }) {
   const reduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const cells = finalBoardCells(ranked);
   // It settles on the top five; the sixth row ends blank.
@@ -437,7 +447,7 @@ export function DpBoard({ ranked, ms, frozen, onCleared, dna }: { ranked: string
     return () => clearInterval(id);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const count = useDnaCount(dna, blank, () => clearedRef.current?.());
+  const count = useDnaCount(dna, blank, () => clearedRef.current?.(), onCount);
   const shownRows = count.pct == null ? shown : shown.map((row, r) => (r === ROWS - 1 ? dnaRowText(count.pct!, cells) : row));
   const allLocked = locked.every(Boolean) && !clearing;
   return (

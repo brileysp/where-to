@@ -1494,6 +1494,42 @@ Owner: "im not loving the new ticket sliding animation we implemented recently. 
 
 Enforced by checks: `tests/components/motion-pin-stamps-dec17.test.ts::rideProblems`.
 
+### P114. The step marker's current dot blinks slowly from its colour to the empty dot's and back; it never grows
+
+Owner: "pulsing dots at the top: i wanted it to pulse from color to clear/no color. instead it's pulsing from color to bigger color. maybe a slow blink on and off is more what i mean vs a pulse?" (18 Dec 2026).
+
+Enforced by checks: `tests/components/dec19.test.ts::dotBlinkProblems`.
+
+### P115. "Your Travel DNA is updated" is typed like the board's "Destination" heading (same typeface, capitals) in the board's colours (its yellow in dark mode, its slate in light), never green; it lights up, glows a moment, then goes dark
+
+Owner: "your travel DNA is updated message: let's try using the same font as the word "destinations" at the top of the board, everywhere it appears, otherwise it's too many fonts on one screen. And not that green, something that matches what's on the screen already. And I didnt mean pulse I guess, I more meant it should get brighter and then go dark." (18 Dec 2026).
+
+Enforced by checks: `tests/components/dec19.test.ts::doneLampProblems`.
+
+### P116. One Travel DNA badge wherever it sits top right (intro corner, last board, results): the 🧬 right against the % on flip tiles, compact; in the intro, once it has appeared, a tap opens the full Travel DNA page
+
+Owner: "does that DNA in the top right in the intro match the DNA in the top right later when we're in results? i don't think it does. I want the same icon design whenever that appears at the top right, and I think we should remove a bit of space between the DNA emoji and the numbers, otherwise it kind of looks like 2 separate ideas. Make one final unified version for everywhere, that doesn't take up too much space, but keeps the styling of the original one as much as makes sense. it should be tappable in the intro as well (on the screens where it has appeared) and tapping it should open the full "manage my DNA" screen." (18 Dec 2026).
+
+Enforced by checks: `tests/components/dec19.test.ts::badgeProblems`.
+
+### P117. The hand-off screen shows the Travel DNA on flip tiles at 35% and counts up to 40% before it flies to the corner; the corner and the last board carry on from 40%
+
+Owner: "ok the new saved to your travel dna screen: pretty good, but the 35% should show up looking like the flap board numbers, and then spin up to 40% before the icon travels to the corner. that means the next time we show DNA % it needs to start from 40% and tick up from there." (18 Dec 2026).
+
+Enforced by checks: `tests/components/dec19.test.ts::handoffCountProblems`.
+
+### P118. On the last board before the list the Travel DNA badge stays in the top-right corner and changes with the board's count, number for number
+
+Owner: "final animation, let's keep that top right DNA icon and be sure to update it as the flap board updates (they should be in sync). we're trying to train them on what that icon means." (18 Dec 2026).
+
+Enforced by checks: `tests/components/dec19.test.ts::cornerSyncProblems`.
+
+### P119. Every step of the quiz box (chips, add interests, new chips, all set) opens with the same slate sign as the questions
+
+Owner: "Also when i tapped the dna icon after i got my results, the thing that opened looked like the old quiz. update that as needed to have it match the quiz we just did (the header at least?) Any other screens need the same?" (18 Dec 2026).
+
+Enforced by checks: `tests/components/dec19.test.ts::boxStepsProblems`.
+
 ### P09. Note and edit boxes on review pages start three times taller (6 lines), so nothing has to be stretched by hand
 
 Owner: "Redo the spa artifact with triple height for the edits/comment boxes. For every authoring artifact going forward, do this. Otherwise I have to manually expand every one and it's a pain." (30 Nov 2026).

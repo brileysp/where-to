@@ -1,5 +1,6 @@
 import type React from 'react';
 import type { ChapterMark } from '@/lib/onboarding/path';
+import { DnaBadge } from './DnaBadge';
 
 /**
  * The row at the top of every screen: an optional back arrow and the step marker. The marker replaced the thin progress bar, which read like a page
@@ -12,9 +13,10 @@ import type { ChapterMark } from '@/lib/onboarding/path';
  * where it says "you are here", and stays solid (`still`) on the hand-off screen, which has its own motion. P105.
  *
  * `dna`: the Travel DNA figure in the top-right corner, from the hand-off screen on through the trip questions, the same corner the results
- * page keeps it in. `dnaRef` lets the hand-off screen fly its big figure into it.
+ * page keeps it in, in the one shared design (DnaBadge, P116). `dnaRef` lets the hand-off screen fly its big figure into it; `onDna` opens
+ * the Travel DNA page.
  */
-export function TopBar({ onBack, chapters, still, dna, dnaRef, dnaHidden }: { onBack?: () => void; chapters: ChapterMark[]; still?: boolean; dna?: number; dnaRef?: React.Ref<HTMLSpanElement>; dnaHidden?: boolean }) {
+export function TopBar({ onBack, chapters, still, dna, dnaRef, dnaHidden, onDna }: { onBack?: () => void; chapters: ChapterMark[]; still?: boolean; dna?: number; dnaRef?: React.Ref<HTMLElement>; dnaHidden?: boolean; onDna?: () => void }) {
   const on = chapters.findIndex((c) => c.state === 'on');
   const label = on >= 0 ? `Part ${on + 1} of ${chapters.length}, ${chapters[on].label}, screen ${chapters[on].filled} of ${chapters[on].dots}` : `${chapters.length} parts: ${chapters.map((c) => c.label).join(', then ')}`;
   return (
@@ -43,10 +45,7 @@ export function TopBar({ onBack, chapters, still, dna, dnaRef, dnaHidden }: { on
         ))}
       </div>
       {dna != null ? (
-        <span className={`ob2-top-dna${dnaHidden ? ' hide' : ''}`} ref={dnaRef} aria-label={`Travel DNA ${dna}%`}>
-          <span aria-hidden="true">🧬</span>
-          {dna}%
-        </span>
+        <DnaBadge pct={dna} onClick={onDna} hidden={dnaHidden} className="ob2-top-dna" elRef={dnaRef} />
       ) : (
         <span className="ob2-back-space" aria-hidden="true" />
       )}

@@ -55,3 +55,82 @@ describe('18 Dec 2026, second batch', () => {
   it('P112 passes now', () => expect(endSpeedProblems(read('src/components/onboarding-v2/DpBoard.tsx'))).toEqual([]));
   it('P112 catches the old timings', () => expect(endSpeedProblems('FINAL_HOLD = 2600 SPIN_MS = 360 SPIN_ROW_MS = 70 SPIN_CELL_MS = 22 DNA_HOLD_MS = 500 DNA_SPIN_MS = 1600 LAND_HOLD = 1400')).toHaveLength(7));
 });
+
+/** P114 (owner, 18 Dec 2026): the current dot blinks from colour to clear, never grows. */
+export function dotBlinkProblems(css: string): string[] {
+  const out: string[] = [];
+  const k = css.match(/@keyframes ob2-dot-blink \{([^\n]*)\}/)?.[1] ?? '';
+  if (!/\.ob2-chap-dots i\.c \{ animation: ob2-dot-blink/.test(css) || !k) out.push('the current dot does not blink');
+  if (/scale|box-shadow/.test(k) || /@keyframes ob2-dot-pulse/.test(css)) out.push('the dot still grows');
+  if (k && !/background-color: var\(--border\)/.test(k)) out.push('the dot does not go clear');
+  return out;
+}
+
+/** P115 (owner, 18 Dec 2026): "Your Travel DNA is updated" in the board heading's typeface and colours, lighting up then going dark. */
+export function doneLampProblems(css: string): string[] {
+  const out: string[] = [];
+  const rule = css.match(/\.gm-dp-line\.done \{([^}]*)\}/)?.[1] ?? '';
+  const head = css.match(/\.dpb-head \{([^}]*)\}/)?.[1] ?? '';
+  const face = (r: string) => r.match(/font: \d+ [\d.]+px\/[\d.]+ ('[^']+')/)?.[1];
+  if (!face(rule) || face(rule) !== face(head) || !/text-transform: uppercase/.test(rule)) out.push('not the board heading\'s typeface');
+  if (/var\(--good/.test(rule) || !/color: #f2c14e/.test(rule)) out.push('green, not the board\'s colours');
+  const k = css.match(/@keyframes dp-done-lamp \{([\s\S]*?)\n\}/)?.[1] ?? '';
+  if (!/text-shadow: 0 0 10px/.test(k) || !/100% \{ opacity: 0;/.test(k) || /scale/.test(k)) out.push('it does not light up and go dark');
+  return out;
+}
+
+/** P116 (owner, 18 Dec 2026): one Travel DNA badge everywhere top right, emoji close to the figure, tappable in the intro. */
+export function badgeProblems(bar: string, list: string, gm: string, flow: string, css: string): string[] {
+  const out: string[] = [];
+  if (!/<DnaBadge /.test(bar) || !/<DnaFigure pct=\{live\.percent\} \/>/.test(list) || !/<DnaBadge pct=\{cornerPct\}/.test(gm)) out.push('not one badge in every corner');
+  if (!/html\[data-skin='departures'\] \.dnab \{[^}]*gap: 2px;/.test(css) || !/\.lq-sticky \.lq-prof\.dnab \{ gap: 2px;/.test(css)) out.push('the emoji sits apart from the figure');
+  if (!/onDna=\{\(\) => openDnaSheet\(\)\}/.test(flow) || !/dnaSheet && \(inFlow \|\| !!handoff\)/.test(flow)) out.push('tapping it in the intro does not open the Travel DNA page');
+  return out;
+}
+
+/** P117 (owner, 18 Dec 2026): the hand-off figure on flip tiles counts 35 to 40 before it flies; the corner and the last board carry on from 40. */
+export function handoffCountProblems(screen: string, live: string, flow: string): string[] {
+  const out: string[] = [];
+  if (!/<DnaFigure pct=\{shown\} \/>/.test(screen) || !/HANDOFF_COUNT_AT < HANDOFF_FLY_AT|HANDOFF_COUNT_AT = \d+/.test(screen)) out.push('the figure is not on flip tiles counting up');
+  const at = Number(screen.match(/HANDOFF_COUNT_AT = (\d+)/)?.[1]);
+  const step = Number(screen.match(/HANDOFF_COUNT_STEP_MS = (\d+)/)?.[1]);
+  const fly = Number(screen.match(/HANDOFF_FLY_AT = (\d+)/)?.[1]);
+  if (!(at + 5 * step + 300 <= fly)) out.push('it flies before the count reaches 40');
+  if (!/DNA_HANDOFF_PERCENT = 40;/.test(live) || !/dnaTo=\{DNA_HANDOFF_PERCENT\}/.test(flow) || !/isTripScreen\(screen\) \? DNA_HANDOFF_PERCENT/.test(flow) || !/from=\{DNA_HANDOFF_PERCENT\}\s*to=\{DNA_START_PERCENT\}/.test(flow)) out.push('the next figure does not start from 40');
+  return out;
+}
+
+/** P118 (owner, 18 Dec 2026): on the last board the corner badge moves with the board's count. */
+export function cornerSyncProblems(board: string, gm: string, flow: string): string[] {
+  const out: string[] = [];
+  if (!/countRef\.current\?\.\(whole\)/.test(board) || !/onCount=\{corner \? setCornerPct : undefined\}/.test(gm)) out.push('the corner does not follow the board');
+  if (!/to=\{DNA_START_PERCENT\}\s*corner/.test(flow)) out.push('the last board has no corner badge');
+  return out;
+}
+
+/** P119 (owner, 18 Dec 2026): every step of the quiz box has the new slate sign, not only the questions. */
+export function boxStepsProblems(box: string): string[] {
+  const out: string[] = [];
+  for (const t of ['Your chips', 'Keep building your DNA', 'Your chips for the new interests', 'All set for now']) if (!new RegExp(`<PanelShell tag="${t}"`).test(box)) out.push(`"${t}" keeps the old header`);
+  if (!/function PanelShell[\s\S]{0,600}className="dq-sign"/.test(box)) out.push('the frame has no slate sign');
+  return out;
+}
+
+describe('18 Dec 2026, third batch', () => {
+  const css = read('src/app/departures-screens.css');
+  const ob = read('src/components/onboarding-v2/onboarding-v2.css');
+  const flow = read('src/components/onboarding-v2/OnboardingV2Flow.tsx');
+  const gm = read('src/components/onboarding-v2/GlobeMoment.tsx');
+  it('P114 passes now', () => expect(dotBlinkProblems(ob)).toEqual([]));
+  it('P114 catches the growing pulse', () => expect(dotBlinkProblems('.ob2-chap-dots i.c { animation: ob2-dot-pulse 1.6s; } @keyframes ob2-dot-pulse { 50% { transform: scale(1.35); } }')).toHaveLength(2));
+  it('P115 passes now', () => expect(doneLampProblems(css)).toEqual([]));
+  it('P115 catches the green pulse', () => expect(doneLampProblems(".dpb-head { font: 600 10px/1 'IBM Plex Mono'; } .gm-dp-line.done { color: var(--good-ink, var(--good)); font-weight: 600; } @keyframes dp-done-lamp {\n 14% { transform: scale(1.05); }\n}")).toHaveLength(3));
+  it('P116 passes now', () => expect(badgeProblems(read('src/components/onboarding-v2/TopBar.tsx'), read('src/components/onboarding-v2/screens/ShortlistScreen.tsx'), gm, flow, css)).toEqual([]));
+  it('P116 catches two designs and a dead intro badge', () => expect(badgeProblems('<span className="ob2-top-dna"><span>🧬</span>{dna}%</span>', '<span>🧬</span><DpFlapText />', '', '<TopBar dna={cornerDna} />', '.lq-sticky .lq-prof { gap: 5px; }')).toHaveLength(3));
+  it('P117 passes now', () => expect(handoffCountProblems(read('src/components/onboarding-v2/screens/HandoffScreen.tsx'), read('src/components/onboarding-v2/live/useLiveFlow.ts'), flow)).toEqual([]));
+  it('P117 catches the plain 35% that flies at once', () => expect(handoffCountProblems('<span>🧬</span>{dna}% HANDOFF_FLY_AT = 1900', 'DNA_PREFERENCES_PERCENT = 35;', 'from={DNA_PREFERENCES_PERCENT}')).toHaveLength(3));
+  it('P118 passes now', () => expect(cornerSyncProblems(read('src/components/onboarding-v2/DpBoard.tsx'), gm, flow)).toEqual([]));
+  it('P118 catches a board with no corner', () => expect(cornerSyncProblems('', '<DpBoard dna={{ from, to }} />', 'to={DNA_START_PERCENT}')).toHaveLength(2));
+  it('P119 passes now', () => expect(boxStepsProblems(read('src/components/onboarding-v2/live/QuestionBox.tsx'))).toEqual([]));
+  it('P119 catches the old chips header', () => expect(boxStepsProblems('<div className="lq-r"><span className="lq-tag">Your chips</span></div>')).toHaveLength(5));
+});

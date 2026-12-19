@@ -55,7 +55,7 @@ import { SCRAMBLE_CLARITY } from './DpBoard';
 import { HandoffScreen } from './screens/HandoffScreen';
 import { boardWordsFor } from '@/lib/onboarding/board-words';
 import { kindsOrAll, kindsToSave } from '@/lib/onboarding/place-types';
-import { DNA_PREFERENCES_PERCENT, DNA_START_PERCENT } from './live/useLiveFlow';
+import { DNA_HANDOFF_PERCENT, DNA_PREFERENCES_PERCENT, DNA_START_PERCENT } from './live/useLiveFlow';
 import { DnaPage } from './screens/DnaPage';
 import { SavedScreen } from './screens/SavedScreen';
 import { KIDS_ITEM } from './KidsAges';
@@ -497,9 +497,10 @@ export function OnboardingV2Flow({ data, entry }: { data: FlowData; entry: FlowE
 
   /** The Travel DNA page as an element: the full screen, or the sheet over the results. */
   const dnaMeter = shownDnaPercent(listMeter, DNA_START_PERCENT);
-  const renderDna = (h: { onSave: () => void; onSecondary: () => void; onBack: () => void }) => (
+  const renderDna = (h: { onSave: () => void; onSecondary: () => void; onBack: () => void; meter?: number; doneOnly?: boolean }) => (
       <DnaPage
-        meter={dnaMeter}
+        meter={h.meter ?? dnaMeter}
+        doneOnly={h.doneOnly}
         data={data}
         dnaMode={mode === 'dna'}
         input={input}
@@ -656,12 +657,12 @@ export function OnboardingV2Flow({ data, entry }: { data: FlowData; entry: FlowE
   const hasBack = backTarget(mode, doors, screen).kind !== 'none';
   const inFlow = !moment && !handoff && screen !== 'results' && screen !== 'dnasum' && screen !== 'welcome';
   // The Travel DNA figure stays in the top-right corner through the trip questions, where the hand-off put it.
-  const cornerDna = mode === 'trip' && isTripScreen(screen) ? DNA_PREFERENCES_PERCENT : undefined;
+  const cornerDna = mode === 'trip' && isTripScreen(screen) ? DNA_HANDOFF_PERCENT : undefined;
 
   return (
     <div className="ob2">
       <div className="ob2-phone">
-        {inFlow && <TopBar onBack={hasBack ? onBack : undefined} chapters={chapterMarks(mode, doors, screen)} dna={cornerDna} />}
+        {inFlow && <TopBar onBack={hasBack ? onBack : undefined} chapters={chapterMarks(mode, doors, screen)} dna={cornerDna} onDna={() => openDnaSheet()} />}
         {/* Only while the questions are on screen (owner, 5 Dec 2026: it stayed at the top of the places list). */}
         {inFlow && mode === 'dna' && <div className="ob2-mb">Building your Travel DNA · no trip needed · about a minute</div>}
         {moment ? (
@@ -680,7 +681,7 @@ export function OnboardingV2Flow({ data, entry }: { data: FlowData; entry: FlowE
             onDone={() => { const t = moment.then; setMoment(null); go(t); }}
           />
         ) : handoff ? (
-          <HandoffScreen dna={DNA_PREFERENCES_PERCENT} youChapters={chapterMarks(mode, doors, 'been')} onBack={onBack} onContinue={() => { const t = handoff; setHandoff(null); go(t); }} />
+          <HandoffScreen dna={DNA_PREFERENCES_PERCENT} dnaTo={DNA_HANDOFF_PERCENT} onDna={() => openDnaSheet()} youChapters={chapterMarks(mode, doors, 'been')} onBack={onBack} onContinue={() => { const t = handoff; setHandoff(null); go(t); }} />
         ) : screen === 'door' ? (
           <DoorScreen doors={doors} onChoose={(k: DoorKey) => setDoors((d) => chooseDoor(d, k))} onContinue={onContinue} />
         ) : screen === 'intro' ? (
@@ -723,8 +724,9 @@ export function OnboardingV2Flow({ data, entry }: { data: FlowData; entry: FlowE
           <CardsScreen card={tasteCard} done={tasteCount >= tasteTotal} index={tasteCount} total={tasteTotal} onAnswer={onTasteAnswer} onContinue={onContinue} />
         ) : showMapping ? (
           <GlobeMoment
-            from={DNA_PREFERENCES_PERCENT}
+            from={DNA_HANDOFF_PERCENT}
             to={DNA_START_PERCENT}
+            corner
             label="Mapping your Travel DNA"
             lines={['Applying your selections to your Travel DNA…', 'Applying your selections to your Travel DNA…']}
             duration={5600}
@@ -823,6 +825,15 @@ export function OnboardingV2Flow({ data, entry }: { data: FlowData; entry: FlowE
           <PlaceholderScreen screen={screen} path={buildPath(mode, doors)} onContinue={onContinue} />
         )}
       </div>
+      {/* The corner Travel DNA badge opens the full Travel DNA page during the intro too, once it has appeared (P116). The results page and the
+          welcome-back page show their own sheet. */}
+      {dnaSheet && (inFlow || !!handoff) && (
+        <div className="ob2-sbg" onClick={(e) => e.target === e.currentTarget && setDnaSheet(false)}>
+          <div className="ob2-sheet lq-dnasheet" role="dialog" aria-modal="true" aria-label="Your Travel DNA">
+            {renderDna({ onSave: () => setDnaSheet(false), onSecondary: () => setDnaSheet(false), onBack: () => setDnaSheet(false), meter: DNA_HANDOFF_PERCENT, doneOnly: true })}
+          </div>
+        </div>
+      )}
       {toast && <Toast message={toast} onDone={() => setToast(null)} />}
       {topPopup && <TopLimitModal max={getOnboardingSettings().maxTopInterests} onClose={() => setTopPopup(false)} />}
     </div>

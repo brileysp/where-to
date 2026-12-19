@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { DotSphere, themePalette } from './dotSphere';
 import { DpBoard, DpScrambleBoard } from './DpBoard';
 import { useSkin } from '@/lib/skin';
+import { DnaBadge } from './DnaBadge';
 
 /**
  * "Mapping your Travel DNA": the dot sphere from the approved prototype (dark or light with the theme) shown for a moment between the preferences and the
@@ -23,7 +24,7 @@ export interface NextUp {
 /** The board page's line once the Travel DNA count has locked. */
 export const DP_DONE_LINE = 'Your Travel DNA is updated';
 
-export function GlobeMoment({ from, to, label, lines, duration, ready, onDone, next, sort, names, scramble, words }: { from: number; to: number; label: string; lines: [string, string]; duration: number; ready: boolean; onDone: () => void; next?: NextUp; sort?: { popShare: number }; names?: string[]; scramble?: number; words?: string[] }) {
+export function GlobeMoment({ from, to, label, lines, duration, ready, onDone, next, sort, names, scramble, words, corner }: { from: number; to: number; label: string; lines: [string, string]; duration: number; ready: boolean; onDone: () => void; next?: NextUp; sort?: { popShare: number }; names?: string[]; scramble?: number; words?: string[]; /** Show the Travel DNA badge in the top-right corner, in step with the board's count (P118). */ corner?: boolean }) {
   // Trial Departures look: a departures board of the catalog's place names stands in for the dot globe.
   const board = useSkin() === 'departures' && !!names?.length;
   const reduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -31,6 +32,7 @@ export function GlobeMoment({ from, to, label, lines, duration, ready, onDone, n
   const cv = useRef<HTMLCanvasElement>(null);
   const [pct, setPct] = useState(reduced ? to : from);
   const [elapsed, setElapsed] = useState(false);
+  const [cornerPct, setCornerPct] = useState(from);
   const done = useRef(false);
 
   useEffect(() => {
@@ -88,9 +90,10 @@ export function GlobeMoment({ from, to, label, lines, duration, ready, onDone, n
     const tapReady = !next && elapsed && ready && cleared;
     const showNext = paused && cleared;
     return (
-      <div className={`gm gm-dp${paused ? ' paused' : ''}`} role="status" aria-live="polite" onClick={() => { if (tapReady) finish(); }}>
+      <div className={`gm gm-dp${paused ? ' paused' : ''}${corner ? ' has-corner' : ''}`} role="status" aria-live="polite" onClick={() => { if (tapReady) finish(); }}>
+        {corner && <div className="gm-dp-corner" aria-hidden="true"><DnaBadge pct={cornerPct} className="ob2-top-dna" /></div>}
         <div className="gm-dp-stage">
-          {scramble != null ? <DpScrambleBoard names={names!} clarity={scramble} frozen={paused || (elapsed && ready)} words={words} endMs={ms} onCleared={() => setCleared(true)} dna={{ from, to }} /> : <DpBoard ranked={names!} ms={ms} frozen={paused || (elapsed && ready)} onCleared={() => setCleared(true)} dna={{ from, to }} />}
+          {scramble != null ? <DpScrambleBoard names={names!} clarity={scramble} frozen={paused || (elapsed && ready)} words={words} endMs={ms} onCleared={() => setCleared(true)} dna={{ from, to }} /> : <DpBoard ranked={names!} ms={ms} frozen={paused || (elapsed && ready)} onCleared={() => setCleared(true)} dna={{ from, to }} onCount={corner ? setCornerPct : undefined} />}
           {/* Travel DNA is counted in the board's bottom row once the letters leave (owner, 16 Dec 2026); this line is for screen readers. */}
           <span className="sr-only">Travel DNA {to}%</span>
           {/* Once the count locks the line stops saying it is still working (owner, 17 Dec 2026, on the three small leftovers: "ok"). */}
