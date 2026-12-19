@@ -115,7 +115,8 @@ describe('P31: the animation page is the board, one DNA row and one sentence', (
     expect(dp).not.toMatch(/className="gm-dp-dna"/);
     expect(dp).toMatch(/dna=\{\{ from, to \}\}/);
     // The line says the DNA is updated once the count locks (owner, 17 Dec 2026, P73).
-    expect(dp).toMatch(/gm-dp-line">\{showNext \|\| tapReady \? DP_DONE_LINE : lines\[0\]\}/);
+    // Since 18 Dec 2026 (P104) the line also gets a done state that pulses and fades.
+    expect(dp).toMatch(/gm-dp-line\$\{showNext \|\| tapReady \? ' done' : ''\}`\}>\{showNext \|\| tapReady \? DP_DONE_LINE : lines\[0\]\}/);
     expect(dp).not.toMatch(/gm-label|gm-meter|gm-a|gm-b/);
     expect(read('src/app/departures-screens.css')).toMatch(/\.gm-dp-foot \{[^}]*min-height: \d+px/); // space kept: nothing shifts
   });

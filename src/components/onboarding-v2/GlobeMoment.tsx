@@ -94,7 +94,8 @@ export function GlobeMoment({ from, to, label, lines, duration, ready, onDone, n
           {/* Travel DNA is counted in the board's bottom row once the letters leave (owner, 16 Dec 2026); this line is for screen readers. */}
           <span className="sr-only">Travel DNA {to}%</span>
           {/* Once the count locks the line stops saying it is still working (owner, 17 Dec 2026, on the three small leftovers: "ok"). */}
-          <p className="gm-dp-line">{showNext || tapReady ? DP_DONE_LINE : lines[0]}</p>
+          {/* Then it shows, pulses a moment and goes (owner, 18 Dec 2026: "should appear, kind of pulse for a moment, and then go away"), P104. */}
+          <p className={`gm-dp-line${showNext || tapReady ? ' done' : ''}`}>{showNext || tapReady ? DP_DONE_LINE : lines[0]}</p>
         </div>
         {/* Next up shows as the count ends, with Continue greyed and its lamp dark; both switch on the moment the board is blank (owner,
             16 Dec 2026: the green light "on the Continue button, only on these board pages ... add it to the real app"). */}

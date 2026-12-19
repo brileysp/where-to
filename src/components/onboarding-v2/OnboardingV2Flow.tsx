@@ -15,7 +15,7 @@ import { startingInterests, topsFromVibes } from '@/lib/onboarding/vibe-interest
 import { DEFAULT_PEAK } from '@/lib/onboarding/peak';
 import type { FlowData } from './FlowData';
 import './onboarding-v2.css';
-import { afterSkippedInterests, backTarget, buildPath, chapterMarks, chooseDoor, emptyDoors, nextScreen, type DoorKey, type Doors, type FlowMode, type ScreenId } from '@/lib/onboarding/path';
+import { afterSkippedInterests, backTarget, buildPath, chapterMarks, chooseDoor, isTripScreen, emptyDoors, nextScreen, type DoorKey, type Doors, type FlowMode, type ScreenId } from '@/lib/onboarding/path';
 import { getOnboardingSettings } from '@/lib/onboarding/settings';
 import { pickerGroups, setInterestEmojiOverrides } from '@/lib/onboarding/interests';
 import { orderedByLevel, setLevel, togglePick, toggleSpecific, toggleTop, type Levels } from '@/lib/onboarding/levels';
@@ -51,6 +51,8 @@ import { ShortlistScreen } from './screens/ShortlistScreen';
 import { BeenScreen } from './screens/BeenScreen';
 import { BEEN_TITLE, cleanBeen } from '@/lib/onboarding/been';
 import { GlobeMoment, type NextUp } from './GlobeMoment';
+import { SCRAMBLE_CLARITY } from './DpBoard';
+import { HandoffScreen } from './screens/HandoffScreen';
 import { boardWordsFor } from '@/lib/onboarding/board-words';
 import { kindsOrAll, kindsToSave } from '@/lib/onboarding/place-types';
 import { DNA_PREFERENCES_PERCENT, DNA_START_PERCENT } from './live/useLiveFlow';
@@ -204,6 +206,8 @@ export function OnboardingV2Flow({ data, entry }: { data: FlowData; entry: FlowE
   const [mapping, setMapping] = useState(false);
   // The two earlier globe moments (owner, 22 Nov 2026): after the interests (the meter goes 0 to 10) and before the dates (10 to 30), each a little longer than the one before.
   const [moment, setMoment] = useState<{ from: number; to: number; ms: number; lines: [string, string]; then: ScreenId | null; next?: NextUp; scramble?: number } | null>(null);
+  // The hand-off screen between the two parts, and the screen it leads to (P105).
+  const [handoff, setHandoff] = useState<ScreenId | null>(null);
   function go(next: ScreenId | null) {
     if (!next) return;
     if (next === 'results' && PREFERENCE_SCREENS.includes(screen)) setMapping(true);
@@ -238,19 +242,30 @@ export function OnboardingV2Flow({ data, entry }: { data: FlowData; entry: FlowE
   }
   function onContinue() {
     const next = nextScreen(mode, doors, screen);
+    // The hand-off between "You" and "This trip" (owner, 18 Dec 2026, P105): after "Where have you been?", before the first trip question.
+    if (mode === 'trip' && screen === 'been' && next && isTripScreen(next)) {
+      setHandoff(next);
+      window.scrollTo({ top: 0 });
+      return;
+    }
     if (mode === 'trip' && next) {
       const n = Object.keys(levels).length;
       // The first moment pauses and says what comes next (owner, 29 Nov 2026; wording 30 Nov: "NEXT UP / Pick Your TOP Interests", no line under it).
       // The DNA meter carries on from page to page: intro 0-5%, after the interest picker 5-20%, before "When" 20-35% (owner, 30 Nov 2026).
-      if (screen === 'love') { setMoment({ from: INTRO_DNA_PERCENT, to: 20, ms: 3400, lines: [`Reading your ${n} interest${n === 1 ? '' : 's'}…`, 'Logging your full list of interests…'], then: next, next: { title: next === 'rank' ? 'Pick Your TOP Interests' : next === 'been' ? BEEN_TITLE : TRIP_NEXT }, scramble: 0.18 }); return; }
+      if (screen === 'love') { setMoment({ from: INTRO_DNA_PERCENT, to: 20, ms: 3400, lines: [`Reading your ${n} interest${n === 1 ? '' : 's'}…`, 'Logging your full list of interests…'], then: next, next: { title: next === 'rank' ? 'Pick Your TOP Interests' : next === 'been' ? BEEN_TITLE : TRIP_NEXT }, scramble: SCRAMBLE_CLARITY.love }); return; }
       // Every animation screen follows one rule (owner, 2 Dec 2026): the dots fill and the meter counts, then a "Next up" card and Continue appear.
       // Nothing moves on by itself. The meter carries on without gaps: interests 0-5-20-35-50; photo picks 0-35-50.
-      if (screen === 'rank') { setMoment({ from: 20, to: 35, ms: 4800, lines: ['Weighting your top interests in your Travel DNA…', 'Weighting your top interests in your Travel DNA…'], then: next, next: { title: next === 'been' ? BEEN_TITLE : TRIP_NEXT }, scramble: 0.28 }); return; } // wording: owner, 2 Dec 2026; shortened 16 Dec 2026 ("too long")
-      if (screen === 'vibes') { setMoment({ from: 0, to: 35, ms: 4800, lines: ['Reading your photo picks…', 'Mapping them to your Travel DNA…'], then: next, next: { title: next === 'been' ? BEEN_TITLE : TRIP_NEXT }, scramble: 0.28 }); return; }
+      if (screen === 'rank') { setMoment({ from: 20, to: 35, ms: 4800, lines: ['Weighting your top interests in your Travel DNA…', 'Weighting your top interests in your Travel DNA…'], then: next, next: { title: next === 'been' ? BEEN_TITLE : TRIP_NEXT }, scramble: SCRAMBLE_CLARITY.rank }); return; } // wording: owner, 2 Dec 2026; shortened 16 Dec 2026 ("too long")
+      if (screen === 'vibes') { setMoment({ from: 0, to: 35, ms: 4800, lines: ['Reading your photo picks…', 'Mapping them to your Travel DNA…'], then: next, next: { title: next === 'been' ? BEEN_TITLE : TRIP_NEXT }, scramble: SCRAMBLE_CLARITY.vibes }); return; }
     }
     go(next);
   }
   function onBack() {
+    // Back from the hand-off is the screen it came from.
+    if (handoff) {
+      setHandoff(null);
+      return;
+    }
     const t = backTarget(mode, doors, screen);
     if (t.kind === 'screen') go(t.screen);
     else if (t.kind === 'restart') {
@@ -258,6 +273,7 @@ export function OnboardingV2Flow({ data, entry }: { data: FlowData; entry: FlowE
     }
   }
   function reset() {
+    setHandoff(null);
     setMode('trip');
     setBeen(undefined);
     setDoors(emptyDoors());
@@ -619,12 +635,14 @@ export function OnboardingV2Flow({ data, entry }: { data: FlowData; entry: FlowE
     [boardOn, data.destinations, input, month, bands],
   );
   const hasBack = backTarget(mode, doors, screen).kind !== 'none';
-  const inFlow = !moment && screen !== 'results' && screen !== 'dnasum' && screen !== 'welcome';
+  const inFlow = !moment && !handoff && screen !== 'results' && screen !== 'dnasum' && screen !== 'welcome';
+  // The Travel DNA figure stays in the top-right corner through the trip questions, where the hand-off put it.
+  const cornerDna = mode === 'trip' && isTripScreen(screen) ? DNA_PREFERENCES_PERCENT : undefined;
 
   return (
     <div className="ob2">
       <div className="ob2-phone">
-        {inFlow && <TopBar onBack={hasBack ? onBack : undefined} chapters={chapterMarks(mode, doors, screen)} />}
+        {inFlow && <TopBar onBack={hasBack ? onBack : undefined} chapters={chapterMarks(mode, doors, screen)} dna={cornerDna} />}
         {/* Only while the questions are on screen (owner, 5 Dec 2026: it stayed at the top of the places list). */}
         {inFlow && mode === 'dna' && <div className="ob2-mb">Building your Travel DNA · no trip needed · about a minute</div>}
         {moment ? (
@@ -642,6 +660,8 @@ export function OnboardingV2Flow({ data, entry }: { data: FlowData; entry: FlowE
             words={boardWordsFor(Object.keys(levels))}
             onDone={() => { const t = moment.then; setMoment(null); go(t); }}
           />
+        ) : handoff ? (
+          <HandoffScreen dna={DNA_PREFERENCES_PERCENT} youChapters={chapterMarks(mode, doors, 'been')} onBack={onBack} onContinue={() => { const t = handoff; setHandoff(null); go(t); }} />
         ) : screen === 'door' ? (
           <DoorScreen doors={doors} onChoose={(k: DoorKey) => setDoors((d) => chooseDoor(d, k))} onContinue={onContinue} />
         ) : screen === 'intro' ? (

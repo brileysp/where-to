@@ -1993,6 +1993,15 @@ html[data-skin='departures'] .gm-dp-steps b {
   font-weight: 600;
   color: var(--dp-ink);
 }
+/* The line under each step one size down, and a narrower number column, so "Share what you want from your upcoming trip." stays one line on
+   a 375px phone (owner, 18 Dec 2026: "i dont want it to wrap on my phone"), P106. */
+html[data-skin='departures'] .gm-dp-steps li {
+  grid-template-columns: 24px 1fr;
+  column-gap: 8px;
+}
+html[data-skin='departures'] .gm-dp-steps li span {
+  font-size: 14px;
+}
 
 /* The trip editor's months match the When screen's tiles: squared and typewritten, the chosen one in Hawaii Yellow (review A14). */
 html[data-skin='departures'] .lq-seg:not(:has(.reg)) .lq-tp.sm {
@@ -2378,3 +2387,40 @@ html[data-skin='departures'] .detail-sheet-body { grid-auto-rows: minmax(var(--d
    slides out from under the one above its slot; the new No. 1 has none above it, so it started over the list's heading. Nothing in the
    list draws above the list's top edge; the sides and bottom stay open for the stamps and leaving tickets. */
 html[data-skin='departures'] .results-list { clip-path: inset(0 -60px -100vh -60px); }
+
+/* "Your Travel DNA is updated": it shows, pulses a moment, then goes (owner, 18 Dec 2026: "should appear, kind of pulse for a moment, and
+   then go away"), P104. Its line keeps its room, so nothing moves when it goes. */
+html[data-skin='departures'] .gm-dp-line.done {
+  color: var(--good-ink, var(--good));
+  font-weight: 600;
+  animation: dp-done-pulse 2.6s ease forwards;
+}
+@keyframes dp-done-pulse {
+  0% { opacity: 0; transform: scale(0.97); }
+  14% { opacity: 1; transform: scale(1.05); }
+  28% { transform: scale(1); }
+  42% { transform: scale(1.04); }
+  56% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-skin='departures'] .gm-dp-line.done { animation: dp-done-fade 2.6s linear forwards; }
+  @keyframes dp-done-fade { 0%, 70% { opacity: 1; } 100% { opacity: 0; } }
+}
+
+/* The corner Travel DNA figure and the hand-off screen in the Departures look: typed, like the chapter codes (P105). */
+html[data-skin='departures'] .ob2 .ob2-top-dna {
+  font: 600 11px/14px var(--dp-font-mono), monospace;
+  letter-spacing: 0.8px;
+  color: var(--dp-ink);
+}
+html[data-skin='departures'] .ob2-handoff-dna {
+  font: 600 26px/44px var(--dp-font-mono), monospace;
+  color: var(--dp-ink);
+}
+html[data-skin='departures'] .ob2-handoff-foot h2.ob2-handoff-next {
+  margin: 0;
+  font: 500 20px/24px var(--dp-font-display), 'Arial Narrow', sans-serif;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}

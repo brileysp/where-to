@@ -1392,6 +1392,30 @@ Owner: "yes, build it how it is in the mockup, except don't say “no need to an
 
 Enforced by checks: `tests/components/welcome-dna-dec17d.test.ts::welcomeBoxProblems`.
 
+### P103. The scrambled onboarding boards land on real place names 10 points more often at every step than before (intro 0.2, interests 0.28, top interests and photos 0.38), and never end sitting still on random letters: when a board stops, random letters spin away at once, a real name still up stays until read, and a hint word's own letters stand alone a beat (WORD_ALONE_MS) before going
+
+Owner: "onboarding screens: increase the frequency of real, legible words by another 10%, for each step. dont ever finish by sitting static on scrambled words. the idea is that words scramble, real place words pause long enough for you to clock them (but maybe not every time) and eventually the letters just scramble and dissappear. when it “finishes” on scrambled letters for a little bit before clearing, it gives a weird effect." (18 Dec 2026).
+
+Enforced by checks: `tests/components/onboarding-dec18.test.ts::scrambleEndProblems`.
+
+### P104. On the board pages "Your Travel DNA is updated" appears, pulses a moment and goes; its line keeps its room so nothing moves
+
+Owner: "the little “your ravel DNA is updated” message at the end of the scrambling board should appear, kind of pulse for a moment, and then go away." (18 Dec 2026).
+
+Enforced by checks: `tests/components/onboarding-dec18.test.ts::doneLineProblems`.
+
+### P105. After "Where have you been?" a hand-off screen says "Saved to your Travel DNA" and how to change it, the DNA figure flies into the top-right corner (and stays there through the trip questions), then "You" turns green, This trip starts and "Now, let's talk about your trip" shows with Continue; nothing moves on by itself. The dot for the screen you are on pulses on question screens and is solid on the hand-off
+
+Owner: "After the “where have you been” screen, we need a new screen to say “saved to your travel DNA, click the DNA icon to keep refining or to change your interests” then the x% DNA thing should snap into the top right corner. Then it should say “Now, let’s talk about your trip” and the “you” section at the top turns fully green and the this trip section starts. in that section at the top, let’s have the dot they are “on” always pulse. Should it pulse while you’re making selections, and then be solid int he animations? or visa versa? decide which you think is better." (18 Dec 2026). Decided: pulse while picking, solid in the animations.
+
+Enforced by checks: `tests/components/onboarding-dec18.test.ts::handoffProblems`.
+
+### P106. The intro's second step reads "Share what you want from your upcoming trip." and fits one line on a 375px phone
+
+Owner: "#2 pront, first this trip, i dont want it to wrap on my phone. try changing to “share what you want from your upcoming trip”" (18 Dec 2026).
+
+Enforced by checks: `tests/components/onboarding-dec18.test.ts::introLineProblems`.
+
 ### P09. Note and edit boxes on review pages start three times taller (6 lines), so nothing has to be stretched by hand
 
 Owner: "Redo the spa artifact with triple height for the edits/comment boxes. For every authoring artifact going forward, do this. Otherwise I have to manually expand every one and it's a pain." (30 Nov 2026).
