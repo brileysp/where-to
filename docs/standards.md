@@ -1278,11 +1278,11 @@ Enforced by checks: `tests/components/motion-pin-stamps-dec17.test.ts::stampVari
 
 Judgement: A new country gets its own design in entry-stamps.ts after looking at photos of its real stamps; one with none to go on uses a generic kind, never a copy of another country's.
 
-### P78. Departures ticket re-sort is "tuck under": a ticket leaving tucks under the one just below it and is gone; a newcomer slides out from under the ticket above its slot; tickets that move slide at full ink
+### P78. (Replaced by P113, 18 Dec 2026) Departures ticket re-sort is "tuck under": a ticket leaving tucks under the one just below it and is gone; a newcomer slides out from under the ticket above its slot; tickets that move slide at full ink
 
 Owner: "sure, let's try ticket animation B" (17 Dec 2026, picking from the artifact "Ticket motion: three ways to re-sort").
 
-Enforced by checks: `tests/components/motion-pin-stamps-dec17.test.ts::tuckProblems`.
+Enforced by checks: `tests/components/motion-pin-stamps-dec17.test.ts::rideProblems`.
 
 ### P79. In the Departures look a tap on a month in an interest's chart first scrolls the month card fully into view (when it is below the fold), then changes the month, so the change is seen
 
@@ -1451,6 +1451,48 @@ Enforced by checks: `tests/components/dna-autosave-dec17e.test.ts::autosaveProbl
 Owner: "the new round interest emoji pills are a bit too small. make them a hair bigger/more spaced out. it a little hard to tap them right." (17 Dec 2026).
 
 Enforced by checks: `tests/components/dna-autosave-dec17e.test.ts::pillSizeProblems`.
+
+### P107. The place card's name is 20px and the bookmark and X sit in the card's top-right corner, level with the drag handle; the name's first line steps round them and no place name wraps to three lines
+
+Owner: "ok yes, move the place card header font to 20 and put the x and the flag in the corner where they belong." (18 Dec 2026).
+
+Enforced by checks: `tests/components/dec19.test.ts::headerCornerProblems`.
+
+### P108. The Departures quiz box is the combined mockup: a slate (#2d3139) sign in light and dark with the interest's pictogram, its name in amber, the question and a flip-tile count of questions to go; answers with lamps that light mustard; Skip and Back as quiet links; Continue moves on
+
+Owner: "and yes make the change to the quiz section, with slate in both modes." (18 Dec 2026), after "header from C, options from A. But a hair tighter and a bit. smaller font" and "I like slate, but show me a version where we use the same slate in light mode".
+
+Enforced by checks: `tests/components/dec19.test.ts::quizBoxProblems`.
+
+### P109. An explanation "i" is small (16px), sits fixed beside its row's heading (Climate) and opens its text over the page, so tapping the buttons never moves it
+
+Owner: "BASICS PAGE: climate, the tooltip i looks huge and ugly, and it looks janky that it moves as i tap “cold” - how do apps handle this? put the i next to the climate header? make it fixed on the page?" (18 Dec 2026).
+
+Enforced by checks: `tests/components/dec19.test.ts::basicsProblems`.
+
+### P110. Every multi-pick row with an All button shows All all the time, lit while everything is on, so the buttons never jump
+
+Owner: "the regions buttons include all (always?) but the “what kinds of places” only include all when you have not selected all. i like the options that keeps the buttons from jumping around." (18 Dec 2026).
+
+Enforced by checks: `tests/components/dec19.test.ts::basicsProblems`.
+
+### P111. The middle, default step of Crowds & prices reads "No preference"
+
+Owner: "crowds and prices: the default /middle option should be “no preference” vs “in between.”" (18 Dec 2026).
+
+Enforced by checks: `tests/components/dec19.test.ts::basicsProblems`.
+
+### P112. Every board animation reaches a working Continue in half the time it took on 18 Dec 2026 once its main part ends: the end holds, the spin to blank and the Travel DNA count are all halved
+
+Owner: "All animations are taking a bit too long - the first part is good, but then it keeps going and it takes to long to re-scrable and then clear everything out. Speed up the last part of the animation so it takes half as long as now to get to where the continue button is clickable." (18 Dec 2026).
+
+Enforced by checks: `tests/components/dec19.test.ts::endSpeedProblems`.
+
+### P113. Departures ticket re-sort is the original ride (a newcomer rises from below the list, a ticket leaving drops off it, the rest slide with a small overshoot), refined: arriving and leaving tickets stay at full ink and travel behind the tickets that stay, and a leaving ticket is hidden once its drop ends
+
+Owner: "im not loving the new ticket sliding animation we implemented recently. i want to go back to what we had before. can you figure out what was causing me to think they were kind of transparently sliding over each other, and do a more minor refinement to that original animation vs the very different effect we have now?" (18 Dec 2026). Cause found: arriving and leaving tickets faded while sliding over the others.
+
+Enforced by checks: `tests/components/motion-pin-stamps-dec17.test.ts::rideProblems`.
 
 ### P09. Note and edit boxes on review pages start three times taller (6 lines), so nothing has to be stretched by hand
 

@@ -2531,7 +2531,6 @@ html[data-skin='departures'] .dq .lq-row {
 }
 html[data-skin='departures'] .dq .lq-row:first-child { border-top: 0; }
 html[data-skin='departures'] .dq .lq-rows.two .lq-row:nth-child(2) { border-top: 0; }
-html[data-skin='departures'] .dq .lq-row.sel { font-weight: 600; }
 html[data-skin='departures'] .dq .lq-rd,
 html[data-skin='departures'] .dq .lq-rd.sq {
   width: 9px;

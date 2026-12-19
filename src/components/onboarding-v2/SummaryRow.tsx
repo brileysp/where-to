@@ -12,7 +12,7 @@ export function SummaryRow({ title, value, short, set, open, onToggle, children,
     // climate header?"). P109.
     return (
       <div className={`ob2-sr has-info${open ? ' open' : ''}`}>
-        <div className="srh srh-split">
+        <div className="srh-split">
           <button type="button" className="srh-t" aria-expanded={open} aria-label={`${title}: ${value}`} onClick={onToggle}>
             <b>{title}</b>
           </button>

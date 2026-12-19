@@ -263,7 +263,7 @@ export function fontRoleProblems(css: string): string[] {
   const scale = new Set(['11', '13', '15', '17', '20', '26']);
   const display = /name|h2|gname|lq-lh b|ob2-btn|gm-next b|gm-label|gm-dp-foot b|ob2-vt b|continent-header|sim-head-text b/;
   const read = /region|input|select|opill|tab-btn|badge|sim-label|sim-tag|mi-info|sim-detail|month-chip|dna-summary-month|stamps-map-sel|lq-tp/;
-  const caps = /dp-dnaboard|name|h2|gname|lq-lh b|ob2-btn|gm-next b|gm-dp-foot|gm-dp-dna|ob2-vt b|continent-header|sim-head-text b|ob2-chap|price-list::before|cost-season|placeholder|dp-pstamp/;
+  const caps = /dp-dnaboard|name|h2|gname|lq-lh b|ob2-btn|gm-next b|gm-dp-foot|gm-dp-dna|ob2-vt b|continent-header|sim-head-text b|ob2-chap|price-list::before|cost-season|placeholder|dp-pstamp|dq-t small/; // dq-t small: the interest's name on the quiz box's slate board sign (P108)
   for (const m of strip(css).matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
     const sel = m[1].replace(/html\[data-skin='departures'\]/g, '').replace(/\s+/g, ' ').trim();
     const body = m[2];

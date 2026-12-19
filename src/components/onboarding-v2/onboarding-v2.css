@@ -885,7 +885,7 @@ html:has(.ob2), body:has(.ob2) { overscroll-behavior-y: none; }
 
 /* P109 A row header with a small "i" beside its title; the explanation opens over the page, under the header, so nothing moves. */
 .ob2-sr.has-info { position: relative; }
-.ob2-sr .srh-split { padding: 0; gap: 6px; }
+.ob2-sr .srh-split { display: flex; align-items: center; width: 100%; padding: 0; gap: 6px; }
 .ob2-sr .srh-split .srh-t { flex: none; background: none; border: 0; padding: 12px 0; color: var(--text); text-align: left; }
 .ob2-sr .srh-split .srh-t b { font-size: 14.5px; white-space: nowrap; }
 .ob2-sr .srh-split .srh-v { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: flex-end; gap: 8px; background: none; border: 0; padding: 12px 0; color: inherit; }
