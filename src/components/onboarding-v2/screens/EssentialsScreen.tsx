@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import '@/components/results/results.css';
 import { useUnitText } from '@/components/UnitsProvider';
-import { SummaryRow } from '../SummaryRow';
+import { InfoTip, SummaryRow } from '../SummaryRow';
 import { bandText, continentsText } from '../live/TripSheet';
 import { CareAccordion } from '../CareAccordion';
 import { KIDS_ITEM, KidsAges } from '../KidsAges';
@@ -48,24 +48,15 @@ export function EssentialsScreen({ who, bands, continents, placeTypes, peak, las
   const unitText = useUnitText();
   // Where in the world and What kind of place also start open (owner, 30 Nov 2026).
   const [open, setOpen] = useState<string[]>(['budget', 'weather', 'where', 'kind']);
-  const [rulesOpen, setRulesOpen] = useState(false);
   const toggle = (k: string) => setOpen((o) => (o.includes(k) ? o.filter((x) => x !== k) : [...o, k]));
   const bandRow = (dim: 'budget' | 'weather') => {
     const d = bandDims().find((x) => x.key === dim)!;
     const set = bands[dim] ?? [];
     return (
-      <SummaryRow key={dim} title={bandTitle(d)} value={bandText(bands, dim, 'Any')} short={isNarrowed(bands, dim) ? `${set.length} of ${d.bands.length}` : undefined} set={isNarrowed(bands, dim)} open={open.includes(dim)} onToggle={() => toggle(dim)}>
+      <SummaryRow key={dim} info={dim === 'weather' ? <InfoTip label="What do Cold, Cool, Warm and Hot mean?" text={unitText(WEATHER_HINT)} /> : undefined} title={bandTitle(d)} value={bandText(bands, dim, 'Any')} short={isNarrowed(bands, dim) ? `${set.length} of ${d.bands.length}` : undefined} set={isNarrowed(bands, dim)} open={open.includes(dim)} onToggle={() => toggle(dim)}>
         {/* P95 (owner, 17 Dec 2026: "\u201ceverything is on, tap one to leave it out\u201d appears both before and after the buttons. Let's make it always
             before. The climate rules can be kept in a tooltip like the cost range rules on the costs tab."). */}
-        <div className="ob2-hintrow">
-          <p className="ob2-sub small" style={{ margin: 0 }}>{basicsHint(isNarrowed(bands, dim), 'one')}</p>
-          {dim === 'weather' && (
-            <button type="button" className={`cost-key-toggle${rulesOpen ? ' active' : ''}`} aria-expanded={rulesOpen} aria-label="What do Cold, Cool, Warm and Hot mean?" onClick={() => setRulesOpen((v) => !v)}>
-              i
-            </button>
-          )}
-        </div>
-        {dim === 'weather' && rulesOpen && <div className="cost-key-text" style={{ margin: '0 0 6px' }}>{unitText(WEATHER_HINT)}</div>}
+        <p className="ob2-sub small" style={{ margin: '0 0 6px' }}>{basicsHint(isNarrowed(bands, dim), 'one')}</p>
         <div className="ob2-otp">
           {d.bands.map((b) => (
             <button key={b.key} type="button" className={`ob2-opill soft ${set.includes(b.key) ? 'on' : ''}`} aria-pressed={set.includes(b.key)} onClick={() => onBand(dim, b.key)}>
@@ -107,7 +98,9 @@ export function EssentialsScreen({ who, bands, continents, placeTypes, peak, las
         </SummaryRow>
         <CareAccordion {...careProps} />
       </div>
-      <div className="ob2-foot">
+      {/* At the end of the page, not stuck to the bottom of the screen (owner, 18 Dec 2026: "the basics page: dont make show my interests
+          sticky. make them scroll to the bottom and find it", P121). */}
+      <div className="ob2-foot ob2-foot-inline">
         <button type="button" className="ob2-btn" onClick={onContinue}>
           {last ? 'Show my places' : 'Continue'}
         </button>

@@ -1,7 +1,7 @@
 import { useUnitText } from '@/components/UnitsProvider';
 import { useEffect, useRef, useState } from 'react';
 import { MONTH_NAMES, MONTH_SHORT, SLIDERS } from '@/lib/scoring/constants';
-import { matchLabel, barColor, smoothedMonthlyDisplay, adjustedScoreForMonth, styleAdjustedScore, effectiveWeights, kindOffLabel, withoutKindOff } from '@/lib/scoring/rank';
+import { matchLabel, barStyle, smoothedMonthlyDisplay, adjustedScoreForMonth, styleAdjustedScore, effectiveWeights, kindOffLabel, withoutKindOff } from '@/lib/scoring/rank';
 import type { InterestFactors, PlaceAdjust, SelectedBands, SelectedStyles } from '@/lib/scoring/rank';
 import { CARE_NOTE_KEY } from '@/lib/onboarding/care-match';
 import type { PlaceNote } from '@/lib/onboarding/live-factors';
@@ -237,7 +237,7 @@ function DnaDetail({
             onClick={() => onChangeMonth(i)}
           >
             {realMonths && <span className="months-chart-ghost" aria-hidden="true" style={{ height: `${Math.max(4, realMonths[i] * 10)}%` }} />}
-            <span className="months-chart-bar" style={{ height: `${Math.max(4, v * 10)}%`, background: barColor(v) }} />
+            <span className="months-chart-bar" style={barStyle(v)} />
           </button>
         ))}
       </div>
@@ -356,7 +356,7 @@ function InterestDetail({
               aria-pressed={i === previewIdx}
               onClick={() => pickMonth(i)}
             >
-              <span className="months-chart-bar" style={{ height: `${Math.max(4, v * 10)}%`, background: barColor(v) }} />
+              <span className="months-chart-bar" style={barStyle(v)} />
             </button>
           );
         })}

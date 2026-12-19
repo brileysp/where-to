@@ -12,7 +12,7 @@ describe('crowds and prices scale', () => {
     expect(PEAK_STEPS).toBe(5);
     expect(PEAK_NAMES).toHaveLength(5);
     expect(DEFAULT_PEAK).toBe(2);
-    expect(PEAK_NAMES[DEFAULT_PEAK]).toBe('In between');
+    expect(PEAK_NAMES[DEFAULT_PEAK]).toBe('No preference');
   });
   it('only accepts whole steps from 0 to 4', () => {
     expect([0, 1, 2, 3, 4].every(isPeak)).toBe(true);

@@ -34,8 +34,14 @@ export interface LiveFlowArgs {
  * page (owner, 30 Nov 2026): the intro 0 to 5, after the interests 5 to 20, before the dates 20 to 35, and the last globe moment 35 to 50.
  */
 export const DNA_START_PERCENT = 50;
-/** Where the last globe moment before the list starts; it plays the meter from here to DNA_START_PERCENT. */
+/** The Travel DNA when "You" is done; the hand-off screen shows it, then counts up to DNA_HANDOFF_PERCENT. */
 export const DNA_PREFERENCES_PERCENT = 35;
+/**
+ * What the hand-off screen counts up to, and where the Travel DNA stays through the trip questions; the last board before the list plays the
+ * meter from here to DNA_START_PERCENT (owner, 18 Dec 2026: "spin up to 40% before the icon travels to the corner. that means the next time
+ * we show DNA % it needs to start from 40% and tick up from there", P117).
+ */
+export const DNA_HANDOFF_PERCENT = 40;
 
 /** The meter runs from DNA_START_PERCENT to 100 over the questions, chips and extras the bar counts. */
 const onMeter = (share: number): number => DNA_START_PERCENT + ((100 - DNA_START_PERCENT) * share);
@@ -93,7 +99,11 @@ export function useLiveFlow(a: LiveFlowArgs) {
   const bar = { keys: initial.keys, added, setups, qa, ticked: subs, chipsDone, marks: a.marks, newChipped };
   const points = barPoints(bar);
   const barSize = barTotal(bar);
-  const percent = Math.round(onMeter(points / barSize));
+  // The Travel DNA figure: every answer (and every other point on the bar: a chip, an interest added, a stamp or save) adds one whole point,
+  // so each answer visibly ticks it up 1% (owner, 18 Dec 2026: "Quiz: each answer should give 1%. Feels like right now it's 1% every 2
+  // questions or so", P137). It was the bar's share spread over 50 points, about half a point an answer with ~100 on the bar. It never reads
+  // less than that share, so a finished bar still reaches 100, and never more than 100.
+  const percent = Math.min(100, Math.max(Math.round(onMeter(points / barSize)), DNA_START_PERCENT + points));
   const fillPct = onMeter(points / barSize);
   const gatePct = onMeter(gatePercent(gate.length, bar) / 100);
   const remaining = toUnlock(gate.length, j);
@@ -108,7 +118,7 @@ export function useLiveFlow(a: LiveFlowArgs) {
     setUnlocked(true);
     later(() => { setPulse(true); setOpenState(false); }, 700); // 1 the box folds into the DNA button
     later(() => { setStep('chips'); setDir(0); setMsg(''); setPop('Full list unlocked'); }, 1350); // 2 a message that goes away
-    later(() => setPop(null), 4950);
+    later(() => setPop(null), 4950); // The Departures strip plays its own 3.6 s, ending just as this fires (P124, P135).
     // 3 The blurred cards fade to a blank list (see BlurredPreview), then the real list's cards rise in one smooth run (owner, 2 Dec 2026: the
     // un-blurred preview followed by a different list was confusing; the first readable cards must be the final list).
     later(() => setListShown(true), 650);
@@ -174,7 +184,6 @@ export function useLiveFlow(a: LiveFlowArgs) {
     answer, skip, back, toggleBox, finishChips, toNewChips, backToChips, finishNewChips, addInterest, removeInterest,
     closeTeaser: () => setTeaser('done'),
     /** Marking a place Visited or Saved shows the teaser has done its job. */
-    markedPlace: () => setTeaser((t) => (t === 'on' ? 'done' : t)),
     setOpen: setOpenState,
   };
 }

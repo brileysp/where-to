@@ -12,7 +12,7 @@ interface Option {
 }
 
 const BUILT_AROUND: Option[] = [
-  { key: 'love', icon: '🎯', title: 'Something I love to do', detail: 'Hiking, birding, diving, food…' },
+  { key: 'love', icon: '🎯', title: 'Something I love to do', detail: 'Hiking, skiing, fishing, golf, surfing…' },
   // 21 Nov 2026 (owner): the personal flow is the one we want people to take, so this choice is plain and honest about the trade-off.
   { key: 'open', icon: '🎲', title: 'Just show me ideas', detail: 'Quicker, but less personal', soft: true },
 ];

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { DotSphere, themePalette } from '../dotSphere';
-import { DpScrambleBoard } from '../DpBoard';
+import { DpScrambleBoard, SCRAMBLE_CLARITY } from '../DpBoard';
 
 /**
  * The page before "What do you love to do?" (owner, 30 Nov 2026, from the approved mockup): says what is coming, interests first (the Travel DNA, kept for
@@ -73,14 +73,14 @@ export function IntroScreen({ onContinue, names }: { onContinue: () => void; /**
     return (
       <div className="gm gm-dp gm-dp-intro" role="status" aria-live="polite">
         <div className="gm-dp-stage">
-          <DpScrambleBoard names={names!} clarity={0.1} frozen={counted} onCleared={() => setCleared(true)} dna={{ from: 0, to: INTRO_DNA_PERCENT }} />
+          <DpScrambleBoard names={names!} clarity={SCRAMBLE_CLARITY.intro} frozen={counted} onCleared={() => setCleared(true)} dna={{ from: 0, to: INTRO_DNA_PERCENT }} />
           {/* Travel DNA is counted in the board's bottom row once the letters leave (owner, 16 Dec 2026); this line is for screen readers. */}
           <span className="sr-only">Travel DNA {INTRO_DNA_PERCENT}%</span>
           {/* Closer to the old text (owner, 15 Dec 2026, review A7: "revert to closer to the old text"): both steps, and that the
               interests are kept for every trip. */}
           <ol className="gm-dp-steps">
             <li><b>First, we&apos;ll get to know you</b><span>Log your interests to map your Travel DNA. We&apos;ll store it for the future.</span></li>
-            <li><b>Then, this trip</b><span>Share what you&apos;re thinking for your upcoming trip.</span></li>
+            <li><b>Then, this trip</b><span>Share what you want from your upcoming trip.</span></li>
           </ol>
         </div>
         <div className={`gm-dp-foot${counted ? ' on' : ''}`} aria-hidden={!counted}>
@@ -110,7 +110,7 @@ export function IntroScreen({ onContinue, names }: { onContinue: () => void; /**
           </li>
           <li>
             <b>Then, this trip</b>
-            <span>Share what you&apos;re thinking for your upcoming trip.</span>
+            <span>Share what you want from your upcoming trip.</span>
           </li>
         </ol>
         <div className={`ob2-firstup${counted ? ' on' : ''}`} ref={firstUp} aria-hidden={!counted}>

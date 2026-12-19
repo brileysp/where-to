@@ -29,8 +29,9 @@ export function monthMarkProblems(): string[] {
   const widths = blocks('.months-chart-bar').map((b) => b.match(/width:\s*([\d.]+%)/)?.[1]).filter(Boolean);
   if (new Set(widths).size > 1) bad.push(`the chosen bar is a different width (${widths.join(' vs ')})`);
   for (const b of blocks(':not(.months-chart-bar-wrap-selected) .months-chart-bar')) {
-    const o = num(b, 'opacity');
-    if (!b.includes(':hover') && o > 0.5) bad.push(`other months are not faded back (opacity ${o})`);
+    // Faded by mixing the colour toward see-through (P100), not opacity.
+    const o = Number(b.match(/color-mix\(in srgb, var\(--bar\) ([\d.]+)%/)?.[1]) / 100;
+    if (!b.includes(':hover') && !(o <= 0.5)) bad.push(`other months are not faded back (${o})`);
   }
   for (const b of blocks('.months-chart-label-active')) if (/background:\s*var\(--dp-board\)/.test(b)) bad.push('the chosen letter sits on a black block');
   return bad;

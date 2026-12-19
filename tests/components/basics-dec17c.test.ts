@@ -10,7 +10,8 @@ export function basicsHintProblems(screen: string, picker: string): string[] {
   const hint = row.indexOf('basicsHint(');
   const pills = row.indexOf('ob2-otp');
   if (hint < 0 || pills < 0 || hint > pills || row.indexOf('basicsHint(', hint + 1) >= 0) out.push('the hint is not once, above the buttons');
-  if (!/rulesOpen && <div className="cost-key-text"[^>]*>\{unitText\(WEATHER_HINT\)\}/.test(row) || !/className=\{`cost-key-toggle/.test(row)) out.push('the climate rules are always shown');
+  // Since P109 (18 Dec 2026) the "i" sits beside the Climate heading and opens over the page.
+  if (!/<InfoTip[^>]*text=\{unitText\(WEATHER_HINT\)\}/.test(screen)) out.push('the climate rules are always shown');
   if (/of \$\{REGION_KEYS\.length\} on/.test(picker)) out.push('Where in the world shows "x of 9 on"');
   return out;
 }

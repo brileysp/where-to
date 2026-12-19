@@ -155,15 +155,13 @@ export function ResultsList({
 
     const token = String(++flipCounter.current);
     const isDepartures = document.documentElement.getAttribute('data-skin') === 'departures';
-    // Trial Departures look (owner, 17 Dec 2026): "Tickets should never show up as half transparent." A ticket coming in or going out
-    // slides behind the others at full ink, and one leaving disappears the moment it is hidden behind another ticket (P75). Then, from the
-    // mockups (owner, 17 Dec 2026: "sure, let's try ticket animation B"): "tuck under". A ticket leaving tucks under the one just below it and
-    // is gone; a newcomer slides out from under the ticket above its slot, like a card pulled from a deck (P78).
+    // Departures look (owner, 17 Dec 2026): "Tickets should never show up as half transparent" (P75). The tuck-under re-sort (P78) is gone
+    // again (owner, 18 Dec 2026: "im not loving the new ticket sliding animation we implemented recently. i want to go back to what we had
+    // before ... do a more minor refinement to that original animation"). The original ride is back: a newcomer rises from below the list,
+    // a ticket leaving drops down off it, the others slide with a small overshoot. What made them look see-through was the fade: arriving
+    // and leaving tickets faded while they slid OVER the others. Now they stay at full ink and travel BEHIND the tickets that stay, and a
+    // ticket leaving is hidden once its drop ends. P113.
     const solid = isDepartures;
-    const pitch = (() => {
-      const t = ids.map((id) => tops.get(id)).filter((v): v is number => v != null).sort((a, b) => a - b);
-      return t.length > 1 ? t[1] - t[0] : 0;
-    })();
     const moving: { el: HTMLElement; rankDelta: number }[] = [];
     nowShared.forEach((id) => {
       const el = cardRefs.current.get(id);
@@ -190,7 +188,7 @@ export function ResultsList({
       const el = cardRefs.current.get(id);
       const to = tops.get(id);
       if (!el || to == null) return;
-      const offset = solid ? -Math.round((pitch || 120) * 0.9) : Math.max(160, Math.min(TRAVEL_CAP, listHeight - to + 60));
+      const offset = Math.max(160, Math.min(TRAVEL_CAP, listHeight - to + 60));
       el.style.transition = 'none';
       el.style.transform = `translateY(${offset}px)`;
       el.style.opacity = solid ? '1' : '0';
@@ -248,7 +246,7 @@ export function ResultsList({
       requestAnimationFrame(() => {
         dpLocks?.();
         arriving.forEach((el) => {
-          el.style.transition = solid ? 'transform 340ms cubic-bezier(0.28,1.2,0.4,1) 120ms' : 'transform 450ms cubic-bezier(0.28,1.2,0.4,1) 60ms, opacity 300ms ease 60ms';
+          el.style.transition = solid ? 'transform 450ms cubic-bezier(0.28,1.2,0.4,1) 60ms' : 'transform 450ms cubic-bezier(0.28,1.2,0.4,1) 60ms, opacity 300ms ease 60ms';
           el.style.transform = '';
           el.style.opacity = '1';
         });
@@ -256,15 +254,14 @@ export function ResultsList({
           const el = ghostEls.current.get(id);
           const from = prev.tops.get(id);
           if (!el || from == null) return;
+          const drop = Math.max(160, Math.min(TRAVEL_CAP, listHeight - from + 60));
           if (solid) {
-            // Tucks under the ticket just below it, then gone.
-            const drop = Math.round((pitch || 120) * 0.9);
-            el.style.transition = 'transform 300ms cubic-bezier(0.5,0,0.9,0.6)';
+            // The original drop, at full ink and behind the tickets that stay; hidden once it ends.
+            el.style.transition = 'transform 450ms cubic-bezier(0.5,0,0.9,0.6)';
             el.style.transform = `translateY(${drop}px)`;
-            setTimeout(() => { el.style.visibility = 'hidden'; }, 310);
+            setTimeout(() => { el.style.visibility = 'hidden'; }, 460);
             return;
           }
-          const drop = Math.max(160, Math.min(TRAVEL_CAP, listHeight - from + 60));
           el.style.transition = 'transform 450ms cubic-bezier(0.5,0,0.9,0.6), opacity 450ms ease-in';
           el.style.transform = `translateY(${drop}px)`;
           el.style.opacity = '0';

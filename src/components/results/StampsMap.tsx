@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { buildEqualEarth, type EqualEarthMap } from '@/lib/onboarding/world-map-equal-earth';
+import { useSkin } from '@/lib/skin';
 
 export interface StampPin {
   id: string;
@@ -17,6 +18,7 @@ export interface StampPin {
 export function StampsMap({ pins }: { pins: StampPin[] }) {
   const [map, setMap] = useState<EqualEarthMap | null>(null);
   const [sel, setSel] = useState<string | null>(null);
+  const departures = useSkin() === 'departures';
   useEffect(() => {
     let live = true;
     import('@/lib/onboarding/world-map-data').then((m) => {
@@ -29,10 +31,14 @@ export function StampsMap({ pins }: { pins: StampPin[] }) {
   if (!map) return <div className="stamps-map stamps-map-wait" aria-hidden="true" />;
   const placed = pins.map((p) => ({ p, at: map.project(p.lon, p.lat) })).sort((a, b) => a.at[1] - b.at[1]);
   const chosen = sel ? pins.find((p) => p.id === sel) : null;
+  // Departures: the map stops just under the Antarctic Peninsula pin, so the empty rest of Antarctica is cut (owner, 18 Dec 2026: "let's
+  // also shave some dead space off the bottom of the map to tighten that up a bit. maybe bring it up to antarctic peninsula pin, so that
+  // still shows, but nothing more", P130). 65.5° south is the peninsula's southern tip of visits; 4 units leave room for the pin's shadow.
+  const height = departures ? Math.min(map.height, Math.ceil(map.project(-64, -65.5)[1]) + 4) : map.height;
   return (
     <div className="stamps-map-wrap">
       <div className="stamps-map">
-        <svg viewBox={`0 0 ${map.width} ${map.height}`} role="img" aria-label={`World map with ${pins.length} pin${pins.length === 1 ? '' : 's'}, one for each place you have visited`}>
+        <svg viewBox={`0 0 ${map.width} ${height}`} role="img" aria-label={`World map with ${pins.length} pin${pins.length === 1 ? '' : 's'}, one for each place you have visited`}>
           {Object.entries(map.paths).map(([k, d]) => (
             <path key={k} d={d} fill="#e6dfc8" stroke="#cfc6a8" strokeWidth=".6" strokeLinejoin="round" />
           ))}

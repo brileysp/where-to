@@ -1385,7 +1385,9 @@
   width: 76%;
   border-radius: 4px 4px 3px 3px;
   min-height: 4px;
-  transition: opacity 0.12s ease;
+  /* The colour comes in as --bar (barStyle). Faded months mix it toward see-through; never opacity (P100: torn bars on iPhone Safari). */
+  background: var(--bar);
+  transition: background-color 0.12s ease;
 }
 
 .months-chart-bar-wrap-selected .months-chart-bar {
@@ -1393,11 +1395,11 @@
 }
 
 .months-chart .months-chart-bar-wrap:not(.months-chart-bar-wrap-selected) .months-chart-bar {
-  opacity: 0.58;
+  background: color-mix(in srgb, var(--bar) 58%, transparent);
 }
 
 .months-chart .months-chart-bar-wrap:not(.months-chart-bar-wrap-selected):hover .months-chart-bar {
-  opacity: 0.85;
+  background: color-mix(in srgb, var(--bar) 85%, transparent);
 }
 
 .months-chart-labels {

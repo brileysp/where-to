@@ -8,6 +8,8 @@ import type { MatchSetups } from '@/lib/onboarding/live-types';
 import type { Levels } from '@/lib/onboarding/levels';
 import type { InterestAnswers } from '@/lib/onboarding/profile';
 import type { LiveFlow } from './useLiveFlow';
+import { useSkin } from '@/lib/skin';
+import { DpFlapText } from '@/components/results/DpFlapText';
 
 const LOCK = (
   <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -112,7 +114,7 @@ function renderPanel(ctx: BoxContext): ReactNode {
   if (f.step === 'chips') return <ChipsPanel ctx={ctx} />;
   if (f.step === 'interests') return <InterestsPanel ctx={ctx} />;
   if (f.step === 'newchips') return <NewChipsPanel ctx={ctx} />;
-  if (!f.item) return <div className="lq-panel"><span className="lq-tag">All set for now</span><h3>You answered the questions for your top interests</h3></div>;
+  if (!f.item) return <PanelShell tag="All set for now" title="You answered the questions for your top interests">{null}</PanelShell>;
   return <QuestionPanel key={`${f.item.interest}.${f.item.q.key}`} ctx={ctx} item={f.item} />;
 }
 
@@ -179,6 +181,7 @@ export function QuestionPanel({ ctx, item, measure }: { ctx: BoxContext; item: L
   // "N more to unlock" lives on the list heading now, not in the box (owner, 2 Dec 2026).
   const tail = measure ? ' · 10 of 10 · optional' : ` · ${f.j + 1} of ${f.total}${f.step !== 'q1' && item.optional ? ' · optional' : ''}`;
   const short = q.options.length >= 5 && q.options.every((o) => o.length <= 34);
+  const departures = useSkin() === 'departures';
 
   // A tap only picks; nothing moves on until Continue (owner, 29 Nov 2026: stop moving people forward automatically in the quiz).
   function tap(i: number) {
@@ -189,6 +192,52 @@ export function QuestionPanel({ ctx, item, measure }: { ctx: BoxContext; item: L
     if (at >= 0) next.splice(at, 1);
     else { if (next.length >= q.maxPicks) next.shift(); next.push(i); }
     setPicks(next);
+  }
+  const rows = (
+    <div className={`lq-rows${short ? ' two' : ''}`} role={multi ? 'group' : 'radiogroup'} aria-label={q.text}>
+      {q.options.map((o, i) => (
+        <button key={o} type="button" className={`lq-row${picks.includes(i) ? ' sel' : ''}`} role={multi ? 'checkbox' : 'radio'} aria-checked={picks.includes(i)} onClick={() => tap(i)}>
+          <i className={`lq-rd${multi ? ' sq' : ''}`} />
+          <span>{o}</span>
+        </button>
+      ))}
+    </div>
+  );
+  const skip = () => { if (!busy.current && !measure) { busy.current = true; f.skip(item); } };
+  const go = () => { if (!busy.current && picks.length) { busy.current = true; f.answer(item, picks.slice()); } };
+  if (departures) {
+    // The Departures quiz box (owner, 18 Dec 2026, on the mockups: "header from C, options from A. But a hair tighter and a bit smaller
+    // font", then "make the change to the quiz section, with slate in both modes"). A slate sign: the interest's pictogram, its name in
+    // amber, the question, and the questions still to go on flip tiles (to unlock the list, then to the end). Under it the answers, each
+    // with a lamp that lights mustard when picked. Skip and Back are quiet links; Continue moves on, a tap never does (P101). P108.
+    const left = f.unlocked ? Math.max(0, f.total - f.j) : f.remaining;
+    const small = item.because ? `Because you picked ${chipLabel}` : nm.label;
+    return (
+      <div className="lq-panel dq">
+        <div className="dq-sign">
+          <span className="dq-pict" aria-hidden="true">{nm.icon}</span>
+          <div className="dq-t">
+            <small>{small}{f.step !== 'q1' && item.optional ? ' · optional' : ''}</small>
+            <h3>{q.text}</h3>
+          </div>
+          <span className="dq-go" aria-label={`${left} ${f.unlocked ? 'left' : 'to go'}`}>
+            <span className="dq-tiles" aria-hidden="true">{measure ? <span className="dp-ft"><span className="dp-ft-tile">0</span><span className="dp-ft-tile">0</span></span> : <DpFlapText text={String(left).padStart(2, '0')} />}</span>
+            <small aria-hidden="true">{f.unlocked ? 'LEFT' : 'TO GO'}</small>
+          </span>
+        </div>
+        <div className="dq-in">
+          {multi && <div className="dq-multi">Pick up to {q.maxPicks}</div>}
+          {rows}
+          <div className="dq-foot">
+            <div className="dq-links">
+              {(measure || f.j > 0) && <button type="button" className="dq-link" onClick={f.back}>‹ Back</button>}
+              <button type="button" className="dq-link" onClick={skip}>Skip</button>
+            </div>
+            <button type="button" className="lq-btn" disabled={!measure && picks.length === 0} onClick={go}>Continue ›</button>
+          </div>
+        </div>
+      </div>
+    );
   }
   return (
     <div className="lq-panel">
@@ -219,15 +268,43 @@ export function QuestionPanel({ ctx, item, measure }: { ctx: BoxContext; item: L
 
 // ---- the other steps ----
 
+/**
+ * The frame of every step that is not a question. In the Departures look it is the quiz box's own slate sign (P108), with the Travel DNA
+ * pictogram, the step's name in amber and its title, so the box looks the same whichever step it opens on (owner, 18 Dec 2026: "when i
+ * tapped the dna icon after i got my results, the thing that opened looked like the old quiz. update that as needed to have it match the
+ * quiz we just did (the header at least?) Any other screens need the same?", P119).
+ */
+function PanelShell({ tag, title, children }: { tag: string; title: string; children: ReactNode }) {
+  if (useSkin() === 'departures') {
+    return (
+      <div className="lq-panel dq">
+        <div className="dq-sign">
+          <span className="dq-pict" aria-hidden="true">🧬</span>
+          <div className="dq-t">
+            <small>{tag}</small>
+            <h3>{title}</h3>
+          </div>
+        </div>
+        {children != null && <div className="dq-in">{children}</div>}
+      </div>
+    );
+  }
+  return (
+    <div className="lq-panel">
+      <div className="lq-r"><span className="lq-tag">{tag}</span></div>
+      <h3>{title}</h3>
+      {children}
+    </div>
+  );
+}
+
 function ChipsPanel({ ctx }: { ctx: BoxContext }) {
   const f = ctx.flow;
   const keys = f.initial.all.filter((k) => (ctx.chips[k]?.length ?? 0) > 0);
   const opened = keys.reduce((n, k) => n + Object.values(ctx.setups[k]?.questions ?? []).filter((q) => q.whenChips.some((c) => (ctx.subs[k] ?? []).includes(c))).length, 0);
   const listRef = useRef<HTMLDivElement>(null);
   return (
-    <div className="lq-panel">
-      <div className="lq-r"><span className="lq-tag">Your chips</span></div>
-      <h3>What kind of trip in each interest?</h3>
+    <PanelShell tag="Your chips" title="What kind of trip in each interest?">
       <div className="lq-list" ref={listRef}>
         {keys.map((k) => {
           const nm = ctx.nameOf(k);
@@ -245,7 +322,7 @@ function ChipsPanel({ ctx }: { ctx: BoxContext }) {
         })}
       </div>
       <button type="button" className="lq-cta" onClick={f.finishChips}>Continue{opened ? ` • ${opened} new question${opened > 1 ? 's' : ''} opened` : ''}</button>
-    </div>
+    </PanelShell>
   );
 }
 
@@ -254,9 +331,7 @@ function InterestsPanel({ ctx }: { ctx: BoxContext }) {
   const have = Object.keys(ctx.levels);
   const nn = f.newOnes.length;
   return (
-    <div className="lq-panel">
-      <div className="lq-r"><span className="lq-tag">Keep building your DNA</span></div>
-      <h3>Add more interests to your list</h3>
+    <PanelShell tag="Keep building your DNA" title="Add more interests to your list">
       <div className="lq-hint">Your list reshuffles as you add them, then you pick the kinds of trip you want in each and answer any new questions.</div>
       <div className="lq-list tall">
         <div className="lq-ic">
@@ -291,16 +366,14 @@ function InterestsPanel({ ctx }: { ctx: BoxContext }) {
         <span>{f.added.length ? `${f.added.length} added` : 'None added yet'}</span>
         <button type="button" className="lq-link" onClick={f.backToChips}>Change my chips</button>
       </div>
-    </div>
+    </PanelShell>
   );
 }
 
 function NewChipsPanel({ ctx }: { ctx: BoxContext }) {
   const f = ctx.flow;
   return (
-    <div className="lq-panel">
-      <div className="lq-r"><span className="lq-tag">Your chips for the new interests</span></div>
-      <h3>What kind of trip in each?</h3>
+    <PanelShell tag="Your chips for the new interests" title="What kind of trip in each?">
       <div className="lq-list tall">
         {f.newOnes.map((k) => {
           const nm = ctx.nameOf(k);
@@ -317,6 +390,6 @@ function NewChipsPanel({ ctx }: { ctx: BoxContext }) {
         })}
       </div>
       <button type="button" className="lq-cta" onClick={f.finishNewChips}>Continue</button>
-    </div>
+    </PanelShell>
   );
 }

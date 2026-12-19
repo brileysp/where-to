@@ -16,17 +16,19 @@ export function ticketFadeProblems(list: string, css: string): string[] {
   return out;
 }
 
-/** P78 (owner, 17 Dec 2026): animation B, tuck under. */
-export function tuckProblems(list: string): string[] {
+/** P113 (owner, 18 Dec 2026), replacing P78's tuck under: the original ride (rise from below, drop off the list), full ink, behind the others. */
+export function rideProblems(list: string): string[] {
   const out: string[] = [];
-  if (!/const offset = solid \? -Math\.round\(\(pitch \|\| 120\) \* 0\.9\)/.test(list)) out.push('a newcomer does not come from under the ticket above');
-  if (!/Tucks under the ticket just below it[\s\S]{0,80}const drop = Math\.round\(\(pitch \|\| 120\) \* 0\.9\)/.test(list)) out.push('a ticket leaving travels further than the ticket below');
+  if (/pitch \|\| 120/.test(list)) out.push('the tuck-under (one ticket pitch) is still used');
+  if (!/const offset = Math\.max\(160, Math\.min\(TRAVEL_CAP, listHeight - to \+ 60\)\);/.test(list)) out.push('a newcomer does not rise from below the list');
+  if (!/The original drop, at full ink and behind the tickets that stay/.test(list)) out.push('a ticket leaving does not drop off the list');
+  if (!/el\.style\.zIndex = solid \? '-1' : '5';/.test(list) || !/if \(solid\) el\.style\.zIndex = '-1';/.test(list)) out.push('arriving or leaving tickets travel over the others');
   return out;
 }
 
-describe('P78 tuck under', () => {
-  it('passes now', () => expect(tuckProblems(read('src/components/results/ResultsList.tsx'))).toEqual([]));
-  it('catches A, the half-screen drop', () => expect(tuckProblems('const half = Math.max(pitch, Math.round(window.innerHeight / 2));')).toHaveLength(2));
+describe('P113 the original ride, never see-through', () => {
+  it('passes now', () => expect(rideProblems(read('src/components/results/ResultsList.tsx'))).toEqual([]));
+  it('catches the tuck under he did not like', () => expect(rideProblems("const offset = solid ? -Math.round((pitch || 120) * 0.9) : 0; // Tucks under the ticket just below it")).toHaveLength(4));
 });
 
 describe('P75 tickets never see-through', () => {
@@ -121,10 +123,10 @@ describe('P83 loose, overlapping stamps', () => {
     expect(tidyStampProblems(page(['JPN', 'THA', 'IDN', 'IND', 'CHN', 'KHM', 'VNM', 'MYS', 'ARE', 'KGZ', 'KOR']))).toEqual([]);
     expect(tidyStampProblems(page(['AZ', 'CA', 'CO', 'FL', 'GA', 'HI', 'NY', 'TX', 'UT', 'WA']))).toEqual([]);
   });
-  it('tilts reach 16 degrees either way across all countries', () => {
+  it('tilts reach 19 degrees either way across all countries (16 before P129, 18 Dec 2026)', () => {
     const t = Object.keys(COUNTRY_NAMES).map((c) => entryLook(c).tilt);
-    expect(Math.min(...t)).toBe(-16);
-    expect(Math.max(...t)).toBe(16);
+    expect(Math.min(...t)).toBe(-19);
+    expect(Math.max(...t)).toBe(19);
   });
   it('catches his example: the tidy grid, four to a row, rows 66px apart, tilt at most 10', () => {
     const grid = { stamps: Array.from({ length: 8 }, (_, i) => ({ x: (i % 4) * 80 + 8, y: Math.floor(i / 4) * 66 + 3, tilt: (i % 3) * 4 - 4, design: { w: 64, h: 50 } })) };

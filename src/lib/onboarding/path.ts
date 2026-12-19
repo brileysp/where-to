@@ -125,6 +125,11 @@ export interface ChapterMark {
 const YOU_SCREENS: ScreenId[] = ['love', 'rank', 'vibes', 'been', 'dnabasics', 'cards'];
 const TRIP_SCREENS: ScreenId[] = ['when', 'essentials'];
 
+/** A question in the "This trip" part. */
+export function isTripScreen(s: ScreenId): boolean {
+  return TRIP_SCREENS.includes(s);
+}
+
 /**
  * The step marker that replaces the progress bar (owner, 2 Dec 2026, compact Option A): the two parts the intro page promises, "1 You" then
  * "2 This trip", with a dot per screen inside each. The first screen and the intro page light nothing yet. A path that has only one of the parts

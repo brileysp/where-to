@@ -10,6 +10,7 @@ import { allRegions, REGION_KEYS, REGION_LABELS, type RegionKey } from '@/lib/on
 import type { TripAdjust } from '@/lib/onboarding/trip-adjust';
 import { TRIP_LENGTHS, type TripLength } from '@/lib/onboarding/trip-length';
 import { CareAccordion } from '../CareAccordion';
+import { useSkin } from '@/lib/skin';
 import { KIDS_ITEM, KidsAges } from '../KidsAges';
 import type { CareHandlers } from '../screens/EssentialsScreen';
 import { ContinentPicker } from './ContinentPicker';
@@ -121,6 +122,7 @@ function LengthEffect({ length, adjust, names, inScope, home }: { length: TripLe
  * shows how many places are in view and closes the sheet. The list behind keeps following every change.
  */
 export function TripSheet({ v, h, placeCount, adjust, names, inScope, api, defaultsDiff, onMakeDefault, onClose }: { v: TripValues; h: TripHandlers; placeCount: number; adjust: TripAdjust; names: Record<string, string>; inScope: Set<string>; api: TripsApi; defaultsDiff?: Record<'budget' | 'weather' | 'peak' | 'who', boolean>; onMakeDefault?: (part: 'budget' | 'weather' | 'peak' | 'who') => void; onClose: () => void }) {
+  const departures = useSkin() === 'departures';
   const trip: Trip = api.active;
   const onRename = api.rename;
   const onYear = api.setYear;
@@ -289,8 +291,18 @@ export function TripSheet({ v, h, placeCount, adjust, names, inScope, api, defau
   return (
     <div className="ob2-sbg" onClick={(e) => e.target === e.currentTarget && onClose()}>
       <div className="ob2-sheet lq-trip" role="dialog" aria-modal="true" aria-label="Your trip">
+        {/* P134 (owner, 18 Dec 2026: "My [x date] trip - you need to add an x in the top right so people can x out of it. move the edit
+            pencil to next to the trip name. that screen still allows the user to accidentally drag the screen so that the text hangs off the
+            side"): the name and its pencil sit together on the left, a close X on the right; the sheet only scrolls up and down (CSS). */}
         <div className="lq-triphd">
-          <TripName name={trip.name} onRename={onRename} big />
+          {departures ? (
+            <>
+              <div className="lq-tnwrap"><TripName name={trip.name} onRename={onRename} big /></div>
+              <button type="button" className="detail-close-btn" onClick={onClose} aria-label="Close">×</button>
+            </>
+          ) : (
+            <TripName name={trip.name} onRename={onRename} big />
+          )}
         </div>
         <div className="lq-switch" role="group" aria-label="Your trips">
           <button type="button" className="lq-swchip add" onClick={() => { setSure(false); void api.create(); }}>+ New trip</button>

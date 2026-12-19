@@ -19,7 +19,7 @@ export function visaPageProblems(src: string, css: string): string[] {
 /** P86/P87 (owner, 17 Dec 2026, picks A and A): the DNA page's meter is the flip-tile board; the levels are four words. */
 export function dnaPageProblems(src: string): string[] {
   const out: string[] = [];
-  if (!/<div className="dp-dnaboard">[\s\S]{0,120}<DpFlapText text=\{String\(calibration\)\}/.test(src)) out.push('the meter is still the colour bar');
+  if (!/<div className="dp-dnaboard">[\s\S]{0,120}<DpFlapText text=\{String\((?:calibration|shownCal)\)\}/.test(src)) out.push('the meter is still the colour bar');
   if (!/className="dp-lvseg"[\s\S]{0,400}LEVEL_LABELS\[l\]/.test(src)) out.push('the levels are still dots');
   if (!/\{departures \? null : \(\s*<div className="lvm"/.test(src)) out.push('the dots still show in the trial look');
   return out;
@@ -58,7 +58,7 @@ export function unifiedPillProblems(css: string): string[] {
   const i = css.indexOf(both);
   if (i < 0) return ['the list and the place card do not share one pill'];
   const block = css.slice(i, css.indexOf('}', i));
-  if (!/min-width: 32px/.test(block) || !/height: 32px/.test(block)) out.push('the pill is not 32px');
+  if (!/min-width: 36px/.test(block) || !/height: 36px/.test(block)) out.push('the pill is not 36px (32px until P99)');
   if (!/border: 0/.test(block)) out.push('an unpicked pill still has an outline');
   if (/\.interest-chip-row \.ichip \{[^}]*height: 48px/.test(css)) out.push('the place card still has 48px pills');
   if (!/\.interest-chip-row \.ichip-bubble \{[^}]*top: -7px/.test(css)) out.push('the score is not on the corner');

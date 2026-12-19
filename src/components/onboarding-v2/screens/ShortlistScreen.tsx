@@ -1,5 +1,5 @@
 import { setMark, type Marks } from '@/app/onboarding-v2/marks-actions';
-import { DpFlapText } from '@/components/results/DpFlapText';
+import { DnaFigure } from '../DnaBadge';
 import { useSkin } from '@/lib/skin';
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { ResultsList } from '@/components/results/ResultsList';
@@ -124,11 +124,12 @@ export interface ShortlistProps {
   peak: number;
   onPeak: (step: number) => void;
   onNeedHome: () => void;
-  onSave: () => void;
   onDna: () => void;
   /** The Travel DNA page as a sheet over the results, or null when closed; and the way to close it. */
   dnaSheet?: ReactNode | null;
   onCloseDna?: () => void;
+  /** Points added for changes made on the Travel DNA page, shown on the corner figure (P123). */
+  dnaBonus?: number;
   toast: (msg: string) => void;
 }
 
@@ -530,10 +531,9 @@ export function ShortlistScreen(p: ShortlistProps) {
                 <span aria-hidden="true">🌍</span>
               </button>
             )}
-            <button type="button" className={`lq-prof${live.open ? ' open' : ''}${live.pulse ? ' pulse' : ''}${live.moreToDo ? ' ask' : ''}`} onClick={live.toggleBox} aria-expanded={live.open} aria-label={`${live.open ? 'Collapse' : 'Open'} your Travel DNA questions`}>
-              <span aria-hidden="true">🧬</span>
-              {/* Trial Departures look: the % on flip tiles, flapping up as it climbs. */}
-              {departures ? <span className="dp-pct"><DpFlapText text={String(live.percent)} label={`${live.percent}%`} />%</span> : <span>{live.percent}%</span>}
+            <button type="button" className={`lq-prof dnab${live.open ? ' open' : ''}${live.pulse ? ' pulse' : ''}${live.moreToDo ? ' ask' : ''}`} onClick={live.toggleBox} aria-expanded={live.open} aria-label={`${live.open ? 'Collapse' : 'Open'} your Travel DNA questions`}>
+              {/* The one Travel DNA badge, the same wherever it sits top right (P116): the % on flip tiles, flapping up as it climbs. */}
+              <DnaFigure pct={Math.min(100, live.percent + (p.dnaBonus ?? 0))} />
               <i className="dot" />
             </button>
           </div>
@@ -649,8 +649,11 @@ export function ShortlistScreen(p: ShortlistProps) {
             visited={visited}
             favorited={favorited}
             onOpenDetail={setOpenId}
-            onToggleFavorited={(id) => { toggleFavorited(id); live.markedPlace(); }}
-            onToggleVisited={(id) => { toggleVisited(id); live.markedPlace(); }}
+            // A save or a stamp no longer ends the tips: the stamp is tip 2's own tap, and ending them there skipped tip 3, the bookmark,
+            // whenever the tips came with the unlock (owner, 18 Dec 2026: "seems like half the time the tip 3 (bookmark flag) tip does not
+            // play", P125). The tips end on their own after the last one, or with Skip tips.
+            onToggleFavorited={(id) => toggleFavorited(id)}
+            onToggleVisited={(id) => toggleVisited(id)}
             filterKey={`${hideVisited}:${showWishlistOnly}`}
             cardsRevealed
           />
@@ -675,17 +678,15 @@ export function ShortlistScreen(p: ShortlistProps) {
         ) : null}
         <HiddenPlaces items={hiddenItems} />
       </div>
-      <div className="ob2-foot lq-foot">
-        {/* "Teach us your taste" swipes are off for now (owner, 30 Nov 2026); set SHOW_TASTE_SWIPES to bring the button back. */}
-        {SHOW_TASTE_SWIPES && (
+      {/* "Teach us your taste" swipes are off for now (owner, 30 Nov 2026); set SHOW_TASTE_SWIPES to bring the button back. The "Save to my
+          Travel DNA" button is gone: the Travel DNA saves itself (owner, 17 Dec 2026, P98). */}
+      {SHOW_TASTE_SWIPES && (
+        <div className="ob2-foot lq-foot">
           <button type="button" className="ob2-btn ghost" onClick={openSwipes}>
             Teach us your taste ({settings.shortlistPlaces} swipes)
           </button>
-        )}
-        <button type="button" className="ob2-btn" onClick={p.onSave}>
-          Save to my Travel DNA
-        </button>
-      </div>
+        </div>
+      )}
 
       {p.dnaSheet && (
         <div className="ob2-sbg" onClick={(e) => e.target === e.currentTarget && p.onCloseDna?.()}>
@@ -796,7 +797,17 @@ export function ShortlistScreen(p: ShortlistProps) {
       )}
       {showStamps && <div className="res-scope"><StampsSheet destinations={data.destinations} visited={visited} coords={data.coords} regions={data.regions} been={p.been} onToggleVisited={(id) => toggleVisited(id)} onClose={() => setShowStamps(false)} /></div>}
       {liveOn && howOpen && !openId && !showStamps && <PingTips steps={departures ? DP_LIST_TIPS : LIST_TIPS} onDone={closeHow} />}
-      {liveOn && (
+      {/* Departures: the unlock is a slate strip, the quiz box's colour, its lamp turning green and its words lighting up and going dark like
+          "Your Travel DNA is updated", then it goes (owner, 18 Dec 2026, from the round 2 mockups: "let's do a slate strip, but it just says
+          "list unlocked" with a similar effect as the "dna logged" or whatever from the intro animation. and the lamp turns green, and it
+          disappears", P124). It replaces the yellow pill, which looked like the My Interests pill. */}
+      {liveOn && departures && live.pop.on && (
+        <div className="dp-unlock" role="status" aria-live="polite">
+          <span className="dp-unlock-lamp" aria-hidden="true" />
+          <span className="dp-unlock-t">List unlocked</span>
+        </div>
+      )}
+      {liveOn && !departures && (
         <div className={`lq-pop${live.pop.on ? ' show' : ''}`} role="status" aria-live="polite">
           {OPEN_LOCK}
           <span>{live.pop.text}</span>

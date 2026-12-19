@@ -16,6 +16,7 @@ import type { RegionKey } from '@/lib/onboarding/regions';
 import { useFlip } from '../useFlip';
 import { useSkin } from '@/lib/skin';
 import { DpFlapText } from '@/components/results/DpFlapText';
+import { useDnaStepped } from '../DnaBadge';
 
 /** The meter's four dots: Curious, Like, Love, Top. No dots lit means Off; tapping the lit level again turns it Off. */
 const DOT_LEVELS: InterestLevelId[] = LEVEL_ORDER.filter((l) => l !== 'off');
@@ -68,6 +69,8 @@ export interface DnaPageProps {
   onVibe: (key: string) => void;
   onMonth: (m: number) => void;
   onSave: () => void;
+  /** Opened from the corner badge during the intro (P116): changes already apply, so one Done button instead of Save / Back without saving. */
+  doneOnly?: boolean;
   onSecondary: () => void;
   onBack: () => void;
 }
@@ -81,6 +84,8 @@ export function DnaPage(p: DnaPageProps) {
   const ctx: RowContext = { dnaMode: p.dnaMode, bands: p.bands, care: p.care, who: p.who, home: p.home, homeCountry: p.homeCountry, homeSub: p.homeSub, vibes: p.vibes, answerCount: p.input.answers.length, month: p.month, week: p.week, length: p.length, continents: p.continents, maxHours: p.maxHours, peak: p.peak };
   const rows = dnaRows(ctx);
   const calibration = p.meter;
+  // The board's figure ticks one point per flap like every Travel DNA figure (P128).
+  const shownCal = useDnaStepped(calibration);
   const departures = useSkin() === 'departures';
   const isOpen = (key: string) => (p.open[key] !== undefined ? p.open[key] : rowHasChoices(key, { ...ctx, subs: p.subs }));
   const nTop = topCount(p.levels);
@@ -333,12 +338,12 @@ export function DnaPage(p: DnaPageProps) {
           {departures ? (
             // The same black board and flip tiles as the DNA figure on the results page (owner, 17 Dec 2026: "that bar doesn't match
             // anything else in the app now"; picked A, flip tiles, on the artifact "Manage DNA: meter, levels and interest boxes"). P86.
-            <div className="dp-dnaboard"><span>How well we know you</span><span className="dp-pct"><DpFlapText text={String(calibration)} label={`${calibration}%`} />%</span></div>
+            <div className="dp-dnaboard"><span>How well we know you</span><span className="dp-pct"><DpFlapText text={String(shownCal)} label={`${calibration}%`} />%</span></div>
           ) : (
             <div className="ob2-sharp"><span>How well we know you</span><div className="m"><i style={{ width: `${calibration}%` }} /></div><b>{calibration}%</b></div>
           )}
           <div className="ob2-fine">
-            {p.dnaMode ? 'Every trip you plan sharpens it.' : 'Changes apply to your list right away. Save to keep them as your baseline.'}
+            {p.doneOnly ? 'Changes apply right away.' : p.dnaMode ? 'Every trip you plan sharpens it.' : 'Changes apply to your list right away. Save to keep them as your baseline.'}
           </div>
         </div>
         {renderBlock('ints', 'Interests', `${selected} picked`, 'Each interest has a level, and up to five can be Top. Tap a card header for its specifics.', (<>
@@ -379,6 +384,11 @@ export function DnaPage(p: DnaPageProps) {
             ))}
         </>))}
       </div>
+      {p.doneOnly ? (
+      <div className="ob2-foot">
+        <button type="button" className="ob2-btn" onClick={p.onSave}>Done</button>
+      </div>
+      ) : (
       <div className="ob2-foot">
         <button type="button" className="ob2-btn" onClick={p.onSave}>
           {p.dnaMode ? 'Save my Travel DNA' : 'Save and go back'}
@@ -387,6 +397,7 @@ export function DnaPage(p: DnaPageProps) {
           {p.dnaMode ? 'Preview my places' : 'Back without saving'}
         </button>
       </div>
+      )}
     </>
   );
 }

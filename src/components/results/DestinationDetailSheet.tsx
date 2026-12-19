@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { usePlaceDetail } from './usePlaceDetail';
 import { StampBadge } from './StampBadge';
 import { BookmarkIcon } from './BookmarkIcon';
@@ -186,7 +186,6 @@ export function DestinationDetailSheet({
     return () => { ro.disconnect(); body.removeEventListener('click', onTap, true); window.clearTimeout(t); };
   }, [departures, dest.id]);
   const sheetRef = useRef<HTMLDivElement>(null);
-  const [lockedHeight, setLockedHeight] = useState<number | null>(null);
 
   // All three tabs share one scroll container (see the CSS grid-stack
   // comment below) — switching tabs must start the newly-visible one at
@@ -195,16 +194,9 @@ export function DestinationDetailSheet({
     bodyRef.current?.scrollTo(0, 0);
   }, [tab]);
 
-  // Lock the sheet's outer height to its as-opened size (explainer still
-  // collapsed at this point) so later in-tab content changes — the match
-  // explainer expanding being the main one — can't resize the sheet itself.
-  // Without this, the sheet has no fixed height (just a max-height cap), so
-  // it's sized to its content; since it's bottom-anchored on mobile, taller
-  // content pushes the *top* edge up instead of the bottom edge down. Once
-  // locked, any extra content just scrolls inside .detail-sheet-body.
-  useLayoutEffect(() => {
-    if (sheetRef.current) setLockedHeight(sheetRef.current.getBoundingClientRect().height);
-  }, []);
+  // The sheet's height comes only from the stylesheet (a fixed share of the visible screen, 100dvh). It used to be locked in pixels to its
+  // as-opened size; when Safari's toolbars came back and the screen got shorter, the locked sheet stayed tall and its top, with the name and
+  // the close button, slid off the screen (owner, 18 Dec 2026, P102). Extra content scrolls inside .detail-sheet-body.
 
   function handleMarkVisited() {
     if (visited) {
@@ -251,7 +243,6 @@ export function DestinationDetailSheet({
         role="dialog"
         aria-label={`${dest.name} details`}
         ref={sheetRef}
-        style={lockedHeight != null ? { height: lockedHeight } : undefined}
       >
         <div className="detail-sheet-handle-wrap">
           <div className="detail-sheet-handle" />
