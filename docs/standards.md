@@ -1404,6 +1404,12 @@ Owner: "remember, the quiz does not/should not auto-advance as of now." (18 Dec 
 
 Enforced by checks: `tests/components/quiz-no-auto-advance.test.ts::autoAdvanceProblems`.
 
+### P102. A slide-up never leaves its top off the screen: its height follows the visible screen (100dvh in the stylesheet) and is never fixed in pixels from code, so the name and the close button stay in reach when the browser toolbars come back
+
+Owner: "it scrolled to a place I can't see the header or close the window!" (18 Dec 2026, screenshot of Wales on an iPhone: tabs at the top of the screen, name and close button gone).
+
+Enforced by checks: `tests/components/sheet-height-dec18.test.ts::sheetHeightProblems`.
+
 ### P09. Note and edit boxes on review pages start three times taller (6 lines), so nothing has to be stretched by hand
 
 Owner: "Redo the spa artifact with triple height for the edits/comment boxes. For every authoring artifact going forward, do this. Otherwise I have to manually expand every one and it's a pain." (30 Nov 2026).

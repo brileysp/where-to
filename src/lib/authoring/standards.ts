@@ -665,6 +665,9 @@ export const STANDARDS: Standard[] = [
   { id: 'P101', title: 'The quiz never moves on by itself: tapping an answer only picks it; Continue (greyed until something is picked) or Skip moves on. Applies to the app and to every mockup of the quiz', level: 'page',
     words: '"remember, the quiz does not/should not auto-advance as of now." (18 Dec 2026, after a quiz-box mockup moved on by itself; the app has worked this way since 29 Nov 2026: "stop moving people forward automatically in the quiz").',
     checks: [{ file: 'tests/components/quiz-no-auto-advance.test.ts', symbol: 'autoAdvanceProblems' }] },
+  { id: 'P102', title: 'A slide-up never leaves its top off the screen: its height follows the visible screen (100dvh in the stylesheet) and is never fixed in pixels from code, so the name and the close button stay in reach when the browser toolbars come back', level: 'page',
+    words: '"it scrolled to a place I can\'t see the header or close the window!" (18 Dec 2026, screenshot of Wales on an iPhone: tabs at the top of the screen, name and close button gone).',
+    checks: [{ file: 'tests/components/sheet-height-dec18.test.ts', symbol: 'sheetHeightProblems' }] },
   // ---- How we work ----
   { id: 'P09', title: 'Note and edit boxes on review pages start three times taller (6 lines), so nothing has to be stretched by hand', level: 'page',
     words: '"Redo the spa artifact with triple height for the edits/comment boxes. For every authoring artifact going forward, do this. Otherwise I have to manually expand every one and it\'s a pain." (30 Nov 2026).',
