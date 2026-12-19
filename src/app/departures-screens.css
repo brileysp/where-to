@@ -144,10 +144,10 @@ html[data-skin='departures'] .months-chart-bar-wrap-selected .months-chart-bar {
   border-radius: 3px;
 }
 html[data-skin='departures'] .months-chart .months-chart-bar-wrap:not(.months-chart-bar-wrap-selected) .months-chart-bar {
-  opacity: 0.32;
+  background: color-mix(in srgb, var(--bar) 32%, transparent);
 }
 html[data-skin='departures'] .months-chart .months-chart-bar-wrap:not(.months-chart-bar-wrap-selected):hover .months-chart-bar {
-  opacity: 0.6;
+  background: color-mix(in srgb, var(--bar) 60%, transparent);
 }
 html[data-skin='departures'] .months-chart-label {
   color: var(--dp-ink-muted);
@@ -248,7 +248,7 @@ html[data-skin='departures'] .mi-row.na .mi-pc {
     --poor: #ec8467;
   }
   html[data-skin='departures'] .months-chart .months-chart-bar-wrap:not(.months-chart-bar-wrap-selected) .months-chart-bar {
-    opacity: 0.4;
+    background: color-mix(in srgb, var(--bar) 40%, transparent);
   }
   html[data-skin='departures'] .mi-fill {
     opacity: 0.42;

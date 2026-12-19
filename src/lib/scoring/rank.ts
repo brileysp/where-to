@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import { personalScore } from './personalMatch';
 import { seasonOffset } from './seasonCrowds';
 import { BAND_DIMENSIONS, NEUTRAL_WEIGHT, SLIDERS, sliderState } from './constants';
@@ -828,6 +829,15 @@ export function matchLabel(score: number): { text: string; cls: string } {
   if (score >= 5) return { text: 'Okay match', cls: 'okay' };
   if (score >= 3) return { text: 'Weak match', cls: 'poor' };
   return { text: 'Poor match', cls: 'bad' };
+}
+
+/**
+ * A month bar's style: its height and its score colour as the variable --bar. The stylesheet paints the bar from --bar, and fades the months
+ * that are not chosen by mixing that colour toward see-through rather than with opacity: on iPhone Safari an opacity change on these bars left
+ * a torn bar behind (a cap floating above the rest of the bar), seen on Galapagos's Wildlife chart, 18 Dec 2026 (P100).
+ */
+export function barStyle(v: number): CSSProperties {
+  return { height: `${Math.max(4, v * 10)}%`, '--bar': barColor(v) } as CSSProperties;
 }
 
 export function barColor(s: number): string {

@@ -1416,6 +1416,24 @@ Owner: "#2 pront, first this trip, i dont want it to wrap on my phone. try chang
 
 Enforced by checks: `tests/components/onboarding-dec18.test.ts::introLineProblems`.
 
+### P100. Month bars are drawn in one piece on every phone: the faded months mix their colour toward see-through (color-mix on --bar), never opacity, and nothing animates opacity on a bar; every month chart gets its colour through barStyle
+
+Owner: "Here's a glitch in the live app. I've seen similar glitches elsewhere." (18 Dec 2026, screenshot of Galapagos Islands, Wildlife by month: the July bar split into a cap and a lower bar).
+
+Enforced by checks: `tests/components/month-bars-dec18.test.ts::monthBarProblems`.
+
+### P101. The quiz never moves on by itself: tapping an answer only picks it; Continue (greyed until something is picked) or Skip moves on. Applies to the app and to every mockup of the quiz
+
+Owner: "remember, the quiz does not/should not auto-advance as of now." (18 Dec 2026, after a quiz-box mockup moved on by itself; the app has worked this way since 29 Nov 2026: "stop moving people forward automatically in the quiz").
+
+Enforced by checks: `tests/components/quiz-no-auto-advance.test.ts::autoAdvanceProblems`.
+
+### P102. A slide-up never leaves its top off the screen: its height follows the visible screen (100dvh in the stylesheet) and is never fixed in pixels from code, so the name and the close button stay in reach when the browser toolbars come back
+
+Owner: "it scrolled to a place I can't see the header or close the window!" (18 Dec 2026, screenshot of Wales on an iPhone: tabs at the top of the screen, name and close button gone).
+
+Enforced by checks: `tests/components/sheet-height-dec18.test.ts::sheetHeightProblems`.
+
 ### P09. Note and edit boxes on review pages start three times taller (6 lines), so nothing has to be stretched by hand
 
 Owner: "Redo the spa artifact with triple height for the edits/comment boxes. For every authoring artifact going forward, do this. Otherwise I have to manually expand every one and it's a pain." (30 Nov 2026).
